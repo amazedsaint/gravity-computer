@@ -34,6 +34,9 @@ jobs:
           docker run --rm --network none gravity-replay python3 tools/perturb_audit.py
           docker run --rm --network none gravity-replay python3 tools/pump_audit.py
           docker run --rm --network none gravity-replay python3 -m examples.pumped
+          docker run --rm --network none gravity-replay python3 -m examples.coherent
+          docker run --rm --network none gravity-replay python3 -m examples.screen
+          docker run --rm --network none gravity-replay python3 experiments/localized/check_strong.py
           docker run --rm --network none gravity-replay bash -ec "python3 experiments/localized/check_self_log.py < results/self_certificate.txt"
           docker run --rm --network none gravity-replay python3 experiments/localized/single_source.py --cross-check
           docker run --rm --network none gravity-replay python3 experiments/localized/null_geometry.py

@@ -2,7 +2,7 @@
 
 The two launch sites are centered at $`(\pm 1.5,0,0)`$. The receivers sit at $`(0,\pm1.5,0)`$. Each detector measures a single projection of the extrinsic curvature at one harmonic time. These finite-radius measurements depend on the slicing. The two ports are related by rotation. Agreement checks the symmetry of the implementation.
 
-Read the [constraint construction](Constraints.md) for the full initial data and [the evolution equations](Harmonic.md) for the solver. The older [one-axis experiment](Collision.md) keeps the left packet fixed. Here we change both.
+Read the [constraint construction](Constraints.md) for the full initial data and [the evolution equations](Harmonic.md) for the solver. The [one-axis experiment](Collision.md) keeps the left packet fixed. Here we change both.
 
 ## Design chosen before the nonlinear test
 

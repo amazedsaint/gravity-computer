@@ -1,9 +1,12 @@
 # From two real amplitudes to a binary adder
 
-Run from the repository root with Python 3.9 or later. These programs use the standard library. They model a **specified** interaction between modes. Whether gravity can implement it is open.
+Run from the repository root with Python 3.10 or later. These programs use the standard library. They model a **specified** interaction between modes. Whether gravity can implement it is open.
 
 | Command | What to look for |
 | --- | --- |
+| `python3 -m examples.pumped` | [Reversible real amplitudes](../docs/PumpedSDK.md), including noisy trees and energy audits |
+| `python3 -m examples.coherent` | [Complex return](../docs/Coherent.md) under path errors, with a sharp failure case |
+| `python3 -m examples.screen` | [Two-port test](../docs/Diagnostics.md) against measured tensor samples |
 | `python3 -m examples.cascade` | All 16 ways to feed a gate and its two children, with signed input errors |
 | `python3 -m examples.xor` | The actual amplitudes left on the rails after four NANDs |
 | `python3 -m examples.half_adder` | Sum and carry aligned at level 3 |

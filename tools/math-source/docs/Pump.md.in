@@ -124,7 +124,7 @@ For true signed answer Y the exact error identity is
 1-Ys=\frac{(f-Y)^2}{1+f^2}.
 ```
 
-For input errors at most 10% and pump error at most 1%, each product error is at most 0.111. Thus the error in f is at most 2(0.111) + (0.111)²/2, below 0.229. Both outputs differ from their clean target by at most 0.01 + 1.01(0.229)², below 0.064. Each gate consumes a fresh auxiliary. Scaling down physical amplitudes requires dividing the two control products by the square of the clean amplitude. This supplies the increasing sensitivity missing from a uniformly regular weak response.
+For input errors at most 10% and pump error at most 1%, each product error is at most 0.111. Thus the error in f is at most 2(0.111) + (0.111)²/2, below 0.229. Both outputs differ from their clean target by at most 0.01 + 1.01(0.229)², below 0.064. A [sharp bound of 3.74668%](PumpedSDK.md#sharp-error-for-the-real-gate) follows by minimizing the signed response over the same real input box. Each gate consumes a fresh auxiliary. Scaling down physical amplitudes requires dividing the two control products by the square of the clean amplitude. This supplies the increasing sensitivity missing from a uniformly regular weak response.
 
 [Exact checks and tree runs](../results/pumped.txt) cover 5,292 rational examples, every clean three-gate fork and 64 depth-ten noisy trees. The latter pass 65,472 gates without internal decoding. The worst sampled tree error was 0.01845 rounded up. The wiring keeps the outgoing records away from the signals by construction. It does not simulate their travel through spacetime.
 

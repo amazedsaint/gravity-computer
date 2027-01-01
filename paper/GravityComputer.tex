@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.5, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.6.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational radiation supply both the power and the logic of a reusable gate? We construct a weak vacuum interaction giving equal scalar NAND readings at two symmetric interior receivers. A common auxiliary pulse can greatly increase the received field. In 75 additional evolutions it fails to restore the required waveforms. We derive the optimal affine measurement that discards the three equal-answer histories. Even that measurement reaches only about six millionths of the launch amplitude in the finest pumped test. A fixed regular response with bounded mixed derivative has a quadratic small-signal limit. A separate energy-conserving mode interaction restores both outputs and identifies the required sensitivity. Its realization in vacuum and the physical separation of the record remain open.
+Can gravitational radiation supply both power and logic for a reusable gate? We construct a weak vacuum interaction giving scalar NAND readings at two receivers. In 75 auxiliary-wave evolutions even an optimized affine measurement reaches only about six millionths of launch amplitude in the finest pumped test. A bounded mixed derivative imposes a quadratic small-signal limit. We derive an initial outer-expansion test for stronger pumps and evaluate it in 55 constraint solves. A prescribed reversible rotation achieves sharp worst-case error below 3.747\%. A separate cubic design corrects phase and amplitude at both signs, with a sharp path tolerance. Gravitational realization and separation of history remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -578,7 +578,7 @@ The initial and gauge residuals are diagnostics of a short reduced evolution. We
 
 \newpage
 \section{Turning off both linear signals}
-The earlier obstruction kept the left axis fixed. We can change the leading response of both packets instead. The idea is to arrange for each wave to miss the measured mode exactly in linear theory. The field can still be large in other modes.
+The obstruction in Section 12 kept the left axis fixed. We can change the leading response of both packets instead. The idea is to arrange for each wave to miss the measured mode exactly in linear theory. The field can still be large in other modes.
 
 \para{A linear space of polarizations}
 $T_e$ is quadratic in the unit axis $e$. Its three coordinate-axis tensors sum to zero. In Fourier space the isotropic sum contracts an antisymmetric cross product with the transverse projector and symmetrization cancels it. Thus $T_e$ extends linearly from $Q=ee^\top-I/3$ to arbitrary symmetric trace-free matrices $Q$. Write the resulting seed as $T[Q]$. These linear combinations remain compact and TT.
@@ -1168,13 +1168,180 @@ The reference implementation evaluates 5,292 exact rational cases, including the
 
 In 64 depth-ten trees with independent real perturbations, the code passes amplitudes directly into both children. Across 65,472 gates the largest sampled error was 0.01845 rounded upward. The rigorous bound is larger because it covers a full input box. The tests say nothing about arbitrary conjugate phase errors or backscatter into the control modes.
 
-\para{What remains open}
-The mode calculation separates the cost of supplying fresh amplitudes from the dynamics of routing them. The three-packet vacuum test failed the waveform test before any gravitational child was attached. It would be misleading to replace those fields with decoded pulses and report a successful gravitational cascade.
+\para{Sharp bound on the real box}
+Write $t=Yf$. Since $f=(u-1)(v-1)/2-1$, when both controls are negative we have
+\[
+ L=1.891^2/2-1=0.7879405\le t\le U=2.111^2/2-1=1.2281605.
+\]
+Otherwise $|t-1|\le0.111\cdot2.111/2$, inside the same interval. Write $R(t)=2t/(1+t^2)$. As $LU<1$,
+\[
+ R(t)-R(L)=\frac{2(t-L)(1-tL)}{(1+t^2)(1+L^2)}\ge0.
+\]
+Thus $0.99 R(L)\le Ygs\le1.01$. At $x=y=-0.9$, $g=0.99$ the lower endpoint is attained. The exact worst error on either port is
+\[
+ 1-0.99R(L)=\frac{242912166161}{6483400926161}<0.037467.
+\]
+The tree implementation recovers all supplies from the ordered leaves and gate records by undoing the rotations in reverse order. It audits the sum of external data and auxiliary energies against final leaves and records. The construction assumes separate modes for the records.
 
-A next test should choose an auxiliary geometry with a quantified increase in the mixed field beyond discretization error. It should track the full incoming data on both child boundaries, perturb the outgoing record at fixed useful input, and compare with erasure controls. To show actual export one needs an outgoing characteristic evolution or an equivalent radiation extraction with a causal separation test. A positive result would have to meet these requirements in the same spacetime with the auxiliary energy charged.
+\newpage
+\section{Correcting phase as well as amplitude}
+A negative phase-coded word should remain negative after restoration. A map tuned only at the positive word may fail this elementary test. OpenAI's fifth vacuum manuscript [17] describes a combination of cubic and higher order returns. Its illustrative expression at $z=r e^{i\theta}$ is
+\[
+ H_m=(m+1)r^m e^{i\theta}-\tfrac{m+1}{2}r^{m+1}e^{2i\theta}
+       -\tfrac{m-1}{2}r^{m+1},\qquad m=3^n .
+\]
+It is stationary at $+1$ and takes the value $-(2m+1)$ at $-1$. We adapt the cancellation principle to the signed encoding. The experiment here is an envelope calculation independent of the Hamiltonian in Section 31.
+
+\para{A three-path return}
+Consider $az+b\bar z+cz^2\bar z$ with real coefficients. A unit fixed point, vanishing radial derivative and vanishing phase derivative require $a+b+c=1$, $a+b+3c=0$ and $a-b+c=0$. The unique solution gives
+\[
+ S(z)=z+\tfrac12\bar z-\tfrac12 z^2\bar z .
+\]
+Oddness gives the second fixed point. For $s=\pm1$ and complex $u$ the exact error is
+\[
+ S(s+u)-s=-s\left(u^2/2+|u|^2\right)-u|u|^2/2 .
+\]
+Both first variations vanish at both signs. For $|u|\le d$ the sharp error is $(3+d)d^2/2$, attained for $u=sd$.
+
+\para{Which waves would have to interact?}
+In the model each term uses the local cubic $C(a,b,c)=ab\bar c$ suggested by the resonant envelope in [17]. For instance $C(1,1,z)$ produces the conjugate. The unit entries denote reference waves. With signature $(-,+,+,+)$, take
+\[
+ p_1=(1,1,0,0),\quad p_2=(1,-1,0,0),\quad p_3=(1,0,1,0).
+\]
+All three are null and $p_1+p_2-p_3=(1,0,-1,0)$ is null in a distinct direction. This checks one local phase relation. It supplies no global arrangement of the paths, no polarization coefficient and no copies of the signals. Even a resonant term has an overlap integral and a phase mismatch in [17].
+
+\para{Where the gain is assumed}
+Every reference and every copy of an incident signal must be supplied. If all incident amplitudes are of order $\varepsilon$, a cubic term with fixed coefficient is of order $\varepsilon^3$. Producing order $\varepsilon$ then calls for a net coefficient of order $\varepsilon^{-2}$. Manuscripts I and V use propagation in special collapsing geometries to offset interaction losses. Their mechanisms do not give a finite gain in the localized geometry of Section 29. A regular gate would need a measured transfer coefficient, a clock, and an energy balance on the same solution.
+
+\newpage
+\section{How precisely must the paths agree?}
+A port computes the drive and its return with seven complex multipliers. The errors can differ on every path, port and clock cycle. Both copies use the same incident signals. Set
+\[
+ f=\tfrac12(g_1xy-g_2x-g_3y-g_4),\qquad
+ o=g_5 f+\tfrac12 g_6\bar f-\tfrac12 g_7 f^2\bar f .
+\]
+Each term in $f$ can also be written using $C$ and reference entries. Every return path must measure the same $f$. Gains are relative to the required nominal complex coefficients.
+
+\para{Proposition 7. A sharp tolerance}
+Let $a,b=\pm1$, $Y=(ab-a-b-1)/2$, $|x-a|,|y-b|\le r$, and $|g_j-1|\le\eta$. Define
+\[
+ d=2r+r^2/2+\eta(2+r)^2/2,\qquad
+ E=\tfrac12(3+d)d^2+\tfrac{\eta}{2}\left[3(1+d)+(1+d)^3\right].
+\]
+Then $\max|o-Y|=E$ over the signed inputs and the error disks.
+
+\emph{Proof.} Expanding the nominal drive about the clean signs gives error at most $2r+r^2/2$. The four coefficient perturbations add at most $\eta(|x|+1)(|y|+1)/2$. Thus $|f-Y|\le d$. Apply the expansion in Section 33 and bound the remaining three coefficient errors using $|f|\le1+d$. This proves the upper bound. For equality take $x=y=-1-r$ and
+\[
+ (g_1,\ldots,g_7)=(1+\eta,1+\eta,1+\eta,1-\eta,1-\eta,1-\eta,1+\eta).
+\]
+Then $Y=1$, $f=1+d$ and $o=1-E$. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+Coefficient radius $\eta$ & Worst error at $r=0.1$ & Invariant disk\\
+\midrule
+0 & 0.06734506 & yes\\
+0.0075 & 0.09963220 & yes\\
+0.0076 & 0.10007571 & no\\
+0.0100 & 0.11082326 & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+The monotone polynomial crosses 0.1 at $\eta\simeq0.00758294$. Losing the invariant disk does not imply a wrong sign. For pure delays the coefficient error is $|e^{i\omega\Delta t}-1|$. A budget of 0.0075 allows about 0.00119 periods near zero delay, if no other error consumes it.
+
+The code evaluates the extremizers over the rationals and passes actual complex outputs into four seeded depth-twelve trees. With random phases on the error circles and $\eta=0.0075$, the largest observed error over 16,380 gates was 0.03825 rounded up. This is a normalized design target. It has neither the energy ledger nor the inverse of the driven rotation.
+
+\newpage
+\section{Can an intense pump start outside the useful regime?}
+Consider the isolated central R pulse $P=2pR(2x)$ with support radius $R_0=1/2$. On the maximal slice of Section 29 let
+\[
+ dm(y)=\frac{|P(y)|^2\psi(y)^{-7}}{16\pi}\,d^3y,\qquad
+ m=\int dm,\qquad \psi(x)=1+\frac12\int\frac{dm(y)}{|x-y|}.
+\]
+At $r=|x|\ge R_0$, the extrinsic curvature vanishes. In the metric $\psi^4\delta$ the outward future null expansion, using the unit slice normal plus the unit outward normal, is
+\[
+ \theta_+=\frac{2Q}{r\psi^3},\quad
+ Q=\psi+2r\partial_r\psi
+ =1-\frac12\int\frac{r^2-|y|^2}{|x-y|^3}\,dm(y).
+\]
+The inward expansion is $-\theta_+$. We screen for \emph{outer} trapping. Two negative future expansions would be a stronger condition which this sphere cannot meet.
+
+\para{Proposition 8. An exterior sphere test}
+The angular mean is $\langle Q\rangle=1-m/(2r)$ and pointwise
+\[
+ Q\le U(r)=1-\frac12\int\frac{r^2-|y|^2}{(r^2+|y|^2)^{3/2}}\,dm(y).
+\]
+For a nonzero seed, $U(r)$ becomes negative at every fixed $r\ge R_0$ for sufficiently large $|p|$.
+
+\emph{Proof.} Average the Newton kernel over the sphere and differentiate. The squared seed and hence the unique conformal solution are inversion symmetric. Pair $y$ with $-y$ and use convexity of $t^{-3/2}$ at the two squared distances. The numerator is nonnegative. The boundary case follows by continuity since the seed vanishes at the boundary. For $\lambda\ge1$, comparison gives
+\[
+ \psi_p\le\psi_{\lambda p}\le\lambda^{1/4}\psi_p .
+\]
+Indeed $\psi_p$ is a subsolution for the larger source, and the right endpoint solves the stronger equation with boundary value $\lambda^{1/4}$ at infinity. The source is decreasing in the conformal factor. Thus $dm_{\lambda p}\ge\lambda^{1/4}dm_p$. The integral in $1-U$ is strictly positive for the nonzero interior seed, proving the assertion. \hfill$\square$
+
+\para{Keeping angular information}
+Set $dw=(r^2-|y|^2)\,dm/[2(r^2+|y|^2)^{3/2}]$, $W=\int dw=1-U>0$ and $a=2ry/(r^2+|y|^2)$. For a unit direction $n$, inversion pairing gives
+\[
+ Q(rn)=1-\int F((n\cdot a)^2)\,dw,\quad
+ F(t)=\tfrac12[(1-\sqrt t)^{-3/2}+(1+\sqrt t)^{-3/2}].
+\]
+The binomial expansion retains even powers with positive coefficients. Thus $F$ is increasing and convex for $0\le t<1$. With $\mu$ the smallest eigenvalue of $\int aa^\top dw/W$, Jensen's inequality gives $Q\le U_2=1-WF(\mu)\le U$. This refinement uses all directions, including those between sampled axes.
+
+\para{A useful distinction}
+A negative mean may result from only a few directions. A negative upper bound ensures outward convergence at every point. A positive upper bound cannot establish escape. The test uses only initial data and identifies no spacetime collapse threshold. In particular it is independent of the formation and concealment thresholds in the singular families of [18].
+
+\newpage
+\section{Numerical screen and the cost of adding the bits}
+We solved the isolated constraint at eleven strengths on five cell-centered grids. The free-space FFT convolution uses the same diagonal weight as the three-packet calculation. We damp the fixed-point correction by 0.22 when the peak of the unweighted potential exceeds 0.1 and by 0.8 otherwise. The undamped maximum residual at termination is at most $2\cdot10^{-12}$. An independent fourth-order interior stencil measures $\max|8\Delta_h\psi+\rho|/\max\rho$, where $\rho=|P|^2\psi^{-7}$. These 55 calculations contain no time steps.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $m$ & $\langle Q\rangle$ & $U(1/2)$ & Relative defect\\
+\midrule
+1 & 0.000156 & 0.99984 & 0.99988 & 0.000120\\
+1,000 & 0.54859 & 0.45141 & 0.65061 & 0.000187\\
+3,000 & 0.85632 & 0.14368 & 0.47102 & 0.000219\\
+10,000 & 1.31653 & $-0.31653$ & 0.20716 & 0.000242\\
+30,000 & 1.88271 & $-0.88271$ & $-0.11420$ & 0.000255\\
+100,000 & 2.71575 & $-1.71575$ & $-0.58435$ & 0.000265\\
+\bottomrule
+\end{tabular}
+\end{center}
+Selected values use 64 cells per diameter. At $p=30{,}000$ the upper estimates for 16, 24, 32, 48 and 64 cells are $-0.113874$, $-0.114130$, $-0.114178$, $-0.114196$ and $-0.114199$. The defect decreases from 0.0127 to 0.000255. No interval enclosure of the continuum sign is claimed.
+
+\para{Adding the two data balls}
+At $r=1/2$ all three seeds vanish. The balanced data in Section 29 with up to 10\% magnitude error at $\varepsilon=0.01$ have combined pointwise Euclidean norm below 0.1. To see this, the vector $d$ in the TT formula has norm at most $2+8s(1-s)^7\le3$ for squared radius $s\in[0,1]$. Each TT norm is at most 6. The normalized differences are bounded by $12/\sqrt3$. Use the angle 0.00285, the bias of magnitude $0.00019665\varepsilon$, and disjointness.
+
+Let $\psi_0$ denote the isolated pump solution. The total solution is at least $\psi_0$ by comparison, so the pump density can only decrease. The potential increase is bounded by the data potential alone. For volume $8\pi/3$ the integrals of inverse distance and inverse squared distance are maximized on a centered ball of radius $2^{1/3}$. The data potential and its gradient are thus at most $0.01\cdot2^{2/3}/16<0.001$ and $0.01\cdot2^{1/3}/8<0.002$. Consequently $\psi\le1.001\psi_0$. Retain at least $1.001^{-7}$ of the isolated pump density and bound the data contribution separately to get
+\[
+ Q_{\rm total}\le1-(1-U(1/2))/1.001^7+0.003 .
+\]
+The finest estimate at 30,000 gives about $-0.1034$. This warrants conservative rejection pending numerical certification.
+
+\para{Resolving the ambiguous mean at 10,000}
+Here the simple upper estimate is positive. The refined $U_2$ at 16, 24, 32, 48 and 64 cells is respectively $-0.05099$, $-0.05112$, $-0.05115$, $-0.05116$ and $-0.05116$. At 64 cells $\mu\simeq0.14198$. Substituting $U_2$ for $U$ in the data comparison gives about $-0.04083$. Direct evaluation of $Q$ on the three positive coordinate axes of the isolated case gives $-0.4747,-0.2298,-0.2298$, consistent with the bound. This excludes another candidate under the same numerical qualification.
+
+\newpage
+\section{A falsifiable test of critical amplification}
+\para{Can the pump imitate a bit?}
+Suppose all relevant dynamics factor through a single scalar $z=p+\nu-k(a+b)$ with $k>0$, signs $a,b$, and unknown setting error $|\nu|\le\sigma$. If $\sigma\ge k$, row 01 with $\nu=k$ and row 11 with $\nu=-k$ give identical $z=p+k$. Every deterministic function of $z$ then gives the same answer. By the triangle inequality one error is at least the clean amplitude. No singular derivative repairs that ambiguity. This obstruction allows a different noise realization on each use and assumes the receiver has no independent reference. Multiple measured coordinates or correlated controls can evade it.
+
+Even with a known monotone threshold $p_*$ shared by all rows, a 1\% pump tolerance requires $1.01p<p_*$, hence $1-p/p_*>1/101$. In practice use the lowest reliable dispersal endpoint across input errors and subtract numerical uncertainty. The coefficient tolerance in Section 34 concerns a different variable.
+
+\para{Look in the direction of a child}
+Fix the child template $A$ in Section 29 before any test and define
+\[
+ q=\frac{\langle M,A\rangle}{\varepsilon\norm{A}^2},\qquad
+ e_i=\frac{\norm{X_i-\varepsilon Y_i A}}{\varepsilon\norm{A}} .
+\]
+With row order $00,01,10,11$ and signs $Y=(-1,-1,-1,1)$, Cauchy--Schwarz gives $|q-1/2|\le\sum_i e_i/4\le\max_i e_i$. Using 0.064 as a benchmark requires $0.436\le q\le0.564$. Recomputing from the child projections at 18 settings, two widths and two ports gives a range of about $-4.23\cdot10^{-8}$ to $1.78\cdot10^{-8}$. None of 36 paired comparisons passes. These are samples of $K$ at one time, with no rigorous error bars. Even perfect $q$ would miss orthogonal contamination.
+
+\para{Experiment that could change the answer}
+Use adaptive vacuum evolution, repeated horizon searches and multiple curvature centers [19--21]. Rule out a focus before both inputs arrive. Establish dispersal and trapping brackets separately for each row. An unresolved run moves neither endpoint. Test a common setting at three resolutions with a farther boundary and a reduced time step. The four signs, three magnitudes per input and three pump levels cost 108 runs per resolution and launch scale before controls. Require convergence of $M$ itself. Check the full incoming child data, direct-launch controls, Bondi news and mass balance, and all 16 forks in a shared evolution with no resets. The history must be distinguishable in radiation while its influence on the children stays below tolerance.
 
 \para{Verification boundary}
-The additional 16 Lean statements check finite parts of the bounds and rotation, including a rational restoration inequality after clearing denominators. The Hilbert-space optimization, the flow and the PDE estimates are written arguments. The 75 auxiliary-study evolutions are floating-point experiments.
+The 168 Lean statements include the rational real bound, cubic identities, tolerance arithmetic and scalar ambiguity. The real and complex analytic arguments, constraint comparison, gravitational evolution and physical separation of history are outside Lean. Gravitational restoration remains open.
 
 \newpage
 \section*{Reproducing the calculations}
@@ -1188,8 +1355,33 @@ The suite checks the saved readings, runs the proof audit and recomputes the qua
 python3 experiments/localized/self_certificate.py
 \end{verbatim}
 The script generates the angular polynomial, isolates all quadrature nodes and builds the C++ evaluator using GCC and OpenMP. The separate \emph{single\_source.py --cross-check} compares its 148 coefficients over the rationals. See \href{\repo/blob/main/docs/Receiver.md}{the receiver protocol} for rebuilding all nonlinear tables with either backend. The Linux build uses Python 3.12 and Lean 4.34.1. The \href{\repo/blob/main/docs/Pump.md}{pump protocol} explains how to regenerate the archived Gram matrices. Use \emph{python3 tools/pump\_audit.py} for the checks and \emph{python3 -m examples.pumped} for the mode model.
+For the complex path test, two-port comparison and full initial scan run
+\begin{verbatim}
+python3 -m examples.coherent
+python3 -m examples.screen
+python3 experiments/localized/strong_pump.py
+python3 experiments/localized/directional.py
+\end{verbatim}
+The first two commands require only Python 3.10 or later. The two initial geometry calculations use NumPy and SciPy. The case list, solver, output table and numerical checks are included. The scan does not repeat the time evolutions in Section 29.
+
+\para{Using the software}
+Install the package locally with \code{python3 -m pip install .} or import it from a source checkout. The following two tests exercise separate models.
+\begin{verbatim}
+from gravity_computer.pumped import run_tree
+from gravity_computer.coherent import fork, worst_error
+
+tree = run_tree(-1, [(-1, 1), (-1, 1), (1, 1)])
+assert tree.audit().residual == 0
+assert tree.leaves == (-1, -1, -1, -1)
+assert worst_error(.1, .0075) < .1
+left, right = fork(-1 + .03j, -1 - .08j)
+assert max(abs(left-1), abs(right-1)) < .1
+\end{verbatim}
+For measured fields, \code{gravity\_computer.diagnostics.screen\_waveforms} takes two collections of four real vectors, a common template and the launch amplitude. Use a common frame and include the square roots of the quadrature weights. It reports the directional test and worst full relative discrepancy without fitting signs, offsets or delays.
+
+\newpage
 \section*{References}
-{\small\setlength{\parskip}{4pt}
+{\small\raggedright\setlength{\parskip}{4pt}
 
 [1] OpenAI. \href{\sourceurl}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}. Manuscript, 30 December 2026. Theorems A and B, Co2.2, Cp2.1, Vi1.1--2.
 
@@ -1221,5 +1413,14 @@ The script generates the angular polynomial, isolates all quadrature nodes and b
 [15] S. Galtier and S. V. Nazarenko. Turbulence of weak gravitational waves in the early universe. \arx{1703.09069}.
 
 [16] J. G. Rosa. Superradiance in the sky. \arx{1612.01826}.
+[17] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/build/main.tex}{Vacuum gravitational collapse V: Stable attractors and curvature growth in vacuum collapse}. Manuscript, 30 December 2026. See \emph{Producing a recurrent family of waves}.
+
+[18] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/build/main.tex}{Vacuum gravitational collapse VI: Black hole formation and the concealment of vacuum singularities}. Manuscript, 30 December 2026.
+
+[19] T. W. Baumgarte et al. Critical phenomena in the collapse of gravitational waves. \arx{2305.17171}.
+
+[20] T. W. Baumgarte, C. Gundlach and D. Hilditch. Critical collapse of vacuum spacetimes: Nakamura wave initial data. \arx{2606.27431}.
+
+[21] F. Pretorius. Notes on vacuum critical collapse. \arx{2612.21206}.
 }
 \end{document}
