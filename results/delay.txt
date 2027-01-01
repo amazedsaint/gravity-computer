@@ -1,0 +1,29 @@
+side -1, normal sd 2.21938897, transverse variances 1.95592919, 2.00000000, plateau 843775.262577
+delay in widths -3  signed fraction 0.000000000
+delay in widths  0  signed fraction 0.500000000
+delay in widths  1  signed fraction 0.986769863
+delay in widths  3  signed fraction 1.000000000
+delay in widths  8  signed fraction 1.000000000
+delay in diffraction lengths   0.01  factor 0.999120442 -0.029643370i
+delay in diffraction lengths   0.10  factor 0.919091094 -0.272686709i
+delay in diffraction lengths   1.00  factor 0.102026678 -0.302673998i
+delay in diffraction lengths  10.00  factor 0.001134927 -0.033668514i
+delay in diffraction lengths 100.00  factor 0.000011362 -0.003370639i
+8 detuned tensor comparisons below 1e-8, maximum 1.25e-13
+side +1, normal sd 2.21938897, transverse variances 1.95592919, 2.00000000, plateau -843775.262577
+delay in widths -3  signed fraction 0.000000000
+delay in widths  0  signed fraction 0.500000000
+delay in widths  1  signed fraction 0.986769863
+delay in widths  3  signed fraction 1.000000000
+delay in widths  8  signed fraction 1.000000000
+delay in diffraction lengths   0.01  factor 0.999120442 -0.029643370i
+delay in diffraction lengths   0.10  factor 0.919091094 -0.272686709i
+delay in diffraction lengths   1.00  factor 0.102026678 -0.302673998i
+delay in diffraction lengths  10.00  factor 0.001134927 -0.033668514i
+delay in diffraction lengths 100.00  factor 0.000011362 -0.003370639i
+8 detuned tensor comparisons below 1e-8, maximum 1.41e-13
+900 Hz   radius  free-link?   two-output floor [J]    compactness at L/r   gain bound at E0
+1e-03  False 2.2852144e+51 7.1233050e-01 2.1278676e-05
+1e-05  False 1.0607026e+56 3.3063453e+02 2.1278676e-19
+1e-07  False 4.9233452e+60 1.5346695e+05 2.1278676e-33
+1e-07   True 6.4672515e+64 2.0159248e+09 3.0639602e-23

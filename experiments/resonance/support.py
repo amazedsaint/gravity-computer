@@ -181,17 +181,19 @@ def overlaps(x, y):
     return box(x).lo <= box(y).hi and box(y).lo <= box(x).hi
 
 
-def quartic(legs, tensors):
+def enclosed_residual(legs, tensors):
     # Use the same exact first-kind connection and residual as the
     # rational checker, with enclosures replacing equality predicates.
     h = {1 << i: tensor for i, tensor in enumerate(tensors)}
     inv, lower, gamma = {0: symbol.FLAT}, {}, {}
-    for s in range(1, 16):
-        k = [sum(legs[i][j] for i in range(4) if s & (1 << i)) for j in range(4)]
+    size = 1 << len(legs)
+    check(len(tensors) == len(legs))
+    for s in range(1, size):
+        k = [sum(legs[i][j] for i in range(len(legs)) if s & (1 << i)) for j in range(4)]
         if s.bit_count() > 1:
             lower[s] = symbol.first_kind(k, symbol.ZERO)
             _, _, _, e = symbol.residual(s, k, inv, lower, gamma, compatible=overlaps)
-            if s == 15:
+            if s == size-1:
                 return e
             den = symbol.square(k)
             h[s] = symbol.matrix(lambda i, j: e[i][j]/den)
@@ -211,7 +213,7 @@ def one_hop(radius):
     tensors = [tt(k, i < 2, i >= 2) for i, k in enumerate(local)]
     for cross in (False, True):
         tensors[2] = tt(local[2], cross=cross)
-        tensor = quartic(local, tensors)
+        tensor = enclosed_residual(local, tensors)
         for out in (False, True):
             value = symbol.contract(tensor, tt(R, cross=out))/2
             check(-20*S < value.lo <= value.hi < 20*S)
@@ -233,7 +235,7 @@ def residue(radius):
     pad = I(-radius, radius)
     parent = [[box(x)+pad for x in row] for row in carriers(1)[:4]]
     h = [tt(k, i < 2, i >= 2) for i, k in enumerate(parent)]
-    E = quartic(parent, h)
+    E = enclosed_residual(parent, h)
     # Along the stationary ray only x,y TT components survive modulo gauge.
     plus, cross = (E[1][1]-E[2][2])/2, E[1][2]
     for side in (-1, 1):
@@ -245,7 +247,7 @@ def residue(radius):
         P = tt(child[2])
         tensors[2] = symbol.matrix(lambda i, j: side*(cross*P[i][j]-plus*X[i][j]))
         R = [sum(row[i] for row in child) for i in range(4)]
-        B = quartic(child, tensors)
+        B = enclosed_residual(child, tensors)
         val = symbol.contract(B, tt(R))/2
         print("side", side, "stationary plus numerator, integer bounds in 1e-3",
               val.lo*1000//S, -((-val.hi*1000)//S))

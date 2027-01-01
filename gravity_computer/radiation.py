@@ -81,17 +81,20 @@ def readout(tensor, k, side):
     return np.einsum('aij,ij->a', basis(back @ k, [1., 0., 0.]), back @ tensor @ back.T)/2
 
 
-def residual(legs, waves, *, parent_inverse=None):
+def residual(legs, waves, *, parent_inverse=None, parent_mask=15):
     """Mixed harmonic Einstein residual with each leg used once.
 
-    If supplied, parent_inverse replaces 1/k² for mask 15 only. Its affine
+    If supplied, parent_inverse replaces 1/k² for parent_mask. Its affine
     coefficient selects precisely those trees containing the parent. No
     constraint identity is assumed for the artificial off-pole evaluation.
     """
     n = len(legs)
-    if n not in (4, 7) or np.shape(legs) != (n, 4) or np.shape(waves) != (n, 4, 4):
-        raise ValueError("expected four or seven covectors and metric tensors")
+    if n not in (3, 4, 5, 7) or np.shape(legs) != (n, 4) or np.shape(waves) != (n, 4, 4):
+        raise ValueError("expected three, four, five or seven covectors and metric tensors")
     count = 1 << n
+    if parent_inverse is not None and not (
+            0 < parent_mask < count-1 and parent_mask.bit_count() > 1):
+        raise ValueError("the replaced propagator must be a proper internal mask")
     inv = np.zeros((count, 4, 4))
     inv[0] = ETA
     field = np.zeros_like(inv)
@@ -113,7 +116,7 @@ def residual(legs, waves, *, parent_inverse=None):
             e = -2*ric-np.outer(k, gauge)-np.outer(gauge, k)
             if s == count-1:
                 return e
-            if s == 15 and parent_inverse is not None:
+            if s == parent_mask and parent_inverse is not None:
                 field[s] = parent_inverse*e
             else:
                 q = square(k)

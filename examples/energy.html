@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two receivers • Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#153845;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:32px 5%}h1{font:clamp(32px,5vw,54px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:14px 0}
+h2{font-size:18px;margin:0 0 10px}header{color:#006c70;letter-spacing:.12em;font-size:12px;font-weight:bold}p{max-width:72ch}
+section{padding:22px;background:white;border:1px solid #d4dddb;border-radius:12px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:26px 0}
+label{display:block;font-weight:600;font-size:14px}select,input{width:100%;accent-color:#006c70;margin:8px 0 18px}
+select{font:inherit;font-size:15px;background:#f6f7f2;padding:8px;color:inherit}output{float:right;color:#006c70}b{font-size:clamp(23px,3vw,34px);font-variant-numeric:tabular-nums;display:block}
+small{color:#415a62}svg{width:100%;display:block;margin-top:8px}text{font:13px system-ui;fill:#415a62}
+a{color:#006c70}#verdict{border-left:4px solid #ae4625;padding-left:12px}#gain{color:#ae4625}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:20px 4%}}
+</style>
+<main>
+<header>GRAVITY COMPUTER &nbsp; / &nbsp; ENERGY LAB</header>
+<h1>Can one signal drive two receivers?</h1>
+<p>Choose the frequency, spectral radius and total auxiliary energy. The ceiling applies to the weaker of the two responses, even with ideal timing. A ratio of one means matching the incident signal in square-root free energy.</p>
+<div class="grid">
+<section>
+<h2>Incident waves</h2>
+<label for="mode">Signal to compare</label>
+<select id="mode"><option value="full">Shared input · nine pumps</option><option value="link">Free link · six pumps</option></select>
+<label for="freq">Reference frequency <output id="fo"></output></label>
+<input type="range" id="freq" min="10" max="4000" step="10" value="900">
+<label for="rad">Lab spectral radius <output id="ro"></output></label>
+<input type="range" id="rad" min="-10" max="-3" value="-3" step=".1">
+<label for="energy">Total pump energy <output id="eo"></output></label>
+<input type="range" id="energy" min="30" max="75" value="50" step=".1">
+<small id="split"></small>
+</section>
+<section aria-live="polite">
+<small>Amplitude ratio ceiling</small><b id="gain"></b>
+<p id="verdict"></p>
+<small>Minimum combined energy for a ceiling of one</small><b id="floor"></b>
+<small id="size"></small>
+<svg viewBox="0 0 360 150" role="img" aria-label="Required pump energy versus spectral radius in logarithmic units">
+<path d="M55 15V118H344" stroke="#aebeba" fill="none"/>
+<g id="ticks"></g><path id="line" stroke="#006c70" stroke-width="3" fill="none"/>
+<path id="budget" stroke="#ae4625" stroke-dasharray="4 3"/><circle r="5" fill="#006c70" id="dot"/>
+</svg>
+<small>Teal shows the necessary pump energy in joules. The dashed line marks your budget. Both axes use powers of ten.</small>
+</section>
+</div>
+<h2>What the calculation can tell us</h2>
+<p>The shared-input calculation includes every seventh-order term in the selected band. The free-link calculation starts with the parent radiation already supplied and fixes the fresh polarizations. It compares a different signal. All budgets exclude the signal itself.</p>
+<p>The curves are necessary conditions for the formal terms. They give no guarantee of a stable device, usable signal or safe energy density. At large energies the weak-field approximation may fail. The indicated size is a reference scale, not a bound on the apparatus.</p>
+<a href="../docs/EnergyBounds.md">Read the derivation</a>
+</main>
+<script>
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const fmt=x=>x.toExponential(2).replace('e+','e');
+function draw(){
+ const link=el('mode').value==='link', f=+el('freq').value;
+ const hi=link?-7:-3;
+ el('rad').max=hi;
+ const n=+el('rad').value, E=+el('energy').value;
+ const c=299792458, L=c/(2*Math.PI*f), A=Math.PI*c**5/(2*6.6743e-11*f);
+ const floor=x=>6*A*(link?1424**(-2/3):Math.SQRT2*(1.3e19)**(-1/3))*10**(-7*x/3);
+ const limit=floor(n), g=(10**E/limit)**(link?1.5:3);
+ put('fo',f+' Hz');put('ro',fmt(10**n));put('eo',fmt(10**E)+' J');
+ put('gain',fmt(g));put('floor',fmt(limit)+' J');
+ put('size','Reference length L/r = '+fmt(L/10**n)+' m');
+ put('split',link?'The bound gives half the pump energy to each group of three fresh waves.':'The bound gives half to the three shared pumps and a quarter to each local group of three.');
+ put('verdict',g<1?'The selected term cannot match the signal at both receivers.':'The bound is inconclusive at this budget. It does not predict amplification.');
+ const x=a=>55+289*(a+10)/(hi+10), y=a=>118-103*(a-30)/50;
+ let ticks='';
+ for(let a=-10;a<=hi;a++)ticks+='<text x="'+x(a)+'" y="137" text-anchor="middle">1e'+a+'</text>';
+ for(let a=30;a<=80;a+=10)ticks+='<text x="48" y="'+(y(a)+4)+'" text-anchor="end">1e'+a+'</text>';
+ el('ticks').innerHTML=ticks;
+ el('line').setAttribute('d','M55 '+y(Math.log10(floor(-10)))+'L344 '+y(Math.log10(floor(hi))));
+ el('budget').setAttribute('d','M55 '+y(E)+'H344');
+ el('dot').setAttribute('cx',x(n));el('dot').setAttribute('cy',y(Math.log10(limit)));
+}
+document.addEventListener('input',draw);draw();
+</script>
+</html>

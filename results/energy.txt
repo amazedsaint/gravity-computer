@@ -1,0 +1,6 @@
+side -1 radius 1/1000  gap > 697/10000
+pair derivative > 8/5, frequency product > 1/4, F <= 782461699255949, B <= 710526381882346348
+free link 2x2 fixed pump screens, derivatives > 1.8 and 1.2, constant < 1424
+side +1 radius 1/1000  gap > 697/10000
+pair derivative > 8/5, frequency product > 1/4, F <= 782461699255949, B <= 710526381882346348
+free link 2x2 fixed pump screens, derivatives > 1.8 and 1.2, constant < 1424

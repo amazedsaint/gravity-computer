@@ -161,6 +161,10 @@ This follows from the time-averaged TT energy density c⁴〈∂₀hᵢⱼ ∂�
 
 At large τ, each selected output's squared norm on a fixed small patch scales as λ¹⁴/τ² for fixed ε. Its leading center coefficient additionally contains ε^(7/2). Neither the central value nor the integral over a patch measures the full energy exchange. We have two weak mixed outputs, not two independently powered copies. A physical design would need a finite-distance bound, a complete nonlinear evolution with constraints and pump backreaction, a history channel, and controlled access to the receivers without collapse.
 
+## Fixed energy and arbitrary pulse shapes
+
+The [energy estimate](EnergyBounds.md) controls the full seven-label term at every delay and a separate free-link term with arbitrary spectral profiles. It gives necessary pump budgets for simultaneous transmission. The inverse-distance law holds at fixed width and does not describe the entire range of separations as bandwidth shrinks.
+
 ## Reproduce
 
 ~~~sh
