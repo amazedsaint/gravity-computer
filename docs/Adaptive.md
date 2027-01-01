@@ -93,7 +93,7 @@ python3 -m unittest discover -s tests
 python3 tools/check_proofs.py
 ~~~
 
-For a fresh run, use a new directory with several GB free. Measurements used an NVIDIA GB10, CUDA 13, NumPy 2.4.1 and SciPy 1.17.1.
+For a fresh run, use a new directory with several GB free. Measurements used one GPU with CUDA 13, NumPy 2.4.1 and SciPy 1.17.1.
 
 ~~~bash
 export SOLVER_DIR="$(mktemp -d)"

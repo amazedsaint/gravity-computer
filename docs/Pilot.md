@@ -94,7 +94,7 @@ The runs on this page use a uniform grid and frozen outer layers. The [adaptive 
 
 The [archive](../results/critical.json) includes 123 evolution attempts across 33 records. The seven-strength sweep used 21 trajectories. Refining four strengths used 12, plus three angular, time and domain controls. The loaded test used 12. Receiver runs used 24 live trajectories and three erased ones. Sensitivity tests used 48. The count includes early stops and excludes the aborted job. The pump-off baseline for the nominal comparison is read separately from the [75-run archive](../results/pump.json).
 
-From the checkout, install NumPy and SciPy as in [Reproduction.md](Reproduction.md). Use the following commands for archived checks and a fresh run. The measurements used an NVIDIA GB10, CUDA 13, NumPy 2.4.1 and SciPy 1.17.1.
+From the checkout, install NumPy and SciPy as in [Reproduction.md](Reproduction.md). Use the following commands for archived checks and a fresh run. The measurements used one GPU with CUDA 13, NumPy 2.4.1 and SciPy 1.17.1.
 
 ~~~bash
 python3 experiments/localized/check_focus.py

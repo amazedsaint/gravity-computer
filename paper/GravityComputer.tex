@@ -1463,7 +1463,7 @@ Boundary one unit farther & 2.90102 & 3.44719\\
 The increase survives both numerical controls. Halving $\varepsilon$ halves the normalized increment to good accuracy. Since $q$ already divides by $\varepsilon$, the absolute projected increment falls by about four. This is consistent with a quadratic interaction at these two launch strengths. It does not establish asymptotic scaling. The larger projection is still far below reuse and the error in the whole tensor increases.
 
 \para{What the scan covers}
-We recorded 123 evolution attempts using one NVIDIA GB10 with CUDA 13. These comprise 21 isolated profiles, 12 refined profiles, three angular, step and box controls, 12 loaded rows at early time, 24 four-row receiver evolutions at two pump strengths, three erasures and 48 sensitivity evolutions. This count includes the 13 short profiles that stopped early. It excludes an aborted kernel job rerun from initial data. The matched zero-pump baseline is from the 75-run archive of Section 29. The 55 initial constraint calculations of Section 36 contain no evolutions.
+We recorded 123 evolution attempts using one GPU with CUDA 13. These comprise 21 isolated profiles, 12 refined profiles, three angular, step and box controls, 12 loaded rows at early time, 24 four-row receiver evolutions at two pump strengths, three erasures and 48 sensitivity evolutions. This count includes the 13 short profiles that stopped early. It excludes an aborted kernel job rerun from initial data. The matched zero-pump baseline is from the 75-run archive of Section 29. The 55 initial constraint calculations of Section 36 contain no evolutions.
 
 At every intensity we keep the four input signs separate. In the early high-intensity test the sphere diagnostic gives no usable dispersal endpoint. In the receiver study the half-width increase coexists with a loss of waveform fidelity. Neither test qualifies a common interval for the 108-run perturbation screen. We do not claim a near-critical gain exponent, a gravitational cascade or an isolated history channel.
 
@@ -2533,7 +2533,7 @@ A second implementation with the same quadrature matrix agrees to $4.44\cdot10^{
 
 \newpage
 \section*{Reproducing the calculations}
-All scripts are available in the \href{\repo}{public repository}. The runnable circuits use Python's standard library. The continuum calculations are separate. From the repository root, build the verification image and run the CPU suite offline.
+All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
 docker build -t gravity-replay .
 docker run --rm --network none gravity-replay
@@ -2649,7 +2649,7 @@ python3 experiments/relay/fork.py --gpu "$tmpdir/fork" --refine
 \para{Reading the verification record}
 The standard-library Lean files \code{Arms}, \code{Helicity}, \code{Carrier}, \code{Bridge} and \code{Relay} check identities, implications, scalar comparisons and induction. In particular the helicity proof takes the table of tensor coefficients as input. The conditional induction uses the error estimate supplied to it. The proofs do not formalize the Einstein recurrence, contour arguments, interval program, quadrature or existence of a suitable geometry. The Mathlib package concerns the classical optical model.
 
-For the full protocol see the \href{\repo/blob/research/spectral-relay/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/research/spectral-relay/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/research/spectral-relay/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/research/spectral-relay/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
+For the full protocol see the \href{\repo/blob/v0.11.0/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/v0.11.0/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/v0.11.0/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/v0.11.0/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
 
 \newpage
 \section*{References}
