@@ -1,0 +1,24 @@
+Stage 1 boxes 5760 bounds in trillionths [(2140134321856, 2926793440950), (-857550525085, 41007034125), (390660735475, 692955687308)]
+Stage 2 boxes 2304 bounds in trillionths [(1368396962225, 1444703580213), (-443345695627, -142235699071), (544172967585, 639675882439)]
+Per child in trillionths I(lo=960063523468, hi=1033977599478) imaginary magnitude <= 4628346485
+Complex error < 0.042. Output box lies inside input box.
+Three stages. Nominal set points rounded to six decimal places.
+Stage 1 boxes 9000 bounds in trillionths [(392201079293, 592256843806), (227275690842, 908148076339), (468782745740, 2376982956937)]
+After junction, trillionths I(lo=382348712654, hi=603651287346) imaginary magnitude <= 16210885617 quadratic and cubic remainder bounds 6651287346 373991303
+Stage 2 boxes 9000 bounds in trillionths [(442438914870, 477266057391), (-231498755151, 160501619092), (680704939518, 1004058727594)]
+After junction, trillionths I(lo=434291506523, hi=485708493477) imaginary magnitude <= 6447039036 quadratic and cubic remainder bounds 5708493477 456426487
+Stage 3 boxes 9000 bounds in trillionths [(1368076291179, 1436434439268), (-286673160582, -140229207605), (536716916245, 590811794484)]
+After junction, trillionths I(lo=965613144719, hi=1017821376510) imaginary magnitude <= 2809010868 quadratic and cubic remainder bounds 1002581169 24215992
+Complex error < 0.042. Output box lies inside input box.
+Edge field bound in trillionths 3813080127221 relative waveform error < 0.062
+Root 0.6193459511395486 pumps and durations ((0.0, 1.1405189944514191), (0.29196248130080465, 2.111266454719465), (1.3333333333333333, 1.246450480280461))
+Max parent and fork errors 4.440892098500626e-16 7.771561172376096e-16
+All four inverse maps, signal Jacobians and history determinants passed.
+Off-axis finite-difference Jacobian discrepancy 2.012527644534856e-10
+Omit stage 1 nominal magnitude error 0.6333242285824945 max derivative 0.5522073715024057
+Omit stage 2 nominal magnitude error 7.771561172376096e-16 max derivative 0.12738925263521841
+Omit stage 3 nominal magnitude error 0.6666666666666666 max derivative 1.1417590950402414e-15
+Reference erasure leaves zero signal on 01 and 10.
+Real scan scaled limits 0.79 3.21 worst sampled error 0.003913176283931841 at magnitude 1.051867527233349
+Real scan scaled limits 0.79 1.21 worst sampled error 0.002020434783865044 at magnitude 0.45610671265980446
+Real scan scaled limits 2.79 3.21 worst sampled error 0.00032102980814541215 at magnitude 1.853294364098699

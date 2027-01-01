@@ -1,0 +1,26 @@
+{
+  "commit": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+  "repository": "openai/math",
+  "sha256": {
+    "README.md": "b936207fd17206e816a5e1e528a1a0c25cb350921822847b1384a3f32e483ecf",
+    "history.md": "4b2b84f1e787c32b326badf91a552a77f281c90f9d564af094fdf35cde38dc8a",
+    "lean/ComparatorChallenges/ThreeBodySymplecticApproximation.lean": "197b65e0132c9cdb0b39a08b60a19343175a1f4945213600772c0ad5d28813d1",
+    "lean/docs/388.md": "7d4bdb2720643ef7d14e0f2a1017900db9159f0d8ec2b9eea0e1550d2e3096f5",
+    "lean/docs/390.md": "7bfe2aeabf3508ceae3f38c5811bd2f036f43af0aad46fed01045e9692855e4a",
+    "lean/docs/391.md": "71a66c114648c733b77346499c93c630b37450efe6ab64d8b83a6e6245698916",
+    "preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex": "6d88f5703fccbcfff8498edd937b755bdcdc06d5a28df133afecef6ed798d70f",
+    "preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/build/main.tex": "f822d2d8b71d25151c238e9b3a76cd5e5ac76de265005aba6fa0c23c9c7c08f3",
+    "preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/build/main.tex": "1717dd3eb058eb581c9306c38d8128c9154b63166371971f35fb8a71000d0616",
+    "preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/build/main.tex": "df6d2119dae868e30651ea43b42176deba649e6da4cb40a939660f1c8fda5643",
+    "preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/build/main.tex": "5f97eb9d736799a5e31d13d99595dcdace23a9fa7ae242fca47d2df36360354e",
+    "preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/build/main.tex": "32e38caeb85a5b5af5f08ee122693a2bef91dff69cd40a579549f2ba4bdbee8e",
+    "preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/build/main.tex": "4363b55f5b50d1b834f74e841ddfaebdb86be2d4507ebfdd0a862828413aa256",
+    "preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex": "0654982134d40ceb7b9a400249400702e1e961561de1feb6eb98efa6d8788467",
+    "preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf": "72491d646ba525bfefc82e9071f126dc94b768d7884de1fcf36eeaa9c20a6e8f",
+    "preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/build/main.tex": "8ee0fb051a5e0de4e77c658243ccac0c03e654541b35f2fb23b53b71e9840745",
+    "preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/build/main.tex": "774d40d872491a0ccc9a69740deaac63b4b9bc678e2d079e4c1b01e2f12ff766",
+    "preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/build/main.tex": "44c8805fb3f5dac2e29d0bb95bef34f4ebbee813b6c38b7b02f396b9078690c8",
+    "preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/build/main.tex": "0c076957e2a4bb8702ae2669a475db8cfdee563899b2cc25ab8d479aa9e80cde",
+    "preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/build/main.tex": "ce756dea172a27251ed428fbfc05df9f3eb64e8af3129787ec7a30b0dc6c1c06"
+  }
+}

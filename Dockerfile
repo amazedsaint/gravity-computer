@@ -4,7 +4,7 @@ ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/lean/bin:${PATH}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        bash ca-certificates curl g++ libatomic1 libgmp10 zstd \
+        bash ca-certificates curl g++ git libatomic1 libgmp10 zstd \
     && rm -rf /var/lib/apt/lists/*
 
 COPY lean-toolchain ./

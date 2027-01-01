@@ -106,6 +106,17 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Localized.cutoffIntegral' does not depend on any axioms
 'Localized.dark' depends on axioms: [propext, Quot.sound]
 'Localized.collarCost' does not depend on any axioms
+'Newtonian.symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.oneToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.railUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.ballsSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.historyUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.twoAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.imagesSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.conditionalReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.firstContact' does not depend on any axioms
 'NullGeometry.twoPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.nullBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -116,6 +127,20 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'NullGeometry.unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.equalized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.roundedGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.absentReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.commonInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.commonProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.stationaryOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.stationaryZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.dividedDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.innerDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.forks' depends on axioms: [propext]
+'Occupation.monotoneDomain' does not depend on any axioms
+'Occupation.occupiedCorners' does not depend on any axioms
+'Occupation.emptyCorners' does not depend on any axioms
+'Occupation.largerFailure' does not depend on any axioms
 'OperatingWindow.mixedError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.attained' depends on axioms: [propext, Quot.sound]
@@ -132,6 +157,54 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'OperatingWindow.optimalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.onePercent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.centerFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.signedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.offsetFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.pairBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.readNonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.readAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.rmsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.finestError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.perturbationCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.sharedObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.signSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.energyDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.fluxDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.signalTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.cauchyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.linearized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.midpointRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.cubicCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.finiteDifferenceExample' does not depend on any axioms
+'Parametric.midpointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.weightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.differenceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.quadraticGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.quadraticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.splitter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.tritter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.tapEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parametric.nandSign' does not depend on any axioms
+'Parametric.nandMargin' depends on axioms: [propext, Quot.sound]
+'Polar.rotatedPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.radialRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.angularRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.realRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.conservedFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.realQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.imaginaryQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.reciprocalEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.recoveredPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.rotateInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.collectPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.comparisonWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.chordGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.componentSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.twoStageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.threeStageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.pulseMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.restoreBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.common' depends on axioms: [propext, Quot.sound]
 'Pump.affine' depends on axioms: [propext, Quot.sound]
@@ -148,6 +221,14 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Pump.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.cascade' depends on axioms: [propext]
+'Robustness.signPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robustness.symmetricPair' depends on axioms: [propext, Quot.sound]
+'Robustness.nominalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robustness.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robustness.necessaryWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robustness.onePercentOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robustness.exampleWidth' does not depend on any axioms
+'Robustness.exampleExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Scaling.symCurl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Scaling.traceCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Scaling.widthGap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -170,6 +251,24 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'SelfCertificate.degree' does not depend on any axioms
 'SelfCertificate.tail' does not depend on any axioms
 'SelfCertificate.endpoints' does not depend on any axioms
+'Separation.oppositeGap' depends on axioms: [propext, Quot.sound]
+'Separation.noSharedValue' depends on axioms: [propext, Quot.sound]
+'Separation.ballIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.nearestEndpoints' depends on axioms: [propext, Quot.sound]
+'Separation.attainedGap' depends on axioms: [propext, Quot.sound]
+'Separation.requiredGain' depends on axioms: [propext, Quot.sound]
+'Separation.clippedStep' depends on axioms: [propext, Quot.sound]
+'Separation.insidePositive' depends on axioms: [propext, Quot.sound]
+'Separation.insideNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.rampStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.rampAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.contrastRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.commonOffset' depends on axioms: [propext, Quot.sound]
+'Separation.contrastBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.smoothNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.sameTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.affinePairRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.affineMixedRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sign.enclosure' does not depend on any axioms
 'Sign.radial1' does not depend on any axioms
 'Sign.transverse1' does not depend on any axioms
@@ -240,7 +339,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 240 theorem reports across 16 Lean files.
+Verified 339 theorem reports across 23 Lean files.
 Recorded dyadic endpoints match SelfCertificate.endpoints.
 width 1: normalized gaps U-Z=0.040177234978458 V-Z=0.081776420478716
 width y A_linear B_linear row10_limit
@@ -703,6 +802,225 @@ wide 0.7479381793 -0.004782553748 -0.00549592517 1.442160691e-12
 far 0.9973602888 -0.01211563208 -0.01367548674 2.407895975e-12
 half 0.7476047359 -0.01653679108 -0.01841424322 6.96616944e-13
 No measured phase passes. Sampled causal speeds and failed surface searches are inconclusive.
+8 relative changes L, B 0.0028499961467025408 0.002849996815357913 equal-phase swap lower bound 0.7050886578542229 child odd fraction 0.9999959788654909 minimum directional gain 328.4200086897097
+12 relative changes L, B 0.002849996141543617 0.002849996820516834 equal-phase swap lower bound 0.705088657854223 child odd fraction 0.9999959386972382 minimum directional gain 328.4199940010809
+16 relative changes L, B 0.0028499961418067335 0.0028499968202537157 equal-phase swap lower bound 0.705088657854223 child odd fraction 0.9999959387527351 minimum directional gain 328.419994050874
+24 relative changes L, B 0.0028499961418085563 0.0028499968202518947 equal-phase swap lower bound 0.7050886578542229 child odd fraction 0.99999593875275 minimum directional gain 328.419994051089
+All 16 words pass the reflection and rotation identities on completed initial data.
+Continuum delta, child odd fraction and minimum directional gain for error 0.064 0.002849996820251894 0.999995938752749 328.4199940510888
+Two stages
+00 -1.006472024 -1.006472024
+01 -1.009442020 -1.009442020
+10 -1.009442020 -1.009442020
+11 +1.009442020 +1.009442020
+5 + 3 = 8 using 84 gates and 48 one inputs
+Three stages
+00 -1.000000000 -1.000000000
+01 -1.000000000 -1.000000000
+10 -1.000000000 -1.000000000
+11 +1.000000000 +1.000000000
+5 + 3 = 8 using 84 gates and 48 one inputs
+Stage 1 boxes 5760 bounds in trillionths [(2140134321856, 2926793440950), (-857550525085, 41007034125), (390660735475, 692955687308)]
+Stage 2 boxes 2304 bounds in trillionths [(1368396962225, 1444703580213), (-443345695627, -142235699071), (544172967585, 639675882439)]
+Per child in trillionths I(lo=960063523468, hi=1033977599478) imaginary magnitude <= 4628346485
+Complex error < 0.042. Output box lies inside input box.
+Three stages. Nominal set points rounded to six decimal places.
+Stage 1 boxes 9000 bounds in trillionths [(392201079293, 592256843806), (227275690842, 908148076339), (468782745740, 2376982956937)]
+After junction, trillionths I(lo=382348712654, hi=603651287346) imaginary magnitude <= 16210885617 quadratic and cubic remainder bounds 6651287346 373991303
+Stage 2 boxes 9000 bounds in trillionths [(442438914870, 477266057391), (-231498755151, 160501619092), (680704939518, 1004058727594)]
+After junction, trillionths I(lo=434291506523, hi=485708493477) imaginary magnitude <= 6447039036 quadratic and cubic remainder bounds 5708493477 456426487
+Stage 3 boxes 9000 bounds in trillionths [(1368076291179, 1436434439268), (-286673160582, -140229207605), (536716916245, 590811794484)]
+After junction, trillionths I(lo=965613144719, hi=1017821376510) imaginary magnitude <= 2809010868 quadratic and cubic remainder bounds 1002581169 24215992
+Complex error < 0.042. Output box lies inside input box.
+Edge field bound in trillionths 3813080127221 relative waveform error < 0.062
+Root 0.6193459511395486 pumps and durations ((0.0, 1.1405189944514191), (0.29196248130080465, 2.111266454719465), (1.3333333333333333, 1.246450480280461))
+Max parent and fork errors 4.440892098500626e-16 7.771561172376096e-16
+All four inverse maps, signal Jacobians and history determinants passed.
+Off-axis finite-difference Jacobian discrepancy 2.012527644534856e-10
+Omit stage 1 nominal magnitude error 0.6333242285824945 max derivative 0.5522073715024057
+Omit stage 2 nominal magnitude error 7.771561172376096e-16 max derivative 0.12738925263521841
+Omit stage 3 nominal magnitude error 0.6666666666666666 max derivative 1.1417590950402414e-15
+Reference erasure leaves zero signal on 01 and 10.
+Real scan scaled limits 0.79 3.21 worst sampled error 0.003913176283931841 at magnitude 1.051867527233349
+Real scan scaled limits 0.79 1.21 worst sampled error 0.002020434783865044 at magnitude 0.45610671265980446
+Real scan scaled limits 2.79 3.21 worst sampled error 0.00032102980814541215 at magnitude 1.853294364098699
+Fixed time, carrier and gain. N=1024. Each stage uses 32 propagation steps.
+Gaussian time window [-8,8). All other windows [-2,2).
+case             m      w       d   alpha     mu   parent    child     peak   margin  sign pass direct blocked
+gaussian         2      0       0       0      0 0.264676 0.359558 0.389257 0.810535    16    0      0       0
+order16         16      0       0       0      0 0.080905 0.111748 0.389005 0.988400    16    0      1       4
+order32         32      0       0       0      0 0.056789 0.078265 0.388955 0.999068    16    7     16       4
+order64         64      0       0       0      0 0.040420 0.055362 0.385524 1.004242    16   16     16       4
+gentle          64  0.005  0.0001    0.02   0.03 0.043352 0.058079 0.407079 0.993284    16   16     16       4
+combined        64   0.01  0.0002    0.05   0.05 0.053500 0.067637 0.433962 0.975530    16    7     16       4
+walk            64   0.01       0       0      0 0.042633 0.057772 0.461781 1.003954    16   16     16       4
+walk2           64  0.025       0       0      0 0.052218 0.068500 0.576391 1.002490    16    7     16       4
+dispersion      64      0  0.0002       0      0 0.044203 0.057562 0.341821 1.003776    16   16     16       4
+dispersion2     64      0  0.0006       0      0 0.057720 0.069854 0.331861 1.001601    16    7     16       4
+loss            64      0       0    0.05      0 0.045865 0.061361 0.404544 0.976464    16   16     16       4
+loss2           64      0       0    0.08      0 0.056205 0.071079 0.414879 0.958067    16    7     16       4
+mismatch        64      0       0       0   0.05 0.044446 0.058366 0.385613 1.003995    16   16     16       4
+mismatch2       64      0       0       0    0.1 0.054773 0.066570 0.385879 1.003256    16    7     16       4
+Maximum relative stage energy residual 5.81e-08
+Maximum relative L2 tail on the outer tenth of the window 1.22e-07
+Refinement. Entries compare complex fields on shared samples, normalized to the target.
+case          N to 2048  steps to 64  steps to 128  double window  refined child
+gentle         3.86e-11     4.35e-06      1.09e-06       5.79e-13     0.05807927
+combined        1.2e-11     7.66e-06      1.92e-06       6.97e-13     0.06763825
+dispersion2    1.26e-11     1.35e-05      3.37e-06       1.15e-08     0.06985927
+Linear mode, phase-matched Fourier pair, real exact profiles and fork controls passed.
+
+Three-stage switch. Harmonic amplitude, length and outgoing signal fraction
+0 1.14051899445142 1
+0.291962481300805 2.11126645471946 1
+1.33333333333333 1.24645048028046 0.707106781186547
+Fixed time, carrier and gain. N=1024. Each stage uses 32 propagation steps.
+Gaussian [-8,8). Dispersion2 [-4,4) at N=2048. All other windows [-2,2).
+case             m      w       d   alpha     mu   parent    child     peak   margin  sign pass direct blocked
+gaussian         2      0       0       0      0 0.087601 0.134112 0.139244 0.949107    16    1      1       4
+order16         16      0       0       0      0 0.024470 0.037224 0.139266 0.995580    16   16     16       4
+order32         32      0       0       0      0 0.016948 0.025766 0.138643 0.997868    16   16     16       4
+order64         64      0       0       0      0 0.011857 0.018022 0.138632 0.998954    16   16     16       4
+gentle          64  0.005  0.0001    0.02   0.03 0.031029 0.032360 0.201193 0.983533    16   16     16       4
+combined        64   0.01  0.0002    0.05   0.05 0.057712 0.058487 0.287712 0.958942    16   16     16       4
+walk            64   0.01       0       0      0 0.020410 0.024674 0.230168 0.998464    16   16     16       4
+walk2           64  0.025       0       0      0 0.045304 0.046043 0.370255 0.995612    16   16     16       4
+dispersion      64      0  0.0002       0      0 0.039277 0.040907 0.179986 0.997869    16   16     16       4
+dispersion2     64      0  0.0006       0      0 0.076331 0.076279 0.248497 0.995115    16    9     13       0
+loss            64      0       0    0.05      0 0.040880 0.045037 0.173990 0.960737    16   16     16       4
+loss2           64      0       0    0.08      0 0.064546 0.069080 0.196663 0.935392    16    1      1       4
+mismatch        64      0       0       0   0.05 0.023534 0.027166 0.138731 0.998663    16   16     16       4
+mismatch2       64      0       0       0    0.1 0.042359 0.044459 0.139028 0.997495    16   16     16       4
+Maximum relative stage energy residual 4.05e-08
+Maximum relative L2 tail on the outer tenth of the window 2.77e-07
+Refinement. Entries compare complex fields on shared samples, normalized to the target.
+case          N to 2048  steps to 64  steps to 128  double window  refined child
+gentle         5.71e-11     5.77e-06      1.44e-06       3.71e-12     0.03235943
+combined        5.2e-11      1.5e-05      3.75e-06       1.16e-08     0.05848642
+Dispersion2 double window at N=4096 1.03e-08
+Linear mode, phase-matched Fourier pair, real exact profiles and fork controls passed.
+Stages, setting, bits, samples, steps, rows, all wires pass, final pass, worst error, final error, minimum signed projection
+2 ideal 1 1024 0 4 0 0 0.10925332 0.08362012 0.99865725
+2 ideal 4 1024 0 256 0 0 0.13547819 0.10241931 0.99611805
+2 ideal 4 2048 0 256 0 0 0.13824401 0.10604365 0.99588557
+2 gentle 1 1024 32 4 0 0 0.10409277 0.07893799 0.98759575
+2 combined 1 1024 32 4 0 0 0.11178234 0.08800964 0.96854290
+3 ideal 1 1024 0 4 4 4 0.04503824 0.03434362 0.99764160
+3 ideal 4 1024 0 256 256 256 0.06320097 0.04964660 0.99683864
+3 ideal 4 2048 0 256 248 256 0.06518497 0.05211750 0.99676903
+3 gentle 1 1024 32 4 4 4 0.04294058 0.03852526 0.98202786
+3 gentle 1 2048 64 4 4 4 0.04294028 0.03852494 0.98202783
+3 gentle 2 1024 32 16 16 16 0.04360995 0.03880490 0.98193290
+3 combined 1 1024 32 4 0 0 0.07044729 0.06605977 0.95613121
+3 combined 1 2048 64 4 0 0 0.07044546 0.06605874 0.95613129
+3 combined 2 1024 32 16 0 0 0.07078867 0.06624040 0.95604806
+Ideal three-stage gate. Four-bit ripple adder, 256 ordered pairs, 84 gates, five final fields.
+Distinct symmetric gate evaluations across the 256 rows 944
+Rule, m, nodes, all-pass, final-pass, max wire error, max final error, min signed projection
+uniform       64   1024 256 256 0.06320097288 0.04964659861 0.9968386368
+midpoint      64   1024 248 256 0.06711033432 0.05447644481 0.9966994133
+uniform       64   2048 248 256 0.06518496738 0.05211750087 0.9967690250
+midpoint      64   2048 248 256 0.06553962422 0.05277436403 0.9967474616
+uniform       64   4096 248 256 0.06536253635 0.05244696080 0.9967582433
+uniform       64   8192 248 256 0.06535702744 0.05243370012 0.9967584215
+uniform       64  16384 248 256 0.06535702663 0.05243371100 0.9967584214
+time Gauss    64   1216 248 256 0.06535702661 0.05243371064 0.9967584214
+time Gauss    64   3648 248 256 0.06535702663 0.05243371100 0.9967584214
+Max difference from 4096 log nodes over individual errors at m=64 9.71e-17
+time Gauss    66   1216 248 256 0.06433903694 0.05161734702 0.9968584652
+time Gauss    66   3648 248 256 0.06433903689 0.05161734701 0.9968584652
+Max difference from 4096 log nodes over individual errors at m=66 1.18e-16
+time Gauss    67   1216 256 256 0.06384755346 0.05122320298 0.9969062074
+time Gauss    67   3648 256 256 0.06384755339 0.05122320251 0.9969062074
+Max difference from 4096 log nodes over individual errors at m=67 1.11e-16
+time Gauss    96   1216 256 256 0.05318011502 0.04266760429 0.9978526723
+time Gauss    96   3648 256 256 0.05318011898 0.04266763072 0.9978526722
+Max difference from 4096 log nodes over individual errors at m=96 1.63e-13
+time Gauss   128   1216 256 256 0.04597565317 0.03688874614 0.9983946532
+time Gauss   128   3648 256 256 0.04597564824 0.03688862855 0.9983946540
+Max difference from 4096 log nodes over individual errors at m=128 3.14e-12
+log midpoint  64    512 248 256 0.06534863315 0.05241653527 0.9967586415
+log midpoint  66    512 248 256 0.06433077312 0.05160043698 0.9968586785
+log midpoint  67    512 256 256 0.06383935226 0.05120642079 0.9969064174
+log midpoint  96    512 256 256 0.05317327992 0.04265363843 0.9978528181
+log midpoint 128    512 256 256 0.04596973163 0.03687652464 0.9983947631
+log midpoint  64   1024 248 256 0.06535702907 0.05243374605 0.9967584213
+log midpoint  66   1024 248 256 0.06433903929 0.05161738152 0.9968584651
+log midpoint  67   1024 256 256 0.06384755578 0.05122323676 0.9969062072
+log midpoint  96   1024 256 256 0.05318012097 0.04266765928 0.9978526721
+log midpoint 128   1024 256 256 0.04597564997 0.03688865326 0.9983946539
+log midpoint  64   2048 248 256 0.06535702663 0.05243371100 0.9967584214
+log midpoint  66   2048 248 256 0.06433903689 0.05161734701 0.9968584652
+log midpoint  67   2048 256 256 0.06384755339 0.05122320251 0.9969062074
+log midpoint  96   2048 256 256 0.05318011898 0.04266763072 0.9978526722
+log midpoint 128   2048 256 256 0.04597564824 0.03688862855 0.9983946540
+Estimated order at equality, local bracket [66,67], 2048 points 66.687358817
+log midpoint  64   4096 248 256 0.06535702663 0.05243371100 0.9967584214
+log midpoint  66   4096 248 256 0.06433903689 0.05161734701 0.9968584652
+log midpoint  67   4096 256 256 0.06384755339 0.05122320251 0.9969062074
+log midpoint  96   4096 256 256 0.05318011898 0.04266763072 0.9978526722
+log midpoint 128   4096 256 256 0.04597564824 0.03688862855 0.9983946540
+Estimated order at equality, local bracket [66,67], 4096 points 66.687358817
+log midpoint  64   8192 248 256 0.06535702663 0.05243371100 0.9967584214
+log midpoint  66   8192 248 256 0.06433903689 0.05161734701 0.9968584652
+log midpoint  67   8192 256 256 0.06384755339 0.05122320251 0.9969062074
+log midpoint  96   8192 256 256 0.05318011898 0.04266763072 0.9978526722
+log midpoint 128   8192 256 256 0.04597564824 0.03688862855 0.9983946540
+Estimated order at equality, local bracket [66,67], 8192 points 66.687358817
+Max wire error change extending log window [-30,4] to [-40,5] 1.37e-13
+Order 64 failed inputs [(1, 15), (3, 13), (5, 11), (7, 9), (9, 7), (11, 5), (13, 3), (15, 1)]
+Only failing gate (one-based) 78
+Largest passing error 0.06159605488
+Worst wire near |t|=0.9982354, target=0.409378, signed field=-0.302244, absolute error=0.711622
+Worst-wire fraction of squared error where 0.99 < |t| < 1.01: 0.95234101
+Estimated maximum square-root coefficient of the large-order error 0.517443477
+Order 64 input RMS angular bandwidth 4.04819511
+Order 66 input RMS angular bandwidth 4.10947700
+Order 67 input RMS angular bandwidth 4.13977800
+Order 96 input RMS angular bandwidth 4.93831739
+Order 128 input RMS angular bandwidth 5.69091625
+31 tables, joint max-norm critical radii 0.0307198640 to 0.0313348524
+n   distances             joint RMS floor   optimum subtraction at -y, +y
+24 0.060810381 0.060845281 0.969586083 1.000684195 1.000721678
+32 0.061220729 0.061263698 0.969378891 1.000688405 1.000725042
+40 0.061046140 0.061085908 0.969466986 1.000685182 1.000721502
+Exact TT, parity, orthogonality and norm checks passed
+Norm-preserving shape change < 0.0028499997140
+Shape change < 0.0028499968203, odd fraction > 0.9999959387527
+Phase slopes for X Y R delta2 delta3 0.000000000000 0.000000000000 0.000000000000 -0.073548219301 1.073548219301
+Maximum tangent and SDK derivative discrepancies 5.88418203051333e-15 1.0814497822556423e-12
+Rotations at 0.08 radian. Worst child complex error against a fixed target
+data 0.0000876554
+all fundamental fields 0.0000212079
+second pump 0.0058252607
+third pump 0.0857996681
+both pumps 0.0799908575
+opposed pump offsets 0.0912937529
+all fields 0.0799786684
+76 full output comparisons, max SDK vs independent error 2.055876510268053e-12
+48 full rotation checks, max discrepancy 8.15709699739469e-15
+Max chord discrepancy and shared-frame error 1.758593271006248e-13 1.7719215123207033e-13
+Common rotation at the .064 tolerance in radians 0.06401092770290144
+Three-stage box at fixed target. Guaranteed pass through .0575 radian, guaranteed failure from .0672 to pi.
+16 shared-frame forks at .08. Minimum fixed error and maximum tracked error 0.07997866837327541 1.750956874445723e-13
+Section, accepted boxes, forwarded real lower, real upper, imaginary magnitude
+Field bounds rounded outward in millionths
+two.1 49 465184 624169 4138
+two.2 154 977425 1022999 2745
+Both children have errors below .023 real, .0032 imaginary, .024 complex.
+three.1 9 390626 552244 14521
+three.2 413 450085 482995 4313
+three.3 11 981227 1012645 2545
+Both children have errors below .019 real, .003 imaginary, .020 complex.
+Three stages with total taper fraction 1/12500 of plateau or less give relative L2 error below .049.
+Three stages with total taper fraction 1/6800 of plateau or less give relative L2 error below .064.
+Ordered odd pairs summing to 16 8 gate 78 ancestor gates including self 32
+Time bins 1800 positive half squared defect lower bound in trillionths 4080635205
+Relative L2 error lower bound in billionths 64266613
+Plane wave, steps 24 48 96, max absolute error sums 8.104e-07 4.842e-08 2.953e-09
+Case bits samples half-window steps pairs all-pass final-pass worst-wire worst-final min-projection power-defect
+mild 1 768 2 16 4 4 4 0.0429401707 0.0385248220 0.9820278109 7.95e-07
+strong 1 1536 2 24 4 0 0 0.0704448575 0.0660583991 0.9561313106 1.26e-07
 ADM cone, adaptive tags and ghost exclusion checks passed.
 Flat, shifted, domain and time-dependent checks passed. Rindler error 1.43e-11.
 Flat, manufactured K and time-symmetric throat controls passed.
@@ -762,6 +1080,28 @@ test_aligned_adder_schedule (test_gravity_computer.ProgramTests.test_aligned_add
 test_half_adder_and_xor (test_gravity_computer.ProgramTests.test_half_adder_and_xor) ... ok
 test_third_use_pays_for_recomputation (test_gravity_computer.ProgramTests.test_third_use_pays_for_recomputation) ... ok
 test_three_bit_adder_every_pair_noisy (test_gravity_computer.ProgramTests.test_three_bit_adder_every_pair_noisy) ... ok
+test_at_strict_margins (test_newtonian.NewtonianTests.test_at_strict_margins) ... ok
+test_boundary_round_trips (test_newtonian.NewtonianTests.test_boundary_round_trips) ... ok
+test_domain (test_newtonian.NewtonianTests.test_domain) ... ok
+test_exclude_wrong_tag_or_sign (test_newtonian.NewtonianTests.test_exclude_wrong_tag_or_sign) ... ok
+test_readout_is_weaker_than_exact_image (test_newtonian.NewtonianTests.test_readout_is_weaker_than_exact_image) ... ok
+test_symplectic_on_coordinate_basis (test_newtonian.NewtonianTests.test_symplectic_on_coordinate_basis) ... ok
+test_truth_and_history (test_newtonian.NewtonianTests.test_truth_and_history) ... ok
+test_common_profile (test_occupation.OccupationTests.test_common_profile) ... ok
+test_complex_disks (test_occupation.OccupationTests.test_complex_disks) ... ok
+test_exact_errors (test_occupation.OccupationTests.test_exact_errors) ... ok
+test_forks (test_occupation.OccupationTests.test_forks) ... ok
+test_input_validation (test_occupation.OccupationTests.test_input_validation) ... ok
+test_larger_error_fails (test_occupation.OccupationTests.test_larger_error_fails) ... ok
+test_phase_blind (test_occupation.OccupationTests.test_phase_blind) ... ok
+test_truth (test_occupation.OccupationTests.test_truth) ... ok
+test_closed_form_and_reverse (test_parametric.ParametricTests.test_closed_form_and_reverse) ... ok
+test_complex_phase_covariance_and_invariants (test_parametric.ParametricTests.test_complex_phase_covariance_and_invariants) ... ok
+test_erase (test_parametric.ParametricTests.test_erase) ... ok
+test_invalid (test_parametric.ParametricTests.test_invalid) ... ok
+test_inverse_with_history (test_parametric.ParametricTests.test_inverse_with_history) ... ok
+test_ripple (test_parametric.ParametricTests.test_ripple) ... ok
+test_stationary_both_quadratures (test_parametric.ParametricTests.test_stationary_both_quadratures) ... ok
 test_exact_noise_corners (test_pumped.RotationTests.test_exact_noise_corners) ... ok
 test_nonfinite_amplitudes (test_pumped.RotationTests.test_nonfinite_amplitudes) ... ok
 test_sharp_bound_is_attained (test_pumped.RotationTests.test_sharp_bound_is_attained) ... ok
@@ -771,6 +1111,15 @@ test_corruption_and_missing_ports (test_pumped.TreeTests.test_corruption_and_mis
 test_noisy_levels (test_pumped.TreeTests.test_noisy_levels) ... ok
 test_partial_tree_uses_actual_ports_and_preserves_the_spare (test_pumped.TreeTests.test_partial_tree_uses_actual_ports_and_preserves_the_spare) ... ok
 test_valid_alternative_history_needs_trusted_inputs (test_pumped.TreeTests.test_valid_alternative_history_needs_trusted_inputs) ... ok
+test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
+test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
+test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
+test_radius_can_remove_the_entire_mixed_component (test_separation.SeparationTests.test_radius_can_remove_the_entire_mixed_component) ... ok
+test_ramp_attains_gain_in_two_dimensions (test_separation.SeparationTests.test_ramp_attains_gain_in_two_dimensions) ... ok
+test_same_label_coincidences_and_opposite_collision (test_separation.SeparationTests.test_same_label_coincidences_and_opposite_collision) ... ok
+test_separate_affine_mixed_constraint (test_separation.SeparationTests.test_separate_affine_mixed_constraint) ... ok
+test_sharp_smooth_contrast_for_additive_data (test_separation.SeparationTests.test_sharp_smooth_contrast_for_additive_data) ... ok
+test_translation_invariance (test_separation.SeparationTests.test_translation_invariance) ... ok
 test_inactive_sign_and_sharp_error (test_timing.ContrastTests.test_inactive_sign_and_sharp_error) ... ok
 test_invalid_tables (test_timing.ContrastTests.test_invalid_tables) ... ok
 test_mixed_term_and_parseval (test_timing.ContrastTests.test_mixed_term_and_parseval) ... ok
@@ -785,7 +1134,7 @@ test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_require
 test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
 
 ----------------------------------------------------------------------
-Ran 63 tests in 0.378s
+Ran 94 tests in 0.587s
 
 OK
  a b c d | left right | supplied   history   terminals   residual
@@ -1092,4 +1441,66 @@ k=64 refinement. m, two-formulation max absolute discrepancy, correct pairs
 64 3.7318656624346636e-05 7
 128 9.401924115109983e-06 7
 identical receiver audit complete
+Case, min critical radius, max critical radius, max readout error, max mixed readout
+far-00 0.0307202717 0.0307202717 0.0223087214 2.12484875e-05
+far-01 0.0307072564 0.030732877 0.0217603308 2.12488633e-05
+far-10 0.0307072564 0.030732877 0.0217603308 2.12488633e-05
+far-11 0.030719864 0.030719864 0.02245194 2.12486421e-05
+half-00 0.0307234618 0.0307234618 0.0253262364 1.06776731e-05
+half-01 0.0307030537 0.0307432776 0.0252229283 1.06771178e-05
+half-10 0.0307030537 0.0307432776 0.0252229283 1.06771179e-05
+half-11 0.0307231932 0.0307231932 0.0251643437 1.06776799e-05
+m0_12-off 0.0307700088 0.0307700088 0.00458213609 2.1031435e-05
+m0_16-off 0.0308066929 0.0308066929 0.000839107127 2.08620811e-05
+m0_8-off 0.0313348524 0.0313348524 0.0282564352 2.18418935e-05
+m3_12-00 0.0307235005 0.0307235005 0.0257345744 2.13553065e-05
+m3_12-01 0.0307030922 0.0307433165 0.0256312609 2.13541955e-05
+m3_12-10 0.0307030922 0.0307433165 0.0256312609 2.13541955e-05
+m3_12-11 0.0307232319 0.0307232319 0.0255727526 2.1355319e-05
+m3_16-00 0.0307706535 0.0307706535 0.021603644 2.11959701e-05
+m3_16-01 0.030756154 0.0307846906 0.0214455271 2.11952922e-05
+m3_16-10 0.030756154 0.0307846906 0.0214455271 2.11952922e-05
+m3_16-11 0.030770322 0.030770322 0.0214712925 2.11959873e-05
+m3_8-00 0.0312254255 0.0312254255 0.0517466236 2.20795734e-05
+m3_8-01 0.0312146176 0.0312358914 0.0519072051 2.20775723e-05
+m3_8-10 0.0312146176 0.0312358914 0.0519072051 2.20775723e-05
+m3_8-11 0.0312251708 0.0312251708 0.0521149802 2.20796132e-05
+step-00 0.0312477491 0.0312477491 0.0506872498 2.20932482e-05
+step-01 0.0312370692 0.0312580703 0.0508475994 2.20912263e-05
+step-10 0.0312370692 0.0312580703 0.0508475994 2.20912263e-05
+step-11 0.0312474895 0.0312474895 0.0510513327 2.20932882e-05
+wide-00 0.0312254267 0.0312254267 0.0517466027 2.20795734e-05
+wide-01 0.0312146188 0.0312358926 0.051907184 2.20775723e-05
+wide-10 0.0312146188 0.0312358926 0.051907184 2.20775723e-05
+wide-11 0.031225172 0.031225172 0.0521149591 2.20796131e-05
+Critical radii across individual ports 0.0307030537 to 0.0313348524
+Optimal nonlinear gains at radius .01 43.871876 to 45.2107218
+Affine radius ceilings 8.66986357e-08 to 1.78313218e-07
+Hessian floor at radius .01 123.720163 to 126.687621
+Max error in calibrated readout 0.05211498017820271
+Refined grid, pair distances, max readout error 24 0.06081038148545956 0.060845281236350114 0.01994862438275169
+1110 xy at 1.25, pump/center/port H M ratios, output errors
+-0.034882369 0.048934658 0.002807474 0.021601636 0.015587958 0.01062714 0.0059652676 0.010627064 0.005965254 40.939847 40.940319
+0110 xy at 1.25, pump/center/port H M ratios, output errors
+-0.034882375 0.048934658 0.002807474 0.021601636 0.015587958 0.010627139 0.0059652676 0.010627064 0.0059652541 40.939924 40.940241
+Refined grid, pair distances, max readout error 32 0.061220729425046555 0.06126369797029217 0.01968967875513805
+1110 xy at 1.25, pump/center/port H M ratios, output errors
+-0.035860865 0.018368539 0.00091979996 0.012225783 0.0069322939 0.0043614974 0.0023182275 0.0043614701 0.0023182211 40.957598 40.957604
+0110 xy at 1.25, pump/center/port H M ratios, output errors
+-0.035860872 0.018368539 0.00091979996 0.012225783 0.0069322936 0.0043614972 0.0023182275 0.0043614701 0.0023182211 40.957691 40.95751
+Refined grid, pair distances, max readout error 40 0.06104613965860589 0.06108590828098959 0.019619925067991373
+1110 xy at 1.25, pump/center/port H M ratios, output errors
+-0.036135767 0.0081148614 0.00038482585 0.0064387514 0.0030378704 0.0019548086 0.0010207445 0.0019547976 0.0010207417 40.86173 40.861655
+0110 xy at 1.25, pump/center/port H M ratios, output errors
+-0.036135774 0.0081148614 0.00038482585 0.0064387521 0.0030378702 0.0019548085 0.0010207445 0.0019547976 0.0010207417 40.861828 40.861556
+2 joint 480 forks, max parent/child error 0.00978201582
+2 mixed removed 480 forks, max parent/child error 0.0097819802
+2 refined 24 forks, max parent/child error 0.00962536781
+3 joint 480 forks, max parent/child error 0.000130103772
+3 mixed removed 480 forks, max parent/child error 0.00013000759
+3 refined 24 forks, max parent/child error 1.55299986e-05
+2 clean 256 four-bit additions, worst error 0.00944596858
+2 perturbed 256 four-bit additions, worst error 0.00944598351
+3 clean 256 four-bit additions, worst error 1.11022302e-16
+3 perturbed 256 four-bit additions, worst error 1.11022302e-16
 All requested tests passed.

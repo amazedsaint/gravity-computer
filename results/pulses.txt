@@ -1,0 +1,55 @@
+Fixed time, carrier and gain. N=1024. Each stage uses 32 propagation steps.
+Gaussian time window [-8,8). All other windows [-2,2).
+case             m      w       d   alpha     mu   parent    child     peak   margin  sign pass direct blocked
+gaussian         2      0       0       0      0 0.264676 0.359558 0.389257 0.810535    16    0      0       0
+order16         16      0       0       0      0 0.080905 0.111748 0.389005 0.988400    16    0      1       4
+order32         32      0       0       0      0 0.056789 0.078265 0.388955 0.999068    16    7     16       4
+order64         64      0       0       0      0 0.040420 0.055362 0.385524 1.004242    16   16     16       4
+gentle          64  0.005  0.0001    0.02   0.03 0.043352 0.058079 0.407079 0.993284    16   16     16       4
+combined        64   0.01  0.0002    0.05   0.05 0.053500 0.067637 0.433962 0.975530    16    7     16       4
+walk            64   0.01       0       0      0 0.042633 0.057772 0.461781 1.003954    16   16     16       4
+walk2           64  0.025       0       0      0 0.052218 0.068500 0.576391 1.002490    16    7     16       4
+dispersion      64      0  0.0002       0      0 0.044203 0.057562 0.341821 1.003776    16   16     16       4
+dispersion2     64      0  0.0006       0      0 0.057720 0.069854 0.331861 1.001601    16    7     16       4
+loss            64      0       0    0.05      0 0.045865 0.061361 0.404544 0.976464    16   16     16       4
+loss2           64      0       0    0.08      0 0.056205 0.071079 0.414879 0.958067    16    7     16       4
+mismatch        64      0       0       0   0.05 0.044446 0.058366 0.385613 1.003995    16   16     16       4
+mismatch2       64      0       0       0    0.1 0.054773 0.066570 0.385879 1.003256    16    7     16       4
+Maximum relative stage energy residual 5.81e-08
+Maximum relative L2 tail on the outer tenth of the window 1.22e-07
+Refinement. Entries compare complex fields on shared samples, normalized to the target.
+case          N to 2048  steps to 64  steps to 128  double window  refined child
+gentle         3.86e-11     4.35e-06      1.09e-06       5.79e-13     0.05807927
+combined        1.2e-11     7.66e-06      1.92e-06       6.97e-13     0.06763825
+dispersion2    1.26e-11     1.35e-05      3.37e-06       1.15e-08     0.06985927
+Linear mode, phase-matched Fourier pair, real exact profiles and fork controls passed.
+
+Three-stage switch. Harmonic amplitude, length and outgoing signal fraction
+0 1.14051899445142 1
+0.291962481300805 2.11126645471946 1
+1.33333333333333 1.24645048028046 0.707106781186547
+Fixed time, carrier and gain. N=1024. Each stage uses 32 propagation steps.
+Gaussian [-8,8). Dispersion2 [-4,4) at N=2048. All other windows [-2,2).
+case             m      w       d   alpha     mu   parent    child     peak   margin  sign pass direct blocked
+gaussian         2      0       0       0      0 0.087601 0.134112 0.139244 0.949107    16    1      1       4
+order16         16      0       0       0      0 0.024470 0.037224 0.139266 0.995580    16   16     16       4
+order32         32      0       0       0      0 0.016948 0.025766 0.138643 0.997868    16   16     16       4
+order64         64      0       0       0      0 0.011857 0.018022 0.138632 0.998954    16   16     16       4
+gentle          64  0.005  0.0001    0.02   0.03 0.031029 0.032360 0.201193 0.983533    16   16     16       4
+combined        64   0.01  0.0002    0.05   0.05 0.057712 0.058487 0.287712 0.958942    16   16     16       4
+walk            64   0.01       0       0      0 0.020410 0.024674 0.230168 0.998464    16   16     16       4
+walk2           64  0.025       0       0      0 0.045304 0.046043 0.370255 0.995612    16   16     16       4
+dispersion      64      0  0.0002       0      0 0.039277 0.040907 0.179986 0.997869    16   16     16       4
+dispersion2     64      0  0.0006       0      0 0.076331 0.076279 0.248497 0.995115    16    9     13       0
+loss            64      0       0    0.05      0 0.040880 0.045037 0.173990 0.960737    16   16     16       4
+loss2           64      0       0    0.08      0 0.064546 0.069080 0.196663 0.935392    16    1      1       4
+mismatch        64      0       0       0   0.05 0.023534 0.027166 0.138731 0.998663    16   16     16       4
+mismatch2       64      0       0       0    0.1 0.042359 0.044459 0.139028 0.997495    16   16     16       4
+Maximum relative stage energy residual 4.05e-08
+Maximum relative L2 tail on the outer tenth of the window 2.77e-07
+Refinement. Entries compare complex fields on shared samples, normalized to the target.
+case          N to 2048  steps to 64  steps to 128  double window  refined child
+gentle         5.71e-11     5.77e-06      1.44e-06       3.71e-12     0.03235943
+combined        5.2e-11      1.5e-05      3.75e-06       1.16e-08     0.05848642
+Dispersion2 double window at N=4096 1.03e-08
+Linear mode, phase-matched Fourier pair, real exact profiles and fork controls passed.

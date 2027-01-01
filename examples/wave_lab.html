@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave lab · A coherent optical NAND</title>
+<style>
+:root{--paper:#f4f5ef;--ink:#142f32;--soft:#4b6364;--line:#d6dfd8;--sea:#007461;--rust:#b54a22;--tint:#e2f4eb;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main,footer{width:min(1230px,94%);margin:auto}
+header,.row,.between,.options,.choice,.tag{display:flex;align-items:center;gap:10px}
+header,.between{justify-content:space-between}
+header{padding:23px 0 18px;border-bottom:1px solid #cbd6ce}
+header b{font-size:19px;letter-spacing:-.6px}
+header svg{height:28px;width:45px}
+.tag,.label,h3{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.2px}
+.tag{color:var(--sea)}
+.tag:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sea)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.052em;line-height:1.12;font-weight:660}
+h2{font-size:21px;letter-spacing:-.65px;line-height:1.3}
+.hero{padding:28px 0;align-items:flex-end;gap:20px}
+.hero p{max-width:660px;margin-top:9px;color:var(--soft)}
+.options{align-items:stretch;flex-direction:column;gap:6px}
+button,input,summary,label{cursor:pointer}
+button{font:inherit;color:inherit}
+button,.choice{background:#f4f6f2;border:1px solid var(--line);padding:3px;border-radius:10px}
+.choice{gap:2px;position:relative}
+.choice label{position:relative;flex:1}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span,button{display:block;font-size:14px;font-weight:620;padding:7px 14px;border-radius:7px;text-align:center;white-space:nowrap}
+.choice input:checked+span{background:var(--ink);color:#fff}
+.choice input:focus-visible+span,:focus-visible{outline:3px solid #427cdc;outline-offset:3px}
+.choice label:hover span,button:hover{background:var(--tint)}
+.layout{display:grid;grid-template-columns:minmax(298px,29%) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:#fff;border-radius:17px;padding:22px;border:1px solid var(--line)}
+.hint,.small,footer{font-size:14px;color:var(--soft)}
+.hint{margin-top:7px}
+kbd,.value,.num,.math,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.value{font-weight:650}
+button.plain{border:0;background:none;color:var(--sea);padding:4px}
+button.plain:hover{text-decoration:underline}
+.field{padding:15px 0 13px;border-bottom:1px solid var(--line)}
+.field .choice span{padding:3px 12px;font:600 15px/1.5 var(--mono)}
+.field b{min-width:18px}
+.field output{color:var(--sea);font-weight:600}
+.slider{display:grid;grid-template-columns:1fr 60px;align-items:center;gap:10px;margin-top:6px;color:var(--soft);font-size:14px;text-align:right}
+input[type=range]{width:100%;margin:0;min-width:0;accent-color:var(--sea);height:24px}
+details{margin-top:15px}
+summary{font-weight:630;font-size:15px}
+summary::marker{color:var(--sea)}
+label.supply{display:block;margin-top:12px;font-size:14px}
+.actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.actions button{flex:auto;padding:8px 10px}
+#board{display:grid;gap:18px;min-width:0}
+.circuit{background:var(--ink);color:#fff;border-color:var(--ink);padding:23px}
+.circuit .label,.circuit .hint{color:#c0d5d3}
+#summary{color:#a4f3cd;text-align:right;font:600 14px/1.5 var(--mono)}
+#summary.bad{color:#ffb695}
+.route{display:grid;grid-template-columns:minmax(0,1fr) 14% minmax(0,1fr);align-items:center;margin:19px 0 14px}
+.branch{display:grid;gap:14px}
+.gate{white-space:normal;text-align:left;background:#203e41;border:1px solid #547174;color:white;border-radius:12px;padding:14px 17px;font-weight:400;position:relative;width:100%}
+.gate:hover,.gate[aria-pressed=true]{background:#25504e;border-color:#a0efcd}
+.gate[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a0efcd}
+.gate[aria-pressed=true] .label{color:#a0efcd}
+.gate .num{display:block;color:#def7ef;font-size:13px;margin:5px 0}
+.gate .value{font-size:clamp(18px,1.8vw,24px);letter-spacing:-.6px;line-height:1.4}
+.gate .x2{font-weight:450;font-size:14px;color:#c0d5d3}
+.gate .target{font:13px var(--mono);color:#c0d5d3}
+.wires{display:block;width:100%;height:100%;min-height:1px}
+.vertical{display:none}
+.wires path{stroke:#97e3c3;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid #486063}
+.stats strong{display:block;font:550 20px/1.4 var(--mono);margin-top:3px}
+.stats span{color:#c0d5d3;font-size:13px;display:block}
+.legend{display:flex;gap:16px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:20px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.signal{color:var(--sea)}
+.harmonic{color:var(--rust)}
+.legend .harmonic:before{border-top-style:dashed}
+.plotlist{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:12px;margin:16px 0}
+.plot{border:1px solid var(--line);padding:14px 13px 12px;border-radius:11px}
+.plot svg{display:block;width:100%;height:auto;margin:10px 0 0;max-height:165px}
+.plot h3{color:var(--sea)}
+.plot .num,.plot .between{font-size:13px}
+.plot .between{gap:4px}
+.plot .power{font-size:13px;color:var(--soft);margin-top:5px}
+.plot .value{display:block;margin-top:9px;font-size:15px;letter-spacing:-.3px}
+.plot .harmonic,.plot .signal{font-weight:650}
+.tip{padding:11px 15px;border-radius:8px;background:var(--tint);font-size:14px}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:13px}
+.balance .between{padding:6px 0;border-bottom:1px solid #e1e9e5;font-size:14px}
+.balance>div{display:flex;flex-direction:column}.balance .total{margin-top:auto;font-weight:680;border-bottom:none}
+.math{display:block;margin:10px 0;color:var(--sea);line-height:1.8;overflow-wrap:anywhere}
+.more p{margin-top:12px;font-size:15px}
+.more details:first-child{margin-top:0}
+.more details+details{padding-top:14px;border-top:1px solid var(--line)}
+footer{padding:22px 0 32px}
+@media(max-width:1050px){
+ .panel{padding:17px}.layout{grid-template-columns:282px minmax(0,1fr);gap:12px}
+ .gate{padding:12px}.plot{padding:10px}.plotlist{gap:7px}.plot .value{font-size:13px}.plot .between{flex-wrap:wrap}.plot .num{font-size:12px}
+ .hero h1{font-size:36px}.stats{gap:8px}.stats strong{font-size:18px}
+}
+@media(max-width:890px){
+ .hero{align-items:flex-start;flex-direction:column;padding:20px 0}
+ .layout{grid-template-columns:1fr}.inputs,#supply{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+ .options{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .plot .value{font-size:15px}
+}
+@media(max-width:620px){
+ main,footer{width:94%}header{padding:14px 0}header b{font-size:17px}.tag{font-size:10px;letter-spacing:.7px}
+ .hero h1{font-size:31px}.hero p{font-size:15px}.options>.label{display:none}.hero{gap:12px}
+ .panel{padding:16px}.plotlist,.balance{grid-template-columns:1fr}.inputs,#supply{column-gap:14px}
+ .field .between{flex-wrap:wrap;gap:4px}.field .choice span{padding:3px 10px}.slider{gap:3px;grid-template-columns:1fr 58px;font-size:13px}
+ .field output{font-size:14px}.field .between>output{display:block;width:100%}
+ .route{display:flex;flex-direction:column;margin:14px 0}.route>.gate{width:min(270px,90%)}
+ .branch{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
+ .horizontal{display:none}.vertical{display:block;height:42px}.gate{padding:10px}.gate .between{flex-wrap:wrap;gap:3px}
+ .gate .num{font-size:12px;overflow-wrap:anywhere}.gate .label{font-size:11px;letter-spacing:.6px}
+ .gate .value{font-size:16px}.gate .target{font-size:12px}
+ .stats{grid-template-columns:1fr 1fr}.stats>div:last-child{grid-column:1/-1}.stats strong{font-size:16px}
+ .circuit>.between,.plots>.between{flex-wrap:wrap}.plot{padding:14px}.plot svg{max-height:170px}.plotlist{gap:10px}.plot .value{font-size:16px}
+ .balance{gap:10px}h2{font-size:19px}.actions button{padding:7px 8px;font-size:13px}
+}
+@media(max-width:380px){.gate .value{font-size:14px}.panel{padding:12px}.branch{gap:5px}.gate{padding:8px}.field .choice span{padding:3px 8px}.actions{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="row"><svg aria-hidden="true" viewBox="0 0 52 32" fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#007461" d="M2 16Q8 -9 14 16T26 16T38 16T50 16"/><path stroke="#b54a22" d="M2 16Q14 43 26 16T50 16"/></svg><b>Wave lab</b></div>
+  <span class="tag">Optical model</span>
+</header>
+<div class="between hero">
+  <div><h1>Can one wave drive two gates?</h1>
+  <p>Set four signed inputs. Watch coherent light exchange power with a second harmonic, then follow two separate outputs into the next pair of NAND gates.</p></div>
+  <div class="options"><span class="label" id="design">Design</span>
+  <div role="group" aria-labelledby="design" class="choice">
+    <label><input type="radio" name="design" value="3" checked><span>Three stages</span></label>
+    <label><input type="radio" name="design" value="2"><span>Two stages</span></label>
+  </div></div>
+</div>
+<noscript>Enable JavaScript to run the equations. This page works entirely offline.</noscript>
+<div class="layout">
+  <aside class="panel">
+    <div class="between"><h2>Input fields</h2><button type="button" class="plain" id="reset">Reset</button></div>
+    <p class="hint">Bit 0 is +1. Bit 1 is −1. Each slider changes its field magnitude by up to 10%.</p>
+    <div class="inputs" id="inputs"></div>
+    <div class="actions"><button id="edge">Try edge errors</button><button id="clean">Clear errors</button></div>
+    <details id="tune"><summary>Supplies &amp; lengths</summary>
+      <p class="hint">Each gate gets fresh fields. The same offsets apply across the circuit.</p>
+      <div id="supply"></div>
+    </details>
+    <p class="hint" id="settings"></p>
+  </aside>
+  <div id="board">
+    <section class="panel circuit">
+      <div class="between"><h2>Direct fork</h2><span id="summary" role="status"></span></div>
+      <p class="hint">Select a gate to inspect its power transfer. Each gate emits two distinct fields of equal amplitude, marked × 2.</p>
+      <div class="route">
+        <button class="gate" id="root" aria-pressed="true"></button>
+        <svg class="wires horizontal" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H25Q45 45 45 38V32Q45 24 65 24H99 M0 55H25Q45 55 45 62V68Q45 76 65 76H99 M83 21L98 24L83 27 M83 73L98 76L83 79"/></svg>
+        <svg class="wires vertical" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><path d="M45 0V10Q45 20 41 20H29Q25 20 25 30V41 M55 0V10Q55 20 59 20H71Q75 20 75 30V41 M23 33L25 41L27 33 M73 33L75 41L77 33"/></svg>
+        <div class="branch"><button class="gate" id="left" aria-pressed="false"></button><button class="gate" id="right" aria-pressed="false"></button></div>
+      </div>
+      <p class="hint">Each parent output enters one gate at its full computed amplitude. C and D supply the other inputs. The target signs only score the result.</p>
+      <div class="stats">
+        <div><span>Largest input error</span><strong id="initial"></strong></div>
+        <div><span>Largest leaf error</span><strong id="final"></strong></div>
+        <div><span>Worst of 16 bit patterns</span><strong id="worst"></strong></div>
+      </div>
+    </section>
+    <section class="panel plots">
+      <div class="between"><h2 id="sectionTitle">Power transfer</h2><div class="legend"><span class="signal">Signal</span><span class="harmonic">Harmonic</span></div></div>
+      <p id="seed" class="hint"></p>
+      <div id="plots" class="plotlist"></div>
+      <div id="tip" class="tip"></div>
+      <p class="hint">Each curve shows a share of the section’s total power over normalized distance z. The signed amplitudes below each chart show how the fields change.</p>
+    </section>
+    <section class="panel">
+      <h2>Where does the power go?</h2>
+      <p class="hint">The ledger counts all three gates. The two intermediate fields travel inside the circuit, so they appear on neither side.</p>
+      <div id="ledger" class="balance"></div>
+      <p id="balance" class="hint"></p>
+    </section>
+    <section class="panel more">
+      <details><summary>How the gate restores a signed field</summary>
+        <p>In a coherent, phase-matched quadratic medium, opposite phases encode the two signs. The first coupler combines two data fields and a fresh reference R into three orthogonal outputs.</p>
+        <span class="math">s = −(x + y + R)/√3<br>h₁ = (x − y)/√2<br>h₂ = (x + y − 2R)/√6</span>
+        <p>With ideal inputs the seed s is −√3 for 00, −1/√3 for 01 and 10, and +1/√3 for 11. NAND has the right sign already. The challenge is to deliver unit magnitude to each of two children.</p>
+        <p>For real fields, the signal s and harmonic b obey s′ = sb and b′ = −s². Differentiating s² + b² gives zero. At incident signal u ≠ 0 and initial harmonic B, the solution is</p>
+        <span class="math">E = √(u² + B²)<br>v = asinh(B / |u|) − Ez<br>s(z) = sign(u) E / cosh(v)<br>b(z) = E tanh(v)</span>
+        <p>Each section stores its outgoing harmonic. The last signal enters a balanced splitter with an empty second port. Each output receives s/√2. The other coupler ports and residual harmonics carry information needed to reverse the ideal model.</p>
+        <p>The three-stage design first equalizes the two magnitudes at √2/3. Stage two cancels first-order sensitivity to input perturbations at that operating point. Stage three brings the magnitude to √2 for splitting. The shorter design uses stronger supplies and an intermediate tap.</p>
+      </details>
+      <details><summary>What the error check covers</summary>
+        <p>Absolute error is the distance from the intended signed unit field. The largest leaf error covers four final fields. The scan repeats all 16 choices of A, B, C and D at the current offsets and reports the worst leaf error. It samples signs at one set of settings.</p>
+        <p>The project’s separate interval calculation bounds the real error at either gate output by 0.041 and imaginary error by 0.006. It allows independent real and imaginary deviations of 0.1 and 0.01 on data, 0.01 and 0.001 on the reference, 1% of nominal and 0.001 on nonzero harmonics, and 0.001 per component on initially empty harmonics and additive junction errors. Lengths may vary by 1%.</p>
+        <p>These controls explore a real subset with exact couplers, zero junction injections and shared fractional offsets for nonzero pumps and lengths. The comparison uses the real bound. Both output rectangles fit inside the data allowance for the next gate, provided each field is used once with fresh supplies, matched modes and synchronized timing.</p>
+      </details>
+    </section>
+  </div>
+</div>
+<footer>Classical single-mode simulation in normalized units. This calculation assumes ideal lossless routing and coherent optical interactions. Hardware performance and a corresponding interaction in vacuum gravity remain open.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const letters=['A','B','C','D'], names=['Parent','Branch C','Branch D'], ids=['root','left','right'];
+const {sqrt,cosh,tanh,asinh,acosh,hypot,abs,sign}=Math;
+const power=xs=>xs.reduce((a,x)=>a+x*x,0);
+const value=id=>Number(el(id).value);
+const radio=name=>Number(document.querySelector('input[name="'+name+'"]:checked').value);
+const signed=(n,d=4)=>(n<0?'−':'+')+abs(n).toFixed(d);
+const error=n=>n<1e-12?'< 10⁻¹²':n<1e-5?n.toExponential(2):n.toFixed(6);
+const percent=n=>(n>0?'+':'')+n.toFixed(1).replace('-','−')+'%';
+const number=n=>n.toFixed(5);
+const offset=(id,limit,step,label)=>'<div class="slider"><input type="range" aria-label="'+label+'" id="'+id+'" min="-'+limit+'" max="'+limit+'" step="'+step+'" value="0"><span class="num" id="'+id+'Text"></span></div>';
+el('inputs').innerHTML=letters.map((c,i)=>'<div class="field"><div class="between"><div class="row"><b>'+c+'</b><div class="choice" role="group" aria-label="Bit '+c+'">'+
+  [0,1].map(b=>'<label><input type="radio" name="'+c+'" value="'+b+'" '+(b===i%2?'checked':'')+'><span>'+b+'</span></label>').join('')+
+  '</div></div><output id="val'+c+'" aria-label="Field '+c+'"></output></div>'+offset('err'+c,10,.1,c+' magnitude change in percent')+'</div>').join('');
+const controls=[['ref','Reference amplitude'],['pump','Nonzero pump amplitudes'],['length','Section lengths'],['empty','Empty harmonic field']];
+el('supply').innerHTML=controls.map(([id,l])=>'<div id="'+id+'Row"><label class="supply" for="'+id+'">'+l+'</label>'+offset(id,id==='empty'?.001:1,id==='empty'?.0001:.1,l+(id==='empty'?'':' change in percent'))+'</div>').join('');
+// The real calibration root is independent of the incoming data.
+function stationary(){
+  let lo=0,hi=1,m;
+  for(let j=0;j<60;j++){
+    m=(lo+hi)/2;
+    if(1-m*m-2*m*asinh(m)/hypot(1,m)>0) lo=m; else hi=m;
+  }
+  const a=sqrt(2)/3;
+  return [[0,sqrt(3)*acosh(sqrt(1.5)),1],[m*a,2*asinh(m)/(a*hypot(1,m)),1],[4/3,acosh(3)/sqrt(2),1]];
+}
+const designs={2:[[2.75,.65,.22],[1.33,1.21,1]],3:stationary()};
+function config(n,reference,pump,length,empty){
+  return {ref:1+reference/100,stages:designs[n].map(([b,z,t])=>[b===0?empty:b*(1+pump/100),z*(1+length/100),t])};
+}
+function propagate(u,B,z){
+  if(u===0) return [0,B];
+  const E=hypot(u,B),v=asinh(B/abs(u))-E*z;
+  return [sign(u)*E/cosh(v),E*tanh(v)];
+}
+function gate(x,y,{ref,stages}){
+  const seed=-(x+y+ref)/sqrt(3), dark=[(x-y)/sqrt(2),(x+y-2*ref)/sqrt(6)];
+  const sections=[],pumps=[],taps=[];
+  let s=seed;
+  for(const [B,z,t] of stages){
+    const [out,b]=propagate(s,B,z);
+    sections.push({s,B,z,out,b});
+    taps.push(out*sqrt(1-t*t)); pumps.push(b);
+    s=out*t;
+  }
+  return {x,y,seed,dark,sections,pumps,taps,children:[s/sqrt(2),s/sqrt(2)]};
+}
+function fork([a,b,c,d],cfg){
+  const root=gate(a,b,cfg);
+  return [root,gate(root.children[0],c,cfg),gate(root.children[1],d,cfg)];
+}
+// Sign labels and scores are computed separately, after analog propagation.
+function evaluate(bits,offsets,cfg){
+  const data=bits.map((b,i)=>(1-2*b)*(1+offsets[i]/100));
+  const gates=fork(data,cfg),parent=1-bits[0]*bits[1];
+  const targets=[parent,1-parent*bits[2],1-parent*bits[3]].map(b=>1-2*b);
+  const errors=gates.map((g,i)=>Math.max(...g.children.map(x=>abs(x-targets[i]))));
+  return {data,gates,targets,errors,leaf:Math.max(errors[1],errors[2])};
+}
+function plot({s,B,z,out,b},i,n){
+  const P=s*s+B*B;
+  const paths=['',''];
+  for(let j=0;j<=100;j++){
+    propagate(s,B,z*j/100).forEach((v,k)=>paths[k]+=(j?' L':'M')+(39+1.72*j).toFixed(2)+' '+(108-96*v*v/P).toFixed(3));
+  }
+  const title=(n===3?['Equalize','Stabilize','Boost']:['Mix','Boost'])[i];
+  const transition=(a,b)=>signed(a,3)+' → '+signed(b,3);
+  return '<div class="plot"><h3>0'+(i+1)+' / '+title+'</h3><div class="power">Total power <span class="num">'+number(P)+'</span></div>'+
+   '<svg viewBox="0 0 222 138" role="img" aria-label="Stage '+(i+1)+' signal power share from '+(100*s*s/P).toFixed(1)+'% to '+(100*out*out/P).toFixed(1)+'%. The harmonic takes the remainder.">'+
+   '<g stroke="#d6dfd8" fill="none"><path d="M39 12H211 M39 60H211 M39 108H211 M39 12V108 M211 12V108"/></g>'+
+   '<g fill="#4b6364" font-size="11" font-family="monospace"><g text-anchor="end"><text x="33" y="16">100%</text><text x="33" y="64">50%</text><text x="33" y="112">0%</text><text x="211" y="126">'+z.toFixed(4)+'</text></g><text x="39" y="126">0</text><text x="120" y="126">z</text></g>'+
+   '<g fill="none" stroke-width="2.7" stroke-linejoin="round"><path d="'+paths[0]+'" stroke="#007461"/><path d="'+paths[1]+'" stroke="#b54a22" stroke-dasharray="5 3"/></g></svg>'+
+   '<div class="between signal"><span>Signal</span><span class="num">'+transition(s,out)+'</span></div>'+
+   '<div class="between harmonic"><span>Harmonic</span><span class="num">'+transition(B,b)+'</span></div></div>';
+}
+function ledger({gates,data},cfg){
+  const incoming=[['Data fields',power(data)],['References',3*cfg.ref**2],['Harmonic supplies',3*power(cfg.stages.map(s=>s[0]))]];
+  const outgoing=[['Four leaf fields',power(gates.slice(1).flatMap(g=>g.children))],['Other input coupler ports',power(gates.flatMap(g=>g.dark))],['Residual harmonics',power(gates.flatMap(g=>g.pumps))],['Tap ports',power(gates.flatMap(g=>g.taps))]];
+  const total=rows=>rows.reduce((a,r)=>a+r[1],0);
+  const side=(title,rows)=>'<div><h3>'+title+'</h3>'+rows.concat([['Total',total(rows)]]).map(([label,val])=>'<div class="between '+(label==='Total'?'total':'')+'"><span>'+label+'</span><span class="num">'+number(val)+'</span></div>').join('')+'</div>';
+  el('ledger').innerHTML=side('In',incoming)+side('Out',outgoing);
+  el('balance').textContent='Absolute imbalance '+error(abs(total(incoming)-total(outgoing)))+' before display rounding. One unit is the power of an ideal data field.';
+}
+let selected=0;
+function render(){
+  const n=radio('design'),bits=letters.map(radio),offsets=letters.map(c=>value('err'+c));
+  const cfg=config(n,value('ref'),value('pump'),value('length'),value('empty'));
+  const run=evaluate(bits,offsets,cfg);
+  el('emptyRow').hidden=n===2;
+  letters.forEach((c,i)=>{
+    el('val'+c).textContent=signed(run.data[i],3);
+    el('err'+c+'Text').textContent=percent(offsets[i]);
+  });
+  controls.forEach(([id])=>el(id+'Text').textContent=id==='empty'?signed(value(id)):percent(value(id)));
+  el('settings').textContent='R = '+signed(cfg.ref,3)+' · Pump shift '+percent(value('pump'))+' · Length shift '+percent(value('length'))+(n===3?' · Empty port '+signed(value('empty')):'');
+  const ok=Math.max(...run.errors)<=.041;
+  el('summary').textContent=ok?'All six errors ≤ 0.041':'Error above 0.041';
+  el('summary').className=ok?'':'bad';
+  run.gates.forEach((g,i)=>{
+    const btn=el(ids[i]);
+    btn.setAttribute('aria-pressed',i===selected);
+    btn.innerHTML='<span class="between"><span class="label">'+names[i]+'</span><span class="target">Target '+signed(run.targets[i],0)+'</span></span>'+
+      '<span class="num">'+signed(g.x,3)+' & '+signed(g.y,3)+'</span>'+
+      '<span class="value">'+signed(g.children[0],6)+'</span> <span class="x2">× 2</span>';
+  });
+  el('initial').textContent=Math.max(...offsets.map(a=>abs(a)/100)).toFixed(6);
+  el('final').textContent=error(run.leaf);
+  let worst=0;
+  for(let k=0;k<16;k++) worst=Math.max(worst,evaluate([3,2,1,0].map(j=>(k>>j)&1),offsets,cfg).leaf);
+  el('worst').textContent=error(worst);
+  const g=run.gates[selected];
+  el('sectionTitle').textContent=names[selected]+' · Power transfer';
+  el('seed').textContent='The coupler sends s = '+signed(g.seed,6)+' into the first section. Its other fields are '+signed(g.dark[0])+' and '+signed(g.dark[1])+'.';
+  el('plots').style.setProperty('--count',n);
+  el('plots').innerHTML=g.sections.map((stage,i)=>plot(stage,i,n)).join('');
+  el('tip').textContent=(n===2?'The first tap forwards 22% of the amplitude ('+signed(g.sections[1].s)+') and retains 95.16% of its power. ':'Each junction passes the entire signal onward. ')+
+    'The final splitter sends '+signed(g.sections[n-1].out,6)+' / √2 = '+signed(g.children[0],6)+' to each output. Absolute error '+error(run.errors[selected])+'.';
+  ledger(run,cfg);
+}
+ids.forEach((id,i)=>el(id).onclick=()=>{selected=i;render()});
+document.addEventListener('input',render);
+function clearErrors(){document.querySelectorAll('input[type=range]').forEach(e=>e.value=0)}
+el('clean').onclick=()=>{clearErrors();render()};
+el('reset').onclick=()=>{
+  clearErrors();
+  document.querySelectorAll('input[type=radio]').forEach(e=>e.checked=e.defaultChecked);
+  selected=0;el('tune').open=false;render();
+};
+el('edge').onclick=()=>{
+  letters.forEach((c,i)=>el('err'+c).value=[10,-10,-10,10][i]);
+  el('ref').value=1;el('pump').value=-1;el('length').value=1;el('empty').value=.001;
+  el('tune').open=true;render();
+};
+render();
+</script>
+</body>
+</html>
