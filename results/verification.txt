@@ -1,5 +1,16 @@
 2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Arms.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.realEmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.restorer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.phaseFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arms.forkCount' depends on axioms: [propext, Quot.sound]
+'Arms.forkFront' depends on axioms: [propext, Quot.sound]
+'Arms.emptyLimit' does not depend on any axioms
+'Arms.activeLimit' does not depend on any axioms
 'Background.diameterAttainable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Background.fieldContrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Background.gramQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,6 +27,27 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Background.ballIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Background.insideBall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Background.midpointOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.privateChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.scheduling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.twoDestinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.countBound' does not depend on any axioms
+'Bridge.fixture' does not depend on any axioms
+'Carrier.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.indivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.noCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Causal.totalTravel' depends on axioms: [propext, Quot.sound]
 'Causal.appendTravel' depends on axioms: [propext]
 'Causal.addError' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -55,6 +87,20 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Front.moment' does not depend on any axioms
 'Front.contactGeometry' does not depend on any axioms
 'Front.signWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.realLine' depends on axioms: [propext]
+'Helicity.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helicity.bracket' does not depend on any axioms
+'Helicity.coefficient' does not depend on any axioms
 'History.recover' depends on axioms: [propext]
 'History.collision' does not depend on any axioms
 'History.productRule' does not depend on any axioms
@@ -221,6 +267,18 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Pump.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.cascade' depends on axioms: [propext]
+'Relay.moments' does not depend on any axioms
+'Relay.active' does not depend on any axioms
+'Relay.quiet' does not depend on any axioms
+'Relay.slopes' does not depend on any axioms
+'Relay.majorant' does not depend on any axioms
+'Relay.distort' does not depend on any axioms
+'Relay.vectorMajorant' does not depend on any axioms
+'Relay.vectorMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.vectorRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.reusable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robustness.signPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robustness.symmetricPair' depends on axioms: [propext, Quot.sound]
 'Robustness.nominalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -339,7 +397,107 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 339 theorem reports across 23 Lean files.
+Verified 397 theorem reports across 28 Lean files.
+Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
+Hierarchy floor at S = 1000 before choosing a transverse rate 733999999999999999999999999267
+Local trial only, S, Lambda, D, P, L/P 1000 100 1000000 2000 20000000
+Terminal, entrance, total drop 244 488999999/500000 366999999/500000
+Minimum private chain count, scheduled count 146067 250000
+Shortest chain gain, t, rate 122333333/24344500000 122333333/12172250000 12233392322/122333333
+t, front rate, chain rate, chain gain 1/125 503999/4000 125632750001/1000000000 366999999/125000000000
+Layer span, front, chain 1 250000 250000
+Cycles per bridge and multiplicity ((160000, 500000),)
+Cycles total 80000000000
+Per-bridge gain exponent and phase allowances 1/50000000000000000000000 1/1250000000000
+Layer span, front, chain 2 750000 250000
+Cycles per bridge and multiplicity ((160000, 1000000),)
+Cycles total 160000000000
+Per-bridge gain exponent and phase allowances 1/100000000000000000000000 1/2500000000000
+Relative multiplier error bound 4999999/6249997500000
+Single-sample error with perturbed arms, upper bound in billionths 27693785
+One Fourier term RouteCost(paths=36, receiving_terminals=24, private_bridges=6000000, front_visits=13000000, layers=4)
+Cycles to last gate layer 320000000000
+One Fourier term RouteCost(paths=108, receiving_terminals=72, private_bridges=18000000, front_visits=39000000, layers=8)
+Cycles to last gate layer 640000000000
+Logic mask capacity before clear buffers 249999
+Compressed trial satisfying hierarchy theorem premises
+S=10^900 Lambda=10^60 D=10^80 P=2000 L/P=1.25*10^90
+Bridges per chain 2.5*10^960, cycles per bridge 10^30
+Cycles per layer 5*10^990, eight layers 4*10^991
+Signed input determinant -3/4
+Squared norms, order 2 -4 5/4 5/4 5/4 5/4 -1
+Squared norms, order 3 -3/2 -3/2 3/2 3/2
+Residual helicities (real, imaginary) (1024/75, 0) (4/75, 0)
+Secular slopes (real, imaginary) (0, -2048/225) (0, -8/225)
+Five choices of outgoing leg give the same contraction
+Gauge shift, pure gauge and threefold frequency scaling passed
+Helicity coefficients divided by 1024/75. Arms flipped, P, Q
+- (1, 0) (1/256, 0)
+1 (0, 0) (81/4096, 0)
+2 (0, 0) (81/4096, 0)
+12 (0, 0) (0, 0)
+3 (81/4096, 0) (0, 0)
+13 (-527/65536, -21/4096) (-527/65536, 21/4096)
+23 (-527/65536, 21/4096) (-527/65536, -21/4096)
+123 (0, 0) (81/4096, 0)
+4 (81/4096, 0) (0, 0)
+14 (-527/65536, 21/4096) (-527/65536, -21/4096)
+24 (-527/65536, -21/4096) (-527/65536, 21/4096)
+124 (0, 0) (81/4096, 0)
+34 (0, 0) (0, 0)
+134 (81/4096, 0) (0, 0)
+234 (81/4096, 0) (0, 0)
+1234 (1/256, 0) (1, 0)
+Ratio radius 1/200. Desired error < 199/10^6, ratio < 4106/10^6, Lipschitz < 41/1000
+Fixed ratio in (0.004065878172545, 0.004065878172546)
+Fixed-line coefficient in (13.655521683832, 13.655521683833)
+29 distinct rational points, both helicities and all mixed Ricci and gauge terms passed
+A = 16/((1-t^2)(1+t^2)^2), B = t^8 A
+Four off-grid geometries, both residual and secular helicities within 1e-10
+16 complex amplitude quartets, fixed polarization and signed product within 1e-10
+30 complex polarization quartets, largest ratio error factor 0.03771881
+Input halfwidth 210000000000000000000 / 100000000000000000000000000
+000 1 1 1 1
+001 62927704 63010984 336527 338601
+010 1 1 1 1
+011 62927704 63010984 336527 338601
+100 1 1 1 1
+101 62927704 63010984 336527 338601
+110 1 1 1 1
+111 1 1 1 1
+Row units 1e-9. Squared complex differential upper bound in 1e-9 7930280
+Input halfwidth 21000000000000000000 / 100000000000000000000000000
+000 1 1 1 1
+001 6290945 6372805 106158 108222
+010 1 1 1 1
+011 6290945 6372805 106158 108222
+100 1 1 1 1
+101 6290945 6372805 106158 108222
+110 1 1 1 1
+111 1 1 1 1
+Row units 1e-9. Squared complex differential upper bound in 1e-9 80189
+K(0) 0.250394983565 +0.043447651184i
+Spacing Power GainError Pass/4096 within .04 WorstMaximum
+64 65536 0.0005 4096 0.016490081
+96 65536 0.0005 4096 0.013184081
+128 65536 0.0005 4096 0.026863505
+128 1048576 0.0 4096 0.000250294
+128 1048576 0.0005 4096 0.000748951
+128 1048576 0.01 4096 0.010246053
+128 1048576 0.04 0 0.040238652
+11 wrong-arm phase, common phase, absent first arm group, 00 no reference
+0.999760821 0.000000000 0.999760821 1.000005697
+256 cascaded inversions, peak sampled field error 0.000256787
+Refinements against the designated case including intersite probes
+frequency 0.0007489514 2e-15
+radius 0.0007489514 4.46e-16
+site 0.0007489514 5.55e-16
+window 0.0007489514 0
+16 basis columns agree with the rational Einstein calculation
+q 0.0040658781725452  main coefficient 13.655521683832
+Arm perturbation, passes, primary error, secondary error, off-line defect
+0.0e+00 4096 0.0007489514396 3.045145311e-06 3.46945e-18
+1.0e-06 4096 0.0007502819138 3.049769567e-06 8.04206e-11
 Recorded dyadic endpoints match SelfCertificate.endpoints.
 width 1: normalized gaps U-Z=0.040177234978458 V-Z=0.081776420478716
 width y A_linear B_linear row10_limit
@@ -1038,6 +1196,18 @@ ghJ: 48299328000 u^17 v^6 (1-u-v)^0
 ffH: 62099136000 u^16 v^7 (1-u-v)^0
 148 nonzero averaged terms, minimum degree 23. Triangle integral 696960/437.
 Python 3.12.14 numpy 2.3.5 scipy 1.17.0
+test_delay_weights (test_arms.ArmsTests.test_delay_weights) ... ok
+test_error_bounds (test_arms.ArmsTests.test_error_bounds) ... ok
+test_exact_agreement (test_arms.ArmsTests.test_exact_agreement) ... ok
+test_fork (test_arms.ArmsTests.test_fork) ... ok
+test_topology (test_arms.ArmsTests.test_topology) ... ok
+test_unaligned (test_arms.ArmsTests.test_unaligned) ... ok
+test_validation (test_arms.ArmsTests.test_validation) ... ok
+test_calibration (test_bridge.BridgeTests.test_calibration) ... ok
+test_cost_against_netlist (test_bridge.BridgeTests.test_cost_against_netlist) ... ok
+test_fractional_schedule (test_bridge.BridgeTests.test_fractional_schedule) ... ok
+test_invalid_inputs (test_bridge.BridgeTests.test_invalid_inputs) ... ok
+test_matching_and_limits (test_bridge.BridgeTests.test_matching_and_limits) ... ok
 test_additive_error_counts_twice_for_overlap (test_causal.CausalTests.test_additive_error_counts_twice_for_overlap) ... ok
 test_center_and_refinement (test_causal.CausalTests.test_center_and_refinement) ... ok
 test_exact_values_resolve_strict_separation (test_causal.CausalTests.test_exact_values_resolve_strict_separation) ... ok
@@ -1111,6 +1281,12 @@ test_corruption_and_missing_ports (test_pumped.TreeTests.test_corruption_and_mis
 test_noisy_levels (test_pumped.TreeTests.test_noisy_levels) ... ok
 test_partial_tree_uses_actual_ports_and_preserves_the_spare (test_pumped.TreeTests.test_partial_tree_uses_actual_ports_and_preserves_the_spare) ... ok
 test_valid_alternative_history_needs_trusted_inputs (test_pumped.TreeTests.test_valid_alternative_history_needs_trusted_inputs) ... ok
+test_all_inputs_on_elliptic_line (test_relay.ResonanceTest.test_all_inputs_on_elliptic_line) ... ok
+test_fork (test_relay.ResonanceTest.test_fork) ... ok
+test_mask (test_relay.ResonanceTest.test_mask) ... ok
+test_nonperiodic_observation (test_relay.ResonanceTest.test_nonperiodic_observation) ... ok
+test_signed_complex_polynomial (test_relay.ResonanceTest.test_signed_complex_polynomial) ... ok
+test_tilted_polarization (test_relay.ResonanceTest.test_tilted_polarization) ... ok
 test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
 test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
 test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
@@ -1134,7 +1310,7 @@ test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_require
 test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
 
 ----------------------------------------------------------------------
-Ran 94 tests in 0.587s
+Ran 112 tests in 0.858s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

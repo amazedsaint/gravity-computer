@@ -16,11 +16,28 @@ The SDK includes a reversible reference model and a gate derived from classical 
 
 [Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
 
+## Can four gravitational waves drive a second interaction?
+
+[Explore the polarization fixed point](examples/polarization.html) · [Derivation and proof](docs/Helicity.md) · [Reproduce the experiment](docs/RelayTest.md)
+
+**The vacuum equations give the required local product. Getting the right waves to the next gate remains open.** We derived a [four-wave coefficient](docs/Resonance.md) directly from the vacuum equations in a flat frame. A second calculation using the full curvature tensor checks it independently. At one crossing, a particular [elliptic polarization](docs/Helicity.md) reproduces itself. After removing a common factor, the two positive-frequency amplitudes multiply the conjugates of the other two.
+
+| Test | Result |
+|---|---|
+| [Spectral fork](docs/RelayTest.md) | All 4,096 three-site patterns passed with two live children. Worst sampled field error below 0.0751% of a unit peak with the specified disturbances. |
+| [Whole frequency line](docs/Relay.md) | In the normalized model, 0.000002 component error on each input arm returns below 0.0000014 on every receiving arm. This allows reuse with a fresh reference. |
+| [Stationary paths](docs/Carrier.md) | At this crossing, an output at frequency ω needs input centers 4ω/3 and 5ω/6. A finite set cannot feed itself on a common clock with frequency-preserving paths. |
+| [Amplification](docs/Bridge.md) | Even the explicit inequalities in the manuscript's scale hierarchy demand more than 7.31 × 10²⁶ S private bridges per terminal, where S is its scale parameter. This cost is construction-specific. |
+
+The [seven-interaction circuit](docs/Arms.md) assumes the needed gains, carrier changes and matched frames. It applies the principal lens convolution and passes the resulting fields directly to two children with independent operands. The finite simulation uses smaller parameters than the sufficient analytic bound. The physical test still needs finite packets, causal delivery, energy accounting and a separately measurable history signal.
+
+[Interactive relay lab](examples/relay_lab.html) · [Run the spectral experiment](docs/RelayTest.md#reproduce) · [Two-component SDK](gravity_computer/vertex.py) · [Raw scores](results/two_modes.txt) · [GPU comparison](results/relay_gpu.txt) · [Paper, sections 76–82](paper/GravityComputer.pdf)
+
 ## What do the December 31 manuscripts imply?
 
 The [source comparison](docs/Sources.md) distinguishes three questions that need different tests.
 
-* **Can an internal spectral rule compute NAND?** Yes, at the level of an aligned scalar sample. Vacuum I requires a rule that preserves silence. A separate occupied reference track lets the [occupation code](docs/Occupation.md) meet that condition. With 4% data error and 0.1% reference error the sharp output error is below 2.596%. The two tracks still need physical routing and amplification.
+* **Can an internal spectral rule compute NAND?** Yes, in the [ideal spectral network](docs/Relay.md). Vacuum I requires a rule that preserves silence. A separate occupied reference track lets the [occupation code](docs/Occupation.md) meet that condition. With 4% data error and 0.1% reference error the sharp output error is below 2.596%. The two tracks still need physical routing and amplification.
 * **Can our measured gravitational fields drive two more gates?** No in the tested configuration. On the finest grid even a joint processor that never increases distances has a [sharp worst error of 96.95%](docs/PairVerdict.md) for two opposite answers. The bound is specific to these observations and gain condition. Other gravitational architectures remain open.
 * **Could three Newtonian bodies give two readings?** Under the [symplectic approximation theorem](docs/NewtonianReadout.md), a single common return iterate can put both signed answers within 3% of target in an adapted chart. Three of the four words leave the input region. The map cannot be iterated as the same gate without further preparation.
 
@@ -100,6 +117,10 @@ python3 -m examples.screen
 
 | API | What you can test |
 |---|---|
+| [gravity_computer.relay](docs/RelayTest.md) | Integrate a normal mask and propagate sampled spectra to two children using NumPy |
+| [gravity_computer.vertex](docs/Resonance.md) | Apply the normalized two-helicity tensor to four complex incident fields |
+| [gravity_computer.arms](docs/Arms.md) | Compile a NAND step and test per-path amplitude and phase errors |
+| [gravity_computer.bridge](docs/Bridge.md) | Schedule amplification and count the private bridges needed at each terminal |
 | [gravity_computer.occupation](docs/Occupation.md) | Restore two scalar occupation tracks and compute the sharp input-error bound |
 | [gravity_computer.newtonian](docs/NewtonianReadout.md) | Evaluate, invert and decode four symplectic targets with rational coordinates |
 | [gravity_computer.parametric](docs/Parametric.md) | Propagate coherent envelopes, recover unused modes, and route an adder |
@@ -412,9 +433,14 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Newtonian.lean](formal/Newtonian.lean) | 11 | Conditional section readings, history and obstruction to direct reuse |
 | [PairVerdict.lean](formal/PairVerdict.lean) | 11 | Joint readout, optimal subtraction and reflection inequalities |
 | [Polar.lean](formal/Polar.lean) | 17 | Reciprocal-amplitude identities and finite component bounds |
+| [Arms.lean](formal/Arms.lean) | 11 | Quartic routing, path counts and scalar error checks |
+| [Bridge.lean](formal/Bridge.lean) | 9 | Minimum amplification cost, hierarchy and integer clock |
+| [Carrier.lean](formal/Carrier.lean) | 12 | Frequency ratios, bandwidth and exclusion of stationary cycles |
+| [Helicity.lean](formal/Helicity.lean) | 14 | Invariant polarization, signed product and cancellations given the coefficient table |
+| [Relay.lean](formal/Relay.lean) | 12 | Bounds on constants, margin arithmetic and conditional induction |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 339 statements across 23 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **368** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The Python interval programs, vacuum evolutions and physical implementation are outside these proofs.
+The standard-library suite checks 397 statements across 28 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **426** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 112 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

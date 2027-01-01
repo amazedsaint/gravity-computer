@@ -1,0 +1,29 @@
+Signed input determinant -3/4
+Squared norms, order 2 -4 5/4 5/4 5/4 5/4 -1
+Squared norms, order 3 -3/2 -3/2 3/2 3/2
+Residual helicities (real, imaginary) (1024/75, 0) (4/75, 0)
+Secular slopes (real, imaginary) (0, -2048/225) (0, -8/225)
+Five choices of outgoing leg give the same contraction
+Gauge shift, pure gauge and threefold frequency scaling passed
+Helicity coefficients divided by 1024/75. Arms flipped, P, Q
+- (1, 0) (1/256, 0)
+1 (0, 0) (81/4096, 0)
+2 (0, 0) (81/4096, 0)
+12 (0, 0) (0, 0)
+3 (81/4096, 0) (0, 0)
+13 (-527/65536, -21/4096) (-527/65536, 21/4096)
+23 (-527/65536, 21/4096) (-527/65536, -21/4096)
+123 (0, 0) (81/4096, 0)
+4 (81/4096, 0) (0, 0)
+14 (-527/65536, 21/4096) (-527/65536, -21/4096)
+24 (-527/65536, -21/4096) (-527/65536, 21/4096)
+124 (0, 0) (81/4096, 0)
+34 (0, 0) (0, 0)
+134 (81/4096, 0) (0, 0)
+234 (81/4096, 0) (0, 0)
+1234 (1/256, 0) (1, 0)
+Ratio radius 1/200. Desired error < 199/10^6, ratio < 4106/10^6, Lipschitz < 41/1000
+Fixed ratio in (0.004065878172545, 0.004065878172546)
+Fixed-line coefficient in (13.655521683832, 13.655521683833)
+29 distinct rational points, both helicities and all mixed Ricci and gauge terms passed
+A = 16/((1-t^2)(1+t^2)^2), B = t^8 A

@@ -10,6 +10,8 @@
 !results/delayed.json
 !results/dispersion.json
 !results/port_modes.json
+!results/resonance.txt
+!results/sources.json
 !results/strong_pump.txt
 !results/directional.txt
 !results/self_certificate.txt

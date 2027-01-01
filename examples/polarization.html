@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Computer · The polarization fixed point</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#162e38;font:16px/1.52 system-ui,sans-serif}
+main{width:min(960px,92%);margin:32px auto}header{display:flex;justify-content:space-between;letter-spacing:.12em;font:600 12px/2 monospace;text-transform:uppercase;border-top:3px solid;padding-top:10px}
+strong,header,output,a{color:#08685e}h1,h2{font-family:Georgia,serif;font-weight:400;margin:18px 0 10px;line-height:1.12}h1{font-size:clamp(32px,5.2vw,54px);letter-spacing:-.03em}h2{font-size:26px}p{margin:8px 0 18px;max-width:78ch}section{background:#fff;border:1px solid #d4dcd9;margin:22px 0;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+section h2{margin-top:0}label,.meter{display:grid;grid-template-columns:auto 1fr 78px;align-items:center;gap:12px;font-variant-numeric:tabular-nums;margin:9px 0 12px}input[type=range]{width:100%;min-width:65px;accent-color:#08685e;margin:0;cursor:pointer}output{text-align:right;font:15px monospace}button{padding:9px 12px;color:#154b47;border:1px solid #95ada8;background:#f6faf8;border-radius:5px;font:inherit;font-size:14px;cursor:pointer;margin:2px 4px 3px 0}button:hover{background:#ddeee8}small{display:block;color:#476165;font-size:14px;line-height:1.45}
+#value{font:44px/1.3 Georgia,serif;color:#08685e}#answer{font-size:15px;font-variant-numeric:tabular-nums}
+.meter{display:flex;justify-content:space-between;margin:6px 0 0;font-size:14px}b{font:14px monospace}i{display:block;background:#e7ece8;height:13px;margin:4px 0 10px}em{height:100%;display:block;background:#b85831}#outbar{background:#0a8876}#numbers{margin-top:8px;font:14px/1.6 monospace}details{margin:20px 0}summary{cursor:pointer;font-weight:600;color:#08685e}footer{padding:10px 0;border-top:1px solid #cbd4d1;font-size:13px}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr);gap:23px;padding:16px}main{margin-top:16px}header{font-size:10px;letter-spacing:.06em}#value{font-size:36px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Gravity Computer</span><span>Vacuum · Four waves</span></header>
+<h1>A polarization that restores itself</h1>
+<p>Four incident waves mix at a resonant crossing. One particular balance of left- and right-handed polarization comes back unchanged. Move the inputs away from that balance and see how close the new wave comes to it.</p>
+<section>
+<div>
+<h2>Set the four inputs</h2>
+<small>Each slider sets the signed ratio of secondary to primary amplitude, in percent. The fixed point is about <strong>0.406588%</strong>.</small>
+<div id="controls"></div>
+<button onclick="setAll([q,q,q,q])">Fixed point</button>
+<button onclick="setAll([0,0,0,0])">Pure helicity</button>
+<button onclick="setAll(initial)">Unequal inputs</button>
+</div>
+<div aria-live="polite">
+<h2>Compare the errors</h2>
+<div id="value"></div>
+<div id="answer"></div>
+<div class="meter"><span>Largest input error</span><b id="before"></b></div><i><em id="inbar"></em></i>
+<div class="meter"><span>Output error</span><b id="after"></b></div><i><em id="outbar"></em></i>
+<small>Both bars use the largest input error as a common scale. Errors are in percentage points.</small>
+<div id="numbers"></div>
+</div>
+</section>
+<h2>What has been restored?</h2>
+<p>The ratio describes the wave’s polarization. At this crossing the outgoing ratio error is below 4.1% of the largest incoming error for nonzero signals in the specified disk. The output strength still depends on the product of four incident amplitudes. A weak wave can have exactly the right polarization and carry too little power to drive another gate.</p>
+<details><summary>How the calculation works</summary>
+<p>These controls use real input ratios in [−0.005, 0.005] and unit primary coefficients. The complex output is the ratio of the two transverse trace-free coefficients of the fourth-order vacuum Einstein residual, evaluated at the crossing parameter t = 1/2. Its difference from the fixed point includes both quadratures. The guarantee also holds throughout the complex input disks of radius 0.005. It assumes the stated local polarization frames.</p>
+<p>The result concerns one plane-wave interaction. The outgoing carrier has frequency 3/4 in the chosen units. An identical crossing needs carriers at 1 and 5/8. A physical relay must generate the correct frequencies, amplitudes and directions and preserve the relative polarization through transport.</p></details>
+<footer>Local calculation · <a href="https://github.com/amazedsaint/gravity-computer/blob/research/spectral-relay/docs/Resonance.md">Einstein equations and coefficient table</a> · <a href="https://github.com/amazedsaint/gravity-computer/blob/research/spectral-relay/docs/Helicity.md">Fixed-point proof</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), initial=[.002,.0048,.001,.0043];
+const z=(15672+Math.sqrt(249957184))/128,q=2/(z+Math.sqrt(z*z-4));
+function transfer([a,b,c,d]){
+  const cross=-527*(a+b)*(c+d),im=336*(b-a)*(c-d);
+  const p=65536+1296*((c+d)+(a+b)*c*d)+cross+256*a*b*c*d;
+  const s=256+1296*((a+b)+a*b*(c+d))+cross+65536*a*b*c*d;
+  const norm=p*p+im*im;
+  return [(s*p-im*im)/norm,-im*(p+s)/norm];
+}
+let state=initial.slice();
+for(let i=0;i<4;i++){
+  let row=document.createElement('label');
+  row.innerHTML='Arm '+(i+1)+'<input type="range" min="-0.005" max="0.005" step="any" id="arm'+i+'"><output id="r'+i+'"></output>';
+  el('controls').appendChild(row);
+  el('arm'+i).addEventListener('input',e=>{state[i]=Number(e.target.value);render()});
+}
+function setAll(vals){state=vals.slice();state.forEach((v,i)=>el('arm'+i).value=v);render()}
+function render(){
+  state.forEach((v,i)=>el('r'+i).textContent=(100*v).toFixed(4)+'%');
+  let [r,j]=transfer(state),before=Math.max(...state.map(v=>Math.abs(v-q))),after=Math.hypot(r-q,j);
+  if(after<1e-17) after=0;
+  el('value').textContent=!before?'Fixed point':after?(before/after).toFixed(1)+'× smaller':'Zero output error';
+  el('answer').textContent=before?'The output retains '+(100*after/before).toFixed(3)+'% of the largest input error.':'All four inputs and the output have the same ratio.';
+  el('inbar').style.width=before?'100%':'0%';el('outbar').style.width=(before?100*after/before:0)+'%';
+  el('before').textContent=(100*before).toFixed(7);el('after').textContent=(100*after).toFixed(7);
+  el('numbers').textContent='Output ratio  '+(100*r).toFixed(7)+(Math.abs(j)<1e-14?'':(j<0?' − ':' + ')+(100*Math.abs(j)).toFixed(8)+'i')+'%';
+}
+setAll(initial);
+</script>
+</body>
+</html>

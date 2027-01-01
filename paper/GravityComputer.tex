@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.10.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.11.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-A gravitational NAND sign can be measured, but none of the tested vacuum launches restores two reusable children. We derive a reflection obstruction for a polarization-tolerant family and a conditional limit on critical tuning under pump jitter. In a separate classical optical model, three quadratic mixing sections give two exact copies of the signed answer with vanishing first data derivatives. Independent interval bounds give less than $2\%$ field error per optical child under specified perturbations. A hidden failure in an ideal pulse adder is certified. We distinguish internal spectral computation and conditional Newtonian readouts from autonomous waveform delivery. A physical switch and autonomous vacuum restoration remain open.
+A four-wave calculation in vacuum Einstein gravity gives a local elliptic polarization that reproduces itself at resonance. Seven such interactions, with prescribed gain and routing, implement a spectral NAND. We prove a whole-line error invariant in this normalized model. In a finite quadrature both children pass all 4,096 input patterns. A frequency obstruction prevents a stationary elastic network of these crossings from closing on finitely many carriers. The localized vacuum evolutions fail to restore two reusable fields. A separate optical model gives exact field restoration with vanishing first data derivatives. Autonomous delivery by a finite-energy vacuum spacetime remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 develop the optical computer. Sections 68--75 compare the source constructions and give independent proofs and tests.
+Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 develop the optical computer. Sections 68--75 compare the manuscripts and verify the models. Sections 76--82 derive the resonant symbol and test the relay.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -2356,6 +2356,182 @@ Convexity of $e^{-2x}$ on $[0,1]$ bounds the integral of $T^2$ up to one by $1-6
 For the mild setting of Section 64, a separate static netlist and dealiased Fourier Galerkin solver use fourth-order integration in the interaction picture. With 1,023 retained modes and 32 steps per section the worst error over $256\cdot84$ wire scores was $.0436097120$. The worst final error was $.0388120736$. Every pair passed. Doubling steps changed any score by at most $1.81\cdot10^{-8}$ at this bandwidth. The stronger setting failed all four one-bit cases. These results support the finite simulations and provide no continuum enclosure for dispersion or loss.
 
 \newpage
+
+\section{A resonant four-wave calculation in vacuum}
+\para{Goal}
+Derive a local four-input interaction from the field equations. Then ask whether an explicit spectral network can take one answer to two identical gates. This separates a question about tensor algebra from questions about transport. Sections 76--77 compute a local symbol. Sections 78--80 assume normalized transmission. Section 81 tests carriers and gain. Section 82 measures the finite relay.
+
+\para{Choice of covectors}
+In a Minkowski frame with signature $-+++$ and phase $\exp(i k\cdot X)$, put $0<t<1$, $a=(1+t^2)/2$, $b=(1-t^2)/2$, $r=2b$. Take
+\[
+ k_{1,2}=(1,\pm1,0,0),\qquad k_{3,4}=(-a,0,\pm t,b),\qquad
+ K=\sum k_j=(r,0,0,r).
+\]
+All five covectors are null. The input determinant is $-2tr$. Pair squares are $-4,-4t^2$ and four copies of $1+t^2$. Triple squares are $\pm2r$. This is the nonsingular intermediate configuration of [1, Cc3.4--4.2]. The final wave alone is resonant among mixed subsets.
+
+Use the screen tensors $h_\pm=(e\pm if)^{\otimes2}/2$ with zero temporal components. In spatial notation the first two frames are $(y,\pm z)$, the last two $(x,(0,-b/a,\pm t/a))$ and the output frame is $(x,y)$. Give each positive-frequency input the $+$ polarization. Conjugate the full coefficients of the negative-frequency legs. Projection of the outgoing tensor against $h_-$ gives its $+$ component.
+
+\para{Direct calculation}
+Introduce four commuting variables with squares zero. A coefficient indexed by a subset $A$ has phase covector $k_A=\sum_{j\in A} k_j$. Products sum over disjoint ordered partitions, with no factorials. Write $u=g^{-1}$, $u_\emptyset=\eta^{-1}$ and use
+\[
+ u_A=-\eta^{-1}\sum_{\emptyset\ne B\subseteq A}g_B u_{A\setminus B},\quad
+ (\partial_j g)_A=i(k_A)_j g_A.
+\]
+Build the Levi-Civita connection, $C_j=g_{j\ell}u^{mn}\Gamma^\ell_{mn}$ and $E_{ij}=-2(R_{ij}-\partial_{(i}C_{j)})$. At each proper mixed subset set its unknown to zero, compute the source residual and divide by $k_A^2$ to cancel it. Direct checks give zero gauge and Ricci coefficients at these orders. At the four-label term retain the residual $E$. The two TT coefficients are
+\[
+ A_+=\frac{16}{(1-t^2)(1+t^2)^2},\qquad A_-=t^8 A_+.
+\]
+These are coefficients of a mixed residual in the convention of [1]. Amplitudes, action time, phases, geometrical spreading and diffraction remain separate. The waves in this calculation have infinite spatial extent. This is not an initial data evolution.
+
+\newpage
+\section{A polarization that reproduces itself}
+\para{Verification of the symbol}
+Clear the denominator $t^2(1+t^2)^6(1-t^2)$. Legs 3 and 4 contribute denominators $(1+t^2)^2$ each. In a tree the internal label sets are nested or disjoint. There are at most two pair inversions, at most one involving the pair 34, and at most one triple inversion. This proves sufficiency of the denominator. The numerator degree is at most 28, counting eight from the two polarizations, twelve from two derivatives at each of at most three vertices, and eight from unused symbol factors. The exact Gaussian rational program checks both formulas at all 29 values $t=j/30$, $1\le j\le29$. Polynomial interpolation proves the identities on the stated interval.
+
+At resonance the fourth mixed particular solution has the form $(T M+N)e^{iK\cdot X}$ at coordinate time $T$. Since the wave operator on $Te^{iK\cdot X}$ gives $-2ir e^{iK\cdot X}$, the slope is $M=E/(2ir)$. For the gauge correction write $L(w,H)_j=w^iH_{ij}-w_j\operatorname{tr}(H)/2$. If $ic$ is the gauge term from proper subsets, set $v=iL(dT,M)-c$, $u=-dT/r$ and $J=u\otimes v+v\otimes u-(K\cdot v)u\otimes u$. Use $N=J-\eta\operatorname{tr}(J)/2$. Then $L(K,N)=v$ and the constant TT part is zero. Substitution also checks the unreduced equations. A second implementation contracts the four-index Riemann tensor and solves the Ricci and gauge equations simultaneously. At four geometries outside the interpolation set both TT projections and slopes agree within $10^{-10}$.
+
+\para{Select a common line}
+At $t=1/2$ the two pure-helicity coefficients are $1024/75,4/75$. Let each local positive-frequency pair be $(1,z)f_j$ with real $z$. The 16 basis contractions give the output
+\[
+ \tfrac{1024}{75} f_1 f_2\overline{f_3 f_4}\,(P(z),Q(z)),\quad
+ 16384P(z)=16384+648z-527z^2+648z^3+64z^4,
+\]
+where $Q$ reverses the coefficients of $P$. The condition $Q=zP$ factors after multiplication by 16384 into
+\[
+ (1-z)(64-15672z-16847z^2-15672z^3+64z^4)=0.
+\]
+The small positive solution $\xi$ lies between $.004065878172545$ and $.004065878172546$, by opposite signs and continuity. Division by $z^2$ reduces the quartic to $64x^2-15672x-16975=0$ for $x=z+1/z$. The primary coefficient is about 13.655522. This line is preserved under scalar sums, even at a zero. Distinct rotations of the screens can destroy the relation. Near $t=1$, both $r A_+$ and $r A_-$ tend to four, so increasing the residual this way also loses polarization selectivity.
+
+\newpage
+\section{A seven-interaction spectral NAND}
+Write $V$ for the complete two-component tensor contraction at $t=1/2$, divided by its primary coefficient on the line. We assume both components are transported in matched frames with this compensation, including the separate slope factor when starting from the metric wave. The normalization is prescribed. The two-component rule is a local alternative to the helicity projections of [1, Co2].
+
+\para{Explicit contraction}
+For input pairs $(x,y),(u,v),(s,t),(p,q)$, where the last two pairs have already been conjugated, put $l=yu+xv$, $r=tp+sq$, $J=-527lr$ and $B=336i(xv-yu)(tp-sq)$. Divide the pair
+\[
+ \begin{split}
+ &65536xusp+1296(xur+ltq)+J+B+256yvtq,\\
+ &256xusp+1296(lsp+yvr)+J-B+65536yvtq
+ \end{split}
+\]
+by $65536P(\xi)$ with $P$ from Section 77. Thus $V$ carries four copies of the elliptic line into the same line and acts there by the signed product. The full polynomial also covers arbitrary perturbations off the line. A bound on polarization ratios alone would fail at cancellations.
+
+\para{Circuit}
+Each of the three incoming tracks has four terminal pairs. Apply $V$ to the four arms of the first datum, the second datum and the reference, giving $U,Y,W$ respectively. With $B_4(X)=V(X,X,X,X)$ use
+\[
+ H=B_4(W)-V(U,Y,W,W),\qquad T=B_4(H),\qquad S=B_4(T),\qquad G=(4T-S)/3 .
+\]
+For exact bits $a,b,c$ on the elliptic line the output is $(1,\xi)c(1-ab)$. An occupied reference gives NAND. A silent reference supports a quiescent guard. This zero-preserving encoding follows [1, Vi1]. The same expression multiplies signed input phases into fourth powers when all four arms agree, erasing a sign bit.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=.71cm,>=stealth,every node/.style={font=\small}]
+\tikzset{block/.style={draw=ink,fill=ink!4,rounded corners=2pt,minimum width=1.17cm,minimum height=.5cm}}
+\node[block] (a) at (0,1) {$U,Y$};
+\node[block] (b) at (0,-1) {$W$};
+\node[block] (p) at (2.1,1) {$V$};
+\node[block] (n) at (2.1,-1) {$B_4$};
+\node[block] (t) at (4.3,0) {$T$};
+\node[block] (s) at (6.25,-1) {$S$};
+\node[block] (f) at (8.35,0) {mask};
+\draw[->] (a)--(p);\draw[->] (b)--(p);\draw[->] (b)--(n);
+\draw[->] (p)--node[above]{$-$}(t);\draw[->] (n)--node[below]{$+$}(t);
+\draw[->] (t)--(s);\draw[->] (s)--node[below]{$-1/3$}(f);
+\draw[->] (t) to[bend left=24] node[above]{$4/3$}(f);
+\draw[->,thick,sea] (f)--(9.9,.9) node[right]{$4$ arms};
+\draw[->,thick,sea] (f)--(9.9,-.9) node[right]{$4$ arms};
+\end{tikzpicture}
+\end{center}
+Each destination takes a weighted sum, then the same principal final masks. The bypass of $S$ needs extra delay. A final multiplier with $M$ Fourier terms uses $20+16M$ path summands, including four slots at each of the two receiving gates. No intermediate measurement or bit recovery is used.
+
+\newpage
+\section{Quantitative normal-mask estimates}
+\para{Ideal transfer}
+Use the scaled spectral line of [1, Vi1.2, Vj1] with zero tile offset. Take even $D\ge4$, integer $m\ge32$, $4\le N\le2^m$. For the principal mask put $a=2m$, $b=D/2$, $\theta=\pi/D$ and $Z=\int_0^\infty e^{-t^b}\,dt$. The jet of [1, Cc3.3] is $|Y|^D+w^{2m}|Y|^2$. In the radial integral let $t=|Y|^2$ and rotate by $\theta$. The constant phase cancels in the normalization. With $N$ masks [1, Cp2.2] this gives
+\[
+ M(w)=Z^{-1}\int_0^\infty e^{-t^b+i e^{i\theta}w^a t}\,dt,\qquad
+ K(x)=\pi^{-1}\int_0^\infty \cos(wx)M(w)^N\,dw,\qquad F=K/K(0).
+\]
+Use spacing $L=10^9mN$, $p=(10^7L)^2$. Let $C$ be $\cos^{2p}(\pi x/L)$ normalized to unit mass per period. For bounded measurable inputs the target for any binary pattern $b[k]$ and the output at each destination are
+\[
+ E_b(x)=(1,\xi)\sum_k b[k]F(x-kL),\qquad
+ A(x)=\int_{\mathbb R} F(x-y)C(y)G(y)\,dy .
+\]
+Here $L$ denotes spacing only. This ideal line extension omits the lift cutoff. It does not assign a physical negative-frequency interpretation to the extension outside a positive carrier band.
+
+\para{Uniform bounds}
+Since $Z\ge2/3$ the first two moments under the radial density are at most four by splitting at one. Integration by parts gives $|M|\le\min(1,3/w^a)$. For $K(0)$ rotate $w$ by $(\pi/2-\theta)/a$. The linear exponential never grows in this sector and the same tail bound holds. On the rotated ray the normalized multiplier is the positive mean of $e^{-w^at}$. Its $N$th power is at least $.9$ up to $(40N)^{-1/a}$. Thus $\pi|K(0)|>.59$. The absolute half-line moments of orders $j=0,2$ are at most
+\[
+ 3^{(j+1)/a}\left(\frac{1}{j+1}+\frac{1}{a-j-1}\right)
+\]
+and hence below $1.05,.4$. This gives $|F|\le2$, $|F''|\le1$. Differentiating twice gives $|M'|\le4aw^{a-1}$ and $|M''|\le4a^2(w^{a-2}+w^{2a-2})$. Retaining $|M|^{N-2}$ bounds the integral of $|(M^N)''|$ by $240 N^2a^2$. Two integrations by parts now give $|F(x)|\le10^4(mN)^2/x^2$. Excluding the nearest site the absolute sum is below $10^{-12}$, by summing the inverse squares at distances $(j-1/2)L$ on each side. The full absolute sum is below $2.01$.
+
+\newpage
+\section{A conditional invariant on the spectral line}
+\para{Statement}
+Suppose each incoming arm is within $2\cdot10^{-6}$ of its target in the supremum of the two complex component moduli. Under the assumptions of Sections 78--79 the ideal circuit contracts variations inside each such neighborhood by a factor below $1/5$. With the independent path and terminal disturbances below, each output arm lies within $1.4\cdot10^{-6}$ of the intended target. This allows arbitrary finite trees of directly fed gates with appropriate references.
+
+\para{Concentration}
+In the cell about zero the cosine power is at most $\exp(-4py^2/L^2)$. Its integral over $|y|\le L/(2\pi\sqrt p)$ is at least $3L/(4\pi\sqrt p)$ by Bernoulli's inequality. Thus $\max C<8\cdot10^7$. Outside $|y|\le10^{-5}$ in that cell the normalized mass is below $10^{-1000}$ by taking out $e^{-20000}$ and integrating the remaining Gaussian. In each core the incoming component differs from its nominal bit component by at most $2.1\cdot10^{-6}$ by the tail sum and $|F(y)-1|\le y^2/2$.
+
+\para{Two-component derivative}
+Enclose the 48 real coordinates of the twelve incoming pairs independently in intervals of that halfwidth at each of eight bit triples. Evaluate the polynomial of Section 78 and its 48 directional derivatives by interval product rules, conjugating derivatives on the last two legs. Use the bracket of Section 77 and round all products and reciprocals outwards on the grid $10^{-26}\mathbb Z$. For each output component sum the bounds for the 24 real $2\times2$ blocks of its derivative. Use the square root of the sum of the four squared entry bounds per block, rounded upwards. The largest sum is below $.082605$. Independently summing absolute derivatives by real output row and combining the two rows in quadrature gives a squared bound below $.007931$. Either permits $.09$, giving error at most $189\cdot10^{-9}$ at the core.
+
+\para{Whole line and path tolerance}
+Away from the core the arm moduli are below three. The absolute coefficient sum per vertex component is below two. With $H_0=2\cdot3^{16}$, unfolding the tree gives the majorant $2^{85}(4H_0^4+H_0^{16})/3<10^{154}$. The derivative bound is below $10^{157}$ since the degree is at most 256. The core complement thus costs below $10^{-12}$ in either estimate. The ideal derivative is below $2.01\cdot.09+.0001<1/5$.
+
+Replacing the bit peaks by their cell averages costs at most $102\cdot10^{-12}$. On the two sites bracketing the observation point the odd terms integrate to zero and the second order error is at most $y^2/2$ apiece. The other sites obey the two inverse-square tail estimates. Each monomial has at most 85 path factors. Perturb each by relative modulus $\gamma\le10^{-180}/(mN)$. Then $(1+\gamma)^{85}-1\le100\gamma$. Since the Fourier coefficients of $C$ are nonnegative and $\int |F|\le21000mN$, the total path error is below $10^{-9}$. Including an independent $10^{-6}$ per arm after convolution gives, in units of $10^{-12}$,
+\[
+ 2.01\cdot189000+1+102+1000+1000000=1380993<1400000 .
+\]
+
+\newpage
+\section{Carrier and gain requirements for reuse}
+\para{A frequency obstruction}
+Fix a single stationary clock. Allow a copy of the crossing of Section 76 at $t=1/2$ to be scaled by any positive number. An output at frequency $\omega$ needs two positive legs at $4\omega/3$ and two negative legs of magnitude $5\omega/6$. Steering alone preserves the contraction of the ray covector with a stationary Killing vector. A finite set of positive centers closed under the two demands is impossible by taking its largest element.
+
+In fact even one directed cycle of such frequency-preserving connections is impossible. Following $i$ high and $j$ low demands backwards multiplies frequency by $8^i5^j/6^{i+j}$. For a nonempty walk the denominator is divisible by three and the numerator is not. Two multipliers can agree only at equal depths by the same argument, then parity after canceling shared factors forces equal high counts. A complete depth $d$ tree requires $d+1$ distinct incident centers spanning $(8/5)^d$. The two terms $T$ and $S$ in Section 78 have depths three and four. Together they need nine external centers for one output frequency under these restrictions. A single selected chain need not have unbounded bandwidth. One may supply finite copies on different carriers, provided the transfers and normalization are established for every copy. A varying geometry or frequency conversion changes the problem.
+
+\para{A different restriction on the prescribed amplifier}
+In [1, Cc3.2] write $a=.244S$, $\iota=1/D$, $a_G=4a+2-2\iota$. The $S$ here is the scale parameter of that construction. Emission costs $h^2$ times four incident factors $h^a$. Chain transmission must compensate the exponent drop $\Delta=3a+2-2\iota$ on each terminal. For each bridge of length parameter $t$, rate $\lambda\ge\Lambda$ and gain exponent $g$ the prescription gives
+\[
+ g=t-(\lambda t-1)-2\iota,\qquad 0\le 2g\le t.
+\]
+Consequently $(2\Lambda-1)g\le1-2\iota$. The front has zero gain. Summing over the private chain shows that it needs at least
+\[
+ n_0=\left\lceil\frac{(2\Lambda-1)\Delta}{1-2\iota}\right\rceil
+\]
+bridges and duration at least $2\Delta\log(1/h)$. In the gain and length inequalities alone, $g=\Delta/n_0$, $t=2g$, $\lambda=(1-2\iota)/t+1/2$ attain both bounds for $S\ge8$, $\Lambda\ge2$, even $D\ge100\Lambda$.
+
+The hierarchy of [1, Cc2.1] implies $1/\Lambda<\alpha/5<2\cdot10^{-27}$. Thus $n_0>(10^{27}-1)(.732S+2)$. Also [25, Convention 2.2 and bridge schedule] requires period $P>1000$ and positive integer cycles $N$ with $NP\Lambda\le10\log(1/h)$. This forces $\log(1/h)>5\cdot10^{28}$. These are costs of the specified asymptotic hierarchy. They do not establish universal lower bounds on gravitational computation.
+
+\newpage
+\section{Testing both receiving quartets}
+Prepare three adjacent occupied or empty sites between two silent guards for each of $a,b,c,d$. Supply a fresh reference $r$ active on the three inner sites. Send the parent spectrum directly through independently perturbed branches to two gates. Compare with the targets $p=r-ab$, $r-pc$ and $r-pd$. The logical labels appear only in preparation and scoring. Require absolute error below $.04$ in every observed complex component on every arm.
+
+\para{A tractable quadrature}
+Use $D=16$, $m=4$, $N=8$, spacing 128 and $p=1048576$ in the cosine power of Section 79. These parameters lie outside the sufficient estimates of Section 80. Use 160 Gauss--Legendre nodes in the radial variable through $48^{2/D}$ and 1024 trapezoid panels on $0\le w\le2$. This gives $K(0)\simeq.250395+.043448i$. In each cell use 33 nodes between $\pm8$ in units $L/(\pi\sqrt p)$ about the center. Normalize the cosine weights in each cell. Evaluate the dense convolution matrix without periodic wrapping. Observe the propagated spectra independently at 64 equally spaced points per cell.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Test & Passed of 4096 & Primary error & Secondary error\\
+\midrule
+Aligned scalar, exact branch gains &4096& .000250294& ---\\
+Aligned scalar, gains $1\pm.0005$ &4096& .000748952& ---\\
+Two helicities, gains $1\pm.0005$ &4096& .000748952& .000003046\\
+Two helicities, additional disturbances &4096& .000750282& .000003050\\
+Aligned scalar, gains $1\pm.04$ &0& .040238653& ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The extra disturbances add complex errors of modulus $10^{-6}$ on the external components and opposite phase rotations of $j\cdot10^{-6}$ on the two helicities at arm $j=1,\ldots,4$, reversed on the second branch. In this case the maximum secondary departure from the fixed line before routing is below $8.05\cdot10^{-11}$. Scalar scores use the 165 internal nodes and also the observation grid for the designated $.0005$ test. The vector scores use the observation grid. Doubling radial order, Fourier resolution or cell resolution and expanding the window separately changed each designated scalar score by less than $10^{-12}$.
+
+\para{Controls and interpretation}
+A second implementation with the same quadrature matrix agrees to $4.44\cdot10^{-16}$ over 2,027,520 complex values. A phase $\pi/3$ on one arm of an occupied datum on 11 gives nearly unit error. The same phase on all four copies cancels. Removing the reference on 00 also gives order-one error. A live sequence of 256 inversions with alternating gains has peak sampled error below $.000257$. These are finite tests of a prescribed network. A closed vacuum experiment still needs a causal delivery of four incoming modes to a second crossing with measured gain and clock, finite energy, and an independent channel for history.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The runnable circuits use Python's standard library. The continuum calculations are separate. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -2423,7 +2599,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 339 standard-library reports across 23 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 397 standard-library reports across 28 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -2451,6 +2627,29 @@ The raw field check takes the optional argument \code{--raw} followed by the dir
 
 \para{Decision}
 A credible vacuum test of the spectral construction must select a common reference and code, propagate all masked terminal profiles with the required delays, follow the energy supply and test a second update on the actual outputs. The localized tensor failures do not decide that experiment. In the material model a physical experiment must also measure relative pump phase and transmission of the full pulse. Passing only a truth table cannot establish reuse.
+
+\newpage
+\section*{Reproducing the spectral relay}
+The following checks need Python 3.10 or later and NumPy. Run them at the project root. The first program computes the rational fourth-order Einstein residual. The second independently constructs the four-index curvature. The third checks the arithmetic constraints on amplification. The last three check the perturbed two-component derivative and the spectral forks.
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1
+python3 experiments/resonance/quartic.py
+python3 experiments/resonance/check_riemann.py
+python3 -m examples.bridge
+python3 experiments/relay/vector_bound.py
+python3 experiments/relay/fork.py --refine
+python3 experiments/relay/two_modes.py
+\end{verbatim}
+The optional CUDA comparison uses a separate fourth-power expression for aligned inputs and direct summation with the CPU matrix.
+\begin{verbatim}
+tmpdir=$(mktemp -d)
+nvcc -O3 -arch=native experiments/relay/fork.cu -o "$tmpdir/fork"
+python3 experiments/relay/fork.py --gpu "$tmpdir/fork" --refine
+\end{verbatim}
+\para{Reading the verification record}
+The standard-library Lean files \code{Arms}, \code{Helicity}, \code{Carrier}, \code{Bridge} and \code{Relay} check identities, implications, scalar comparisons and induction. In particular the helicity proof takes the table of tensor coefficients as input. The conditional induction uses the error estimate supplied to it. The proofs do not formalize the Einstein recurrence, contour arguments, interval program, quadrature or existence of a suitable geometry. The Mathlib package concerns the classical optical model.
+
+For the full protocol see the \href{\repo/blob/research/spectral-relay/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/research/spectral-relay/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/research/spectral-relay/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/research/spectral-relay/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
 
 \newpage
 \section*{References}
