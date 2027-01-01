@@ -77,7 +77,7 @@ def compress(raw,refined):
     archive["filters"]=filters.tolist()
     for group in ("cases","pairs"):
         for record in archive[group].values():
-            near=np.array(record.pop("features"))
+            near=np.array(record["features"])
             record["readings"]=(near@filters.T).tolist()
     return archive
 

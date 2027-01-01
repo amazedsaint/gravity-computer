@@ -1,4 +1,4 @@
-"""Integer interval certificate for two lossless degenerate three-wave mixers.
+"""Integer interval certificate for cascaded lossless degenerate three-wave mixers.
 
 All endpoints represent an integer times 10^-12. No floating point arithmetic
 is used for any bound. See docs/Parametric.md for the continuous arguments.
@@ -104,15 +104,19 @@ def real_stage(a,B,t):
     b=E*(square-1)/(square+1)
     # Derivatives of imaginary signal w.r.t. imaginary signal and pump.
     dy=a/E2*(S*(1-B*t)+B*b/S)
-    dq=(S-a*dy)/(2*B)
+    dq=(a*a*(S*t-b/S)+B*S)/(2*E2)
     return S,dy,dq
 
 
-def cover(stage,box,split,goals):
+def cover(stage,box,split,goals,three=False):
     a,p,t=box
     err=hull("0.99","1.01")
     pump=interval(p)*err
     time=interval(t)*err
+    if three:
+        # Include the rounded recipe and the root-defined design.
+        pump = hull("-0.001","0.001") if interval(p).lo==0 else interval(p)*hull("0.9899","1.0101")
+        time = interval(t)*hull("0.9899","1.0101")
     ranges=[partition(x,n) for x,n in zip((a,pump,time),split)]
     low=[100*ONE]*3
     high=[-100*ONE]*3
@@ -169,5 +173,50 @@ def check():
     print("Complex error < 0.042. Output box lies inside input box.")
 
 
+def stationary_check():
+    print("Three stages. Nominal set points rounded to six decimal places.")
+    # Enclose one propagation at a time. In this design there is no tap.
+    specs=[
+        # a bounds, B, length, S bounds, derivative bounds, c, T, exp bound
+        ("0.45","1.86","0.0","1.140519","0.390","0.596","0.94","2.5","1.87","1.16","9.0"),
+        ("0.38","0.61","0.291962","2.111266","0.441","0.479","0.24","1.1","0.69","2.14","4.4"),
+        ("0.42","0.51","1.333333","1.246450","1.368","1.437","0.30","0.60","1.45","1.27","6.4")]
+    q=interval("0.001")
+    pad=hull(-q,q)
+    s3=interval(3).sqrt()
+    real=hull("0.79","3.21")/s3+pad
+    imag=interval("0.021")/s3+q
+    for i,(a,z,p,t,S0,S1,d,j,C,T,G) in enumerate(specs):
+        c,g=interval(C),interval(G)
+        assert real.inside(a,z)
+        assert imag.inside(0,"0.020")
+        cover(i+1,(hull(a,z),p,t),(300,5,6),
+              ((S0,S1),(-interval(d),d),(-interval(j),j)),three=True)
+        b=interval(p)*"1.0101" if i else q
+        assert (interval(z)*z+b*b+imag*imag+q*q).sqrt().inside(0,c)
+        assert (interval(t)*"1.0101").inside(0,T)
+        assert (c*T).exp().hi<g.lo
+        # Duhamel bound on full deviation from the linear approximation,
+        # then the sharper cubic error for its imaginary component.
+        N=(imag*imag+q*q/2).sqrt()
+        r2=N*N*g*(g-1)/c
+        r3=r2*N*(g-1)/c
+        real=hull(S0,S1)+hull(-r2,r2)
+        imag=imag*d+q*j+r3
+        if i==2:
+            real=real/interval(2).sqrt()
+            imag=imag/interval(2).sqrt()
+        real=real+pad
+        imag=imag+q
+        print("After junction, trillionths",real,"imaginary magnitude <=",imag.hi,
+              "quadratic and cubic remainder bounds",r2.hi,r3.hi)
+    assert real.inside("0.959","1.041") and imag.inside(0,"0.006")
+    assert 41**2+6**2<42**2<64**2
+    print("Complex error < 0.042. Output box lies inside input box.")
+
+
 if __name__=="__main__":
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled.")
     check()
+    stationary_check()
