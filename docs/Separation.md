@@ -2,6 +2,8 @@
 
 A poor match to the desired waveform leaves a possible explanation. A nonlinear receiver might infer the word from a different part of the available field. We can test this possibility before choosing any receiver dynamics.
 
+The [measured port study](PortModes.md) applies these tests to 62 sampled ports and compares a joint two-port instrument.
+
 ## Assumptions
 
 Fix one port, one time, one frame, one pump setting and a common sampling rule. Let X₀₀, X₀₁, X₁₀, X₁₁ be the four field vectors. Normalize distances by the norm of a fresh child template, including its amplitude. In these units the desired outputs are −T, −T, −T, +T for a unit vector T. Take a worst-case output error δ with 0 ≤ δ < 1.

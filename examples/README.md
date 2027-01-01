@@ -4,6 +4,7 @@ Run from the repository root with Python 3.10 or later. These programs use the s
 
 | Command | What to look for |
 | --- | --- |
+| `python3 -m examples.parametric` | [Coherent wave addition](../docs/WaveArithmetic.md) with two or three depleted-pump sections and no intermediate decoding |
 | `python3 -m examples.pumped` | [Reversible real amplitudes](../docs/PumpedSDK.md), including noisy trees and energy audits |
 | `python3 -m examples.coherent` | [Complex return](../docs/Coherent.md) under path errors, with a sharp failure case |
 | `python3 -m examples.screen` | [Two-port test](../docs/Diagnostics.md) against measured tensor samples |

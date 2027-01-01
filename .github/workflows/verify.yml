@@ -47,6 +47,16 @@ jobs:
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/localized/adm_residual.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/localized/check_delayed.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 tools/delay_audit.py
+      - name: Check wave propagation, circuit routing and error bounds
+        run: |
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/localized/check_reflection.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 tools/wave_audit.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 -m examples.parametric
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/parametric/certificate.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/parametric/exact.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/parametric/pulses.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/parametric/arithmetic.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/parametric/edges.py
           docker run --rm --network none gravity-replay bash -ec "python3 experiments/localized/check_self_log.py < results/self_certificate.txt"
           docker run --rm --network none gravity-replay python3 experiments/localized/single_source.py --cross-check
           docker run --rm --network none gravity-replay python3 experiments/localized/null_geometry.py

@@ -29,6 +29,13 @@ python3 experiments/localized/check_equations.py
 python3 experiments/localized/adm_residual.py
 python3 experiments/localized/check_delayed.py
 python3 tools/delay_audit.py
+python3 experiments/localized/check_reflection.py
+python3 -m examples.parametric
+python3 experiments/parametric/certificate.py
+python3 experiments/parametric/exact.py
+python3 experiments/parametric/pulses.py
+python3 experiments/parametric/arithmetic.py
+python3 experiments/parametric/edges.py
 python3 experiments/localized/check_adaptive.py
 python3 experiments/localized/check_rays.py
 python3 experiments/localized/check_mots.py
@@ -61,4 +68,5 @@ python3 -u experiments/localized/kasner.py
 python3 -u experiments/vacuum/aligned.py
 python3 -u experiments/vacuum/experiment.py
 python3 -u experiments/vacuum/identical.py
+python3 tools/wave_audit.py
 echo "All requested tests passed."

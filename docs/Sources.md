@@ -6,6 +6,8 @@ The [31 December 2026 release](https://github.com/openai/math/blob/a2bbc6fd79ca5
 
 The [experimental comparison](Connections.md) relates the focusing and interaction formulas to other vacuum calculations and to direct tests of switching in a physical transistor.
 
+The [quadratic optical calculation](ExactSwitch.md) tests the cancellation idea using three sections of a standard material-wave model. Its physical assumptions are separate from the vacuum manuscripts.
+
 ## A signed return for the SDK
 
 Paper V models cubic mixing with two signals and a conjugated third input. Its illustrative return cancels first-order phase and amplitude errors around +1. At −1 its value is −(2m+1) for degree parameter m = 3ⁿ. A signed gate needs two stable states. The [complex SDK experiment](Coherent.md) constructs a different return from three paths and computes a sharp error budget for the entire NAND operation.

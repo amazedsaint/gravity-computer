@@ -26,6 +26,12 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 - In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
 - In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
 
+## Reading fields and computing with waves
+
+The [port experiment](PortModes.md) retains three contrast vectors through their Gram matrix, along with spatial moments of the measured fields. Run `python3 tools/wave_audit.py` to refit two filters on four pump-off rows and evaluate all remaining settings. The [reflection tests](VacuumLimits.md) and [jitter argument](JitterLimit.md) give two independent limits on robust restoration.
+
+Run `python3 -m examples.parametric` for the coherent gate and adder. The [three-stage derivation](ExactSwitch.md) and [finite tolerance enclosure](Parametric.md) distinguish nominal cancellation from finite perturbation control. The default suite runs the certificate with Python assertions enabled and checks an independent SciPy integration. The [finite pulses](Pulses.md), [arithmetic tests](WaveArithmetic.md) and [edge integration](Edges.md) use whole waveforms. A longer four-bit calculation with disturbances is available through `python3 experiments/parametric/arithmetic.py --full`.
+
 ## Vacuum focusing and two-port tests
 
 For the [displaced pulses](Delayed.md#reproduce), run `python3 tools/delay_audit.py --full` to recompute the Fourier calibration through 48 cells per unit and audit the 128 measured evolutions. The default suite recomputes the smaller grids. The [equation checks](EquationsAudit.md) contract the Ricci tensor independently of the evolution kernel and test the spatial constraints. Use the [raw replay commands](Delayed.md#reproduce) to regenerate the sampled fields and repeat the half-turn check. The [timing SDK](TimingSDK.md) gives the assumptions behind the arrival estimates.

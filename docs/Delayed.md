@@ -88,7 +88,7 @@ The rotation (x,y,z) → (x,−y,−z) preserves both data polarizations and the
 
 ## Next decisive experiment
 
-Calibrate the entire waveform first. A proposed threshold is a maximum absolute error over the 15 linear samples below 1% of their exact peak. The first tested resolution satisfying that criterion is 40 cells per unit. Use this as a target for refined patches around the traveling pumps, compare a larger domain and a second slicing, and require convergent H and M in the pump, interaction and receiver regions. Then retest the signed projection, mixed norm and child errors together. The [research connections](Connections.md) explain why a curvature peak, a projected quadratic interaction and a working cascade require separate evidence.
+Calibrate the entire waveform first. A proposed threshold is a maximum absolute error over the 15 linear samples below 1% of their exact peak. The first tested resolution satisfying that criterion is 40 cells per unit. Use this as a target for refined patches around the traveling pumps, compare a larger domain and a second slicing, and require convergent H and M in the pump, interaction and receiver regions. Then retest the signed projection, mixed norm and child errors together. The [opposite-word refinement](PortModes.md) checks this resolution target on a restricted pair. The [research connections](Connections.md) explain why a curvature peak, a projected quadratic interaction and a working cascade require separate evidence.
 
 ## Reproduce
 

@@ -12,13 +12,30 @@ Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both value
 
 **Both receivers can read the NAND answer. A reusable gravitational gate is still open.** We found a pair of wave shapes that cancel the ordinary linear response. This lets the interaction determine the answer. The measured field remains far from a fresh input. We have yet to separate the history and deliver the two full waveforms to new gates.
 
-The runnable computer below uses an explicitly specified interaction between wave modes. Its successful arithmetic and the vacuum experiments test different claims. The arguments here stand independently of the manuscript's cosmic censorship claim.
+The SDK includes a reversible reference model and a gate derived from classical optical field equations. The vacuum experiments test whether gravity alone can provide that interface. The arguments here stand independently of the manuscript's cosmic censorship claim.
 
 [Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
 
+## Can the waves themselves drive a circuit?
+
+**Yes for an ideal optical interaction. The tested gravitational channel fails.** Three sections of a material with a quadratic response can take two signed fields and a reference, draw power from fresh harmonic waves and emit two exact copies of the NAND answer. In the [three-stage design](docs/ExactSwitch.md) the derivatives with respect to both complex inputs vanish at all four clean words. The two children carry the signal directly into their next gates. Residual harmonics and unused coupler ports keep the information needed to reverse the ideal calculation.
+
+![Optical transfer through three sections and waveform errors for two designs](docs/switch.svg)
+
+The [finite error proof](docs/Parametric.md) allows 10% real and 1% imaginary input errors, specified supply and coupling errors, and gives a complex output error below **4.2%**. It applies to classical modes with an aligned phase reference. The [propagation study](docs/Pulses.md) separately tests finite pulses with dispersion, loss, timing drift and phase mismatch. With mild disturbances the simulated [four-bit adder](docs/WaveArithmetic.md) passed every wire on **256 of 256** ordered input pairs. Stronger disturbances passed all 16 forks and failed a one-bit addition test. No device has been fabricated.
+
+[Explore a switch](examples/wave_lab.html) · [Run the SDK](#run-the-research-sdk) · [Which wires fail?](docs/Edges.md) · [Experimental context](docs/ParametricSources.md) · [Reproduce](docs/Reproduction.md)
+
+## What can we rule out for gravity?
+
+* **Polarization tolerance.** With opposite auxiliary phases, a [reflection argument](docs/VacuumLimits.md) gives an exact obstruction for any reflection-equivariant gate accepting specified shape changes below 0.29%. The proof allows strong nonlinear dynamics.
+* **Tuning near collapse.** A [conditional limit](docs/JitterLimit.md) rules out arbitrary weakening of the bits under fixed fractional pump jitter and explicit regularity or failure hypotheses. A finite-amplitude asymmetric design is still open.
+* **Single-port recovery.** The [receiver bound](docs/Separation.md) tests any deterministic readout on the measured tensor at one port. In the [field measurements](docs/PortModes.md) a worst-case additive error radius of 3.2% of a fresh template makes opposite answers indistinguishable. Six [higher-resolution evolutions](docs/PortModes.md#two-opposite-answers-under-refinement) tested one pair requiring opposite signs. At 20.7 million cells, the two waveforms remained only 0.061 template units apart at either receiver. The 3.2% budget is hypothetical and independent of launch tolerances.
+* **Using both ports together.** Two fixed linear filters recover the ordinary data amplitudes well enough to run the optical gate in simulation. Removing the measured nonlinear two-bit contribution leaves all 480 test forks successful. The optical stage supplies the useful nonlinear computation.
+
 ## Can two delayed pulses restore the outputs?
 
-**None of 28 pump settings produced two reusable waves.** We moved the auxiliary energy into two separated pulses, reversed their signs independently and tested all four data words. The [128 evolutions and controls](docs/Delayed.md) show why it matters to measure the whole output. On the finest nonlinear grid, the projection of the two-bit interaction onto the intended waveform rose by 31–46%. The norm of the interaction itself fell by about 1%. The best projection there was 1.47 × 10⁻⁸ against a target of 0.5.
+**None of 28 pump settings produced two reusable waves.** We moved the auxiliary energy into two separated pulses, reversed their signs independently and tested all four data words. The [128 evolutions and controls](docs/Delayed.md) show why it matters to measure the whole output. On the finest grid with all 16 sign combinations, the projection of the two-bit interaction onto the intended waveform rose by 31–46%. The norm of the interaction itself fell by about 1%. The best projection there was 1.47 × 10⁻⁸ against a target of 0.5.
 
 ![Central pulse calibration and the signed projection at both receivers](docs/delay.svg)
 
@@ -65,6 +82,7 @@ A small signal might determine the fate of a large pulse. There are two ways thi
 Use Python 3.10 or later from this checkout. These examples use the standard library. For use in other projects install the package with `python3 -m pip install .`.
 
 ~~~bash
+python3 -m examples.parametric
 python3 -m examples.pumped
 python3 -m examples.coherent
 python3 -m examples.screen
@@ -72,6 +90,8 @@ python3 -m examples.screen
 
 | API | What you can test |
 |---|---|
+| [gravity_computer.parametric](docs/Parametric.md) | Propagate coherent envelopes, recover unused modes, and route an adder |
+| [gravity_computer.separation](docs/Separation.md) | Test the sharp noise radius, nonlinear gain and affine limits of a measured port |
 | [gravity_computer.pumped](docs/PumpedSDK.md) | Reverse a real-amplitude tree and audit every supply and record |
 | [gravity_computer.coherent](docs/Coherent.md) | Perturb complex coefficients separately at two ports and compute worst-case error |
 | [gravity_computer.timing](docs/TimingSDK.md) | Compute four-pulse arrival bounds and separate sign contributions with exact arithmetic |
@@ -373,10 +393,13 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Background.lean](formal/Background.lean) | 16 | Common subtraction, midpoint optimality and reconstruction from Gram matrices |
 | [Causal.lean](formal/Causal.lean) | 15 | Travel budgets, target clearance, overlap, uncertainty and crossing times |
 | [Timing.lean](formal/Timing.lean) | 25 | Four-support contact, contrasts, sign cancellation and the conditional amplifier bound |
+| [Separation.lean](formal/Separation.lean) | 18 | Opposite-label separation, robust gain, affine and smooth receiver requirements |
+| [Robustness.lean](formal/Robustness.lean) | 8 | Reflection errors, directional gain and pump jitter arithmetic |
+| [Parametric.lean](formal/Parametric.lean) | 20 | Power and phase invariants, weighted differences, splitter identities and mixer margin |
 
-The 240 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 286 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
-To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses three external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py) and the [delayed-pump plot](tools/delay_plot.py).
+To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 
 Equations use ordinary text and local high-resolution images so readers can see them without a math renderer. Run `python3 tools/math_pages.py` to check all pages against their [editable sources](tools/math-source). See the [rebuild instructions](docs/Reproduction.md#equations-on-github).
 
