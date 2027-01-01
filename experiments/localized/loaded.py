@@ -11,7 +11,7 @@ from focus import margins, expansions
 from receiver import factory, packet, solver
 
 
-def launch(n, p, eps=.01):
+def launch(n, p, eps=.01, side=3):
     h = 1/n
     axes = tuple((np.arange(m)+.5-m/2)*h for m in (5*n,2*n,2*n))
     x,y,z = np.ix_(*axes)
@@ -32,8 +32,8 @@ def launch(n, p, eps=.01):
         psi += .22*change
     else:
         raise ArithmeticError("elliptic solve unresolved")
-    shape = (6*n,3*n,3*n)
-    w = tuple(slice(n//2,m-n//2) for m in shape)
+    shape = (6*n,side*n,side*n)
+    w = tuple(slice((m-k)//2,(m+k)//2) for m,k in zip(shape,power.shape))
     v = potential(source,w,shape,h)
     if np.max(abs(1+v[w]-psi)) > 3e-12 or psi.min() < 1:
         raise ArithmeticError("invalid potential")
