@@ -18,6 +18,7 @@ python3 "$src/delayed.py" "$out/wide" 8 3 --margin 1
 python3 "$src/delayed.py" "$out/far" 12 3 --distance 1.5
 python3 "$src/delayed.py" "$out/half" 12 3 --eps .005
 python3 "$src/analyze_delay.py" "$out"/*/
+python3 "$src/rotation.py" "$out"/*/ > "$out/rotation.json"
 mkdir "$out/central"
 for n in 16 24 32 40 48; do
     python3 "$src/adaptive.py" "$n" 2500 "$out/central/a$n" --intervals 1
