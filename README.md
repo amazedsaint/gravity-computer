@@ -6,6 +6,12 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can we correct amplitude without introducing ringing?
+
+A two-multiplier electrical model reduces a 10% amplitude error to less than 0.56% in 500 µs with a held drive, explicit reset and a bounded feedback delay. Equal time constants allow overshoot. A separate contraction estimate controls internal perturbations. The vacuum calculation has no demonstrated equivalent.
+
+[Try the switching controls](examples/settling.html) · [Read the stability proof](docs/Settling.md) · [Check the simulated responses](results/settling.txt)
+
 ## Can two receivers keep the same frequency?
 
 **Yes for two selected weak radiation terms.** A signal and two pumps generate a shared gravitational field. Two pairs of local pumps interact with it at separate locations. The two outgoing terms return to the original central frequency and preserve the sign of the input phase dependence. They are fifth order in incident amplitude.

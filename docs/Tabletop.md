@@ -4,6 +4,8 @@ Can a physical feedback loop accept a slightly wrong voltage and return a more a
 
 **Engineering proposal with simulated voltages.** There are no bench measurements yet. This circuit dissipates electrical energy. Its output reproduces a signed number in the reference model. The circuit neither implements the model's reversible energy transfer nor tests a gravitational interaction.
 
+For a monotone step with a held input, see the [unequal RC and reset design](Settling.md). Equal time constants below give stable but potentially oscillatory motion.
+
 ## Why the loop restores the signal
 
 Use P = 4 V for zero and −P for one. Start with an externally driven control F = Pf. Two feedback paths drive buffered voltages C and S. With time constant τ the target equations are
