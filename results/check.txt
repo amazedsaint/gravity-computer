@@ -45,6 +45,24 @@ Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dc
 'Interface.trigBounds' does not depend on any axioms
 'Interface.barrierNumbers' does not depend on any axioms
 'Interface.shortfall' depends on axioms: [propext, Quot.sound]
+'Localized.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.crossDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.vanishMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.probeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.walsh' depends on axioms: [propext, Quot.sound]
+'Localized.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.weakLimit' depends on axioms: [propext, Quot.sound]
+'Localized.oddProbe' depends on axioms: [propext, Quot.sound]
+'Localized.closedPorts' depends on axioms: [propext, Quot.sound]
+'Localized.maxima' does not depend on any axioms
+'Localized.uniqueFixed' depends on axioms: [propext, Quot.sound]
+'Localized.cutoffIntegral' does not depend on any axioms
+'Localized.dark' depends on axioms: [propext, Quot.sound]
+'Localized.collarCost' does not depend on any axioms
 Python 3.12.3 numpy 2.4.1 scipy 1.17.1
 test_gate_domain (test_gravity_computer.GateTests.test_gate_domain) ... ok
 test_restoration_at_noise_extremes (test_gravity_computer.GateTests.test_restoration_at_noise_extremes) ... ok
@@ -190,6 +208,85 @@ k cases max |energy-2| ray fluence mismatch momentum time moment read error
 64 16 9.599e-12 3.553e-14 6.341e-17 1.132e-14 1.998e-15
 128 16 9.762e-12 3.553e-14 7.204e-17 1.092e-14 2.887e-15
 Disjoint angular data passed. No bulk propagation or automatic refocusing.
+Bondi angular constraint. Initially dark target and collar.
+Mean square trace-free Hessian, cubic and optimized 34884/175 183.533334303
+Lower coefficient in T*E_collar >= coefficient*E_history^2 175/17442 0.0108972029936
+k T allocation_to_dark_cap minimum_collar_energy_if_kept cap_upper_with_budget_2
+4 1 1.5 0.0245187067 1.4762515233
+4 0.25 1.5 0.0980748269 1.4129750078
+8 1 1.75 0.0333726842 1.7178425393
+8 0.125 1.75 0.2669814733 1.5425612590
+32 1 1.9375 0.0409070784 1.8982341845
+32 0.03125 1.9375 1.3090265096 1.3251533861
+64 1 1.96875 0.0422373034 1.9282332881
+64 0.015625 1.96875 2.7031874176 1.1097871362
+Boundary inequalities checked. No assertion of attainability.
+Two compact TT seeds. Four bit rows per geometry, identical densities.
+tilt cells/radius ADM max_psi_minus_1 rel_M0_err fixed_pt local_PDE div mirror_defect
+0 8 0.000622073735 0.000612352113 4.04754572e-08 4.27826177e-16 0.0178160297 0.120869927 0
+0 12 0.000622075447 0.000619117106 5.34937872e-10 4.73254248e-16 0.0047504815 0.02509424 8.93441578e-16
+0 16 0.000622075727 0.000621476462 3.48632234e-12 4.76290014e-16 0.00240169818 0.00836021029 0
+0 24 0.000622075829 0.000623151126 2.22044605e-16 4.8431311e-16 0.000552320739 0.00171715355 7.56473723e-16
+1 8 0.000622073808 0.000623102702 4.1763361e-08 4.55581753e-16 0.0171465644 0.120088861 1.10656667
+1 12 0.000622075479 0.000621659701 4.65216088e-10 4.8431311e-16 0.00458129429 0.02509424 1.10656667
+1 16 0.000622075756 0.000623267019 3.006706e-12 4.84963632e-16 0.0023569275 0.00836021029 1.10656667
+1 24 0.000622075858 0.000624222369 2.22044605e-16 4.86264674e-16 0.000548187031 0.00171715355 1.10656667
+ADM masses after exact all-coordinate dilation (derived, no evolved cascade)
+1 0.0006220758295 0.000622075858
+4 0.0001555189574 0.0001555189645
+16 3.887973934e-05 3.887974112e-05
+64 9.719934835e-06 9.719935281e-06
+t=0 TT, trace, div, spatial gradients, dt S=C, wave residual [2.03830008e-17 1.11022302e-16 4.16333634e-17 4.17832435e-13
+ 3.73728826e-14 1.81452076e-07]
+Template norm squared, norm squared divided by integral of scalar seed 0.015688456615528527 76.49774303780977
+Coefficient of epsilon^2 A B in each signed K projection at T=2.25
+A=(-1)^a, B=(-1)^b. Columns k, n, low y, high y, k^4 times each
+reflection control 1 7.922044437875281e-20
+1 24 -2.165036157e-05 -1.247768989e-05 -2.165036157e-05 -1.247768989e-05
+1 32 -2.141299176e-05 -1.212320406e-05 -2.141299176e-05 -1.212320406e-05
+1 40 -2.140914105e-05 -1.211763974e-05 -2.140914105e-05 -1.211763974e-05
+1 52 -2.140904047e-05 -1.211749698e-05 -2.140904047e-05 -1.211749698e-05
+prolate 1 36 -2.1409038971169002e-05 -1.2117495022522793e-05 max relative difference 1.6147725478976582e-07
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 1 0.01 0.005 -2.1409040474767273e-09 -1.211749697922294e-09 0.5000001211749698
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 1 0.1 0.05 -2.1409040474767277e-07 -1.2117496979222943e-07 0.5000012117496979
+reflection control 2 5.037326180349987e-20
+2 24 -2.394132288e-05 -7.972071860e-05 -3.830611662e-04 -1.275531498e-03
+2 32 -2.391034872e-05 -7.962378963e-05 -3.825655795e-04 -1.273980634e-03
+2 40 -2.391021267e-05 -7.962345150e-05 -3.825634027e-04 -1.273975224e-03
+2 52 -2.391022036e-05 -7.962345160e-05 -3.825635258e-04 -1.273975226e-03
+prolate 2 36 -2.3913355152095907e-05 -7.963396141316039e-05 max relative difference 0.00013199390574802905
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 2 0.01 0.005 -2.3910220361047948e-09 -7.962345160279419e-09 0.5000002391022036
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 2 0.1 0.05 -2.3910220361047953e-07 -7.962345160279421e-07 0.5000023910220361
+reflection control 4 2.0938763539218884e-19
+4 24 -3.643519296e-06 -1.369661749e-05 -9.327409398e-04 -3.506334076e-03
+4 32 -3.643880364e-06 -1.368128880e-05 -9.328333732e-04 -3.502409934e-03
+4 40 -3.644024193e-06 -1.367993245e-05 -9.328701935e-04 -3.502062708e-03
+4 52 -3.643995441e-06 -1.367948258e-05 -9.328628329e-04 -3.501947539e-03
+prolate 4 52 -3.6134458807015804e-06 -1.3597919990121262e-05 max relative difference 0.008383534179276841
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 4 0.01 0.005 -3.6439954410305895e-10 -1.367948257586312e-09 0.5000000364399544
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 4 0.1 0.05 -3.64399544103059e-08 -1.3679482575863122e-07 0.5000003643995441
+reflection control 8 1.6127134421629582e-19
+8 24 -2.856182581e-07 -1.093299234e-06 -1.169892385e-03 -4.478153662e-03
+8 32 -2.862200345e-07 -1.093204050e-06 -1.172357261e-03 -4.477763787e-03
+8 40 -2.863179207e-07 -1.093097420e-06 -1.172758203e-03 -4.477327033e-03
+8 52 -2.863162192e-07 -1.092703287e-06 -1.172751234e-03 -4.475712663e-03
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 8 0.01 0.005 -2.86316219173804e-11 -1.0927032868171446e-10 0.5000000028631623
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 8 0.1 0.05 -2.8631621917380404e-09 -1.0927032868171448e-08 0.500000028631622
+reflection control 16 3.5660044046050366e-19
+16 24 -1.886779603e-08 -7.251040991e-08 -1.236519881e-03 -4.752042224e-03
+16 32 -1.893935232e-08 -7.260563268e-08 -1.241209394e-03 -4.758282743e-03
+16 40 -1.895229781e-08 -7.261774832e-08 -1.242057789e-03 -4.759076754e-03
+16 52 -1.895342221e-08 -7.257293011e-08 -1.242131478e-03 -4.756139548e-03
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 16 0.01 0.005 -1.895342220851022e-12 -7.257293011152596e-12 0.5000000001895343
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 16 0.1 0.05 -1.8953422208510224e-10 -7.257293011152596e-10 0.5000000018953422
+reflection control 32 3.1405746950273295e-19
+32 24 -1.191287440e-09 -4.584078083e-09 -1.249155419e-03 -4.806754260e-03
+32 32 -1.199762708e-09 -4.603414349e-09 -1.258042381e-03 -4.827029805e-03
+32 40 -1.201735664e-09 -4.608625223e-09 -1.260111175e-03 -4.832493802e-03
+32 52 -1.201795559e-09 -4.605212016e-09 -1.260173980e-03 -4.828914794e-03
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 32 0.01 0.005 -1.2017955593032006e-13 -4.605212015592357e-13 0.5000000000120179
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 32 0.1 0.05 -1.2017955593032007e-11 -4.605212015592357e-11 0.5000000001201795
+Localized response checks passed. Higher-order remainder uncontrolled.
 compression   at u=1          at u=1+w        latter / word   bound / word
       32      0.061770636275  0.066324728771  0.0518161944    0.1515151515
       64      0.030350793916  0.031414472905  0.0245425570    0.0757575758

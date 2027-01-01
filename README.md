@@ -4,17 +4,19 @@ OpenAI's [*Vacuum gravitational collapse I*][source] asks whether gravity can pr
 
 One piece of their [restoration rule][restore] is easy to try on a calculator.
 
-$$
-\phi(z)=\frac{4|z|^4-|z|^{16}}3 .
-$$
+```math
+\phi(z)=\frac{4|z|^4-|z|^{16}}{3}.
+```
 
 Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both values, so a small amplitude error shrinks to second order. The manuscript uses this idea with internal copies of spectral data. It leaves a practical question.
 
 **Can one collision of gravitational waves send two clean answers into two more copies of the same gate, while the information about the inputs escapes in other radiation?**
 
-We built a programmable simulator that does this with a specified interaction between wave modes. We also evolved the vacuum field equations for a particular collision. **That collision fails the reuse test.** A general finite-energy construction using only gravity is open. This project takes the manuscript as motivation. Its conclusions here do not require accepting the cosmic censorship claim.
+**We can prepare localized 3D waves with finite total mass. Can they drive both children?** The symmetric design fails exactly. Tilting one wave gives a measurable two-input interaction in the calculation, but its leading contribution is far too small for restoration. The general question remains open.
 
-[Six-page paper](paper/GravityComputer.pdf) · [Worked circuits](examples/README.md) · [Vacuum proof](docs/Transport.md) · [Reproducible test output](results/check.txt)
+The runnable computer below uses an explicitly specified interaction between wave modes. Its successful arithmetic and the vacuum experiments test different claims. The arguments here stand independently of the manuscript's cosmic censorship claim.
+
+[Research paper](paper/GravityComputer.pdf) · [3D results](#a-localized-collision-in-three-dimensions) · [Worked circuits](examples/README.md) · [Test output](results/check.txt)
 
 ## Try it
 
@@ -49,7 +51,7 @@ Here the parent computes NAND of 1 and 0. Both children receive 1. The left chil
 
 ## Where does the past go?
 
-For bits $a,b$, NAND gives $y=1-ab$. Three different histories give the same answer.
+For bits $`a,b`$, NAND gives $`y=1-ab`$. Three different histories give the same answer.
 
 | Inputs | Left copy | Right copy | One possible record |
 |---|---:|---:|---|
@@ -62,71 +64,122 @@ If the full evolution is reversible, the identical copies cannot tell us which o
 
 ## How the programmable gate works
 
-Use two amplitudes per bit, $0=(1,0)$ and $1=(0,1)$. Zero has its own pulse. A wave with both amplitudes zero lies outside the code.
+Use two amplitudes per bit, $`0=(1,0)`$ and $`1=(0,1)`$. Zero has its own pulse. A wave with both amplitudes zero lies outside the code.
 
-A [direct spectral example](docs/Spectral.md) takes $m_{ij}=|a_i|^8|b_j|^8$. On clean inputs exactly one of these four products is one. Put $\phi(m_{11})$ on the zero rail and $\phi(m_{00}+m_{01}+m_{10})$ on the one rail. The four restored products identify the history. This computes NAND, but with equal weights the two copies and the recorded input cost three units for two supplied. Run `python3 -m examples.spectral` to see how the restoring polynomial controls noise.
+A [direct spectral example](docs/Spectral.md) takes $`m_{ij}=|a_i|^8|b_j|^8`$. On clean inputs exactly one of these four products is one. Put $`\phi(m_{11})`$ on the zero rail and $`\phi(m_{00}+m_{01}+m_{10})`$ on the one rail. The four restored products identify the history. This computes NAND, but with equal weights the two copies and the recorded input cost three units for two supplied. Run `python3 -m examples.spectral` to see how the restoring polynomial controls noise.
 
-The [programmable gate](gravity_computer/core.py) changes the rule to balance energy explicitly. Write $h=(a_0,a_1,b_0,b_1)$ and $E=\|h\|^2$. Form two weights
+The [programmable gate](gravity_computer/core.py) changes the rule to balance energy explicitly. Write $`h=(a_0,a_1,b_0,b_1)`$ and $`E=\lVert h\rVert^2`$. Form two weights
 
-$$
-B_0=a_1^2 b_1^2,\qquad B_1=a_0^2 b_0^2+a_0^2 b_1^2+a_1^2 b_0^2.
-$$
+```math
+\begin{aligned}
+B_0&=a_1^2 b_1^2,\\
+B_1&=a_0^2 b_0^2+a_0^2 b_1^2+a_1^2 b_0^2.
+\end{aligned}
+```
 
 The first counts the one pair that makes NAND zero. The other counts every way to make it one. Send the normalized direction to both children. Route the remainder into a separate record.
 
-$$
-o_L=o_R=\frac B{\|B\|},\qquad
+```math
+o_L=o_R=\frac{B}{\lVert B\rVert},\qquad
 G=\sqrt{1-\frac{2}{kE}}\,h.
-$$
+```
 
-Here $k$ is the compression factor. In this model a pulse with the same normalized amplitude lasts $1/k$ as long at the next level, so it costs $1/k$ as much. Assume nonzero operands, positive summed amplitude and $E>2/k$. The balance and inverse are exact.
+Here $`k`$ is the compression factor. In this model a pulse with the same normalized amplitude lasts $`1/k`$ as long at the next level, so it costs $`1/k`$ as much. Assume nonzero operands, positive summed amplitude and $`E>2/k`$. The balance and inverse are exact.
 
-$$
-E=\|G\|^2+\frac2k,\qquad h=G\sqrt{1+\frac{2}{k\|G\|^2}}.
-$$
+```math
+E=\lVert G\rVert^2+\frac{2}{k},\qquad h=G\sqrt{1+\frac{2}{k\lVert G\rVert^2}}.
+```
 
-For ideal inputs at $k=8$, two units enter. Each child receives $1/8$ and the record takes $7/4$. Reversal uses that record. The children have no access to it.
+For ideal inputs at $`k=8`$, two units enter. Each child receives $`1/8`$ and the record takes $`7/4`$. Reversal uses that record. The children have no access to it.
 
-**Restoration.** Let each active amplitude lie between 0.9 and 1.1 and the inactive one have magnitude at most 0.05. The unwanted power fraction relative to the wanted rail is at most $r=(0.05/0.9)^2=1/324$. The wrong output weight divided by the right one is at most $2r+r^2<1/160$. After normalization, each output is within $1/160$ of the ideal vector. It qualifies as the next input.
+**Restoration.** Let each active amplitude lie between 0.9 and 1.1 and the inactive one have magnitude at most 0.05. The unwanted power fraction relative to the wanted rail is at most $`r=(0.05/0.9)^2=1/324`$. The wrong output weight divided by the right one is at most $`2r+r^2<1/160`$. After normalization, each output is within $`1/160`$ of the ideal vector. It qualifies as the next input.
 
-The [flow experiment](experiments/modal/modes.py) implements the map using a real differential equation with a complex Hamiltonian extension. For the symmetric output mode $s$ starting empty,
+The [flow experiment](experiments/modal/modes.py) implements the map using a real differential equation with a complex Hamiltonian extension. For the symmetric output mode $`s`$ starting empty,
 
-$$
-\dot s=\sqrt{2/k}\,\frac{B}{\|B\|},\qquad
-\dot h=-h\,\frac{s\cdot\dot s}{\|h\|^2}.
-$$
+```math
+\begin{aligned}
+\dot s&=\sqrt{2/k}\,\frac{B}{\lVert B\rVert},\\
+\dot h&=-h\,\frac{s\cdot\dot s}{\lVert h\rVert^2}.
+\end{aligned}
+```
 
-The two derivatives cancel in $d(\|h\|^2+\|s\|^2)/dt$. The input direction remains fixed and one unit of time gives the gate above. This interaction is an explicit assumption. A derivation from Einstein's equations is missing.
+The two derivatives cancel in $`d(\lVert h\rVert^2+\lVert s\rVert^2)/dt`$. The input direction remains fixed and one unit of time gives the gate above. This interaction is an explicit assumption. A derivation from Einstein's equations is missing.
 
 ## Can we keep computing with a finite supply?
 
-At each level every gate has two outputs. Each child also needs one new operand. With ideal pulses, a full tree through level $d$, counting the root as level zero, costs
+At each level every gate has two outputs. Each child also needs one new operand. With ideal pulses, a full tree through level $`d`$, counting the root as level zero, costs
 
-$$
+```math
 E_d=2+\sum_{j=1}^d(2/k)^j \longrightarrow 2+\frac{2}{k-2}\quad(k>2).
-$$
+```
 
-At $k=2$ the price grows by one per level. At $k=8$ it approaches $7/3$. The [numerical replay](experiments/modal/tree.cu) integrated 131,071 gates over 17 levels for each of $k=4,8,16,64$. All gates passed at all tested step counts. At 64 integration steps per gate the worst output error was below 0.003077.
+At $`k=2`$ the price grows by one per level. At $`k=8`$ it approaches $`7/3`$. The [numerical replay](experiments/modal/tree.cu) integrated 131,071 gates over 17 levels for each of $`k=4,8,16,64`$. All gates passed at all tested step counts. At 64 integration steps per gate the worst output error was below 0.003077.
 
-A second complication appears in real programs. A NAND reverses order in both inputs. If all variables arrive together and every wire takes exactly one step per gate, every even layer is monotone and every odd layer is antitone. XOR goes $0,1,0$ along $00,10,11$. It needs another timing option. Our [compiler](gravity_computer/programs.py) charges for later copies of the inputs.
+A second complication appears in real programs. A NAND reverses order in both inputs. If all variables arrive together and every wire takes exactly one step per gate, every even layer is monotone and every odd layer is antitone. XOR goes $`0,1,0`$ along $`00,10,11`$. It needs another timing option. Our [compiler](gravity_computer/programs.py) charges for later copies of the inputs.
 
-For example, set $t=\mathrm{NAND}(a,b)$. Use one copy of $t$ with $a$ and one with $b$. NAND those results together to get XOR. A half adder recomputes $t$ and feeds both copies to another gate to obtain carry at the same time as the sum. The six-gate half adder costs $2+4/k$.
+For example, set $`t=\mathrm{NAND}(a,b)`$. Use one copy of $`t`$ with $`a`$ and one with $`b`$. NAND those results together to get XOR. A half adder recomputes $`t`$ and feeds both copies to another gate to obtain carry at the same time as the sum. The six-gate half adder costs $`2+4/k`$.
 
-| Adder width | NANDs | Paid pulses | Ideal energy supplied at $k=8$ | Energy per answer port |
+| Adder width | NANDs | Paid pulses | Ideal energy supplied at $`k=8`$ | Energy per answer port |
 |---|---:|---:|---:|---:|
-| 2 bits | 23 | 18 | 2.817383 | $3.81\times10^{-6}$ |
-| 8 bits | 413 | 342 | 2.902494 | $5.55\times10^{-17}$ |
-| 32 bits | 7,013 | 5,958 | 2.902494 | $2.49\times10^{-60}$ |
+| 2 bits | 23 | 18 | 2.817383 | $`3.81\times10^{-6}`$ |
+| 8 bits | 413 | 342 | 2.902494 | $`5.55\times10^{-17}`$ |
+| 32 bits | 7,013 | 5,958 | 2.902494 | $`2.49\times10^{-60}`$ |
 
-The [adder derivation](examples/README.md#why-the-energy-curve-flattens) shows why the cost flattens. This schedule uses $7n^2-5n+5$ gates for $n\ge2$ and each answer costs $k^{-(2n+2)}$. Every fixed positive detection threshold eventually loses the answer. Timing and routing are assumed. The energy calculation supplies no method to read an infinite computation.
+The [adder derivation](examples/README.md#why-the-energy-curve-flattens) shows why the cost flattens. This schedule uses $`7n^2-5n+5`$ gates for $`n\ge2`$ and each answer costs $`k^{-(2n+2)}`$. Every fixed positive detection threshold eventually loses the answer. Timing and routing are assumed. The energy calculation supplies no method to read an infinite computation.
 
-## The independent gravity experiment
+## A localized collision in three dimensions
+
+Imagine two balls containing gravitational waves. Each bit reverses the sign of one wave. The four possible messages have exactly the same total mass. They differ in phase. The waves initially occupy two separate regions. Their gravitational field extends beyond the balls.
+
+The [constraint calculation](docs/Constraints.md) constructs matter-free initial data. With two compact transverse, trace-free tensors and signs $`a,b\in\{-1,1\}`$ the equations reduce to
+
+```math
+\begin{aligned}
+P&=\varepsilon(aT_L+bT_R),\\
+\gamma&=\psi^4 I,\qquad K=\psi^{-2}P,\\
+\Delta\psi&=-|P|^2\psi^{-7}/8,\qquad \psi\to1 .
+\end{aligned}
+```
+
+Because the balls do not overlap, changing a sign leaves $`|P|^2`$ unchanged. The equation for the spatial metric is identical in all four cases. At unit launch amplitude we estimate an ADM mass of 0.000622076 in geometric units. The finite-mass argument is analytic. The decimal is numerical.
+
+**First experiment.** Put the balls on the x axis and the two receiving regions on the y axis. Reflect the entire arrangement through the plane of the page. In the symmetric layout this reverses both input waves and both readings. Inputs 01 and 10 must then give opposite readings. NAND needs both to give the same nonzero answer. This particular gate fails even if gravity is strongly nonlinear.
+
+**Second experiment.** Tilt one wave. Now the reflection argument no longer applies. To see whether the waves actually interact, measure the part of a receiver's signal that requires both inputs.
+
+```math
+M=\frac{p_{00}-p_{01}-p_{10}+p_{11}}{4}.
+```
+
+Any sum of two independently propagated signals gives zero. A restored signed NAND needs $`M=\varepsilon/2`$. The [3D calculation](docs/Interaction.md) integrates the first nonlinear contribution to this quantity using the vacuum equations. It tests each complete signed template with a projection. This is one necessary condition for a child to accept the wave.
+
+| Compression | Left interaction coefficient | Right interaction coefficient |
+|---|---:|---:|
+| 1× | −2.14e−5 | −1.21e−5 |
+| 2× | −2.39e−5 | −7.96e−5 |
+| 8× | −2.86e−7 | −1.09e−6 |
+| 16× | −1.90e−8 | −7.26e−8 |
+| 32× | −1.20e−9 | −4.61e−9 |
+
+Multiply these coefficients by $`\varepsilon^2`$ for the quadratic contribution. At 8× compression with $`\varepsilon=0.1`$, the larger magnitude is about $`1.09\times10^{-8}`$. The target is 0.05. Higher orders have no certified error bound here. We have not run two gravitational child gates on these readings.
+
+**Why does compression hurt?** Each input shape is a third derivative of a smooth compact pulse. It ignores a background that is constant, linear or quadratic in space. Three integrations by parts give an exact bound on how much a fixed smooth field can resemble a smaller copy.
+
+```math
+|p|\le \frac{I}{N}\frac{D_3}{k^4}.
+```
+
+Here $`N`$ is the squared norm of the unit template, $`I`$ is the integral of its scalar seed, and $`D_3`$ bounds the corresponding third spatial derivative of the field in the receiving ball. Doubling compression raises the required derivative scale by a factor of 16. A collapse that generates increasingly fine structure could evade a fixed derivative budget.
+
+Run the [two geometries](experiments/localized/constraints.py) with `python3 experiments/localized/constraints.py`. The [interaction instructions](docs/Interaction.md#how-to-reproduce-the-integration) build the numerical kernel. The full suite runs both automatically.
+
+## A separate plane-wave experiment
 
 Two plane gravitational waves meet. Each word has eight equal intervals with a prescribed direction in [polarization space](experiments/vacuum/angles.txt). A slot immediately after it is initially quiet. We solve the two-polarization vacuum equations and measure what appears in that slot on the opposite side. The solvers receive the angles, never the desired answer.
 
-At 32-fold compression, one measured slope was within 0.064% of its target $+0.03$ or $-0.03$ at the sampled points. The sign was right for all four inputs. The other polarization retained information about the inputs.
+At 32-fold compression, one measured slope was within 0.064% of its target $`+0.03`$ or $`-0.03`$ at the sampled points. The sign was right for all four inputs. The other polarization retained information about the inputs.
 
-**A test that can catch a false positive.** Let $c$ and $d$ vary independently on the next two gates. Count a row only if both children answer correctly. Then remove the short connecting signal while leaving the earlier part of the field alone.
+**A test that can catch a false positive.** Let $`c`$ and $`d`$ vary independently on the next two gates. Count a row only if both children answer correctly. Then remove the short connecting signal while leaving the earlier part of the field alone.
 
 | Receiver | Intact | Signal erased | First component reversed |
 |---|---:|---:|---:|
@@ -138,29 +191,37 @@ The tuned result survives deletion. The earlier field provides another route for
 
 ### Why speeding up the wave cannot fix this design
 
-Imagine tracing a curve with a pen. You can draw the same curve twice as fast, but that cannot make a short stroke into a long one. Here the curve is the polarization state $F=(\varphi,W)$ with length
+Imagine tracing a curve with a pen. You can draw the same curve twice as fast, but that cannot make a short stroke into a long one. Here the curve is the polarization state $`F=(\varphi,W)`$ with length
 
-$$
+```math
 \ell=\int\sqrt{(\varphi')^2+e^{-2\varphi}(W')^2}\,dt .
-$$
+```
 
-The input word has length $B=1.28$. For any choice of polarization directions at this constant speed, assuming a regular interaction, either quiet slot of width $1/k$ satisfies
+The input word has length $`B=1.28`$. For any choice of polarization directions at this constant speed, assuming a regular interaction, either quiet slot of width $`1/k`$ satisfies
 
-$$
-\frac{\ell_{\rm slot}}{B}\le\frac{160}{33k}\le\frac5{33}\qquad(k\ge32).
-$$
+```math
+\frac{\ell_{\mathrm{slot}}}{B}\le\frac{160}{33k}\le\frac{5}{33}\qquad(k\ge32).
+```
 
-This ratio measures polarization length. Energy obeys a different law. The [full proof](docs/Transport.md) uses the vacuum equations. Their rotation terms turn the polarization vectors without increasing their lengths. Bounding the remaining terms and integrating from the empty slot gives the inequality. An independent calculation puts the largest attainable ratio after both slots cross near **5.18%** at $k=32$.
+This ratio measures polarization length. Energy obeys a different law. The [full proof](docs/Transport.md) uses the vacuum equations. Their rotation terms turn the polarization vectors without increasing their lengths. Bounding the remaining terms and integrating from the empty slot gives the inequality. An independent calculation puts the largest attainable ratio after both slots cross near **5.18%** at $`k=32`$.
 
 Taking the entire outgoing wave instead preserves differences between histories at fixed area. Trying to fit two complete copies on both original axes also runs into focusing. Plane waves extend indefinitely sideways. This experiment makes no claim of finite total gravitational energy for those waves.
 
 ## Could the record escape in another direction?
 
-We can prescribe finite-energy radiation in disjoint angular regions. Send one copy into a pair of opposite cones, the second into another pair, and the record into the remaining pair. For unit inputs at $k=8$ the three allocations are $1/8,1/8,7/4$. Opposite cones balance momentum.
+We can prescribe finite-energy radiation in disjoint angular regions. Send one copy into a pair of opposite cones, the second into another pair, and the record into the remaining pair. For unit inputs at $`k=8`$ the three allocations are $`1/8,1/8,7/4`$. Opposite cones balance momentum.
 
 The [radiation experiment](docs/Radiation.md) checks the budget direction by direction. A second construction checks integrated constraints on the far field. Neither evolves an incoming localized wave into the specified outgoing beams. In particular a single outgoing beam has a different angular shape from the required next input.
 
-**What would change the answer?** Supply localized initial data satisfying the vacuum constraints. Show that one fixed geometry routes the record away and gives both children complete, reusable inputs. Change the record at fixed signal and check that neither child is affected. Remove the signal and check that the children lose the necessary information. Account for finite total energy and a specified external detector.
+There is a catch. This prescription already illuminates the history cones on the way in. Suppose they instead start dark, with an empty strip separating them from the beams. Under [matched vacuum boundary conditions](docs/Angular.md) an exactly dark strip prevents any net transfer into those cones. Allowing some radiation in the strip gives the necessary bound
+
+```math
+T E_{\rm strip} \ge 0.0108972\, E_{\rm history}^2 .
+```
+
+Here the duration bound applies to each direction in the strip. At 8× compression with unit strip duration, putting 1.75 units in the history cones requires at least another 0.03337 units in the strip. The budget was already exhausted. Other routes, including history at different times or in previously illuminated directions, remain possible. Run `python3 experiments/radiation/collar.py` to check the constants.
+
+**What would change the answer?** Evolve the full localized data through the first gate and its two children. Show that one fixed geometry routes the record away and gives both children complete, reusable inputs. Change the record at fixed signal and check that neither child is affected. Remove the signal and check that the children lose the necessary information. Account for finite total energy and a specified external detector.
 
 ## Reproduce the research checks
 
@@ -180,10 +241,13 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [History.lean](formal/History.lean) | 19 | Record ambiguity, rail margins, accounting and conditional finite-tree composition |
 | [Transport.lean](formal/Transport.lean) | 13 | Area invariants and aligned transport identities, including telescoping a discrete flux |
 | [Interface.lean](formal/Interface.lean) | 14 | Fork and adder, synchronous XOR obstruction, budget recurrence, flux identities and constants for the slot bound |
+| [Localized.lean](formal/Localized.lean) | 18 | Phase symmetry, mixed response, derivative scaling, angular budget and finite arithmetic for the initial data |
 
-The files use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 64 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
-To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagram and bibliography.
+To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagrams and bibliography.
+
+To check the equations run `python3 tools/check_math.py`. After pushing, run `python3 tools/github_math.py` in a clean checkout with the GitHub CLI signed in. It compares every formula with the text GitHub passes to its math renderer.
 
 [source]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L134-L156
 [restore]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L17896-L17901

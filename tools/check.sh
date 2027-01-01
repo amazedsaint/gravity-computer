@@ -8,7 +8,7 @@ trap 'rm -rf -- "$work"' EXIT
 export SOLVER_DIR="$work"
 if grep -En '\b(sorry|admit|axiom|native_decide)\b' formal/*.lean; then exit 1; fi
 lean --version
-for name in Transport History Interface; do
+for name in Transport History Interface Localized; do
   lean -j 2 "formal/$name.lean" | tee "$work/$name.log"
   test "$(grep -c "^'$name\." "$work/$name.log")" = "$(grep -c '^#print axioms' "formal/$name.lean")"
   if grep -Eq 'sorryAx|error:|declaration uses' "$work/$name.log"; then exit 1; fi
@@ -29,6 +29,10 @@ fi
 python3 -u experiments/modal/modes.py
 python3 -u experiments/radiation/news.py
 python3 -u experiments/radiation/ports.py
+python3 -u experiments/radiation/collar.py
+python3 -u experiments/localized/constraints.py
+g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/interaction.cpp -o "$work/interaction.so"
+python3 -u experiments/localized/interaction.py
 python3 -u experiments/vacuum/aligned.py
 python3 -u experiments/vacuum/experiment.py
 python3 -u experiments/vacuum/identical.py

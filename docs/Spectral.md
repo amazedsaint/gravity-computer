@@ -6,59 +6,61 @@ OpenAI's [*Vacuum gravitational collapse I*][paper] (30 December 2026) uses a fi
 
 ## Encoding and operation
 
-Represent each bit with two complex amplitudes, $e_0=(1,0)$ and $e_1=(0,1)$. The position of the pulse carries the bit. Physical silence $(0,0)$ is outside the code.
+Represent each bit with two complex amplitudes, $`e_0=(1,0)`$ and $`e_1=(0,1)`$. The position of the pulse carries the bit. Physical silence $`(0,0)`$ is outside the code.
 
 In [Co2.2][co] the leading interaction on embedded, filtered scalar spectra is
 
-$$
+```math
 Q(f_1,f_2,f_3,f_4)=f_1f_2\overline{f_3f_4}.
-$$
+```
 
-Four identical arguments give $|f|^4$. A second interaction and a weighted sum yield the restoring polynomial from [Cp2.1][cp] and [Vi1.1][vi],
+Four identical arguments give $`|f|^4`$. A second interaction and a weighted sum yield the restoring polynomial from [Cp2.1][cp] and [Vi1.1][vi],
 
-$$
+```math
 \phi(z)=\frac{4|z|^4-|z|^{16}}{3}.
-$$
+```
 
-For rail pairs $a,b$, form $X_i=|a_i|^4$, $Y_j=|b_j|^4$ and $m_{ij}=Q(X_i,Y_j,X_i,Y_j)=X_i^2Y_j^2$. Use the same rule at every node,
+For rail pairs $`a,b`$, form $`X_i=|a_i|^4`$, $`Y_j=|b_j|^4`$ and $`m_{ij}=Q(X_i,Y_j,X_i,Y_j)=X_i^2Y_j^2`$. Use the same rule at every node,
 
-$$
-s=\left(\phi(m_{11}),\ \phi(m_{00}+m_{01}+m_{10})\right),\qquad
-h=\left(\phi(m_{00}),\phi(m_{01}),\phi(m_{10}),\phi(m_{11})\right).
-$$
+```math
+\begin{aligned}
+s&=\left(\phi(m_{11}),\ \phi(m_{00}+m_{01}+m_{10})\right),\\
+h&=\left(\phi(m_{00}),\phi(m_{01}),\phi(m_{10}),\phi(m_{11})\right).
+\end{aligned}
+```
 
-Send $s$ to each child and retain $h$ in separate coordinates. The polynomials inside $\phi$ are homogeneous of degree four in $X,Y$, as required by Vi1.1. The extra coordinates implement our history map.
+Send $`s`$ to each child and retain $`h`$ in separate coordinates. The polynomials inside $`\phi`$ are homogeneous of degree four in $`X,Y`$, as required by Vi1.1. The extra coordinates implement our history map.
 
 | Inputs | Each child sees | History in order 00, 01, 10, 11 |
 | --- | --- | --- |
-| 00 | $(0,1)$ | $(1,0,0,0)$ |
-| 01 | $(0,1)$ | $(0,1,0,0)$ |
-| 10 | $(0,1)$ | $(0,0,1,0)$ |
-| 11 | $(1,0)$ | $(0,0,0,1)$ |
+| 00 | $`(0,1)`$ | $`(1,0,0,0)`$ |
+| 01 | $`(0,1)`$ | $`(0,1,0,0)`$ |
+| 10 | $`(0,1)`$ | $`(0,0,1,0)`$ |
+| 11 | $`(1,0)`$ | $`(0,0,0,1)`$ |
 
-On exact inputs one monomial equals one and the others vanish. Since $\phi$ fixes both values, $s$ encodes NAND and the occupied history coordinate recovers both input bits. Continuous perturbations and phase information are generally lost. The map is injective only on the stated discrete code in this argument.
+On exact inputs one monomial equals one and the others vanish. Since $`\phi`$ fixes both values, $`s`$ encodes NAND and the occupied history coordinate recovers both input bits. Continuous perturbations and phase information are generally lost. The map is injective only on the stated discrete code in this argument.
 
 ## A uniform error bound
 
-Suppose each complex input amplitude is within $\epsilon\le 2^{-16}$ of its target. The maximum output error over both child ports and the history is at most $21675\epsilon^2$. For $\epsilon>0$ this is less than $\epsilon/3$.
+Suppose each complex input amplitude is within $`\epsilon\le 2^{-16}`$ of its target. The maximum output error over both child ports and the history is at most $`21675\epsilon^2`$. For $`\epsilon>0`$ this is less than $`\epsilon/3`$.
 
-**Proof.** Each monomial is the product of two eighth powers of absolute amplitudes. The one that should equal one lies between $(1-\epsilon)^{16}$ and $(1+\epsilon)^{16}$. Its deviation is bounded by
+**Proof.** Each monomial is the product of two eighth powers of absolute amplitudes. The one that should equal one lies between $`(1-\epsilon)^{16}`$ and $`(1+\epsilon)^{16}`$. Its deviation is bounded by
 
-$$
+```math
 (1+\epsilon)^{16}-1\le \frac{16\epsilon}{1-16\epsilon},
-$$
+```
 
-by bounding the binomial coefficients by $16^k$ and summing a geometric series. Every other monomial is at most $(1+\epsilon)^8\epsilon^8\le 2\epsilon^8$. Thus any argument $t$ to $\phi$ that should equal one satisfies $|t-1|\le 17\epsilon$. Any that should vanish is at most $6\epsilon^8$.
+by bounding the binomial coefficients by $`16^k`$ and summing a geometric series. Every other monomial is at most $`(1+\epsilon)^8\epsilon^8\le 2\epsilon^8`$. Thus any argument $`t`$ to $`\phi`$ that should equal one satisfies $`|t-1|\le 17\epsilon`$. Any that should vanish is at most $`6\epsilon^8`$.
 
-For $t\ge 0$ there is an exact identity,
+For $`t\ge 0`$ there is an exact identity,
 
-$$
+```math
 1-\phi(t)=\frac{(t^4-1)^2(t^8+2t^4+3)}{3}.
-$$
+```
 
-When $|t-1|\le 17\epsilon<0.001$, we have $|t^4-1|\le5|t-1|$ by factoring the difference of fourth powers, and $(t^8+2t^4+3)/3<3$. The error is at most $75(17\epsilon)^2=21675\epsilon^2$. Near zero it is at most $4(6\epsilon^8)^4/3=1728\epsilon^{32}$. This proves the bound.
+When $`|t-1|\le 17\epsilon<0.001`$, we have $`|t^4-1|\le5|t-1|`$ by factoring the difference of fourth powers, and $`(t^8+2t^4+3)/3<3`$. The error is at most $`75(17\epsilon)^2=21675\epsilon^2`$. Near zero it is at most $`4(6\epsilon^8)^4/3=1728\epsilon^{32}`$. This proves the bound.
 
-An extra error of at most $\epsilon/2$ per transmitted amplitude still leaves each child input inside the same ball. With a fresh second input within $\epsilon$ of its code, induction gives the bound at every finite depth. The proof uses normalized coordinates throughout.
+An extra error of at most $`\epsilon/2`$ per transmitted amplitude still leaves each child input inside the same ball. With a fresh second input within $`\epsilon`$ of its code, induction gives the bound at every finite depth. The proof uses normalized coordinates throughout.
 
 ## Reproduce the test
 
@@ -68,9 +70,9 @@ Run [the example](../examples/spectral.py) with Python 3 from the repository roo
 python3 examples/spectral.py --depth 10 --copies 16 --seed 7
 ~~~
 
-The script checks each exact input pair. It then grows 16 trees per pair, for 64 trees and $64(2^{10}-1)=65{,}472$ gates. One tree per input pair gets coherent positive perturbations. The others get random complex phases. Root amplitudes and fresh partner inputs get perturbations of magnitude $2^{-16}$. The wires get half that. The children consume the actual outgoing amplitudes with no threshold or reset. The largest error over the run was $1.91043\times10^{-6}$, below the bound $5.04660\times10^{-6}$.
+The script checks each exact input pair. It then grows 16 trees per pair, for 64 trees and $`64(2^{10}-1)=65{,}472`$ gates. One tree per input pair gets coherent positive perturbations. The others get random complex phases. Root amplitudes and fresh partner inputs get perturbations of magnitude $`2^{-16}`$. The wires get half that. The children consume the actual outgoing amplitudes with no threshold or reset. The largest error over the run was $`1.91043\times10^{-6}`$, below the bound $`5.04660\times10^{-6}`$.
 
-A separate control follows one path starting with $(0,1+2^{-16})$ and an exact partner bit 1 at each step. No new noise enters. Removing $\phi$ raises the active amplitude to the eighth power on every step. Its deviation passes $0.5$ at level 5. With $\phi$ it stays below $0.5$ through level 10.
+A separate control follows one path starting with $`(0,1+2^{-16})`$ and an exact partner bit 1 at each step. No new noise enters. Removing $`\phi`$ raises the active amplitude to the eighth power on every step. Its deviation passes $`0.5`$ at level 5. With $`\phi`$ it stays below $`0.5`$ through level 10.
 
 ## What still has to be built
 

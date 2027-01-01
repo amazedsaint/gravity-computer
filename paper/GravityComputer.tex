@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{153845}
 \definecolor{sea}{HTML}{006C70}
 \definecolor{clay}{HTML}{AE4625}
-\hypersetup{linkcolor=ink,urlcolor=sea,pdftitle={Can a gravitational NAND gate drive two copies of itself?},pdfauthor={Gravity Computer Project}}
+\hypersetup{linkcolor=ink,urlcolor=sea,pdftitle={Can a gravitational NAND gate drive two copies of itself?},pdfauthor={Anoop Madhusudanan}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
 \newcommand{\norm}[1]{\lVert#1\rVert}
@@ -30,10 +30,12 @@
 \end{center}
 \vspace{5pt}
 \hrule height 1pt
-\begin{center}\textbf{Gravity Computer Project}\\
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research preprint, 1 January 2027\end{center}
+\begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
+\href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
+\href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research preprint v0.2, 1 January 2027\end{center}
 \begin{abstract}
-A nonlinear gravitational wave can carry the sign of a Boolean answer while lacking enough polarization variation to drive the next gate. We separate these tests. In a two-polarization plane vacuum model with a fixed incident speed, either quiet output slot of width $1/k$ has at most $160/(33k)$ of the required polarization path length for $k\ge32$. This bound survives any increasing change of clock. A second test removes the proposed connection between gates. A tuned receiver still passes all 16 input rows. We also construct a reversible mode model with two restored outputs and a separate record of the inputs. A 17-level simulation and a 32-bit adder expose the distinction between finite supplied energy and readable output. A localized vacuum realization of the mode interaction remains open.
+Can localized vacuum waves export the record of a computation and supply two reusable outputs? We construct compact transverse-traceless seeds with finite total mass, independent of the input bits. A reflection rules out NAND for one layout, including nonlinear evolution. Tilting one packet removes the reflection. The calculated second-order response reaches both receivers but falls far short of restoration. For a fixed smooth field, a compressed copy of our template has a matched coefficient bounded by a constant times the fourth power of its width. A separate Bondi balance argument constrains radiation into initially empty directions. For comparison an engineered, energy-conserving gate passes a 17-level cascade. A general gravity-only realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -63,7 +65,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-We first specify two algebraic gates. We then test the stricter requirement using vacuum evolution, without introducing any signal-processing function inside the collision. Finally we count how much energy reaches the answer in a circuit and ask which radiation patterns could carry the record.
+Sections 2--5 separate a programmable circuit from a plane-wave experiment. Section 6 derives a cost for moving history across the sky. Sections 7--9 test localized data and the strength of nonlinear mixing.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -262,13 +264,134 @@ This is angle-by-angle balance with incoming angles antipodally identified. Both
 \para{Pulse construction}
 On $|t|<1/2$, differentiate $e^{1-1/(1-4t^2)}\sin(2\pi jt)$ for positive integers $j$, continuing by zero outside. Orthonormalize the resulting even functions. All have zero integral. Their primitives are odd. Thus products of two news modes have zero first time moment about the packet center. Place the two nonoverlapping incoming packets at opposite times and the outgoing packets at time zero. Equal incoming fluences cancel the moment offsets. The angular experiment used 115,200 directions and 96 input and scale combinations. The largest integrated energy error was below $10^{-11}$. A separate time-slot construction checks integrated mass and angular constraints for prescribed tensor harmonics. Neither calculation specifies an interior solution.
 
-\section{Scope and a decisive next experiment}
-Lean checks 46 statements, including finite-tree composition, minimum history ambiguity and the obstruction to synchronous XOR. It checks the rotation and difference-flux identities and rational arithmetic in Proposition 1. The continuum comparison and the numerical integrations are outside Lean.
 
-The next test needs localized vacuum data of finite total energy. Hold the proposed signal fixed and vary the history. Require both children to stay within tolerance and fail appropriately when the signal is removed. A positive result must also supply a physical mechanism for routing these waves.
+\para{A cost for redirecting history}
+The target above illuminates the history directions in advance. Now suppose there is no incident news in a region $H$ or a surrounding strip $C$. Assume vanishing remote past and future mass aspects and antipodal matching at spatial infinity [6,7]. These are additional hypotheses. With one consistent shear convention, testing the incoming and outgoing mass equations with a smooth cutoff $f$ gives
+\[
+4\langle f(F_+-F_-)\rangle=\langle A_f:(M_++M_-)\rangle,\quad
+ A_f=(D^2 f)^{\rm TF},\quad M_\pm=\int N^\pm\,dt.
+\]
+Here brackets denote sky mean. Set $f=1$ on $H$, taper it to zero across $C$ and keep it zero elsewhere. Then $A_f$ is supported on $C$. If the strip stays dark, the outgoing energy $E_H$ in $H$ vanishes. With outgoing news supported for at most time $T$ per direction in $C$, Cauchy--Schwarz in time and on the sky yields
+\[
+ 16 E_H^2\le 8T E_C\langle |A_f|^2\rangle.
+\]
+For $x=|\omega_y|$, take $H=\{x\ge0.8\}$, $C=\{0.6<x<0.8\}$. Use $f=3t^2-2t^3$, $t=5x-3$ on the strip. Integrating $(1-x^2)^2(f'')^2/2$ gives $34884/175$, so $175E_H^2\le17442TE_C$. Optimizing the cutoff improves the coefficient in $TE_C\ge cE_H^2$ to $c\simeq0.0108972$. A budget of two with $k=8$ and $T=1$ permits at most $1.717843$ units in $H$ if each useful copy takes $1/8$ elsewhere. Neither this bound nor the cap prescription proves the existence of such scattering data.
+
+\newpage
+\section{A localized finite-mass experiment}
+The plane collision has no transverse boundary. We now replace it by two compact balls on an asymptotically Euclidean Cauchy slice. This is a new encoding. Sign $+1$ represents bit 0 and $-1$ represents bit 1. The two signs change the phase of the initial extrinsic curvature. The construction has no material source. The metric itself extends outside the balls.
+
+\para{A compact tensor}
+In local coordinates about each center put $r=|x|$, $L=(1-r^2)_+$, $f=L^{10}/720$ and choose a unit vector $e$. Let $A=e\times\nabla$, $B=e\Delta-\nabla(e\cdot\nabla)$. Define
+\begin{align*}
+ T_{ij}&=(A_iB_j+A_jB_i)f=v_i d_j+v_j d_i,\\
+ v&=e\times x,\qquad d=2L^8 e-8L^7(r^2e-(e\cdot x)x).
+\end{align*}
+The commuting symbols satisfy $\nabla\cdot A=\nabla\cdot B=A\cdot B=0$. Hence $T$ is transverse and trace-free (TT). Both the value and its derivatives through order six vanish at the boundary. The two centers are $(-1.5,0,0)$ and $(1.5,0,0)$. Use axes $e_z,e_y$ respectively, then repeat with right axis $(1,2,3)/\sqrt{14}$. For signs $a,b\in\{1,-1\}$ and $0<\varepsilon\le1$ write $P=\varepsilon(a T_L+b T_R)$.
+
+\para{Proposition 2}
+For each orientation the four words have the same positive finite ADM mass and zero ADM linear momentum. On a maximal slice use the conformal method [8],
+\[
+ \gamma_{ij}=\psi^4\delta_{ij},\qquad K_{ij}=\psi^{-2}P_{ij},\qquad
+ \Delta\psi=-\tfrac18 |P|^2\psi^{-7},\qquad \psi\to1 .
+\]
+\emph{Proof.} Disjoint supports make $\rho=|P|^2=\varepsilon^2(|T_L|^2+|T_R|^2)$ independent of the signs. The TT condition solves the momentum constraint. Since $|T|^2\le 2(2rL^8+8r^3L^7)^2<1/2$, the Newton map
+\[
+ \psi(x)\mapsto 1+\frac1{32\pi}\int\frac{\rho(y)\psi(y)^{-7}}{|x-y|}\,d^3y
+\]
+takes $1\le\psi\le17/16$ into itself. Each unit ball contributes at most $2\pi$ to the integral of the bare kernel. The derivative of $s^{-7}$ has magnitude at most seven here. The map contracts by at most $7/16$ in the uniform norm. The exterior expansion gives $m=(16\pi)^{-1}\int\rho\psi^{-7}\,d^3x$. Compact support of $K$ gives zero ADM momentum. \hfill$\square$
+
+At $\varepsilon=1$, free-space convolution on 24 cells per radius gave $m=0.000622075829$ for the first layout and $0.000622075858$ after tilt. The first layout's independent local equation defect, divided by peak density, fell from $0.01782$ at 8 cells per radius to $0.000552$ at 24. Rescaling the entire initial state by $\lambda$ changes the mass to $\lambda m$. This does not make a smaller copy emerge during evolution.
+
+\para{A symmetry test with no small-amplitude assumption}
+Choose receiver centers $c_\pm=(0,\pm1.5,0)$, both with axis $e_z$. For width $\lambda=1/k$ put $D_\pm(x)=\lambda^{-1}T_{e_z}((x-c_\pm)/\lambda)$. The receiver reads $p_\pm=\langle D_\pm,K(t)\rangle/\norm{D_\pm}_2^2$ using coordinate volume in a fixed Gaussian normal chart. Use $\pm\varepsilon$ as the signed template target. A conformally dressed copy changes its magnitude by $O(\varepsilon^3)$ but preserves the opposite signs.
+
+Reflection $z\mapsto-z$ negates each original seed and each receiver tensor while fixing all four centers. By covariance and uniqueness of the development [9] in a symmetry-compatible gauge, complementing both bits negates each reading. Thus 01 and 10 give opposite readings, yet both must equal $-\varepsilon$. For the stated target one error is at least $\varepsilon$. This excludes the specified ports even for strong nonlinear evolution while they remain defined. Tilting the right seed breaks the symmetry.
+
+\begin{center}
+\begin{minipage}[c]{.39\linewidth}\centering
+\begin{tikzpicture}[x=.65cm,y=.65cm,every node/.style={font=\footnotesize}]
+\draw[ink!45,dashed] (-2.8,0)--(2.8,0) (0,-1.83)--(0,1.83);
+\draw[ink,fill=ink!6] (-1.5,0) circle (1) node {$T_L$};
+\draw[ink,fill=ink!6] (1.5,0) circle (1) node {$T_R$};
+\draw[sea,fill=sea!24] (0,1.5) circle (.25) node[right=4pt] {$D_+$};
+\draw[sea,fill=sea!24] (0,-1.5) circle (.25) node[right=4pt] {$D_-$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.56\linewidth}\small
+\textbf{Figure 2.} Equatorial section at $k=4$. The large circles mark the supports of the initial seeds. The two small circles mark where the field is tested at a later time. The reflection through this page fixes all centers. No additional pulse is launched at a test location.
+\end{minipage}
+\end{center}
+
+\newpage
+\section{The part of the response that depends on both inputs}
+For the tilted geometry, measure the mixed difference $M=(p_{00}-p_{01}-p_{10}+p_{11})/4$ separately at each port. The subscripts here are bits. It cancels any common offset and any sum of independent one-input responses. In terms of the two input signs $a,b$, the desired sign is
+\[
+ y=\frac{-1-a-b+ab}{2},\qquad M_{\rm target}=\frac{\varepsilon}{2}.
+\]
+If every reading is within $\delta\varepsilon$ of its target, then $|M-\varepsilon/2|\le\delta\varepsilon$ by the triangle inequality. An affine response has $\delta\ge1/2$. Even a nonlinear response differentiable at zero in both launch amplitudes has $M=o(\varepsilon)$ for fixed geometry and time. This last argument requires a regular small-data limit with the same extraction map.
+
+\para{The first interaction term}
+We calculate the coefficient $C$ of $ab\varepsilon^2$ in $p$ at time $\tau=2.25$. This is a perturbative calculation in the unit-lapse, zero-shift chart [10]. The initial metric correction at second order is independent of the signs. For $\gamma=I+\varepsilon h+O(\varepsilon^2)$,
+\[
+ h=-2S_t(a T_L+b T_R),\qquad
+ S_t=\sin(t|\nabla|)/|\nabla|,\qquad C_t=\cos(t|\nabla|).
+\]
+Both are free-space propagators. The initial trace and divergence vanish. Write $\Gamma^m_{ij}=(h_{im,j}+h_{jm,i}-h_{ij,m})/2$ and $D=C_{\tau-t}D_\pm$. The synchronous vacuum equation is
+\[
+ \ddot\gamma=-2\operatorname{Ric}(\gamma)+
+ \dot\gamma\gamma^{-1}\dot\gamma-\tfrac12\operatorname{tr}(\gamma^{-1}\dot\gamma)\dot\gamma .
+\]
+In the second variation, longitudinal terms vanish against the TT test, the linear Ricci part gives the wave operator, and the last term has no quadratic contribution. Integrating by parts and using $K=-\dot\gamma/2$ gives
+\[
+ C=\frac{1}{\norm{D_\pm}_2^2}\int_0^\tau\!\!\int
+ \left[\partial_k D_{ij}h_{km}\Gamma^m_{ij}
+ -D_{ij}\left(\Gamma^k_{jm}\Gamma^m_{ik}+\tfrac12\dot h_{im}\dot h_{mj}\right)\right]_{ab}d^3x\,dt .
+\]
+Here $[\cdot]_{ab}$ keeps the two cross assignments. Both input shells and the backward test must overlap. The coefficient uses a fixed coordinate tensor projection. It is neither an invariant luminosity nor a measurement at infinity.
+
+\begin{center}
+\small\textbf{Table 3.} Tilted packet. Required mixed coefficient in the actual signal is $\varepsilon/2$.\\
+The quadratic contribution is $\varepsilon^2 C$. Columns are signed projection coefficients.\\[3pt]
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $C_-$ & $C_+$ & $k^4 C_+$\\
+\midrule
+1 & $-2.141\,10^{-5}$ & $-1.212\,10^{-5}$ & $-0.000012$\\
+2 & $-2.391\,10^{-5}$ & $-7.962\,10^{-5}$ & $-0.001274$\\
+4 & $-3.644\,10^{-6}$ & $-1.368\,10^{-5}$ & $-0.003502$\\
+8 & $-2.863\,10^{-7}$ & $-1.093\,10^{-6}$ & $-0.004476$\\
+16 & $-1.895\,10^{-8}$ & $-7.257\,10^{-8}$ & $-0.004756$\\
+32 & $-1.202\,10^{-9}$ & $-4.605\,10^{-9}$ & $-0.004829$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We applied the cubic differential operator to analytic spherical-wave kernels and refined a receiver-centered quadrature from 24 to 52 nodes per variable. Independent coordinates based on distances to the incident centers gave relative differences below $0.84\%$ at $k=1,2,4$. Both integrate the same source formula. At $k=8$ and $\varepsilon=0.1$, the larger absolute mixed contribution is about $1.09\times10^{-8}$ against $0.05$ required. The neglected higher orders have no certified bound. The coefficient alone cannot establish failure at a particular finite amplitude.
+
+\newpage
+\section{What compression demands of a smooth field}
+The fixed detector calculation has an exact interpretation that does not use perturbation theory. Let $\mathcal L_{ij}=A_iB_j+A_jB_i$, $N=\int |T|^2\,d^3x$ and $I=\int f\,d^3x$. With the center held fixed, $D_\lambda(x)=\lambda^{-1}T((x-c)/\lambda)$ has squared norm $\lambda N$. For any coordinate tensor field $K$ with three continuous spatial derivatives on this ball, a change of variables and three integrations by parts give
+\begin{equation}
+ p_\lambda=-\frac{\lambda^4}{N}\int f(y)
+ \sum_{ij}(\mathcal L_{ij} K_{ij})(c+\lambda y)\,d^3y .
+ \label{eq:scale}
+\end{equation}
+There are no boundary terms. The scalar seed vanishes to high order. A field constant, linear or quadratic in the receiver ball has zero projection. If $|p_\lambda|\ge(1-\delta)\varepsilon$ is required, then
+\[
+ \sup_{|x-c|\le\lambda}\left|\sum_{ij}\mathcal L_{ij} K_{ij}(x)\right|
+ \ \ge\ (N/I)(1-\delta)\varepsilon k^4,\qquad N/I\simeq76.4977 .
+\]
+For a fixed smooth field, the projection decays at least as fast as $k^{-4}$. If the contracted derivative is continuous and nonzero at the center, $k^4p_\lambda$ tends to a nonzero constant, as suggested by the last column of Table 3. This bound is specific to this template and coordinate receiver. It allows a family of fields whose derivatives grow with $k$. A deliberately rescaled exact copy has precisely that growth.
+
+\para{What the evidence supports}
+The symmetric apparatus fails before either child can be driven. In the tilted apparatus the mixed response is nonzero, yet the second-order calculation supplies no reusable word. The mode cascade assumes a prescribed interaction and clean output modes. The angular bound is conditional on scattering data and is independent of the localized Cauchy calculation. No single solution here connects the programmed interaction to the asymptotic record.
+
+\para{Proof boundary and next test}
+Lean checks 64 finite statements, including sign extraction, symmetry consequences, the mixed-response inequality and arithmetic for the angular bound. The continuum comparison, initial-data construction and projection identities are written proofs. The simulation is outside Lean. A decisive test needs nonlinear evolution of the tilted family with convergent constraints, a physical choice of clocks and full child boundary data. Vary the record while fixing the signal, then remove the candidate input. A successful realization must retain the first result and lose the corresponding dependence in the second test.
 
 \section*{References}
 {\footnotesize\setlength{\parskip}{2.5pt}
+
 [1] OpenAI. \href{\sourceurl}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}. Manuscript, 30 December 2026. Theorems A and B, Co2.2, Cp2.1, Vi1.1--2.
 
 [2] C. H. Bennett. \href{https://doi.org/10.1147/rd.176.0525}{Logical reversibility of computation}. IBM J. Res. Dev. 17, 525--532 (1973).
@@ -278,5 +401,15 @@ The next test needs localized vacuum data of finite total energy. Hold the propo
 [4] J. B. Griffiths and M. Santano-Roco. The characteristic initial value problem for colliding plane waves: The linear case. \arx{gr-qc/0206075}. Used for independent aligned quadrature.
 
 [5] \'{E}. \'{E}. Flanagan and D. A. Nichols. Conserved charges of the extended Bondi-Metzner-Sachs algebra. \arx{1510.03386}, Eqs.\ (2.11a,b).
+
+[6] A. Strominger. On BMS invariance of gravitational scattering. \arx{1312.2229}.
+
+[7] K. Prabhu. Conservation of asymptotic charges from past to future null infinity: Supermomentum in general relativity. \arx{1902.08200}.
+
+[8] S. Dain and H. Friedrich. Asymptotically flat initial data with prescribed regularity at infinity. \arx{gr-qc/0102047}.
+
+[9] J. Sbierski. On the existence of a maximal Cauchy development for the Einstein equations, a Dezornification. \arx{1309.7591}.
+
+[10] \'{E}. Gourgoulhon. 3+1 formalism and bases of numerical relativity. \arx{gr-qc/0703035}.
 }
 \end{document}
