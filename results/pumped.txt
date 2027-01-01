@@ -1,0 +1,4 @@
+Exact rotations 5292 worst sampled error 0.03746678154374682
+Clean forks 16, distinct records at negative output 3
+64 depth-10 trees, gates 65472 worst sampled error 0.01844354
+The records are isolated by the specified wiring. No gravity claim.

@@ -119,6 +119,12 @@
   "sha": "055e10e8d704716d24446270a1c855c17c5e3369b6b75e1800102a5a18cd1501",
   "width": 438
  },
+ "0f8bbff520aa79650b2b": {
+  "alt": "u=gx,v=gy,f=(uv−u−v−1)/2,  /  c=(1−f^(2))/(1+f^(2)),s=2f/(1+f^(2)).",
+  "height": 70,
+  "sha": "de1d952db2c19a18221c54b978810c185db90d5a7a03e37c13909c376277a8f2",
+  "width": 435
+ },
  "11d4907c95792600da78": {
   "alt": "F(x,y)=Q+((x−P)(y−P))/(P−Q).",
   "height": 64,
@@ -485,6 +491,18 @@
   "sha": "0a6f8059ee15cf7d17db5da0706a9f2662d5d2d0e3bb257c8081e8e24b621ad5",
   "width": 66
  },
+ "5050613f04d29d0378ea": {
+  "alt": "ε/2≤e+G‖M‖+H‖U‖‖V‖.",
+  "height": 38,
+  "sha": "99e850d3c7111e5a1eb3057bd7ebc1cff1a536c6301da32c758b76d7ce5ca85c",
+  "width": 287
+ },
+ "505ba615b2dd880acf46": {
+  "alt": "B_(∗)=2‖P_(span(u,v)^(⊥))M‖≤2‖M‖.",
+  "height": 40,
+  "sha": "4a6e852a31f76d86f9bd299fd223996ca76d6ceb4cb8ec8a2c02f8c866768c93",
+  "width": 288
+ },
  "52085a4fbb703d4df5fc": {
   "alt": "η_(L)=η_(R)=−H_(λ)δ^(49/2)/z_(t_(∗))",
   "height": 23,
@@ -761,6 +779,12 @@
   "sha": "52ded1b6c5a953e4f9e5564931200cf84b38e9a50c90c797d583615ef5539d1a",
   "width": 416
  },
+ "77afb84d101e751723e7": {
+  "alt": "1−Ys=((f−Y)^(2))/(1+f^(2)).",
+  "height": 67,
+  "sha": "627e8f355ee2b60858bcc71dc6c0afec289ccdaccc6218f3f1505e61fcd7e8fb",
+  "width": 199
+ },
  "78cb180539af160d1bc8": {
   "alt": "H^((j))(d)=2π∫_(−λ)^(λ)h_(λ)(r)h_(1)^((j−1))(r+d)dr,1≤j≤6.",
   "height": 68,
@@ -814,6 +838,12 @@
   "height": 28,
   "sha": "1581b41dbc3c8c72989480cc7139359664b92723da97c177f01afbfbcecddd42",
   "width": 173
+ },
+ "80ca285b78aea6fc6678": {
+  "alt": "O=T[r∂_(t)h−∂_(r)(rh)],I=T[r∂_(t)h+∂_(r)(rh)].",
+  "height": 38,
+  "sha": "30407a2f4f32a924c14a8c4be97802a86c199cd65aa67c11f2513a8278fec8d0",
+  "width": 441
  },
  "812f31b116f4dcd7680d": {
   "alt": "x⟼−(F_(ε)−F_(0))(F_(0)^(−1)(x)).",
@@ -893,6 +923,12 @@
   "sha": "3bba9ae0dee16f360b84bcd6fea0db8dd3979386cc336f4def70bb2511666d30",
   "width": 407
  },
+ "8bf5fd20c6a17bdac27d": {
+  "alt": "M=(1)/(4)∫_(−ε)^(ε)∫_(−ε)^(ε)∂_(s)∂_(t)F(s,t)dsdt,  /  B_(∗)≤2Cε^(2).",
+  "height": 96,
+  "sha": "9faf6f8fe05e7ba3e661d8f66bdcc8fdac8b305c68dac7a8f6e6ccbe143d06a9",
+  "width": 304
+ },
  "8c74d7a19888d92e5136": {
   "alt": "F(R)=(H(R−t)+H(R+t))/(2R)=(H(R−t))/(2R),",
   "height": 61,
@@ -934,6 +970,12 @@
   "height": 37,
   "sha": "89dffa25bee1554cd0caebf59e81f807de0c68e14259337cf049ce82a61ad5e1",
   "width": 296
+ },
+ "90d141b4138356884aa7": {
+  "alt": "P(x)=P_(L)(x)+P_(R)(x)+2pU(2x).",
+  "height": 38,
+  "sha": "21fe9d2e733dca08d84c0e88fe3c08fe9b72c9c423c7f42497b07f42d51963a6",
+  "width": 323
  },
  "911c4fe411e8433d239c": {
   "alt": "‖δY‖_(H^(6))≤C_(T)εd_(∗)",
@@ -1564,6 +1606,12 @@
   "height": 20,
   "sha": "56a0e8e96e54e35b7e817a30733723f76a41451ad7c9391e169de33a47768a2e",
   "width": 117
+ },
+ "eefd7b1c3c0cb77fe830": {
+  "alt": "u=X_(01)−X_(00),v=X_(10)−X_(00),  /  M=(X_(00)−X_(01)−X_(10)+X_(11))/4.",
+  "height": 67,
+  "sha": "ee8cbdb2891920a9f12aa0a94f3c5486da8c7710dca1b14c7ac717c6c73340eb",
+  "width": 337
  },
  "ef0b8b0f09492fdae04b": {
   "alt": "D=(T_(x)−T_(y))/√(3),R=(T_((e_(y)−e_(z))/√(2))−T_((e_(y)+e_(z))/√(2)))/√(3),  /  D_(λ)(x)=λ^(−1)T_(z)((x−c_(±))/λ),N=‖T_(z)‖_(2)^(2),p(T)=⟨D_(λ),K(T)⟩/(λN).",

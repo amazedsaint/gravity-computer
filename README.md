@@ -14,7 +14,34 @@ Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both value
 
 The runnable computer below uses an explicitly specified interaction between wave modes. Its successful arithmetic and the vacuum experiments test different claims. The arguments here stand independently of the manuscript's cosmic censorship claim.
 
-[Research paper](paper/GravityComputer.pdf) · [New result](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
+[Research paper](paper/GravityComputer.pdf) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
+
+## What happens when we supply extra energy?
+
+Imagine a third wave carrying enough energy to power both outputs. Give it exactly the same shape on every input. Can the collision direct that energy into the correct answer?
+
+**The extra wave made the field stronger, but it failed to restore the answer.** We ran 75 more vacuum evolutions. In one test, the detector read about −0.00434. We erased both input waves. It still read −0.00434.
+
+So we asked a harder question. If we could measure any linear combination of the field across the whole receiver, how large an answer could we get while making 00, 01 and 10 look identical? We allowed an offset and a measurement vector of norm at most one. The [derivation](docs/Pump.md#what-counts-as-amplification) gives the exact optimum for these four fields.
+
+| Finest grid, unit width | Without pump | With central R pump |
+|---|---:|---:|
+| Estimated initial ADM mass | 6.24 × 10⁻⁸ | 1.56 × 10⁻⁴ |
+| Best equalized scalar amplitude as a fraction of launch | 0.000006393 | 0.000006392 |
+| Worst relative error against a fresh first input | 1.022 | 7.268 |
+
+Even the optimized measurement would need about **156,000 times more amplitude**. The tiny difference between the two scalar results is below the precision we can defend. This rules out the tested design at the sampled parameters. It leaves more strongly nonlinear interactions open.
+
+We found differences between the three histories on two outer spheres. Those differences also persisted inside the receivers. We have no demonstration that gravity can isolate the record in escaping radiation.
+
+A separate [reversible mode model](examples/pumped.py) takes a fresh auxiliary at each gate and returns two restored amplitudes. It takes input errors up to 10% and pump errors up to 1% into output errors below 6.4% for real amplitudes. All 64 noisy depth-ten trees passed. The interaction that moves the power is built into this model. Deriving it from vacuum gravity remains the challenge.
+
+~~~bash
+python3 -m examples.pumped
+python3 tools/pump_audit.py
+~~~
+
+[Full method and reproduction](docs/Pump.md) · [Numerical results](results/pump_summary.txt) · [Lean checks](formal/Pump.lean)
 
 ## Two receivers can read NAND
 
@@ -262,7 +289,7 @@ bash tools/check.sh
 RUN_CUDA=1 bash tools/check.sh
 ```
 
-Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification04.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the earlier CUDA tree test. The [two-polarization sweep](docs/Receiver.md#reproduction) and [older nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) run separately. The [directed interval check](docs/SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. For just the formal checks run `python3 tools/check_proofs.py`.
+Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification05.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the earlier CUDA tree test. The [two-polarization sweep](docs/Receiver.md#reproduction) and [older nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) run separately. The [directed interval check](docs/SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. For just the formal checks run `python3 tools/check_proofs.py`.
 
 | Lean file | Checked statements | Scope |
 |---|---:|---|
@@ -276,8 +303,9 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Front.lean](formal/Front.lean) | 7 | Tensor contractions, contact geometry and margin arithmetic |
 | [SelfCertificate.lean](formal/SelfCertificate.lean) | 5 | Degree and remainder bounds, recorded dyadic endpoints |
 | [WeakGate.lean](formal/WeakGate.lean) | 17 | Sign margins and algebra for the scalar reuse bounds |
+| [Pump.lean](formal/Pump.lean) | 16 | Common-field cancellation, history contrasts, reversible rotation and restoration bounds |
 
-The 135 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 151 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagrams and bibliography.
 

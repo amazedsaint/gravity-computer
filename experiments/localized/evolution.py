@@ -108,7 +108,7 @@ def load_row(u, metric, w, left, right, a, b, eps, h):
         u[10+FOLD[i+1, j+1]][w] = scale*(a*left[..., i, j]+b*right[..., i, j])
 
 
-def read(u, axes, h, center, target, widths=WIDTHS, details=False):
+def read(u, axes, h, center, target, widths=WIDTHS, details=False, fields=False):
     w = box(axes, (0, center, 0), (1, 1, 1))
     x, y, z = np.ix_(*(x[j] for x, j in zip(axes, w)))
     r = np.stack(np.broadcast_arrays(x, y-center, z), axis=-1)
@@ -130,6 +130,8 @@ def read(u, axes, h, center, target, widths=WIDTHS, details=False):
     K = -alpha[:, None, None]*np.einsum('na,naij->nij', inv[:, 0], gamma[:, :, 1:, 1:])
     c2 = np.sum(C*C)
     gauges = np.sqrt(c2/len(r)), np.sqrt(c2/np.sum(d*d))
+    if fields:
+        return K, r, gauges
     readings = []
     for width in widths:
         use = np.sum(r*r, axis=-1) < width**2

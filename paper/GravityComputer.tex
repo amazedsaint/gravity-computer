@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.4, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.5, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can two localized gravitational waves produce a NAND signal in vacuum? We construct finite-mass inputs with identical initial spatial metrics across all four rows. Two symmetric interior projections have the correct signs for sufficiently weak launches just after first contact. The mixed response grows as the excess time to the power $49/2$. A separate interval bound permits exact equalization of the scalar magnitudes. At a later clock we test the design in nonlinear evolutions. A typical balanced reading is about $1.9\times10^{-9}$ for a launch of $10^{-2}$. The field fails a fresh-pulse test. Even granting scalar gain, the calibrated weak gate cannot preserve signed amplitude sets of positive diameter under the specified encoding. Gravity-only cascading and the escape of the computational history remain open.
+Can gravitational radiation supply both the power and the logic of a reusable gate? We construct a weak vacuum interaction giving equal scalar NAND readings at two symmetric interior receivers. A common auxiliary pulse can greatly increase the received field. In 75 additional evolutions it fails to restore the required waveforms. We derive the optimal affine measurement that discards the three equal-answer histories. Even that measurement reaches only about six millionths of the launch amplitude in the finest pumped test. A fixed regular response with bounded mixed derivative has a quadratic small-signal limit. A separate energy-conserving mode interaction restores both outputs and identifies the required sensitivity. Its realization in vacuum and the physical separation of the record remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--5 separate a programmable circuit from a plane-wave experiment. Section 6 derives a cost for moving history across the sky. Sections 7--14 test the original localized layout. Sections 15--20 construct a scalar gate. Sections 21--26 test its accuracy and limits.
+Sections 2--5 separate a programmable circuit from a plane-wave experiment. Section 6 derives a cost for moving history across the sky. Sections 7--14 test the original localized layout. Sections 15--20 construct a scalar gate. Sections 21--26 test its accuracy. Sections 27--32 examine a pump and a reversible alternative.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -1002,7 +1002,179 @@ Let bounded positive and negative code sets contain $+1,-1$ and have diameters $
 Supply each child with its own second operand. Propagate all modes into both child regions and use identical gates with one calibration. Vary the record at fixed useful signal and require unchanged answers. Remove the useful signal and require that its influence disappear. Finally identify the history in outgoing radiation with a geometric detector and charge any restoring wave to the initial energy budget. No vacuum experiment here meets that test.
 
 \para{Proof boundary}
-Lean checks 135 finite statements in ten files. These include the front contractions at one rational direction and arithmetic for the interval enclosure. The continuum analysis is written mathematics. The one-source enclosure separately relies on exact coefficient generation and directed floating-point intervals. The nonlinear runs are numerical evidence.
+For Sections 1--26, Lean checks 135 finite statements in ten files. These include the front contractions at one rational direction and arithmetic for the interval enclosure. The continuum analysis is written mathematics. The one-source enclosure separately relies on exact coefficient generation and directed floating-point intervals. The nonlinear runs are numerical evidence.
+
+\newpage
+\section{Can a finite auxiliary wave supply the missing gain?}
+A pump can bring plenty of energy into a receiver without amplifying the information that distinguishes the answer. To separate the two effects, give a designer access to every component of the extrinsic curvature in one receiver ball. Let the designer choose the best possible linear measurement after seeing all four solutions. Even this deliberately generous test has an exact upper bound.
+
+\para{Proposition 4. Exact separation at one port}
+Let $X_{ij}$ be the four vectors in a real Hilbert space. For our experiment these are the sampled $K$ tensors divided by the norm of the unit receiver template. Set
+\[
+ u=X_{01}-X_{00},\quad v=X_{10}-X_{00},\quad
+ M=\tfrac14(X_{00}-X_{01}-X_{10}+X_{11}),\quad
+ W=\operatorname{span}\{u,v\}.
+\]
+Among all affine readouts $b+\langle w,X\rangle$ with $\norm{w}\le1$ that give one common value on $00,01,10$, the largest attainable half-separation from $11$ is
+\[
+ \boxed{\quad B_* = 2\norm{P_{W^\perp}M}\le 2\norm{M}.\quad}
+\]
+\emph{Proof.} Equality on the first three histories is equivalent to $w\perp W$. Since $X_{11}-X_{00}=u+v+4M$, Cauchy--Schwarz gives the bound. If the projection is nonzero, choose the unit vector along it and center the readings with $b$. If it is zero no such measurement separates the answers. This includes singular or zero contrast spaces. \hfill$\square$
+
+Thus an exact centered output of magnitude $\varepsilon$ requires linear readout norm at least $\varepsilon/B_*$, with no finite solution if $B_*=0$. This ratio measures sensitivity in the chosen norm. It is not an energy gain. An approximate readout with individual errors at most $e$ and norm at most $G$ needs
+\[
+ \varepsilon/2\le e+G\norm M.
+\]
+The target mixed coefficient is $\varepsilon/2$. Four errors contribute at most $e$ to it. Even a large common offset cancels. An equalized number is weaker than an equalized field. For instance, the distance between any two input histories with the same answer can be at most $2e$ if both fields are within $e$ of one prescribed waveform.
+
+\para{An independent numerical check}
+The code computes the residual by least squares on all tensor samples. It saves the Gram matrix of $(u,v,M)$. If $A$ denotes its upper $2\times2$ block and $h$ the first two entries of its last column, the value can be independently recovered as
+\[
+ B_*^2=4\big(\norm M^2-h^\top A^\dagger h\big).
+\]
+The audit uses a direct solve for the nonsingular cases and checks exact zero contrasts for the erased cases. A measurement chosen this way might not be realizable by any apparatus. Its value is an upper bound even if one grants a choice of distinct filters for each receiver. A common filter at both sites can only do as well or worse.
+
+\newpage
+\section{A regular pump still needs singular gain in the weak limit}
+\para{Proposition 5. A fixed background}
+Let $F(s,t)$ denote the field measured at fixed time, with a fixed pump and two signed data amplitudes. Include the constraint solve in $F$. Assume its mixed derivative has norm at most $C$ throughout the square $[-\varepsilon,\varepsilon]^2$. Then
+\[
+ M=\tfrac14\int_{-\varepsilon}^{\varepsilon}
+           \int_{-\varepsilon}^{\varepsilon}F_{st}(s,t)\,ds\,dt,\qquad
+ B_*\le 2C\varepsilon^2.
+\]
+This is the fundamental theorem of calculus twice. It bounds the interaction about the \emph{pumped} solution. No assumption that the pump itself is proportional to $\varepsilon$ is needed. With only differentiability at zero, subtract the common field and the two linear responses. The remainder gives $M=o(\varepsilon)$.
+
+For a compact TT launch on a small smooth background, the hypotheses have the following local justification. Work on a fixed bounded domain of dependence with a regular time function and uniform $H^7$ bounds as in Sections 13 and 17. The elliptic fixed point has uniformly invertible linearization there for small compact seeds, by the contraction estimate. Differentiate the hyperbolic equation once in each amplitude. A first variation solves the linearized system with one derivative on the background in its lower order terms. Its energy is bounded in $H^6$. In the second variation the cross forcing is a product of two first variations with at most one spatial derivative, or a product with a differentiated background. These terms are bounded in $H^5$. The same estimates on difference quotients, passing first in $H^5$ and then in $H^4$ by subtraction and the product estimate, identify the variations. Composition with the expression for $K$ preserves the bound on a spacelike slice. The field norm on a radius-$\lambda$ ball divided by $\norm{D_\lambda}_2$ costs at most a constant times $\lambda$ by the volume bound and $\norm{D_\lambda}_2^2=\lambda N$. The result is conditional on regularity for larger pumps. Finite ADM mass alone gives no uniform $C$.
+
+\para{A nonlinear receiver}
+Write the incident table as $X_{ab}=S+aU+bV+abM$ with $a,b$ the signs. Let the receiver $f$ have derivative norm bounded by $G$ and second derivative norm bounded by $H$ on the convex hull of the additive rectangle and the four actual corners. Then
+\[
+ \left\|\tfrac14\sum_{a,b} ab f(X_{ab})\right\|
+ \le G\norm M + H\norm U\norm V .
+\]
+Moving each corner back to $S+aU+bV$ costs at most $G\norm M$. Apply the preceding integral identity on the unit square of signs to the additive rectangle. The mixed derivative there is $D^2 f[U,V]$. This proves the bound. If $U,V=O(\varepsilon)$ and $M=O(\varepsilon^2)$ then bounded $G,H$ cannot supply a fresh answer with relative error below any fixed tolerance less than $1/2$ as $\varepsilon\to0$.
+
+\para{Scope}
+The estimates leave a definite route open. One must show where an increasingly sensitive response comes from, or work at a fixed nonperturbative scale. The argument does not exclude a near-critical pump, an increasing interaction duration or an encoding that changes with scale. A different budget is needed for any such proposal.
+
+\newpage
+\section{The three-packet vacuum test}
+Weak-wave mixing [15] motivates testing nonlinear mode transfer. A rotating black hole can supply gain in superradiant scattering [16]. Here the reservoir is a compact auxiliary pulse. Use the balanced data pulses from Section 22, with launch amplitude $\varepsilon=0.01$ except where indicated. Add a common TT seed at the origin with radius $1/2$,
+\[
+ P_{\rm tot}(x)=P_L(x)+P_R(x)+2p\,U(2x),\qquad U=R\ \text{or}\ D .
+\]
+Here $p$ is a signed pump amplitude. The data balls and pump touch only at their boundaries, where all tensors vanish. The squared source is independent of both bits. We solve the conformal equation once per configuration. Each subsequent evolution changes only the two data signs.
+
+\para{Finite mass for arbitrary finite pump strength}
+For $\rho=|P_{\rm tot}|^2$ restrict the Newton map of Section 7 to the compact support. It maps the closed convex interval $1\le\psi\le1+\sup_x\int\rho(y)/(32\pi|x-y|)\,dy$ in continuous functions into itself. It is continuous and compact. Indeed, the near-diagonal integral over a radius $r$ is uniformly $O(r^2)$ and the truncated kernels away from the diagonal are uniformly continuous. Schauder's theorem gives a fixed point. Extend it by the integral. The difference of two solutions obeys $\Delta w=c(x)w$ with $c\ge0$ and tends to zero at infinity, so uniqueness follows by the maximum principle. The ADM mass is finite by the integral in Section 7. This proves existence of initial data, without asserting regular evolution through the readout time at arbitrary pump strength.
+
+\para{Which waveform must be supplied?}
+In addition to the original $T_z$ measurement, compare $K$ to the translated, width-scaled \emph{first input} of another balanced gate, using the same Cartesian frame. Write $A$ for that signed-positive TT seed without its factor $\varepsilon$. For each width we report the worst of $\norm{K-\varepsilon Y A}_2/(\varepsilon\norm{A}_2)$, where $\norm{A}_2$ here means the spatial $L^2$ norm. This is a flat-template test of one part of the initial data. It leaves metric matching and transport unresolved. The optimizer in Section 27 separately uses $\norm{D_\lambda}_2$ for normalization.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & $10^6 B_*/\varepsilon$ & $10^6 B_{*,1/2}/\varepsilon$ & Error & $C_{\rm rel}$ & Signs\\
+\midrule
+Off, $n=8$ & 6.371 & 2.678 & 1.022 & .0071 & $---+$\\
+$R,+1$, $n=8$ & 6.371 & 2.674 & 7.921 & .1449 & $--++$\\
+Off, $n=12$ & 6.363 & 2.735 & 1.021 & .0015 & $---+$\\
+$R,+1$, $n=12$ & 6.361 & 2.732 & 7.179 & .0275 & $--++$\\
+Off, $n=16$ & 6.393 & 2.780 & 1.022 & .00050 & $---+$\\
+$R,+1$, $n=16$ & 6.392 & 2.776 & 7.268 & .0097 & $--++$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read at time 1.97. Only the second numerical column uses half width. The signs are for the original $T_z$ measurement. The finest pumped mass is $1.55637\times10^{-4}$ versus about $6.24224\times10^{-8}$ without the pump. Even the optimized measurement would require a gain of about 156,450 for full scalar amplitude. Halving $\varepsilon$ at fixed pump and $n=12$ reduces $B_*/\varepsilon$ from $6.361$ to $3.181$ in millionths. The pump creates a large field while the mixed signal remains small.
+
+\newpage
+\section{Can the exterior carry the missing histories?}
+\para{An erasure control}
+With $U=D,p=1,n=8$ the four original unit projections are all close to $-0.00434$. Removing both data packets and solving the constraints again gives $-0.00433651$ on the same measurement. The large reading survives erasure. With $U=R$ a $z$ reflection leaves the isolated pump invariant and reverses the test. The isolated reading is then zero in the continuum, and below $2\times10^{-18}$ in magnitude in the unit-width controls. The combination with data can still give an unwanted first-order response about that background.
+
+\para{Tracking records}
+For each pair among $00,01,10$, take a difference of fields at the same radius and time. Denote by $h$ the spatial metric perturbation. In a flat orthonormal frame tangent to each coordinate sphere let $\mathcal T$ return half the diagonal difference and the symmetric off-diagonal component. Our outward and inward diagnostics are
+\[
+ O=\mathcal T\big[r\partial_t h-\partial_r(rh)\big],\qquad
+ I=\mathcal T\big[r\partial_t h+\partial_r(rh)\big].
+\]
+The sign choice kills $I$ for an ideal field $h=F(t-r)/r$ in a fixed radial frame. Sample on 24 Gauss--Legendre nodes in $\cos\theta$ and 48 equally spaced azimuths. Use trilinear interpolation, a centered radial difference with one grid spacing on each side, and sphere-average squared norms. Compare two spheres at equal retarded time. The match is the cosine of their outgoing difference fields. The ratio compares outgoing and incoming difference norms at the outer sphere.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Samples $(r,t)$ & Case & Port gap & Outer gap & Match & Ratio\\
+\midrule
+$(3,1.72)\to(3.25,1.97)$ & $R,1$, $n=16$ & .1732 & .0683 & .980 & 14.51\\
+$(2,2.4)\to(2.25,2.65)$ & Off, $n=8$ & .1177 & .0445 & .897 & 5.74\\
+Same late pair & $R,1$, $n=8$ & .1178 & .0445 & .897 & 5.74\\
+Same late pair & $R,1$, $n=12$ & .1086 & .0496 & .902 & 7.62\\
+\bottomrule
+\end{tabular}
+\end{center}
+Columns take separate minima over the three equal-answer pairs. The port gap is the $K$ distance at the later time in units of $\varepsilon\norm{D_1}_2$. The outer gap is the $O$ distance divided by $\varepsilon$. The norms have different definitions and cannot be compared as fractions of energy.
+
+\para{Why this is insufficient}
+The early samples have $t-r=-1.28$. In flat propagation even the nearest point of a sphere of radius $r$ to both data balls requires time at least $\sqrt{r^2+(3/2)^2}-1$. Thus early history contrasts can be precursors. The late pair allows overlap. There the outer mixed norm divided by $\varepsilon$ is $7.42\times10^{-7}$ at $n=8$ and $1.04\times10^{-6}$ at $n=12$ with the pump. That change cautions against quantitative interpretation. The much larger equal-answer contrasts can come from direct propagation. They are present without a pump and persist inside the receiving balls.
+
+These are finite-radius coordinate tests [14]. No Bondi news, external history isolation or radiation energy balance follows. On the coarsest mesh a half-step check changes the unit-width pumped child error from 7.92 to 8.34. Constraint diagnostics and these control runs give no rigorous numerical error bars.
+
+\newpage
+\section{A driven gate that does restore two modes}
+We can isolate the missing physical operation by constructing a reversible reference gate. It has a finite energy budget and a clocked coupling specified below. Its dynamics are prescribed. We have no derivation of this coupling from a vacuum spacetime.
+
+\para{One auxiliary input}
+Use real amplitudes $x,y$ near the signs $\pm1$. A fixed orthogonal splitter sends one auxiliary amplitude $\sqrt3\,g$ and a blank to a reference $g$ and a pump $\sqrt2\,g$. For instance the first column of the splitter is $(1,\sqrt2)/\sqrt3$ and its second column is $(-\sqrt2,1)/\sqrt3$. The signals leave through two initially empty modes. Write $S$ for their normalized sum and keep their difference zero. Define
+\[
+ u=gx,\qquad v=gy,\qquad f=\tfrac12(uv-u-v-1),\qquad
+ c=\frac{1-f^2}{1+f^2},\qquad s=\frac{2f}{1+f^2}.
+\]
+Rotate the pump and $S$ by the matrix with rows $(c,-s),(s,c)$. Since $c^2+s^2=1$, both outgoing amplitudes are $gs$ and the residual pump is $\sqrt2\,gc$. At the clean levels $g=1$, $f$ is exactly the required sign and $c=0$. The outgoing record modes carry $x,y$ unchanged. Given the record and reference, the transpose rotation and inverse splitter recover the entire input. In squared amplitude units the balance is
+\[
+ x^2+y^2+3g^2=x^2+y^2+g^2+2g^2c^2+2g^2s^2 .
+\]
+A clean three-gate fork therefore uses four incoming data units and nine auxiliary units. The four final signals take four units, six data record modes take six and the three references take three. Each additional gate needs another charged auxiliary. No infinite constant-width tree is financed by this construction.
+
+\para{An autonomous interaction for one unit of time}
+Give each mode a canonical quadrature pair $z_j=(q_j,p_j)$. Set $u=z_X\cdot z_R$ and $v=z_Y\cdot z_R$, with $R$ denoting the reference. With $P$ denoting the pump define
+\[
+ J=q_Pp_S-p_Pq_S,\qquad {\cal H}=2\arctan(f)\,J .
+\]
+The control variables and $J$ Poisson commute. Both $J$ and $f$ are constants along the flow. Initially the pump is real and the sum mode is empty, hence $J=0$. The controls then stay fixed because their derivatives have a factor $J$. Hamilton's equations for $(q_P,q_S)$ give the stated rotation with angle $2\arctan f$. The conjugate pair rotates as well. Common phase rotation preserves every dot product and $J$, so the total squared quadrature norm is conserved even off the real slice. The error estimate below is restricted to the real slice.
+
+\para{The price of the coupling}
+At physical clean amplitude $\varepsilon$ the two control products must be divided by $\varepsilon^2$. A fixed dimensionless switch therefore uses a family of increasingly sensitive couplings. Its second derivatives as an amplitude map can scale like $1/\varepsilon$, as Section 28 requires. A duration $\tau$ instead of one requires the Hamiltonian coefficient to scale by $1/\tau$. The resource count for the modes alone does not pay for a mechanism that realizes that coefficient.
+
+\newpage
+\section{A restoration test with a controlled failure mode}
+\para{Proposition 6. Real amplitude errors}
+Let $a,b$ be clean signs and $Y=(ab-a-b-1)/2$. Suppose $|x-a|,|y-b|\le0.10$ and $|g-1|\le0.01$. Both outputs of the driven mode gate differ from $Y$ by less than 0.064.
+
+\emph{Proof.} The two products satisfy $|u-a|,|v-b|\le0.111$. Expand $uv-u-v-1$ around $(a,b)$. The two linear terms have coefficients of magnitude at most two and the remaining term is a product. Thus
+\[
+ |f-Y|\le2(0.111)+(0.111)^2/2<0.229 .
+\]
+The Cayley rotation gives an exact identity for either sign,
+\[
+ 1-Ys=\frac{(f-Y)^2}{1+f^2}.
+\]
+Consequently $|gs-Y|\le0.01+1.01(0.229)^2<0.064$. Both outputs are in the same admissible input set. Induction works for any finite tree with a new in-range auxiliary and independent admissible second input at each gate. \hfill$\square$
+
+\para{What the tests change}
+The reference implementation evaluates 5,292 exact rational cases, including the two extreme pump settings. It checks the energy and the inverse on every case. The largest sampled output error is 0.03747. All 16 clean choices of the four external bits in a fork pass. Three different clean histories yielding the same negative answer leave different record modes. Deleting the useful input by setting $x=0$ while holding $y=-1,g=1$ gives zero on both ports. The separation from the record is imposed by the wiring.
+
+In 64 depth-ten trees with independent real perturbations, the code passes amplitudes directly into both children. Across 65,472 gates the largest sampled error was 0.01845 rounded upward. The rigorous bound is larger because it covers a full input box. The tests say nothing about arbitrary conjugate phase errors or backscatter into the control modes.
+
+\para{What remains open}
+The mode calculation separates the cost of supplying fresh amplitudes from the dynamics of routing them. The three-packet vacuum test failed the waveform test before any gravitational child was attached. It would be misleading to replace those fields with decoded pulses and report a successful gravitational cascade.
+
+A next test should choose an auxiliary geometry with a quantified increase in the mixed field beyond discretization error. It should track the full incoming data on both child boundaries, perturb the outgoing record at fixed useful input, and compare with erasure controls. To show actual export one needs an outgoing characteristic evolution or an equivalent radiation extraction with a causal separation test. A positive result would have to meet these requirements in the same spacetime with the auxiliary energy charged.
+
+\para{Verification boundary}
+The additional 16 Lean statements check finite parts of the bounds and rotation, including a rational restoration inequality after clearing denominators. The Hilbert-space optimization, the flow and the PDE estimates are written arguments. The 75 auxiliary-study evolutions are floating-point experiments.
 
 \newpage
 \section*{Reproducing the calculations}
@@ -1015,9 +1187,9 @@ The suite checks the saved readings, runs the proof audit and recomputes the qua
 \begin{verbatim}
 python3 experiments/localized/self_certificate.py
 \end{verbatim}
-The script generates the angular polynomial, isolates all quadrature nodes and builds the C++ evaluator using GCC and OpenMP. The separate \emph{single\_source.py --cross-check} compares its 148 coefficients over the rationals. See \href{\repo/blob/main/docs/Receiver.md}{the receiver protocol} for rebuilding all nonlinear tables with either backend. The Linux build uses Python 3.12 and Lean 4.34.1. The plots and tables can be checked from the CSV records without running a new evolution.
+The script generates the angular polynomial, isolates all quadrature nodes and builds the C++ evaluator using GCC and OpenMP. The separate \emph{single\_source.py --cross-check} compares its 148 coefficients over the rationals. See \href{\repo/blob/main/docs/Receiver.md}{the receiver protocol} for rebuilding all nonlinear tables with either backend. The Linux build uses Python 3.12 and Lean 4.34.1. The \href{\repo/blob/main/docs/Pump.md}{pump protocol} explains how to regenerate the archived Gram matrices. Use \emph{python3 tools/pump\_audit.py} for the checks and \emph{python3 -m examples.pumped} for the mode model.
 \section*{References}
-{\small\setlength{\parskip}{6pt}
+{\small\setlength{\parskip}{4pt}
 
 [1] OpenAI. \href{\sourceurl}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}. Manuscript, 30 December 2026. Theorems A and B, Co2.2, Cp2.1, Vi1.1--2.
 
@@ -1044,5 +1216,10 @@ The script generates the angular polynomial, isolates all quadrature nodes and b
 [12] L. Lindblom, M. A. Scheel, L. E. Kidder, R. Owen and O. Rinne. A new generalized harmonic evolution system. \arx{gr-qc/0512093}, Eqs.\ (5), (11)--(16).
 
 [13] I. Tice. \href{https://www.math.cmu.edu/~iantice/notes/quasilinear_hyperbolic_systems.pdf}{Quasilinear symmetric hyperbolic systems}. Carnegie Mellon lecture notes (2017), Theorem 2.4.2.
+[14] N. T. Bishop and L. Rezzolla. Extraction of gravitational waves in numerical relativity. \arx{1606.02532}.
+
+[15] S. Galtier and S. V. Nazarenko. Turbulence of weak gravitational waves in the early universe. \arx{1703.09069}.
+
+[16] J. G. Rosa. Superradiance in the sky. \arx{1612.01826}.
 }
 \end{document}
