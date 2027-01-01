@@ -50,7 +50,7 @@ def speeds(u):
     det = a*xx+b*xy+c*xz
     x,y,z = u[1:4]
     shift = (xx*x+xy*y+xz*z)/det
-    lapse2 = 1-u[0]+x*shift+(y*y*yy+2*y*z*yz+z*z*zz)/det
+    lapse2 = 1-u[0]+(xx*x*x+yy*y*y+zz*z*z+2*(xy*x*y+xz*x*z+yz*y*z))/det
     limit = np.sqrt(lapse2*xx/det)
     return np.array([(limit-shift).max(), (limit+shift).max()])
 
