@@ -33,3 +33,17 @@ case "${2:-all}" in
     done
     ;;
 esac
+case "${2:-all}" in
+  controls|all)
+    for n in 8 12 16; do
+      python3 "$src/pump.py" --n "$n" --pump 10 --erase > "$out/erase$n.json"
+    done
+    ;;
+esac
+case "${2:-all}" in
+  loaded|all)
+    for n in 16 24 32; do
+      python3 "$src/loaded.py" --n "$n" > "$out/loaded$n.json"
+    done
+    ;;
+esac
