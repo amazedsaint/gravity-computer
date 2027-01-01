@@ -8,6 +8,6 @@ You may share or adapt the paper, including for commercial use. Credit the autho
 
 Suggested attribution
 
-Anoop Madhusudanan, [*Can a gravitational NAND gate drive two copies of itself?*](https://github.com/amazedsaint/gravity-computer/blob/main/paper/GravityComputer.pdf), version 0.3, January 2027, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Anoop Madhusudanan, [*Can a gravitational NAND gate drive two copies of itself?*](https://github.com/amazedsaint/gravity-computer/blob/main/paper/GravityComputer.pdf), version 0.4, January 2027, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The repository's [MIT license](../LICENSE) applies to the code and formal proofs.

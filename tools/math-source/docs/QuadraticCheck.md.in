@@ -1,0 +1,127 @@
+# Two calculations of the same collision
+
+Can two waves that are individually invisible to the receiver give a measurable signal together? The [polarization argument](NullGeometry.md) permits a quadratic response. To find its size we calculate it directly in two coordinate systems. No subtraction of small differences between full evolutions is needed.
+
+## What is measured?
+
+Put the sources at $`(\mp 3/2,0,0)`$ and the receivers at $`c_\pm=(0,\pm 3/2,0)`$. Let $`T_e`$ be the [compact TT seed](Constraints.md) about unit axis $`e`$. TT means divergence-free and trace-free. Use
+
+```math
+\begin{aligned}
+D&=(T_x-T_y)/\sqrt3,\qquad
+R=(T_{(e_y-e_z)/\sqrt2}-T_{(e_y+e_z)/\sqrt2})/\sqrt3,\\[2pt]
+D_\lambda(x)&=\lambda^{-1}T_z((x-c_\pm)/\lambda),\quad
+N=\lVert T_z\rVert_2^2,\quad
+p(T)=\langle D_\lambda,K(T)\rangle/(\lambda N).
+\end{aligned}
+```
+
+Here $`D`$ is a launch polarization. The subscript in $`D_\lambda`$ distinguishes the receiver. Its norm squared is $`\lambda N`$. The reading uses the Euclidean tensor pairing in a fixed chart.
+
+For two independently variable amplitudes $`\alpha,\beta`$, let $`[\cdot]_{\alpha\beta}`$ denote the coefficient of their product. We calculate
+
+* $`m=[p]_{\alpha\beta}`$ for a left launch $`\alpha D`$ and right launch $`\beta R`$.
+* $`s=[p]_{\alpha\beta}`$ for a single left launch $`\alpha D+\beta R`$.
+
+A rotation by $`\pi`$ about the source axis identifies the two receivers. Reflection in the horizontal plane makes the pure square terms vanish. Thus a single left wave $`\varepsilon(\cos\theta\,D+\sin\theta\,R)`$ contributes $`s\varepsilon^2\cos\theta\sin\theta`$ to second order. Moving that same wave to the right reverses the contribution.
+
+## Two retarded integrals
+
+Use the [synchronous calculation](Interaction.md) as one route. For a second route expand the [harmonic equations](Harmonic.md) to quadratic order. Write $`h`$ for the linear spatial perturbation and $`q`$ for the quadratic term, without a factorial. For either launch $`P`$ above, $`h=-2 S_tP`$ and $`\dot h=-2 C_tP`$ with
+
+```math
+S_t=\sin(t|\nabla|)/|\nabla|,\qquad C_t=\cos(t|\nabla|).
+```
+
+The linear time components vanish. For spatial indices summed from 1 to 3, put
+
+```math
+\begin{aligned}
+\Gamma^i_{km}&=(\partial_k h_{mi}+\partial_m h_{ki}-\partial_i h_{km})/2,\\[2pt]
+F_{ij}&=\partial_k h_{mi}\partial_k h_{mj}
+-\Gamma^i_{km}\Gamma^j_{km}-\tfrac12\dot h_{im}\dot h_{jm},\\[2pt]
+(\partial_t^2-\Delta)q_{ij}
+&=-h_{k\ell}\partial_k\partial_\ell h_{ij}-2F_{ij}.
+\end{aligned}
+```
+
+The first term on the right comes from the inverse metric in the wave operator. Time derivatives in the quadratic harmonic source give $`-\dot h_{im}\dot h_{jm}`$ and two time-space connection terms give back half of this magnitude in $`F`$.
+
+The conformal spatial metric at second order is a scalar times the identity. This includes any mixed initial term for the same-site launch. It drops out when propagated against a trace-free test. The initial quadratic extrinsic curvature vanishes. The harmonic shift contributes a symmetric gradient to the measured curvature, which drops out against a divergence-free test. With $`d=C_{T-t}D_\lambda`$, the contribution from $`-\dot q/2`$ is therefore
+
+```math
+[p]_{\alpha\beta}=
+\frac{1}{\lambda N}
+\int_0^T\!\int_{\mathbb R^3}
+\left[
+-\tfrac12\partial_k d_{ij}\, h_{k\ell}\,\partial_\ell h_{ij}
++d_{ij}F_{ij}
+\right]_{\alpha\beta}\,d^3x\,dt.
+```
+
+We integrated once by parts using $`\partial_k h_{k\ell}=0`$. Both coordinate choices agree at first order. Their second-order gauge difference in the extrinsic curvature is a spatial gradient under this pairing. This argument does not give a gauge-independent finite-amplitude detector.
+
+## How the numerical test works
+
+The [new kernel](../experiments/localized/quadratic_check.cpp) reuses the analytic radial propagators and tensor derivatives of the [earlier kernel](../experiments/localized/interaction.cpp). The two calculations change both the quadratic contraction and the grid.
+
+* The harmonic integral uses spherical coordinates about the receiver. Time, radius and polar cosine use Gauss–Legendre nodes. Azimuth uses midpoint sampling.
+* The synchronous integral for $`m`$ uses distances $`r_L,r_R`$ from the two sources and an azimuth about their common axis. The volume element is $`r_L r_R\,dr_L\,dr_R\,d\phi/3`$. We clip the angular interval to the backward receiver shell and use Gauss–Legendre nodes in each variable.
+* For $`s`$ the synchronous integral uses spheres about the left source. Both grids for $`s`$ point the polar axis along the line between that source and the receiver. At fixed time, radius and polar angle the azimuthal polynomial has degree at most 11. Each undifferentiated TT field contributes at most three factors of direction and each spatial derivative adds at most one. Twelve uniformly spaced samples integrate every such Fourier mode exactly in exact arithmetic.
+
+The two calculations share radial kernels and the same quadrature generator. Their agreement tests the new contractions and sampling. It cannot rule out a shared error in the seed. The driver also computes the full mixed matrix in the $`D,R,X`$ basis and checks all 16 pairs of the four tilted axes at both ports. At order 16 the largest absolute symmetry residual was $`3.16\times10^{-19}`$. This checks identities on that grid, independently of how close the small-grid integrals are to their limits.
+
+## A clock with the desired signs
+
+At $`T=1.97`$ the table shows the finest run. Read each entry with the scale in its column heading. The last column uses the harmonic integral and the [exact linear transfer](NullGeometry.md) $`z_T`$.
+
+| Width | $`10^6m`$ harmonic | $`10^6m`$ synchronous | $`10^3s`$ harmonic | $`10^3s`$ synchronous | $`10^6\min(m,2z_T/5000-m)`$ |
+|---|---:|---:|---:|---:|---:|
+| 1 | 9.335372 | 9.335349 | −1.637656 | −1.637656 | 9.335372 |
+| 3/4 | 11.481796 | 11.481790 | −1.557953 | −1.557953 | 3.845874 |
+| 1/2 | 3.215447 | 3.215455 | −0.806734 | −0.806734 | 3.028622 |
+
+The largest absolute gap in $`m`$ across these widths falls from $`9.38\times10^{-8}`$ at order 24 to $`9.58\times10^{-10}`$ at 36 and $`2.28\times10^{-11}`$ at 44. These differences are observations, with no rigorous error bound.
+
+For signs $`a=(-1)^i,b=(-1)^j`$ launch $`\varepsilon a(D-\varepsilon T_z/5000)`$ on the left and $`\varepsilon b(R-\varepsilon T_z/5000)`$ on the right. Then
+
+```math
+p/\varepsilon^2=ab\,m-(a+b)z_T/5000+O(\varepsilon).
+```
+
+The positive margins in the table predict negative, negative, negative and positive readings in bit order. As a timing control, at $`T=2.25`$ the linear transfer is negative for both tested widths. The mixed term is about $`8.18\times10^{-6}`$ at width 1 and $`-6.94\times10^{-6}`$ at width 1/2. The fixed adjustments no longer work.
+
+Even a perfect scalar sign test produces an order-$`\varepsilon^2`$ reading from order-$`\varepsilon`$ inputs. It says nothing about the remaining field being suitable for a second gate.
+
+## Resolving first contact
+
+The [first-contact calculation](FirstContact.md) predicts $`m(T_*+h)/h^{49/2}\to C_\lambda`$ for $`T_*=\sqrt{(3/2)^2+(3/2-\lambda)^2}-1`$. To sample this tiny region we tighten the synchronous integration limits. Set $`B=3/2-\lambda-T`$. For $`T\le 2-\lambda`$, two-source overlap needs $`t\ge 1/2`$ and the upper backward receiver requires $`y\ge B+t\ge0`$. Hence
+
+```math
+2(1+t)^2\ge r_L^2+r_R^2\ge 2(9/4+(B+t)^2)=H.
+```
+
+This gives $`t\ge (5/4+B^2)/(2-2B)`$ near contact. At each time the squared left radius is at least $`H-(1+t)^2`$ and the squared right radius at least $`H-r_L^2`$. These bounds follow only from support. The integral still uses the full propagators and the original quadratic source. The predicted power and prefactor enter only after integration.
+
+| Excess time $`h`$ | $`m/h^{49/2}`$ at width 1 | $`m/h^{49/2}`$ at width 7/8 |
+|---:|---:|---:|
+| 0.05 | 377,719.38 | 281,977.26 |
+| 0.01 | 1,005,799.94 | 688,984.33 |
+| 0.0001 | 1,288,670.09 | 860,495.24 |
+| 0.000001 | 1,291,885.22 | 862,413.03 |
+| Predicted limit | 1,291,917.73 | 862,432.42 |
+
+The order-18 results approach the predicted limits from below. At the smallest step the raw readings are about $`1.29\times10^{-141}`$ and $`8.62\times10^{-142}`$ respectively. The positivity result near first contact is a mathematical existence statement. It gives little room for measurement error.
+
+## Reproduce the checks
+
+Use the Python dependencies in [requirements.txt](../requirements.txt) and a C++17 compiler. Run from the repository root.
+
+~~~bash
+work=$(mktemp -d)
+g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared \
+    experiments/localized/quadratic_check.cpp -o "$work/quadratic_check.so"
+SOLVER_DIR="$work" python3 -u experiments/localized/quadratic_check.py --full
+~~~
+
+Omit `--full` for a shorter test at order 30 and the smaller contact grid. The [full log](../results/quadratic_check.txt) records both grids at first contact, the symmetry checks and the finite-time refinement study.

@@ -1,47 +1,58 @@
-"""Read-only check that GitHub preserved every formula in the current commit.
-
-Run on a clean checkout after push. Requires gh with read access to this repo.
-This inspects GitHub's HTML and TeX payloads. It does not measure browser layout.
-"""
-from html import unescape
+"""Compare the actual equation images and text features in published GitHub HTML."""
+from html.parser import HTMLParser
+from pathlib import Path
+from collections import Counter
+from urllib.parse import urlsplit
 import re
 import subprocess
-from check_math import ROOT, expressions
+from check_math import ROOT
 
-def command(*args):
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.assets=[]
+        self.tags=Counter()
+        self.math=0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('sub','sup'):
+            self.tags[tag]+=1
+        if tag=='math-renderer':
+            self.math+=1
+        if tag=='img':
+            link=urlsplit(dict(attrs).get('src','')).path
+            name=Path(link).name
+            if re.fullmatch(r'[0-9a-f]{20}\.png',name):
+                self.assets.append(name)
+
+
+def cmd(*args):
     return subprocess.check_output(args,cwd=ROOT,text=True).strip()
 
-def extract(text):
-    for classes, payload in re.findall(
-            r'<math-renderer\b[^>]*\bclass="([^"]*)"[^>]*>(.*?)</math-renderer>',
-            text, flags=re.S):
-        display = "js-display-math" in classes
-        separator = "$$" if display else "$"
-        tex = unescape(payload).strip()
-        if not (tex.startswith(separator) and tex.endswith(separator)):
-            raise ValueError("missing delimiters in rendered page")
-        yield display,tex[len(separator):-len(separator)].strip()
 
 def main():
-    sha = command("git","rev-parse","HEAD")
-    pages = command("git","ls-files","*.md").splitlines()
-    failures = 0
-    count = 0
+    sha=cmd('git','rev-parse','HEAD')
+    pages=cmd('git','ls-files','*.md').splitlines()
+    errors=[]
+    count=0
     for name in pages:
-        if command("git","status","--porcelain","--",name):
-            raise RuntimeError(f"commit changes to {name} before making this comparison")
-        want = [(b,t.strip()) for _,b,t in expressions(ROOT / name)]
-        path = f"repos/amazedsaint/gravity-computer/contents/{name}?ref={sha}"
-        html = command("gh","api","-H","Accept: application/vnd.github.html+json",path)
-        got = list(extract(html))
-        print(name,len(want),"expected,",len(got),"received", "OK" if got==want else "MISMATCH")
-        if want!=got:
-            for label,items in [("missing",set(want)-set(got)),("unexpected",set(got)-set(want))]:
-                if items: print(label,sorted(items)[:2])
-            failures+=1
-        count+=len(got)
-    if failures: raise SystemExit(f"{failures} pages failed")
-    print(sha, len(pages), "pages,",count,"formula payloads verified")
+        if cmd('git','status','--porcelain','--',name):
+            raise RuntimeError(f'Commit changes to {name} before comparing it')
+        path=f'repos/amazedsaint/gravity-computer/contents/{name}?ref={sha}'
+        html=cmd('gh','api','-H','Accept: application/vnd.github.html+json',path)
+        want,got=Page(),Page()
+        want.feed((ROOT/name).read_text())
+        got.feed(html)
+        ok=want.assets==got.assets and want.tags==got.tags and not got.math
+        print(name,len(want.assets),len(got.assets),want.tags,got.tags,'OK' if ok else 'MISMATCH')
+        if not ok:
+            errors.append(name)
+        count+=len(got.assets)
+    if errors or not count:
+        raise SystemExit(f'Check published images and tags on {errors}')
+    print(sha,len(pages),'pages',count,'equation image placements verified')
 
-if __name__=="__main__":
+
+if __name__=='__main__':
     main()

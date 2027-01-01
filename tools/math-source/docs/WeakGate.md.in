@@ -1,0 +1,186 @@
+# How much of a NAND answer can another gate reuse?
+
+A detector may see four correct signs while a second copy of the same gate gets the wrong amplitudes. For example, the table $`(-1,-1,-1,3)`$ gets every sign right. Even the best common gain leaves one half of a unit of worst-case amplitude error. This page asks what the collision must deliver, then tests whether a different scalar code could repair the mismatch.
+
+The first argument concerns a weak gravitational launch. The scalar argument is independent and applies only when a wire carries one number with a fixed interpretation. Level restoration and the ability to drive further gates are separate requirements in wave logic. For historical context see [Miller, Optics for Digital Information Processing](https://ee.stanford.edu/~dabm/199.pdf#page=6).
+
+## A bound independent of orientation and clock within a finite window
+
+Encode bit zero by sign $`+1`$ and one by $`-1`$. Let $`p_{ij}`$ be the projection at a fixed receiving port for input bits $`ij`$. An undressed copy would have amplitude $`\varepsilon y_{ij}`$ with $`y=(-1,-1,-1,+1)`$. At every port in the experiment,
+
+```math
+\max_{ij}\frac{|p_{ij}-\varepsilon y_{ij}|}{\varepsilon}
+\ge 1-C_T\varepsilon\lambda^4 .
+```
+
+This bound holds for sufficiently small $`\varepsilon\gt 0`$, every $`0\lt \lambda\le1`$ and any common readout time in $`[0,T]`$ for a fixed finite $`T`$. Both launch axes may change, including with amplitude. The same is true of a rotated receiving template. Each setup must use the same detector and clock on all rows. Constants can depend on $`T`$, the uniform seed bounds and template normalization. No usable numerical crossover follows.
+
+**Proof.** The two rows 01 and 10 have opposite linear fields. Their exact average is therefore of order $`\varepsilon^2`$ in spatial $`C^3`$. The [three integrations by parts](Interaction.md) give $`|(p_{01}+p_{10})/2|\le C_T\varepsilon^2\lambda^4`$. Both targets are $`-\varepsilon`$, so the average misses the target by at least $`\varepsilon-C_T\varepsilon^2\lambda^4`$. At least one row incurs this error. The constant 1 in the relative bound is sharp at leading order. Outside the causal support of both free waves the linear field vanishes and the relative projection errors tend to 1.
+
+With $`D_\lambda`$ the prescribed receiving tensor, the relative full error in the ball obeys
+
+```math
+\frac{\lVert K_{ij}-\varepsilon y_{ij}D_\lambda\rVert_2}{\varepsilon\lVert D_\lambda\rVert_2}
+\ge \frac{|p_{ij}-\varepsilon y_{ij}|}{\varepsilon}
+```
+
+by Cauchy–Schwarz. Here the subscript $`ij`$ labels a bit row, not tensor indices. The result gives a necessary test for a waveform. There is no requirement on where the rest of the history travels. An allowed input that itself differs from the target by a relative $`\rho`$ can weaken the lower bound by at most $`\rho`$, by the triangle inequality.
+
+A common scalar gain $`G`$ applied to the projections must satisfy $`|G|\ge (1-\delta)/(C_T\varepsilon\lambda^4)`$ to reach relative error $`\delta\lt 1`$. If a common constant offset is also allowed, the mixed difference $`(p_{00}-p_{01}-p_{10}+p_{11})/4`$ still cancels both the linear field and the offset. Its required value is $`\varepsilon/2`$, so the numerator becomes $`1/2-\delta`$ for $`\delta\lt 1/2`$. A material amplifier or threshold detector would add an operation absent from the vacuum evolution.
+
+## Expansion with a signed detuning
+
+Write $`a,b\in\{+1,-1\}`$ for the two signs and use the transverse-traceless seed
+
+```math
+P_\varepsilon=\varepsilon(aP+bQ)+\varepsilon^2(aU+bV).
+```
+
+Here $`P,U`$ are supported in the first ball and $`Q,V`$ in the second. Each belongs to a uniformly bounded family in $`H^7`$. The spatial metric obtained by the conformal solve is identical for all four sign pairs because the supports are disjoint and the sign multiplies the entire pulse in each ball. Detuning is baked into the launches. There is no access to the input pair at readout.
+
+On each fixed finite time interval, the [local argument](Harmonic.md#why-these-seeds-meet-the-regularity-condition) extends one order further. With subscripts now denoting signs,
+
+```math
+p_{ab}=\varepsilon(aA+bB)+\varepsilon^2(C+abM+aL+bR)
++r_{ab},\qquad |r_{ab}|\le C_T\varepsilon^3\lambda^4 .
+```
+
+All six coefficients are $`O_T(\lambda^4)`$ before the displayed amplitude factors. $`A,B`$ are the linear overlaps of $`P,Q`$. $`L,R`$ are the linear overlaps of $`U,V`$. $`C`$ collects the self responses and the common initial metric correction. $`M`$ is the mixed coefficient at second order. The mixed difference of the measured rows equals $`\varepsilon^2M+O_T(\varepsilon^3\lambda^4)`$.
+
+### Why the error estimate is uniform
+
+1. The radial edge factor in each compact tensor has power at least seven. Derivatives up to order six vanish at the boundary, hence the weak derivatives of order seven are bounded and compactly supported. Rotations and bounded linear combinations preserve a uniform $`H^7`$ bound. The [initial conformal equation](Constraints.md) has $`\psi-1=O(\varepsilon^2)`$ on bounded spatial regions. This follows for any uniformly bounded seeds here by the Newton contraction with sufficiently small amplitude. The potential of the bounded compact density is uniformly bounded. The same estimate on the differentiated nonlinearity gives a Lipschitz factor $`O(\varepsilon^2)`$ on $`\psi\ge1`$.
+2. With $`P_1=aP+bQ`$, the density is $`\varepsilon^2|P_1|^2+O_{H^7}(\varepsilon^3)`$. Let $`\psi_2`$ be the decaying solution of $`\Delta\psi_2=-|P_1|^2/8`$. The Newton formula first gives $`\psi-1-\varepsilon^2\psi_2=O(\varepsilon^3)`$ in supremum norm. Interior estimates on nested fixed balls first give $`\psi-1=O_{H^9}(\varepsilon^2)`$ and then the same $`H^9`$ bound at order three for the subtracted remainder. Indeed the source error from replacing $`\psi^{-7}`$ by one is of order four, and the detuning enters the density at order three. This gives the expansion of the cutoff harmonic state $`Y=(g-\eta,\partial_tg,\partial_i g)`$ through second order with $`O_{H^7}(\varepsilon^3)`$ error.
+3. Enlarge the cutoff to contain all backward cones through $`T`$ with speeds below two. The energy argument at order seven gives $`Y=O_T(\varepsilon)`$ in $`H^7`$ and $`Y-\varepsilon Y_1=O_T(\varepsilon^2)`$ in $`H^6`$. The corresponding time derivative bounds hold with one fewer spatial derivative by the evolution equation.
+4. In the first-order system $`A^\mu(Y)\partial_\mu Y=F(Y)`$ define $`\mathcal D=A^\mu(0)\partial_\mu-DF(0)`$. Solve for the coefficient $`Y_2`$ using the quadratic initial data just derived and
+
+```math
+\mathcal D Y_2=\tfrac{1}{2}D^2 F(0)[Y_1,Y_1]
+-DA^\mu(0)[Y_1]\partial_\mu Y_1 .
+```
+
+The forcing lies in $`H^6`$. Substituting the first variation into each quadratic term makes an error $`O_T(\varepsilon^3)`$ in $`H^5`$, since at most one derivative acts on a state factor. Smooth higher terms have the same bound by the Sobolev product estimate. The flat energy estimate for $`\mathcal D`$ gives $`\lVert Y-\varepsilon Y_1-\varepsilon^2Y_2\rVert_{H^5}\le C_T\varepsilon^3`$. The smooth algebraic formula for $`K`$ and $`H^5\hookrightarrow C^3`$ give the same order in spatial $`C^3`$. The cubic differential template contributes the factor $`\lambda^4`$ to every projected remainder. No lower bound on $`\lambda`$ is needed. The second-order forcing in the leading signs is a sum of terms proportional to $`a^2=b^2=1`$ or $`ab`$, while the detuning enters linearly. This proves the expansion.
+
+### Which signs can work?
+
+Let $`l=\varepsilon A+\varepsilon^2L`$, $`r=\varepsilon B+\varepsilon^2R`$, $`c=\varepsilon^2 C`$, $`m=\varepsilon^2 M`$. The smallest of the four desired signed readings of the truncated law $`c+la+rb+mab`$ is
+
+```math
+\min\{m-c-|l-r|,\ -l-r-|c+m|\}.
+```
+
+The first entry tests 01 and 10. The second tests 00 and 11. The actual margin differs from this expression by at most $`C_T\varepsilon^3\lambda^4`$.
+
+With both leading overlaps zero and no detuning, rows 00 and 11 agree through second order while their targets are opposite. Thus a positive sign margin is at most $`C_T\varepsilon^3\lambda^4`$. Their difference cancels any additive offset, so even with an offset the required common gain grows at least as $`(1-\delta)/(C_T\varepsilon^2\lambda^4)`$.
+
+For a detuned receiver with $`A=B=C=0`$ and $`L=R=-\ell`$, the leading responses after division by $`\varepsilon^2`$ are
+
+```math
+(M-2\ell,-M,-M,M+2\ell).
+```
+
+They have the correct signs exactly when $`0\lt M\lt 2\ell`$. A strict *continuum* margin at fixed width implies a positive sign margin for sufficiently weak launches. A numerical estimate of $`M`$ alone cannot certify this premise. The table has zero mean. Multiplying by any scalar leaves its mean zero, whereas the target mean is $`-1/2`$ at unit amplitude. The worst relative amplitude error is at least $`1/2`$. For $`\ell=M\gt 0`$, scaling the table by $`1/(2M)`$ attains that lower bound.
+
+## Can another scalar alphabet work?
+
+Suppose one real number carries an input. Let $`I`$ encode zero and $`J`$ one, with $`\sup J\lt \inf I`$. Assume both are nonempty and bounded. The same scalar gate $`G`$ must send $`J\times J`$ into $`I`$ and the other three Cartesian products into $`J`$. Each copy may receive any allowed amplitudes independently. Continuity allows us to take closures. The sets need not be intervals. Define endpoints, gap, span and widths by
+
+```math
+q=\min J,\quad Q=\max J,\quad p=\min I,\quad P=\max I,
+```
+
+```math
+d=p-Q,\qquad D=P-q,\qquad u=P-p,\qquad v=Q-q .
+```
+
+Compare $`G`$ with any function $`F(x,y)=axy+bx+cy+e`$ affine separately in each input. Such a comparison allows arbitrary fixed gain and offset. It does not assert that an entire family of collisions has this form away from the tested signs.
+
+### A bound from amplitude error
+
+If $`|G-F|\le h`$ on the logical rectangles then
+
+```math
+du\le 6Dh,\qquad dv\le 8Dh .
+```
+
+To see this fix $`Q`$ as second operand. The difference $`F(Q,Q)-F(p,Q)`$ is at least $`d-2h`$. Constant slope implies $`F(q,Q)-F(P,Q)\ge D(1-2h/d)`$. Since $`F(P,Q)\ge q-h`$, we get $`F(q,Q)\ge P-h-2hD/d`$.
+
+Next fix $`q`$ as first operand. The difference $`F(q,q)-F(q,P)`$ is at most $`D+2h`$. Hence $`F(q,Q)-F(q,p)\le d(1+2h/D)`$. Since $`F(q,p)\le Q+h`$, this gives $`F(q,Q)\le p+h+2hd/D`$. Combining bounds gives $`du\le6Dh`$ using $`d\le D`$.
+
+Finally fix $`q`$ as second operand. The same lower bound on the drop gives $`F(q,q)-F(Q,q)\ge v(1-2h/d)`$. This difference is at most $`u+2h`$. Now use $`d+v\le D`$ to obtain the second inequality. All these estimates use only a few endpoints. In particular an exactly separately affine scalar NAND gate can only support singleton code sets.
+
+### A sharp bound from changes in slope
+
+Suppose the remainder $`G-F`$ has Lipschitz constant at most $`\eta`$ in each argument while the other argument is fixed. This includes differences spanning the gap between code sets. If $`u+v\gt 0`$, then
+
+```math
+\boxed{\eta\ge\frac{1-1/\sqrt{2}}{2}\approx 0.1464466094 .}
+```
+
+Fix either operand anywhere in $`J`$. As the remaining input goes from $`Q`$ to $`p`$, its output goes from $`I`$ to $`J`$. This secant has slope at most $`-1`$. Every other secant in that same section has slope at most $`-1+2\eta`$, since the slope of $`F`$ cancels. Put $`s=1-2\eta`$ and assume $`s\gt 0`$. A positive input range of width $`u`$ therefore forces $`v\ge su`$. In $`J\times J`$, increase both inputs successively from $`q`$ to $`Q`$. Each step drops the output by at least $`sv`$, so $`u\ge2sv`$. Nonzero diameter forces $`2s^2\le1`$, proving the bound. A small pointwise error at four input pairs gives no such Lipschitz estimate.
+
+**Sharpness as an infimum.** Let $`s=1/\sqrt{2}`$, $`0\lt w\lt 1`$, $`J=[-w,0]`$, $`I=[1,1+2sw]`$. On $`J\times J`$ take $`G=1-s(x+y)`$. On $`I\times J`$ take $`G=-s(x-1)`$ and interchange variables on $`J\times I`$. On $`I\times I`$ set $`G=0`$. These rectangles map to the required intervals since $`2s^2=1`$. Interpolate linearly in each variable over the gap. Subtract $`F=\sigma(x-1)(y-1)`$ with $`\sigma=(1+s)/2`$. For fixed $`y\in J`$, the three successive slopes of $`G`$ are $`-s,-1+sy,-s`$. For $`y\in I`$ they are $`0,s(y-1),0`$. Subtracting $`\sigma(y-1)`$ bounds all residual slopes by $`(1-s)/2+2w`$ including interpolated values in the gap. Symmetry handles the other direction. Let $`w`$ decrease to zero. Translating both inputs and the output by $`-1/2`$ gives strict signs if preferred.
+
+### A fragile exact code
+
+For singleton values $`P\gt Q`$, interpolation gives the unique separately affine NAND law
+
+```math
+F(x,y)=Q+\frac{(x-P)(y-P)}{P-Q}.
+```
+
+In particular $`F_g(x,y)=g(xy-x-y)`$ works with $`P=1`$, $`Q=-g`$, $`g=(\sqrt5-1)/2`$. Indeed $`g^2+g=1`$ and $`F_g(x,-g)=1-g-x`$. This last identity preserves errors in magnitude. For $`mxy-\ell(x+y)`$ with $`m,\ell\gt 0`$, set $`x=(\ell/m)X`$, $`y=(\ell/m)Y`$ and divide the answer by $`\ell/m`$. An external multiplier $`g/\ell`$ then reduces the map to $`F_g(X,Y)`$. This illustration changes the physical assumptions. An asymmetric alphabet can change the input mass. A scalar multiplier does not supply a fresh gravitational packet. The zero-width conclusion concerns a fixed, memoryless, real-valued wire. Multiple modes or separate timing data require a different argument.
+
+## Applying the slope test to the nonlinear gravitational reading
+
+Suppose a scalar wire supplies amplitudes $`x,y`$ in a fixed bounded range. Multiply each entire local packet by its own amplitude, including its signed detuning. Recompute the conformal factor at every pair. Mass can now vary. Feed back just the scalar
+
+```math
+G_\varepsilon(x,y)=b_\varepsilon+
+    k_\varepsilon\frac{p_\varepsilon(x,y)}{\varepsilon^2},
+    \qquad |k_\varepsilon|\le K_0 .
+```
+
+The gain and bias are independent of the operands. In raw projection units this permits gain up to $`K_0/\varepsilon^2`$. A bound on the gain *after normalization* matters. If the mixed coefficient of the normalized projection tends to zero, division by that coefficient requires a separate estimate.
+
+### Controlling differences between nearby launches
+
+Use the expansion above with continuous $`x,y`$ in place of signs. Keep $`x^2,y^2`$ in the two self responses. Write $`r`$ for the projected remainder. For two parameter pairs at distance $`d_*=|x-x'|+|y-y'|`$, let $`\delta`$ mean their difference. Then
+
+```math
+|\delta r|\le C_T\varepsilon^3\lambda^3 d_* .
+```
+
+Here the same controls are used for both pairs. The bound follows by repeating the energy estimates one spatial derivative lower.
+
+* Subtract the two Newton fixed-point equations. The compact source difference due to the amplitudes is $`O(\varepsilon^2 d_*)`$. The part from the potential has supremum norm estimate after convolution at most $`C\varepsilon^2\lVert\delta\psi\rVert_\infty`$, which can be absorbed. After subtracting the quadratic coefficient the source difference is $`O(\varepsilon^3 d_*)`$ since all detuning terms start at third order and the potential correction enters at fourth. Interior elliptic estimates and the same Sobolev products as above give initial $`H^7`$ difference bounds $`C\varepsilon^j d_*`$ for the state after subtracting orders strictly below $`j`$, for $`1\le j\le3`$.
+* Subtract the two evolution equations keeping one principal operator on the left. The difference of coefficients multiplying a differentiated state costs at most $`C_T\varepsilon\lVert\delta Y\rVert_{H^6}`$ in $`H^6`$ by the uniform $`H^7`$ bound. Energy gives $`\lVert\delta Y\rVert_{H^6}\le C_T\varepsilon d_*`$. Its time derivative has the same order in $`H^5`$ by the equation.
+* In the flat equation for $`Y-\varepsilon Y_1`$, every source product has at least two state factors and at most one derivative. Its difference is $`O_T(\varepsilon^2 d_*)`$ in $`H^5`$. Energy gives this bound for the state remainder too, and its time derivative is controlled in $`H^4`$. Subtract the quadratic coefficient next. Every remaining term is cubic or has a factor $`Y-\varepsilon Y_1`$ paired with a first-order factor, allowing one derivative. Taking differences now costs $`O_T(\varepsilon^3 d_*)`$ in $`H^4`$. The flat energy bound and the algebraic formula for $`K`$ give this same estimate for the curvature remainder in $`H^4\hookrightarrow C^2`$.
+* Move two of the three template derivatives onto that remainder. The template norm denominator contributes $`1/\lambda`$, its amplitude contributes $`1/\lambda`$ and the change of volume contributes $`\lambda^3`$. Each transferred derivative adds one power of $`\lambda`$. This proves the estimate.
+
+Consequently the normalized remainder has partial Lipschitz constant at most $`C_T K_0\varepsilon\lambda^3`$. This argument controls changes even on code sets that shrink with $`\varepsilon`$. The four sign readings by themselves give no such bound.
+
+### Two consequences for the proposed gates
+
+**The pure pair with a signed detuning.** For $`D`$ on the left and $`R`$ on the right the [reflection identities](NullGeometry.md#which-nonlinear-terms-survive) kill the two pure quadratic coefficients separately. Reflection in $`z`$ negates the undetuned reading when $`x`$ changes sign with $`y`$ fixed. In particular the pure left response is odd and the pure right response vanishes. Detuning contributes only linear terms in $`x,y`$ at second order. Thus the normalized law through second order is separately affine. The sharp slope test excludes any bounded separated scalar codes of nonzero diameter for all sufficiently small $`\varepsilon`$ within the fixed amplitude and gain bounds. This holds regardless of the sign of the mixed coefficient.
+
+**The rotated pair with equal output magnitudes.** Use the [calibrated controls](NullGeometry.md#equal-readings-in-magnitude-at-a-chosen-clock-and-width) at a fixed width and time with fixed $`q m\gt0`$. Here $`q`$ denotes the right-to-left launch ratio, superseding the endpoint notation above. Write $`M_\varepsilon`$ for the mixed coefficient of the actual four readings, including amplitude factors. For exact calibration $`G_\varepsilon=p_\varepsilon/(2M_\varepsilon)`$, the gain condition holds because $`M_\varepsilon/\varepsilon^2=qm+O(\varepsilon)`$. The two rotated self terms are in the ratio $`1:q^2`$ and sum at leading order to $`-qm`$ before dividing by $`2qm`$. Thus with $`\alpha=1/(1+q^2)`$ the leading normalized law is
+
+```math
+F(x,y)=\frac{xy-x-y-\alpha x^2-(1-\alpha)y^2}{2}.
+```
+
+The partial Lipschitz constants of $`G_\varepsilon-F`$ are $`O_T(\varepsilon)`$ on fixed bounded ranges. This includes the effect of the $`O(\varepsilon)`$ calibration shifts since the polynomial coefficients are smooth in those controls.
+
+Take any bounded positive and negative code sets containing $`+1`$ and $`-1`$ respectively. Write $`\eta`$ for the residual partial Lipschitz bound. Since $`F(t,t)=-t`$, varying both negative inputs together forces $`u\ge(1-2\eta)v`$. Next choose the variable whose square has the larger weight $`\beta=\max(\alpha,1-\alpha)\ge1/2`$. Hold the other input at $`-1`$. Between the positive endpoints $`p,P`$ the secant slope of $`F`$ is $`-1-\beta(p+P)/2\le-5/4`$ since $`P\ge1`$. Hence $`v\ge(5/4-\eta)u`$, trivially also when $`u=0`$. For $`\eta\le1/20`$ the two factors multiply to at least $`1.08`$. Both diameters must vanish. Even an exactly calibrated four-row scalar reading therefore fails this robustness test at sufficiently small amplitude.
+
+These conclusions assume each operand independently multiplies its whole input waveform and the same scalar law is used again. A wire carrying other modes or using a different amplitude encoding requires a separate test. They give no numerical threshold for the launch amplitude.
+
+## Reproduce the finite checks
+
+~~~bash
+lean formal/WeakGate.lean
+python3 experiments/localized/scalar_gate.py
+~~~
+
+[WeakGate.lean](../formal/WeakGate.lean) checks the signed margin and finite algebra, including the endpoint bounds after clearing rational denominators and the final width inequality for the slope test. The continuum estimates and the passage to extremal points are written arguments. [scalar_gate.py](../experiments/localized/scalar_gate.py) uses exact rational arithmetic to test seven piecewise bilinear examples. The map on each rectangle is a convex combination of its corner values. Each partial slope is affine in the opposite coordinate, so checking cell corners bounds the Lipschitz constants throughout the domain.

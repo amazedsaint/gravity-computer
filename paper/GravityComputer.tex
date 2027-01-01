@@ -2,6 +2,7 @@
 \usepackage[letterpaper,textwidth=5.55in,textheight=9in,top=0.96in,footskip=26pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,mathptmx,booktabs,microtype,tikz}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage[colorlinks=true]{hyperref}
 \definecolor{ink}{HTML}{153845}
 \definecolor{sea}{HTML}{006C70}
@@ -33,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.3, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.4, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can localized gravitational waves export the record of a computation and supply two reusable outputs? We construct four vacuum inputs with the same finite mass. For a fixed clock, no fixed rotation of the second packet repairs the weak-signal gate at any compression. A local energy estimate controls the nonlinear remainder for these seeds. Short nonlinear harmonic evolutions also give the wrong sign on input $10$. A separate curvature estimate charges each restored pulse a positive spacetime integral of squared magnetic Weyl curvature under stated duration and geometric bounds. Finite mass alone leaves that integral uncontrolled. An engineered mode interaction runs a 17-level cascade. A gravity-only realization remains open.
+Can two localized gravitational waves produce a NAND signal in vacuum? We construct finite-mass inputs with identical initial spatial metrics across all four rows. Two symmetric interior projections have the correct signs for sufficiently weak launches just after first contact. The mixed response grows as the excess time to the power $49/2$. A separate interval bound permits exact equalization of the scalar magnitudes. At a later clock we test the design in nonlinear evolutions. A typical balanced reading is about $1.9\times10^{-9}$ for a launch of $10^{-2}$. The field fails a fresh-pulse test. Even granting scalar gain, the calibrated weak gate cannot preserve signed amplitude sets of positive diameter under the specified encoding. Gravity-only cascading and the escape of the computational history remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -65,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--5 separate a programmable circuit from a plane-wave experiment. Section 6 derives a cost for moving history across the sky. Sections 7--14 test localized signals and derive costs of compression.
+Sections 2--5 separate a programmable circuit from a plane-wave experiment. Section 6 derives a cost for moving history across the sky. Sections 7--14 test the original localized layout. Sections 15--20 construct a scalar gate. Sections 21--26 test its accuracy and limits.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -424,7 +425,7 @@ gives $\Delta w-h/2=35Qr^2P_2$. Radial integration gives $J_*=2\norm{h}_2^2+1120
 
 For $\gamma=\sigma^2\delta$, $\sigma=\psi^2\le s=(17/16)^2$, substitution of the conformal connection gives $S_\gamma(\sigma V)=S_\delta V$. The derivative of $\sigma$ cancels one connection term and the remaining terms vanish by symmetry. Apply this to the corrected potential at width $\lambda$. Its curved squared norm is at most $s\lambda^3 J_*$. Its symmetric curl $D_\lambda$ pairs with $K=\pm\varepsilon\sigma^{-1}D_\lambda$ with magnitude $\varepsilon\int\sigma^{-2}|D_\lambda|_\delta^2\,d^3x\ge\varepsilon\lambda N/s^2$. Each initial ball therefore has $Y\ge\varepsilon^2N^2/(s^5\lambda J_*)>0.62200\,\varepsilon^2/\lambda$. A later slice need not retain the conformal form.
 \newpage
-\section{Rotating the second packet cannot fix the weak-signal sign}
+\section{Rotating only the second packet at the original clock}
 \para{Claim}
 Keep the left seed and both templates on axis $z=e_z$. Choose any fixed unit axis $e$ for the right seed. Use the stated centers, harmonic time $t=9/4$ and either width $\lambda=1,1/2$. Assume that the all-space development is differentiable at zero amplitude through that time, including the equations and readouts. At each port,
 \[
@@ -470,7 +471,7 @@ $1/2$ & 0.01476534 & 0.02991734 & 0.00581448 & 0.01014362\\
 \end{center}
 
 \newpage
-\section{The sign error persists at every compression}
+\section{The fixed-axis sign error persists at every compression}
 For the same launch and harmonic readout, can we fix the error by choosing a different width? Write $g_u=(U-Z)/(\lambda N)$ and $g_v=(V-Z)/(\lambda N)$. For \emph{every} $0<\lambda\le1$,
 \[
  g_u(\lambda)>\lambda^4/25,\qquad g_v(\lambda)>\lambda^4/25.
@@ -576,19 +577,447 @@ At $n=8$ the reflection control gives $|M|<10^{-12}$. Enlarging all box half-len
 The initial and gauge residuals are diagnostics of a short reduced evolution. We have no interval enclosure or proof of convergent vacuum constraints at all times. The two ball sizes test spatial compression at one time. Neither a shorter delivered duration nor a second gravitational gate has been demonstrated.
 
 \newpage
+\section{Turning off both linear signals}
+The earlier obstruction kept the left axis fixed. We can change the leading response of both packets instead. The idea is to arrange for each wave to miss the measured mode exactly in linear theory. The field can still be large in other modes.
+
+\para{A linear space of polarizations}
+$T_e$ is quadratic in the unit axis $e$. Its three coordinate-axis tensors sum to zero. In Fourier space the isotropic sum contracts an antisymmetric cross product with the transverse projector and symmetrization cancels it. Thus $T_e$ extends linearly from $Q=ee^\top-I/3$ to arbitrary symmetric trace-free matrices $Q$. Write the resulting seed as $T[Q]$. These linear combinations remain compact and TT.
+
+Let $u$ point from a source to a receiver, $v=e_z\times u$ and $N=\norm{T_z}_2^2$. Denote the normalized linear transfers of $T_u,T_v,T_z$ by $u_t,v_t,z_t$ at the chosen width and clock. They sum to zero. Reflection in either transverse coordinate kills off-diagonal entries of $Q$ in this frame. Since $u=(\pm e_x\pm e_y)/\sqrt2$, the two readings from a single source, in some order, are
+\[
+ u_t Q_{uu}+v_t Q_{vv}+z_t Q_{zz}
+ =\tfrac32 z_t Q_{zz}\ \pm\ (u_t-v_t)Q_{xy}.
+\]
+Hence $Q_{zz}=Q_{xy}=0$ kills both transfers at \emph{all} times and widths. Conversely, at any sample with $z_t(u_t-v_t)\ne0$ these conditions are necessary. The exact integral at $t=1.97$, $\lambda=1$ gives $(z_t,u_t,v_t)\simeq(0.047473,0.000668,-0.048141)$. For one axis, the conditions reduce to $e_z^2=1/3$ and $e_x e_y=0$, here using subscripts for components.
+
+\para{A pair with identical readings}
+In this null space use two waveforms
+\[
+ D=\frac{T_x-T_y}{\sqrt3},\qquad
+ R=\frac{T_{(e_y-e_z)/\sqrt2}-T_{(e_y+e_z)/\sqrt2}}{\sqrt3}.
+\]
+They are orthogonal to each other and to $T_z$. Each has squared norm $N$. Indeed rotational invariance makes $\langle T_e,T_f\rangle$ affine in $(e\cdot f)^2$. The zero sum and the value at equal axes give $N(3(e\cdot f)^2-1)/2$. The symbol $D$ here denotes a launch polarization, distinct from the receiver $D_\lambda$.
+
+An orthogonal map $J$ transforms $T[Q]$ into $\det(J)T[JQJ^\top]$ because the seed has one cross product. Rotation by $\pi$ about $x$ fixes both launch centers and all of $D,R,T_z$ while exchanging the detectors. Their scalar readings therefore agree exactly, assuming the same symmetric clock and regular development. Reflection in $z$ negates $D,T_z$ and preserves $R$. With pure $D$ at left and $R$ at right this gives $p(-a,b)=-p(a,b)$ exactly. In particular that pair alone cannot compute NAND.
+
+\para{What can survive at second order?}
+Use $d_i D+r_i R$ at source $i=L,R$, signed by $a,b$ respectively. Reflection in $z$ permits only products of one $D$ and one $R$ in the quadratic reading. Reflection in $x$ swaps sources and negates both launch polarizations and the receiver. The quadratic term must therefore be antisymmetric under source exchange. Its entire form is
+\[
+ s(d_L r_L-d_R r_R)+ab\,m(d_L r_R-r_L d_R).
+\]
+Here $s$ is a one-source coefficient and $m$ measures mixing. Symmetry fixes the form, leaving the two numbers to be evaluated. For unit pairs the determinant is at most one in magnitude, with equality at orthogonal polarizations.
+
+\newpage
+\section{From a mixed signal to a NAND sign}
+A NAND sign needs a way to tell $00$ from $11$. Restore a controlled amount of each independent signal by placing a small $T_z$ component inside each signed packet. The adjustment uses only that packet's bit. Define $L_\theta=\cos\theta\,D+\sin\theta\,R$ and launch the TT seed
+\[
+ P=\varepsilon a(L_\theta+\varepsilon\eta_L T_z)_L+
+   \varepsilon b(q L_{\theta+\pi/2}+\varepsilon\eta_R T_z)_R
+\]
+for a fixed ratio $q>0$. Subscripts denote the original centers. The conformal solve remains common to all four rows because the two supports are disjoint.
+
+Write $p=S+aA+bB+abM$ at either port. At fixed time and width, the second-order expansion gives
+\[
+ \varepsilon^{-2}(S,A,B,M)=
+ \left(\tfrac12 s(1+q^2)\sin 2\theta,\ z_t\eta_L,\ z_t\eta_R,\ qm\right)
+ +O(\varepsilon).
+\]
+The $T_z$ corrections enter linearly at this order. The other components already have zero linear overlap. Rotating the leading pair together preserves its determinant and varies its one-source contribution.
+
+\para{Sign criterion}
+The minimum signed margin over the four rows is
+\[
+ \mu=\min\{-A-B-|S+M|,\ M-S-|A-B|\}.
+\]
+Indeed the first expression is the worse of $-p_{00},p_{11}$ and the second is the worse of $-p_{01},-p_{10}$. Positive margin gives all four signs. At $t=1.97$, for $\theta=0$, $q=1$ and $\eta_L=\eta_R=-1/5000$ the limiting margin divided by $\varepsilon^2$ is $\min(2z_t/5000-m,m)$. A sufficient strict condition is $0<m<2z_t/5000$. This test requires an independent nonlinear bound.
+
+More generally, for $m>0$ and $z_t\ne0$, setting $\eta_L=\eta_R=-m/z_t$ at $\theta=0,q=1$ gives leading rows $(-m,-m,-m,3m)$. For $\lambda=7/8$ at first contact $t_*=5/8$, the radial integral above uses $[-7/8,13/8-3\sqrt2/2]$. Exact polynomial integration gives $-373074<10^{11} z_{t_*}<-373073$. Hence $z_t$ stays negative just after contact, so positive mixing there calls for positive detuning.
+
+\para{Conditional equalization}
+Fix one width and suppose $m>0$, $z_t\ne0$ and $2qm<|s|(1+q^2)$. Choose
+\[
+ \sin 2\theta=-\frac{2qm}{s(1+q^2)},\qquad
+ \eta_L=\eta_R=-\frac{qm}{z_t}.
+\]
+Then $p=2qm\varepsilon^2 y+O(\varepsilon^3)$ for $y=(-1-a-b+ab)/2$. At equal launch levels the condition is $|s|>m$. Whenever $s\ne0$ one may instead take $q$ sufficiently small, paying for that choice with reduced output.
+
+\para{Existence of an exact scalar calibration}
+With controls $w=(\theta,\eta_L,\eta_R)$ set $F_\varepsilon(w)=\varepsilon^{-2}(S+M,A+M,B+M)$. Its leading map $F_0$ has a zero at the chosen controls. The diagonal Jacobian entries are $s(1+q^2)\cos 2\theta,z_t,z_t$, all nonzero by strictness. The uniform remainder on a compact control neighborhood gives $\norm{F_\varepsilon-F_0}\le C\varepsilon$. Continuous dependence follows from the local difference energy estimate. On the ball $\norm{x}\le C\varepsilon$ in the image of the local inverse chart, the continuous map
+\[
+ x\longmapsto -(F_\varepsilon-F_0)(F_0^{-1}(x))
+\]
+has a fixed point by Brouwer's theorem. It gives a control change of order $\varepsilon$ and exact $p=2My$ on both ports, with $M=qm\varepsilon^2+O(\varepsilon^3)$. This is conditional on the continuum coefficient inequalities. Even exact equality of the two readings leaves the outgoing waveform and the missing order-$\varepsilon$ drive unresolved.
+
+\newpage
+\section{A positive interaction just after first contact}
+\para{Proposition 3}
+Fix $0<\lambda\le1$ and let $L=3/2$, $y_*=L-\lambda$, $r=\sqrt{L^2+y_*^2}$ and $t_*=r-1$. For the ordered pair $D,R$, the mixed coefficient vanishes through $t_*$. At $T=t_*+\delta$,
+\[
+ m(T,\lambda)=H_\lambda\delta^{49/2}+o(\delta^{49/2}),\qquad H_\lambda>0 .
+\]
+At $\lambda=7/8$ this gives two equal scalar NAND signs in a regular vacuum development for small positive $\delta$ followed by sufficiently small positive $\varepsilon$. No lower bound on a practical signal is implied.
+
+\para{Why the second variation suffices}
+For bounded mixtures the Newton contraction constant is $O(\varepsilon^2)$. The four masses coincide and are finite. Repeat the local estimate in Section 13 in $H^7$, available because weak seventh derivatives of the compact seeds are bounded. Write the first-order system as $Y_t=\mathcal L Y+\mathcal B(Y,Y)+O_{H^6}(\varepsilon^3)$ where $\mathcal B$ is bilinear with at most one spatial derivative. The linear estimate gives $Y-\varepsilon Y_1=O_{H^6}(\varepsilon^2)$. Replacing both arguments in $\mathcal B$ by $\varepsilon Y_1$ then costs $O_{H^5}(\varepsilon^3)$. Taylor expansion of the conformal data to this order follows by inserting $\psi^{-7}=1+O(\varepsilon^2)$ in the Newton integral and using interior elliptic estimates. Integrating once more gives the second-order expansion with $O_{H^5}(\varepsilon^3)$ remainder, also for $K$ by smooth composition.
+
+At first order the lapse and shift variations vanish and the spatial perturbations are TT. At second order the lapse enters the evolution of $K$ through a Hessian and the shift enters the metric equation through a symmetrized gradient. Both vanish against flat TT tests, as does the longitudinal part of the linearized Ricci tensor. Thus the mixed term of Section 8 applies in harmonic coordinates. The initial metric has no mixed coefficient. Detuning contributes only linear responses at this order.
+
+\para{Where can the product be seen?}
+At integration time $t$ the point $(x,y,z)$ must lie within $1+t$ of both launch centers and within $\lambda+T-t$ of the upper receiver. Hence $y\ge y_*-(T-t)$ and
+\[
+ 1+t\ge\sqrt{(L+|x|)^2+y^2+z^2}\ge r+u|x|+v(y-y_*),
+ \quad u=L/r,\quad v=y_*/r .
+\]
+Thus $(1-v)(T-t)+u|x|\le\delta$. Equality at $\delta=0$ requires $t=T$ and $(x,y,z)=(0,y_*,0)$. For $\delta>0$ small, $y-y_*=O(\delta)$ and $z^2=O(\delta)$. Use
+\[
+ (x,y,z,T-t)=(\delta X,y_*+\delta Y,\sqrt{\delta}\, Z,\delta w),\qquad w\ge0 .
+\]
+The scaled domain stays bounded. The two advancing wave depths and the two receiver depths, divided by $\delta$, tend to
+\[
+ d_{L,R}=1-w\mp uX-vY-Z^2/(2r),\qquad e_\pm=Y-Z^2/(2\lambda)\pm w .
+\]
+Hereafter powers of these depths use their positive parts. For the radial potential $f=(1-\rho^2)_+^{10}/720$ centered at either source, spherical averaging gives, with $q_\pm=(1-(\rho\pm t)^2)_+$,
+\[
+ S_t f=\frac{q_-^{11}-q_+^{11}}{31680\rho},\qquad
+ C_t f=\frac{(\rho-t)q_-^{10}+(\rho+t)q_+^{10}}{1440\rho}.
+\]
+Both branches matter for the backward test, whose propagation time shrinks to zero.
+
+\newpage
+\section{Computing the sign of the first interaction}
+Write $h^L=-2S_t D_L$, $h^R=-2S_t R_R$ and $W=C_{T-t}D_\lambda$. Define
+\[
+ G(n,H)_{kij}=(n_iH_{jk}+n_jH_{ik}-n_kH_{ij})/2,\qquad
+ \Gamma^i=G(\nabla,h^i)\quad(i=L,R).
+\]
+Here superscripts $L,R$ label waves. After moving the derivative off the test by transversality, the integrand for $\lambda N m$ is
+\[
+ -W_{ij}\left(h^L_{km}\partial_k\Gamma^R_{mij}
+ +h^R_{km}\partial_k\Gamma^L_{mij}
+ +2\Gamma^L_{kjm}\Gamma^R_{mik}+\dot h^L_{im}\dot h^R_{mj}\right).
+\]
+The last two products already include both assignments by symmetry of $W$.
+
+\para{Leading tensors}
+Use $n_{L,R}=(\pm u,v,0)$ and $j_{L,R}=(-v,\pm u,0)$, where the upper sign denotes left. Write $xy$ for the dyad $e_x\otimes e_y$ in the formulas below. Set
+\[
+ A=j_L z+zj_L,\qquad B=j_R j_R-zz,\qquad P=xz+zx .
+\]
+For a radial function $g$, the highest derivative in $T_e(g)$ multiplies the symmetrized product of $e\times n$ and $e-(e\cdot n)n$ (sum of both orders). Applying three derivatives to the preceding radial formulas gives
+\[
+ \delta^{-8}(h^L,h^R)\longrightarrow
+ \frac{128}{r}\left(d_L^8\frac{u^2-v^2}{\sqrt3}A,\ d_R^8\frac{2u}{\sqrt3}B\right),
+ \qquad \delta^{-7} W\longrightarrow-\frac{512}{\lambda^8}(e_+^7+e_-^7)P .
+\]
+A time derivative on a launch replaces $d^8$ by $8d^7$ and lowers the power of $\delta$ by one. A spatial derivative adds the factor $-n_k$ to this rule. Two spatial derivatives give $56 d^6 n_k n_m$ at order $\delta^6$. These limits follow by differentiating before scaling. Distances stay away from zero, so lower radial derivatives vanish after scaling and convergence is uniform on the bounded box.
+
+\para{Contraction and moment}
+Integrating in $X$ gives the same factor for $56d_L^8 d_R^6$, its interchange and $64d_L^7 d_R^7$ by $56(8!)(6!)=64(7!)^2$. With $G_L=G(n_L,A)$, $G_R=G(n_R,B)$, direct substitution using $u^2+v^2=1$ gives
+\[
+ P_{ij} A_{km} n_{R,k} G_{R,mij}
+ =P_{ij} B_{km} n_{L,k} G_{L,mij}
+ =2P_{ij}G_{L,kjm}G_{R,mik}=P_{ij} A_{im} B_{mj}=2u^2v .
+\]
+The measure contributes $\delta^{7/2}$ and the three differentiated profiles contribute $\delta^{21}$. Dominated convergence now yields
+\[
+ H_\lambda=\frac{512}{\lambda^9 N}\left(\frac{1024}{r}\right)^2
+ \frac{2u(u^2-v^2)}{3}\,8u^2v
+ \int_{w\ge0} d_L^7d_R^7(e_+^7+e_-^7)\,dX\,dY\,dZ\,dw .
+\]
+All factors are positive, with the integrand positive on an open set near $X=Z=0$ and small $Y>w>0$.
+
+\para{Order of limits}
+At $\lambda=7/8$, $t_*=5/8$, set $\eta_L=\eta_R=-H_\lambda\delta^{49/2}/z_{t_*}$ with $\theta=0,q=1$. Divide the reading by $\varepsilon^2 H_\lambda\delta^{49/2}$. Taking $\varepsilon\to0$ first and then $\delta\downarrow0$ gives $ab-a-b$, by continuity of $z_t$. Every limiting sign is strict. The rotation gives the other port. \hfill$\square$
+
+\newpage
+\section{A single packet supplies the calibration term}
+We can discharge the condition $s\ne0$ near the two-source contact without estimating $s$ at that clock. A single left packet reaches the receiver earlier. Its first nonzero coefficient and analyticity suffice.
+
+\para{One-source overlap}
+Fix $\lambda=7/8$, $d=3/\sqrt2$, $T_0=d-1-\lambda$ and $\delta=T-T_0$. For $T_0<T<3/4$ let $r,c$ be distances to the source and receiver. The backward test and source overlap precisely on
+\[
+ r=1+t-\delta u,\quad c=\lambda+T-t-\delta v,\qquad u,v\ge0,\quad u+v\le1.
+\]
+Indeed $r+c\ge d$, $|r-c|<d$ and both radii stay positive. The volume element is $rc\,\delta^2\,du\,dv\,d\phi/d$. The reverse radial branches occur only for $t<\delta u/2$ or $t>T-\delta v/2$. Split there. In each piece the azimuthal mean is rational in the radii and times. Odd transverse powers vanish, leaving a polynomial in the squared transverse radius. Rescale each time interval to $[0,1]$. Denominators stay uniformly nonzero locally, so integration over the fixed compact domain gives real analytic $s(T)$.
+
+\para{Leading term}
+Write $x=(r^2-c^2+d^2)/6$, $P=r^2-2x^2$ and source-relative coordinates $(x+b,x-b,z)$ with $b=\sqrt{P/2}\cos\phi$, $z=\sqrt P\sin\phi$. Let $g,h,j$ be radial Taylor coefficients of orders $2,3,4$ in $r^2$ of $S_t f$, and $f_2,k$ orders $2,3$ of $C_t f$. Use $G,H,J$ of orders $2,3,4$ in $c^2$ for $\lambda^2(C_{(T-t)/\lambda} f)(c/\lambda)$. The respective lower powers of $\delta$ are $(9,8,7,8,7,8,7,6)$, also on the reverse branches. Assign $P$ weight one. Removing the factor $4/3$ of the two launches, the synchronous contraction averaged over $\phi$ has no weight below 23. Its entire weight 23 part is, with $e=2x-3$,
+\[
+\begin{aligned}
+ &x^3e^3P(-14155776\,gjJ+10616832\,h^2J)+1769472\,x^4e^3 h^2H\\
+ &\qquad -1179648\,x^3e^4ghJ+24576\,x^2e^3 f_2^2H .
+\end{aligned}
+\]
+This finite expansion is checked over the rationals by \emph{single\_source.py}. The caps have total time length $O(\delta)$ and hence enter one order later. In the middle set $A=1+t$, $B=d-A$. Then $x=A/\sqrt2+O(\delta)$ and $P=2AB\delta(1-u-v)/d+O(\delta^2)$. Put $L=2^{11}/31680$. The leading order-$n$ source jet is
+\[
+ \frac{L(-1)^n}{2^n A^{n+1}}\binom{11}{n}(\delta u)^{11-n}.
+\]
+For the cosine jets replace 11 in the binomial and exponent by 10 and multiply by 11. At the receiver also replace $(A,u)$ by $(B,v)$ and multiply by $\lambda^{-7}$. All remainders gain a power uniformly. Integrating the displayed polynomial by $\int u^iv^j(1-u-v)^k\,du\,dv=i!j!k!/(i+j+k+2)!$ and restoring the volume gives
+\[
+ s(T)=\frac{8\pi L^3}{3d\lambda^8 N}\frac{696960\sqrt2}{437}\,
+ \delta^{25}\int_0^{T_0}(1+t)^{-3}\,dt +O(\delta^{26}).
+\]
+The coefficient is positive. Thus $s$ has isolated zeros, even if $5/8$ itself is one. Immediately to its right we have $s\ne0$, $m>0$ and $z_T\ne0$. At a fixed such clock choose a sufficiently small positive amplitude ratio $q$. The scalar calibration therefore exists. The output still has quadratic size.
+
+\newpage
+\section{Certifying the one-source response}
+At $\lambda=7/8$, $T=5/8$ the mixed signal has only just reached the receiver. Each individual wave has been present for longer. A computer-assisted bound for its coefficient is
+\[
+                         46074 < 10^{15}s(T) < 46075 .
+\]
+By continuity and the positive onset of $m$, we have $s>m>0$ and $z_t<0$ at every sufficiently close later clock. The calibration argument therefore applies at $q=1$. Fix such a clock first. At sufficiently small positive launch strength the two scalar readings can equal $2My$ exactly. The argument gives no practical lower bound on $M$.
+
+\para{Reduction to three cubes}
+Take both polarizations at the left source in the retarded quadratic formula. The second-order initial spatial metric is pure trace, invisible to the TT test. In the frame $u=(e_x+e_y)/\sqrt2$, $v=e_z\times u$, $e_z$, the two matrices are $-E_{uv}/\sqrt3$ and $-(E_{uz}+E_{vz})/\sqrt6$, where $E_{ij}$ denotes the symmetric unit shear. Reflection in $v$ removes $E_{vz}$ from the pairing with $E_{uv}$.
+
+Let $r,l$ be distances to source and receiver, $\rho=3\sqrt2/2$ their separation and $\tau$ the source time. Set
+\[
+ a=1+\tau-r,\quad b=\lambda+T-\tau-l,\quad \Delta=1+\lambda+T-\rho.
+\]
+Support and the triangle inequalities give $a,b\ge0$, $a+b\le\Delta$. The volume element is $rl\,dr\,dl\,d\varphi/\rho$. Write $a=\Delta X$, $b=(\Delta-a)Y$. Split $[0,T]$ at $a/2$ and $T-b/2$ where the inner radial branches switch, using an affine parameter in each interval. All distances are affine in each cube variable separately. Exact azimuthal averaging uses the even moments of sine and cosine. Odd powers integrate to zero.
+
+\para{Uniform quadrature error}
+After clearing $r^{17}l^8$ the integrand on each cube is polynomial of degree at most 120 per variable. A Taylor coefficient of order $j\le4$ in squared radius has denominator at most $r^{2j+1}$ and numerator degree at most 22. There are two source factors and one receiver factor. Cartesian monomials have degree at most 11 before averaging and at most 22 afterwards. The volume element cancels one power of each denominator.
+
+For $x=8r/9-1$, $y=l-1$, both magnitudes are below $q_0=0.51$. Truncating $(1+x)^{-17}(1+y)^{-8}$ at total degree 360 gives relative error at most
+\[
+ (1+q_0)^{25}\tbinom{385}{24}q_0^{361}\cdot5/2 <3\cdot10^{-63}
+\]
+by a geometric tail bound. For the size bound, sum absolute Taylor coefficients in squared-radius increment $h$, weighted by $0.1^j$. For $R=r$ or $l/\lambda$ we have $R>1/2$. The norm of $(R^2+h)^{-1/2}$ is below 3 and the nonconstant part of $\sqrt{R^2+h}$ has norm at most $0.1/(R(1-0.1/R^2))\le1/3$. Active $q_\pm$ have norm below 2. Section 17 then bounds both propagator norms by 6. Through order four each scaled jet is below $2\cdot10^5$ since $\lambda^{-6}<3$. The generated angular polynomial has 148 terms with coefficients below $2\cdot10^8$ in magnitude. With coordinates below 3, $rl<4$ and normalization $4\pi/(9\lambda N)<200$, each cube integrand is bounded by $148(2\cdot10^8)3^{11}(2\cdot10^5)^3\cdot4\cdot200<10^{40}$.
+
+The positive tensor Gauss rule with 248 nodes per axis integrates the approximant exactly through degree 495. Summing the discrepancies of integral and quadrature on three cubes costs less than $2\cdot10^{-22}$.
+
+\para{Arithmetic}
+Integer interval recurrences isolate all Legendre roots and enclose their weights. Directed binary64 interval arithmetic then encloses the weighted sum between $4.60744443$ and $4.60744444$ in units of $10^{-11}$. This certificate depends on the implementation and rounding environment. It is separate from the Lean proofs.
+
+\newpage
+\section{Measuring the quadratic signal twice}
+How large is the effect at a later clock? We compute $m$ and $s$ by inserting two independent amplitudes $\alpha,\beta$ into the retarded integrals. Use $\alpha D$ at left and $\beta R$ at right for $m$. For $s$ put both waves at left. In either case extract the coefficient of $\alpha\beta$ directly. This avoids subtracting nearly equal nonlinear solutions.
+
+\para{An alternative source}
+In addition to the synchronous equation [10], expand the harmonic equation [12, Eq.\ (5)]. Let $h=-2S_t P$ for the linear launch $P$. The linear time components vanish. Write $q_{ij}$ for the second-order spatial metric, $\Gamma^i_{km}$ for the linear spatial connection and $d=C_{T-t}D_\lambda$ for the backward test. Summing spatial indices,
+\[
+\begin{aligned}
+F_{ij}&=\partial_k h_{mi}\partial_k h_{mj}-\Gamma^i_{km}\Gamma^j_{km}
+                    -\tfrac12\dot h_{im}\dot h_{jm},\\
+(\partial_t^2-\Delta)q_{ij}&=-h_{k\ell}\partial_k\partial_\ell h_{ij}-2F_{ij}.
+\end{aligned}
+\]
+The conformal correction to the initial metric is pure trace, including any same-site mixed term. The initial quadratic curvature vanishes for these launches. Second-order shift gradients drop out of the TT pairing. Thus $-\dot q/2$ supplies the reading at this order. Integrating by parts using $\partial_k h_{k\ell}=0$ gives
+\[
+ [p(T)]_{\alpha\beta}=\frac{1}{\lambda N}\int_0^T\!\!\int_{\mathbb R^3}
+ \left[-\tfrac12\partial_k d_{ij}\,h_{k\ell}\,\partial_\ell h_{ij}
+             +d_{ij} F_{ij}\right]_{\alpha\beta}d^3x\,dt .
+\]
+
+\para{Two meshes}
+The harmonic integral uses spheres about the receiver. The synchronous integral for $m$ uses both source distances with its azimuth restricted to the backward receiver shell. For $s$ it uses spheres about the source. The two codes share analytic radial propagators and tensor derivatives. They differ in the contractions and where they sample them.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$10^6m$}&\multicolumn{2}{c}{$10^3s$}&$10^6$ margin\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\lambda$&Harmonic&Synchronous&Harmonic&Synchronous&Harmonic\\
+\midrule
+1&9.335372&9.335349&$-1.637656$&$-1.637656$&9.335372\\
+$3/4$&11.481796&11.481790&$-1.557953$&$-1.557953$&3.845874\\
+$1/2$&3.215447&3.215455&$-0.806734$&$-0.806734$&3.028622\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $T=1.97$, the largest observed gap in $m$ across widths drops from $9.38\times10^{-8}$ at order 24 to $9.58\times10^{-10}$ at 36 and $2.28\times10^{-11}$ at 44. The table uses order 44. The last column is the leading margin $\min(m,2z_T/5000-m)$ with the same small adjustment at both sources. At $T=2.25$ the adjustment fails. The linear transfer is negative at widths 1 and $1/2$ and $m$ changes from $8.18\times10^{-6}$ to $-6.94\times10^{-6}$ across those widths.
+
+\para{A separate check at first contact}
+Restricting the synchronous mesh by support alone resolves the small overlap. At excess time $10^{-6}$, dividing the integrated $m$ by $(10^{-6})^{49/2}$ gives $1\,291\,885.22$ and $862\,413.03$ for widths 1 and $7/8$. Both lie within $2.52\times10^{-5}$ in relative terms of the predicted limits. The computation uses the full propagators. These convergence tests supply numerical evidence and leave the finite-time quadrature error unproved.
+
+\newpage
+\section{Four answers from the full nonlinear evolutions}
+We now use the conformal solve and nonlinear evolution of Section 14 with the new launches. Fix $T=1.97$, $q=1$, $\varepsilon=0.01$, $\eta_L=\eta_R=\eta$. A basic setting uses $(\theta,\eta)=(0,-0.0002)$. A second setting approximates the predicted equalization controls at width one to $(0.00285,-0.00019665)$, with the angle in radians. All settings are fixed across rows. This is a separate numerical example, well beyond the short interval of the contact proof.
+
+\para{A direct comparison}
+The entries below are $Q=10^6 p/\varepsilon^2$ at the lower port with $n=16$ cells per unit length. One unit is $10^{-10}$ in the actual reading. Output one requires a negative reading. The estimated ADM mass is $6.24224\times10^{-8}$ in geometric units. The upper port repeats the table by symmetry.
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+Setting & Width & 00 & 01 & 10 & 11\\
+\midrule
+Basic & 1 & $-9.484$ & $-9.608$ & $-9.515$ & $28.613$\\
+& 0.75 & $-3.781$ & $-11.618$ & $-11.546$ & $26.951$\\
+& 0.5 & $-3.131$ & $-3.140$ & $-3.112$ & $9.386$\\
+\midrule
+Balanced & 1 & $-18.458$ & $-18.900$ & $-18.807$ & $19.003$\\
+& 0.75 & $-12.306$ & $-20.400$ & $-20.327$ & $17.912$\\
+& 0.5 & $-7.473$ & $-7.587$ & $-7.559$ & $4.835$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At width one the second setting brings the largest and smallest magnitudes within a factor of 1.030. It still delivers only about $1.9\times10^{-7}$ of a fresh amplitude. Its absolute cosine with the target tensor is below $9.32\times10^{-7}$ on every row. The worst relative tensor error is 1.02062. Most of the field lies in other modes.
+
+\para{Resolution}
+For the basic setting compare $10^6 M/\varepsilon^2$ with a direct retarded integral. The mixed coefficient approaches the weak-limit prediction over these meshes. The two limits, mesh refinement and amplitude reduction, are separate operations.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Calculation & Width 1 & Width 0.75 & Width 0.5\\
+\midrule
+$n=8$ & 12.8602 & 12.8756 & 2.2864\\
+$n=12$ & 10.0474 & 11.7961 & 2.9626\\
+$n=16$ & 9.5629 & 11.5834 & 3.1268\\
+Quadratic limit, order 44 & 9.3354 & 11.4818 & 3.2154\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\Delta t\le0.32/n$. Halving the maximum time step at $n=12$ changes $Q$ by at most 0.0232. Enlarging the box or adding a coarser exterior at $n=8$ changes it by less than $6\times10^{-10}$. At $n=16$ the basic initial relative Hamiltonian defect is 0.00159 and the receiver harmonic constraint ratio is below 0.00050. These diagnostics cannot bound the sign error on such a small projection.
+
+\para{Removing a cause}
+Either single operand alone fails. Removing the adjustment gives the sign pattern $+--+$ at $n=12$. Reversing its sign gives $+---$ at $n=8$. Changing the two internal coefficients $\varepsilon\eta$ by opposite amounts $\pm2\times10^{-6}$ gives $-+-+$ at $n=8$. The change is tiny compared with the main launch, yet as large as the adjustment itself.
+
+\newpage
+\section{Perturb the clock, then perturb the inputs}
+How much of the answer survives when the clock is a little early or the input is a little stronger? We examine both changes without retuning the gate between rows.
+
+\para{Timing}
+Use the basic setting at $n=12$ and plot the minimum of $yQ$ over both ports and all four rows at each sampled time. A point above the horizontal line gives the right signs at the indicated width. Integrating to each requested snapshot slightly changes the last step size.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.147cm,>=stealth,every node/.style={font=\footnotesize}]
+\fill[sea!5] (0,0) rectangle (10,10);
+\foreach \y in {-10,-5,0,5,10} {
+ \draw[ink!15] (0,\y)--(10,\y);
+ \node[anchor=east] at (-.04,\y){$\y$};
+}
+\draw[ink,thin] (0,0)--(10,0);
+\foreach \xx/\labeltime in {0/1.90,2.5/1.935,5/1.97,7.143/2.00,10/2.04}{
+ \draw[ink!40] (\xx,-11)--(\xx,-11.4);
+ \node[below] at (\xx,-11.55){$\labeltime$};
+}
+\node[above right,ink] at (0,10.5){Minimum signed reading};
+\draw[sea,line width=1.05pt] plot[mark=*,mark size=1.4pt] coordinates {(0,-6.357)(2.5,-.656)(3.571,3.182)(4.286,6.037)(5,9.022)(5.714,6.824)(6.429,3.561)(7.143,.313)(10,-10.599)};
+\draw[clay,line width=.9pt,dashed] plot[mark=square*,mark size=1.35pt] coordinates {(0,2.246)(2.5,1.676)(3.571,2.184)(4.286,2.780)(5,3.563)(5.714,4.500)(6.429,5.552)(7.143,6.671)(10,1.952)};
+\draw[ink,line width=.9pt,dotted] plot[mark=triangle*,mark size=1.65pt] coordinates {(0,-3.352)(2.5,-.559)(3.571,.929)(4.286,1.947)(5,2.950)(5.714,2.422)(6.429,1.559)(7.143,.726)(10,-1.838)};
+\node[sea] at (5.8,12){$\bullet$ Width 1};
+\node[clay] at (7.6,12){$\blacksquare$ Width 0.75};
+\node[ink] at (9.5,12){$\blacktriangle$ Width 0.5};
+\node[below] at (5,-14.1){Harmonic time};
+\end{tikzpicture}
+
+\parbox{.95\linewidth}{\small\textbf{Figure 3.} Nine of thirteen sampled times. Segments guide the eye. The six samples from 1.95 through 2.00 all pass at every width. At 1.935 and 2.04 the same launch fails at two widths. The experiment does not certify an interval of correct operation.}
+\end{center}
+
+At 1.97 the basic setting gives all signs on meshes $n=8,12$ at $\varepsilon=0.001,0.01,0.1,1$. A smaller detector samples the same solution. This test alone says nothing about faster downstream clocks.
+
+\para{Perturbing whole packets}
+Use the balanced setting, $n=12$, $\varepsilon=0.01$, width one. Multiply each selected launch, including its adjustment, by 0.95 or 1.05 and solve the constraints afresh. Divide all projections by the same $2M=2.00949\times10^{-9}$ from the unperturbed table. This is a diagnostic normalization. It supplies no physical gain.
+
+For a small change in positive scale, the table reports the difference of normalized readings divided by 0.10. Predictions use the ideal equal-strength law $F(x,y)=(xy-x-y-(x^2+y^2)/2)/2$ on signed amplitudes.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Row & Scaled input & Ideal slope & Measured secant\\
+\midrule
+01 & Left & $-1.5$ & $-1.426$\\
+10 & Right & $-1.5$ & $-1.419$\\
+11 & Both & $1$ & $1.022$\\
+01 & Both & $-2$ & $-1.923$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All perturbed readings keep their signs, yet a 0.10 change in the left launch scale on row 01 changes the normalized answer by 0.143. These are finite secants at one resolution. The full survey comprises 88 evolutions with 1,104 projections and 24 perturbation evolutions with 48 projections. Each counted evolution is a separate initial-value solve.
+
+\newpage
+\section{A correct sign and a reusable input are different tests}
+Let $a,b\in\{+1,-1\}$ encode the two bits, with $+1$ denoting zero. At each port use the same projection for all rows. Allow both source axes, the receiving axis and the readout time to vary with $\varepsilon$ in a bounded family. On any fixed finite time interval the weak-launch estimate is uniform. If $p_{ij}$ are the four signed readings, then
+\[
+ \boxed{\max_{ij}\frac{|p_{ij}-\varepsilon y_{ij}|}{\varepsilon}
+ \ge 1-C_T\varepsilon\lambda^4,\qquad
+ (y_{00},y_{01},y_{10},y_{11})=(-1,-1,-1,1).}
+\]
+Indeed rows $01$ and $10$ have opposite linear fields but identical targets. Their average reading is $O(\varepsilon^2\lambda^4)$ by the three integrations by parts. Cauchy--Schwarz transfers the lower bound to the worst relative tensor error on the receiving ball. A common scalar gain for relative tolerance $\delta<1$ must have magnitude at least $(1-\delta)/(C_T\varepsilon\lambda^4)$. Adding a constant bias still leaves a gain bound with numerator $1/2-\delta$ from the mixed difference. None of these bounds assumes that computational history must stay in the signal.
+
+\para{Expansion through second order}
+For compact signed seeds $\varepsilon(aP+bQ)+\varepsilon^2(aU+bV)$ on the two disjoint input balls, write
+\[
+ p_{ab}=\varepsilon(aA+bB)+\varepsilon^2(C+abM+aL+bR)
+             +O_T(\varepsilon^3\lambda^4).
+\]
+Here the subscripts are signs. The letters $A,B,L,R$ are linear propagations of $P,Q,U,V$ respectively. The constant $C$ includes the two self interactions. The mixed term $M$ comes from the two leading packets. Every coefficient is $O_T(\lambda^4)$.
+
+To justify the remainder, the edge power seven gives bounded weak derivatives through order seven. Repeat the local energy argument at order seven on a cutoff ball large enough for time $T$. The initial Newton correction through order two uses the density $|aP+bQ|^2$. Replacing $\psi^{-7}$ by one incurs order four. The remaining detuning terms in the density start at order three. Interior elliptic estimates give the expansion for the initial state in $H^7$. After subtracting the first variation the state error is $O_T(\varepsilon^2)$ in $H^6$. Solve the flat linear system for the second variation coefficient with the quadratic forcing from the first variation. Subtraction now leaves forcing $O_T(\varepsilon^3)$ in $H^5$, since each product has at most one differentiated factor. Flat energy, $H^5\hookrightarrow C^3$ and the template identity give the displayed error. The constants can depend on a uniform seed norm and $T$.
+
+\para{What detuning buys}
+With $A=B=0$ and $U=V=0$, rows $00$ and $11$ coincide to second order despite opposite targets. The sign margin is at most $O_T(\varepsilon^3\lambda^4)$. A signed detuning changes this. For $C=0$, $L=R=-\ell$ and $M=m>0$, the leading readings divided by $\varepsilon^2$ are
+\[
+ (m-2\ell,\ -m,\ -m,\ m+2\ell).
+\]
+They have the desired signs if $2\ell>m$. When $\ell=m$ the entries are proportional to $(-1,-1,-1,3)$. Even after optimizing a common gain their worst relative amplitude error is $1/2$. Indeed a zero-mean table misses the target mean by half an amplitude, and scaling these entries by $1/2$ attains the bound. This is a statement about the leading scalar table.
+
+\newpage
+\section{Can a different scalar code restore the outputs?}
+Consider a single real number per wire. Let $I$ encode zero and $J$ encode one, with $\sup J<\inf I$. Require both sets to be nonempty and bounded. A single continuous gate $G$ must send $J\times J$ into $I$ and every other input pair into $J$. Taking closures preserves these conditions. Let $u,v$ denote the diameters of $I,J$ respectively. These sets need not be intervals.
+
+\para{How nonlinear must the response be?}
+Suppose $G(x,y)=F(x,y)+R(x,y)$ where $F=axy+bx+cy+d$ is affine in each argument separately. When either argument is held fixed, let the Lipschitz constant of $R$ in the other argument be at most $\eta$ on the code sets. Then
+\[
+ \boxed{u+v>0\quad\Longrightarrow\quad
+ \eta\ge\frac{1-1/\sqrt2}{2}\simeq 0.146447 .}
+\]
+Fix any operand in $J$. The other operand's logical value must flip. For $p=\min I$ and $q=\max J$, the outputs at $p,q$ lie at most at $q$ and at least at $p$, respectively. Hence their secant slope is at most $-1$. Any other secant in that section differs by at most $2\eta$, since the slope of $F$ is constant there. The same holds with the operands exchanged. Put $s=1-2\eta$, assuming $s>0$. Varying an input across $I$ with the other in $J$ gives $v\ge su$. In $J\times J$ vary each input in turn from its minimum to its maximum. Both steps decrease the output, giving $u\ge2sv$. Thus $2s^2\le1$ for nonzero diameter.
+
+\para{Sharpness}
+Take $s=1/\sqrt2$, $J=[-w,0]$, $I=[1,1+2sw]$ with $0<w<1$. On the four logical rectangles use
+\[
+ G(x,y)=
+ \begin{cases}
+ 1-s(x+y) & x,y\in J,\\
+ -s(x-1) & x\in I,\ y\in J,\\
+ -s(y-1) & x\in J,\ y\in I,\\
+ 0 & x,y\in I .
+ \end{cases}
+\]
+Interpolate linearly across the gap in each variable. The ranges meet the NAND condition since $2s^2=1$. Subtract $F=(1+s)(x-1)(y-1)/2$. For fixed $y\in J$ the $x$ slopes of $G$ are $-s,-1+sy,-s$ on the three intervals. For $y\in I$ they are $0,s(y-1),0$. The corresponding residual slopes have magnitude at most $(1-s)/2+2w$, including the interpolated region by convexity. Symmetry handles $y$. Letting $w\downarrow0$ proves sharpness as an infimum.
+
+\para{An exact but fragile code}
+An exactly separately affine gate permits only singleton sets. For $I=\{P\}$, $J=\{Q\}$ the unique interpolant is
+$Q+(x-P)(y-P)/(P-Q)$. For example, $g(xy-x-y)$ works with $P=1$, $Q=-g$ and $g=(\sqrt5-1)/2$. Holding one input at $-g$ reflects the other as $1-g-x$. It preserves every error in magnitude. This algebra assumes a scalar channel and a chosen gain. A gravitational realization would still have to deliver the required waveforms and supply the gain. A bound on a remainder at four points alone gives no Lipschitz estimate.
+
+\newpage
 \section{What would count as a reusable output?}
-At every compression the first variation explains a sign failure on the tilted layout. Label 10 must yield the same answer as 01. The left packet dominates in the signed linear response and these rows arrive with opposite signs. A small interaction cannot fix this at fixed nonparallel tilt. The exact reflection handles the remaining axes. We have no exclusion covering arbitrary times or changes to both sources.
+The weak-signal construction solves a precise subproblem. The signs are decoded by the same pair of projections on all rows. Even their magnitudes can be made equal at a suitably chosen clock. Both readings refer to a time slice in a regular interior region. The two readings duplicate one logical answer by symmetry. No exterior observer or recycling of the emitted radiation is assumed.
 
-A useful next experiment would change the clock together with the receiver geometry. First look for a time and template with vanishing overlaps for each of the two linear inputs. This creates a sensitive probe of the mixed term. It still leaves an amplitude mismatch. With smooth weak launches the mixed term is quadratic whereas a fresh input is linear. A proposal needs a physical source of gain and a budget for it.
+\para{Why the equalized channel still fails}
+There is a separate obstruction even if an ideal gain is granted. Fix a clock and width satisfying the calibration conditions. Scale each whole signed waveform independently by replacing the launch signs by real amplitudes $x,y$ in a bounded range. Use the same controls on all inputs. Normalize by the exact clean amplitude $2M$. The one-source terms now carry $x^2,y^2$. The resulting law is
+\[
+ G_\varepsilon(x,y)=F(x,y)+R_\varepsilon(x,y),\qquad
+ F=\frac{xy-x-y-\alpha x^2-(1-\alpha)y^2}{2},\qquad
+ \alpha=\frac{1}{1+q^2}.
+\]
+The partial Lipschitz constants of $R_\varepsilon$ are $O_T(\varepsilon)$ at fixed positive $qm$. In detail, let $d$ be the sum of the absolute changes of the two amplitudes. Subtracting the Newton maps and absorbing their contraction gives an initial potential difference $O(\varepsilon^2 d)$. Subtracting the quadratic term improves the remainder difference to $O(\varepsilon^3 d)$ by interior elliptic estimates. For the evolution, keep one principal operator on the left. The difference of its coefficients multiplies a derivative of a state bounded by $O_T(\varepsilon)$ in $H^7$. The difference energy in $H^6$ yields $O_T(\varepsilon d)$. In the flat equation subtract the first variation, giving products of two small factors with at most one derivative. Their differences are $O_T(\varepsilon^2 d)$ in $H^5$. After the quadratic subtraction one gets $O_T(\varepsilon^3 d)$ in $H^4$ from cubic products or a factor of the previous remainder. Smooth composition with $K$ preserves these bounds. At fixed width division by $2M$ gives the claim, including the $O(\varepsilon)$ shifts of the controls.
 
-\para{A test for composition}
-Prescribe the second input to each child independently. Require the full incoming boundary data to match the allowed signal set using one calibration for all histories. Vary the record at fixed signal and check that the answer is unchanged. Remove the signal and require that the corresponding dependence disappears. The radiation carrying the record must be accounted for at an external detector. A successful rule for the programmed modes supplies no such result in vacuum.
+Let bounded positive and negative code sets contain $+1,-1$ and have diameters $u,v$. Require closure under this same normalized law. Write $\eta$ for the residual slope bound. Since $F(t,t)=-t$, sweeping the negative diagonal forces $u\ge(1-2\eta)v$. Next fix the other input at $-1$ and vary the argument with larger square coefficient $\beta\ge1/2$ over the positive set. For endpoints $p,P$ with $P\ge1$, its secant is $-1-\beta(p+P)/2\le-5/4$. Thus $v\ge(5/4-\eta)u$. For $\eta\le1/20$ the two factors multiply to at least $1.08$. Both diameters must vanish. This excludes robust scalar reuse under the stated normalization and encoding. A wire carrying several modes has more freedom.
+
+\para{A physical test for composition}
+Supply each child with its own second operand. Propagate all modes into both child regions and use identical gates with one calibration. Vary the record at fixed useful signal and require unchanged answers. Remove the useful signal and require that its influence disappear. Finally identify the history in outgoing radiation with a geometric detector and charge any restoring wave to the initial energy budget. No vacuum experiment here meets that test.
 
 \para{Proof boundary}
-Lean checks 96 finite statements, including positivity tests for all 106 exported Bernstein coefficients and arithmetic for the event count. The exported coefficients are computed by exact rational polynomial integration outside Lean. The continuum identities and comparison arguments are written proofs. Neither the numerical PDE solve nor the collapse manuscript is verified by these checks.
+Lean checks 135 finite statements in ten files. These include the front contractions at one rational direction and arithmetic for the interval enclosure. The continuum analysis is written mathematics. The one-source enclosure separately relies on exact coefficient generation and directed floating-point intervals. The nonlinear runs are numerical evidence.
 
+\newpage
+\section*{Reproducing the calculations}
+All scripts are available in the \href{\repo}{public repository}. The runnable circuits use Python's standard library. The continuum calculations are separate. From the repository root, build the verification image and run the CPU suite offline.
+\begin{verbatim}
+docker build -t gravity-replay .
+docker run --rm --network none gravity-replay
+\end{verbatim}
+The suite checks the saved readings, runs the proof audit and recomputes the quadratic response. For the interval calculation on x86-64 with SSE4.1, run
+\begin{verbatim}
+python3 experiments/localized/self_certificate.py
+\end{verbatim}
+The script generates the angular polynomial, isolates all quadrature nodes and builds the C++ evaluator using GCC and OpenMP. The separate \emph{single\_source.py --cross-check} compares its 148 coefficients over the rationals. See \href{\repo/blob/main/docs/Receiver.md}{the receiver protocol} for rebuilding all nonlinear tables with either backend. The Linux build uses Python 3.12 and Lean 4.34.1. The plots and tables can be checked from the CSV records without running a new evolution.
 \section*{References}
-{\footnotesize\setlength{\parskip}{2.5pt}
+{\small\setlength{\parskip}{6pt}
 
 [1] OpenAI. \href{\sourceurl}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}. Manuscript, 30 December 2026. Theorems A and B, Co2.2, Cp2.1, Vi1.1--2.
 

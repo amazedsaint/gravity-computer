@@ -57,10 +57,10 @@ def potential(source, window, shape, h):
     return irfftn(kernel, s=big, overwrite_x=True)[target] * (h*h/(32*np.pi))
 
 
-def initial(axes, h, eps, tilt):
+def initial(axes, h, eps, tilt, generator=packets, report=None):
     shape = tuple(map(len, axes))
     w = box(axes, (0, 0, 0), (2.5, 1, 1))
-    left, right = packets(*np.ix_(*(x[j] for x, j in zip(axes, w))), tilt=tilt)
+    left, right = generator(*np.ix_(*(x[j] for x, j in zip(axes, w))), tilt=tilt)
     power = eps**2 * np.sum((left+right)**2, axis=(-1, -2))
     assert not np.any(left*right)
     # Compact source, common to all rows. Compute its exterior tail only once.
@@ -87,8 +87,11 @@ def initial(axes, h, eps, tilt):
             return tail[tuple(v)]
         lap += (16*(neighbor(-1)+neighbor(1))-neighbor(-2)-neighbor(2)-30*tail[w])/(12*h*h)
     defect = np.max(abs(8*lap+source))/np.max(source)
-    print(f"mass={mass:.10g} exterior_overlap_error={mismatch:.4g} "
-          f"initial_relative_H={defect:.6g}", flush=True)
+    if report is None:
+        print(f"mass={mass:.10g} exterior_overlap_error={mismatch:.4g} "
+              f"initial_relative_H={defect:.6g}", flush=True)
+    else:
+        report.update(mass=mass, initial_H=defect, overlap=mismatch)
     metric = tail * (4 + tail*(6 + tail*(4 + tail)))
     return metric, w, left, right
 
@@ -105,7 +108,7 @@ def load_row(u, metric, w, left, right, a, b, eps, h):
         u[10+FOLD[i+1, j+1]][w] = scale*(a*left[..., i, j]+b*right[..., i, j])
 
 
-def read(u, axes, h, center, target):
+def read(u, axes, h, center, target, widths=WIDTHS, details=False):
     w = box(axes, (0, center, 0), (1, 1, 1))
     x, y, z = np.ix_(*(x[j] for x, j in zip(axes, w)))
     r = np.stack(np.broadcast_arrays(x, y-center, z), axis=-1)
@@ -128,13 +131,17 @@ def read(u, axes, h, center, target):
     c2 = np.sum(C*C)
     gauges = np.sqrt(c2/len(r)), np.sqrt(c2/np.sum(d*d))
     readings = []
-    for width in WIDTHS:
+    for width in widths:
         use = np.sum(r*r, axis=-1) < width**2
         D = tt(*(r[use]/width).T, (0, 0, 1))/width
         norm = np.sum(D*D)
         p = np.sum(D*K[use])/norm
         err = np.sqrt(np.sum((K[use]-target*D)**2)/norm)/abs(target)
-        readings.append((p, err))
+        if details:
+            rms = np.sqrt(np.sum(K[use]**2)/norm)
+            readings.append((p, err, rms))
+        else:
+            readings.append((p, err))
     return readings, gauges
 
 

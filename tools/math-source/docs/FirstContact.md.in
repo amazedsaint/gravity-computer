@@ -1,0 +1,130 @@
+# A positive interaction just after first contact
+
+Read the [polarizations and sign convention](NullGeometry.md) first. A receiver pairs the extrinsic curvature with $`D_\lambda(x)=T_z((x-c)/\lambda)/\lambda`$ and divides by $`\lambda N`$ where $`N=\lVert T_z\rVert_2^2`$. This test uses a harmonic time slice and the flat coordinate volume. It probes one number in the interior. The two centers are $`c=(0,\pm 3/2,0)`$.
+
+## First contact theorem
+
+Fix $`0\lt \lambda\le1`$ and let $`L=3/2`$, $`y_*=L-\lambda`$, $`r=\sqrt{L^2+y_*^2}`$ and $`t_*=r-1`$. For the ordered pair $`D,R`$, the mixed coefficient vanishes through $`t_*`$. At $`T=t_*+\delta`$,
+
+```math
+m(T,\lambda)=H_\lambda\delta^{49/2}+o(\delta^{49/2}),\qquad H_\lambda\gt 0 .
+```
+
+At $`\lambda=7/8`$ this gives two equal scalar NAND signs in a regular vacuum development for small positive $`\delta`$ followed by sufficiently small positive $`\varepsilon`$. No lower bound on a practical signal is implied.
+
+## Why the second variation suffices
+
+For bounded mixtures the Newton contraction constant is $`O(\varepsilon^2)`$. The four masses coincide and are finite. Repeat the local estimate in [the harmonic estimate](Harmonic.md) at regularity $`H^7`$, available because weak seventh derivatives of the compact seeds are bounded. Write the first-order system as $`Y_t=\mathcal{L} Y+\mathcal{B}(Y,Y)+O_{H^6}(\varepsilon^3)`$ where $`\mathcal{B}`$ is bilinear with at most one spatial derivative. The linear estimate gives $`Y-\varepsilon Y_1=O_{H^6}(\varepsilon^2)`$. Replacing both arguments in $`\mathcal{B}`$ by $`\varepsilon Y_1`$ then costs $`O_{H^5}(\varepsilon^3)`$. Taylor expansion of the conformal data to this order follows by inserting $`\psi^{-7}=1+O(\varepsilon^2)`$ in the Newton integral and using interior elliptic estimates. Integrating once more gives the second-order expansion with $`O_{H^5}(\varepsilon^3)`$ remainder, also for $`K`$ by smooth composition.
+
+At first order the lapse and shift variations vanish and the spatial perturbations are TT. At second order the lapse enters the evolution of $`K`$ through a Hessian and the shift enters the metric equation through a symmetrized gradient. Both vanish against flat TT tests, as does the longitudinal part of the linearized Ricci tensor. Thus the mixed term of [the retarded response](Interaction.md) applies in harmonic coordinates. The initial metric has no mixed coefficient. Detuning contributes only linear responses at this order.
+
+## Where can the product be seen?
+
+At integration time $`t`$ the point $`(x,y,z)`$ must lie within $`1+t`$ of both launch centers and within $`\lambda+T-t`$ of the upper receiver. Hence $`y\ge y_*-(T-t)`$ and
+
+```math
+1+t\ge\sqrt{(L+|x|)^2+y^2+z^2}\ge r+u|x|+v(y-y_*),
+ \quad u=L/r,\quad v=y_*/r .
+```
+
+Thus $`(1-v)(T-t)+u|x|\le\delta`$. Equality at $`\delta=0`$ requires $`t=T`$ and $`(x,y,z)=(0,y_*,0)`$. For $`\delta\gt 0`$ small, $`y-y_*=O(\delta)`$ and $`z^2=O(\delta)`$. Use
+
+```math
+(x,y,z,T-t)=(\delta X,y_*+\delta Y,\sqrt{\delta}\, Z,\delta w),\qquad w\ge0 .
+```
+
+The scaled domain stays bounded. The two advancing wave depths and the two receiver depths, divided by $`\delta`$, tend to
+
+```math
+d_{L,R}=1-w\mp uX-vY-Z^2/(2r),\qquad e_\pm=Y-Z^2/(2\lambda)\pm w .
+```
+
+Hereafter powers of these depths use their positive parts. For the radial potential $`f=(1-\rho^2)_+^{10}/720`$ centered at either source, spherical averaging gives, with $`q_\pm=(1-(\rho\pm t)^2)_+`$,
+
+```math
+S_t f=\frac{q_-^{11}-q_+^{11}}{31680\rho},\qquad
+ C_t f=\frac{(\rho-t)q_-^{10}+(\rho+t)q_+^{10}}{1440\rho}.
+```
+
+Both branches matter for the backward test, whose propagation time shrinks to zero.
+
+## Computing the sign of the first interaction
+
+Write $`h^L=-2S_t D_L`$, $`h^R=-2S_t R_R`$ and $`W=C_{T-t}D_\lambda`$. Define
+
+```math
+G(n,H)_{kij}=(n_iH_{jk}+n_jH_{ik}-n_kH_{ij})/2,\qquad
+ \Gamma^i=G(\nabla,h^i)\quad(i=L,R).
+```
+
+Here superscripts $`L,R`$ label waves. After moving the derivative off the test by transversality, the integrand for $`\lambda N m`$ is
+
+```math
+-W_{ij}\left(h^L_{km}\partial_k\Gamma^R_{mij}
+ +h^R_{km}\partial_k\Gamma^L_{mij}
+ +2\Gamma^L_{kjm}\Gamma^R_{mik}+\dot h^L_{im}\dot h^R_{mj}\right).
+```
+
+The last two products already include both assignments by symmetry of $`W`$.
+
+## Leading tensors
+
+Use $`n_{L,R}=(\pm u,v,0)`$ and $`j_{L,R}=(-v,\pm u,0)`$, where the upper sign denotes left. Write $`xy`$ for the dyad $`e_x\otimes e_y`$ in the formulas below. Set
+
+```math
+A=j_L z+zj_L,\qquad B=j_R j_R-zz,\qquad P=xz+zx .
+```
+
+For a radial function $`g`$, the highest derivative in $`T_e(g)`$ multiplies the symmetrized product of $`e\times n`$ and $`e-(e\cdot n)n`$ (sum of both orders). Applying three derivatives to the preceding radial formulas gives
+
+```math
+\begin{aligned}
+\delta^{-8}(h^L,h^R)&\longrightarrow
+ \frac{128}{r}\left(d_L^8\frac{u^2-v^2}{\sqrt{3}}A,\ d_R^8\frac{2u}{\sqrt{3}}B\right),
+\\[2pt] \delta^{-7} W&\longrightarrow-\frac{512}{\lambda^8}(e_+^7+e_-^7)P .
+\end{aligned}
+```
+
+A time derivative on a launch replaces $`d^8`$ by $`8d^7`$ and lowers the power of $`\delta`$ by one. A spatial derivative adds the factor $`-n_k`$ to this rule. Two spatial derivatives give $`56 d^6 n_k n_m`$ at order $`\delta^6`$. These limits follow by differentiating before scaling. Distances stay away from zero, so lower radial derivatives vanish after scaling and convergence is uniform on the bounded box.
+
+## Contraction and moment
+
+Integrating in $`X`$ gives the same factor for $`56d_L^8 d_R^6`$, its interchange and $`64d_L^7 d_R^7`$ by $`56(8!)(6!)=64(7!)^2`$. With $`G_L=G(n_L,A)`$, $`G_R=G(n_R,B)`$, direct substitution using $`u^2+v^2=1`$ gives
+
+```math
+\begin{aligned}
+ P_{ij} A_{km} n_{R,k} G_{R,mij}
+ &=P_{ij} B_{km} n_{L,k} G_{L,mij}\\[2pt]
+ &=2P_{ij}G_{L,kjm}G_{R,mik}=P_{ij} A_{im} B_{mj}=2u^2v .
+\end{aligned}
+```
+
+The measure contributes $`\delta^{7/2}`$ and the three differentiated profiles contribute $`\delta^{21}`$. Dominated convergence now yields
+
+```math
+H_\lambda=\frac{512}{\lambda^9 N}\left(\frac{1024}{r}\right)^2
+ \frac{2u(u^2-v^2)}{3}\,8u^2v
+ \int_{w\ge0} d_L^7d_R^7(e_+^7+e_-^7)\,dX\,dY\,dZ\,dw .
+```
+
+All factors are positive, with the integrand positive on an open set near $`X=Z=0`$ and small $`Y\gt w\gt 0`$.
+
+## Order of limits
+
+At $`\lambda=7/8`$, $`t_*=5/8`$, set $`\eta_L=\eta_R=-H_\lambda\delta^{49/2}/z_{t_*}`$ with $`\theta=0,q=1`$. Divide the reading by $`\varepsilon^2 H_\lambda\delta^{49/2}`$. Taking $`\varepsilon\to0`$ first and then $`\delta\downarrow0`$ gives $`ab-a-b`$, by continuity of $`z_t`$. Every limiting sign is strict. The rotation gives the other port.
+
+## Independent evaluation
+
+For each summand use the variables $`d_L/2,d_R/2,(1\mp v)w,\kappa Z^2`$ where $`\kappa=(1/r+v/\lambda)/2`$. Their sum plus $`v e_\pm`$ equals one before taking positive parts. The integral is over a simplex. The two signs of $`Z`$ give the factor $`1/\sqrt{\kappa}`$ and a power $`-1/2`$ of its last coordinate. The Dirichlet integral is
+
+```math
+I=\frac{2^{15}}{u v^8\sqrt{\kappa}}
+ \left(\frac{1}{1-v}+\frac{1}{1+v}\right)
+ \frac{\Gamma(8)^3\sqrt{\pi}}{\Gamma(51/2)}.
+```
+
+For $`\lambda=7/8`$, $`H_\lambda\approx862432.418`$. At excess time $`10^{-6}`$ the [independent integration](QuadraticCheck.md) returns about 862413.025 after dividing by the predicted power. The sign argument uses no numerical quadrature.
+
+[Front.lean](../formal/Front.lean) verifies the four tensor contractions at $`(u,v)=(12/13,5/13)`$ after clearing denominators. It checks the moment identity and an explicit sign margin under bounded coefficient errors. [NullGeometry.lean](../formal/NullGeometry.lean) checks the sign of the exported linear coefficient at contact. These are discrete parts of the written argument. The [weak-field estimates](WeakGate.md) explain the gap between this measurement and a restored pulse.
+
+For the stronger statement about equal scalar magnitudes, see the [one-source argument](SingleSource.md) and [enclosure for equal leading strengths](SelfCertificate.md).

@@ -98,7 +98,7 @@ def main():
     parser.add_argument("paths", nargs="*", type=Path)
     parser.add_argument("--json", action="store_true", help="export formulas for a local renderer")
     args = parser.parse_args()
-    paths = args.paths or sorted(p for p in ROOT.rglob("*.md")
+    paths = args.paths or sorted(p for p in (ROOT/"tools/math-source").rglob("*.md.in")
                                  if not any(x.startswith(".") or x == "node_modules"
                                             for x in p.relative_to(ROOT).parts))
     if not paths:

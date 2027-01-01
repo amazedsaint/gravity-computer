@@ -1,0 +1,1700 @@
+{
+ "0006f6ed3318da428dea": {
+  "alt": "1−ϕ(t)=((t^(4)−1)^(2)(t^(8)+2t^(4)+3))/(3).",
+  "height": 63,
+  "sha": "53d9eb44f324c130fc391ca56b41b748e59db4f7fd9aed739c442db2e16c8d61",
+  "width": 322
+ },
+ "00b8591d8f51e70d6b0a": {
+  "alt": "d_(L,R)=1−w∓uX−vY−Z^(2)/(2r),e_(±)=Y−Z^(2)/(2λ)±w.",
+  "height": 41,
+  "sha": "eb9739d2a82c3557143d1d5c4456491bea3a1b64211d2bef6e21c44330648532",
+  "width": 575
+ },
+ "00cf8c8b9ba227fa0165": {
+  "alt": "⟨1_(C)|M_(+)|^(2)⟩≤8TE_(C),4E_(H)≤√(8TE_(C)J_(f)),J_(f)=⟨|A_(f)|^(2)⟩.",
+  "height": 55,
+  "sha": "654ea309a3c1f38c8cb6654e7f8ebeb00fbbb632ecdf4b35d8053f78032ce959",
+  "width": 553
+ },
+ "00f7278a0b362b59b1fc": {
+  "alt": "w_(∗)=(f)/(3)+(q−(f)/(3)+(Q)/(2)(5r^(4)−7r^(2)))P_(2).",
+  "height": 65,
+  "sha": "1caa4e37e22cf598aa292fa810cad6dd0fd129333add89dd8c0268ef96effb59",
+  "width": 368
+ },
+ "01521885064a349c49c8": {
+  "alt": "∫_(tube)|H|^(2)dV_(4)=∫∫_(Ω(t))α|H|^(2)dV_(g)dt≥α_(0)τba^(2).",
+  "height": 66,
+  "sha": "754af7e8e65a8b6ff1d38b5669b35bcf37cdc3b03fb12622befe6ad04decd34d",
+  "width": 419
+ },
+ "01602670a11f8dc9bb0f": {
+  "alt": "a=1+τ−r≥0,b=λ+T−τ−l≥0,  /  a+b≤Δ=1+λ+T−ρ.",
+  "height": 67,
+  "sha": "495eff1935baa7c8f6838d41990c153b5337b80cbcea79c4aa3eb3b7b98348ea",
+  "width": 445
+ },
+ "024a5e1d7b2a2628e35d": {
+  "alt": "Γ_(km)^(i)=(∂_(k)h_(mi)+∂_(m)h_(ki)−∂_(i)h_(km))/2,  /  F_(ij)=∂_(k)h_(mi)∂_(k)h_(mj)−Γ_(km)^(i)Γ_(km)^(j)−(1)/(2)h^(˙)_(im)h^(˙)_(jm),  /  (∂_(t)^(2)−Δ)q_(ij)=−h_(kℓ)∂_(k)∂_(ℓ)h_(ij)−2F_(ij).",
+  "height": 110,
+  "sha": "b1208990a9a720e0761ebd9ec06df2e63ae33569fbbbab4c8c258b9e98fd2e08",
+  "width": 445
+ },
+ "02a017e47a858dffdc4c": {
+  "alt": "Γ_(μαβ)=(1)/(2)(∂_(α)g_(μβ)+∂_(β)g_(μα)−∂_(μ)g_(αβ)),  /  C_(μ)=g^(αβ)Γ_(μαβ),  /  Q_(μν)=2g^(αβ)g^(ρσ)(∂_(ρ)g_(αμ)∂_(σ)g_(βν)−Γ_(μαρ)Γ_(νβσ)),  /  ∂_(t)V_(μν)=(Q_(μν)−2g^(0i)∂_(i)V_(μν)−g^(ij)∂_(i)∂_(j)g_(μν))/(g^(00)).",
+  "height": 169,
+  "sha": "d155b293de9adc67f5f3bc0ff4c5ca38c5c1bea5297414e1ac33107f26ac9b6e",
+  "width": 378
+ },
+ "02f2b2a3b51a7c6b63df": {
+  "alt": "√(A(0,v)−A(1,v))(|[P]|)/(|A_(u)(u_(j),v)|)",
+  "height": 67,
+  "sha": "cc77e353f45f2c0bca96b7f5871b11d51248bbc2f9dcc63c46424deacdeee529",
+  "width": 286
+ },
+ "03a5b5d389176cc72aa9": {
+  "alt": "f(t)=((1−t)^(2))/((1−t)^(2)+t^(2)),  /  f^(′)(t)=(−2t(1−t))/(((1−t)^(2)+t^(2))^(2))≤0.",
+  "height": 125,
+  "sha": "c39c1bf9cc91f726361a7295362211904b0fce7757c5712d798bd4373b216777",
+  "width": 271
+ },
+ "0425c0ccb828aacdb1ac": {
+  "alt": "−ds^(2)+∑_(i)s^(2p_(i))(dX^(i))^(2),(p_(1),p_(2),p_(3))=(−1/3,2/3,2/3).",
+  "height": 60,
+  "sha": "038b05def942272c299381367a6853bf17c0611b1df643568c91c442cdf93df6",
+  "width": 516
+ },
+ "04b998f4b42e910ac66a": {
+  "alt": "Y_(t)=LY+B(Y,Y)+O_(H^(6))(ε^(3))",
+  "height": 22,
+  "sha": "30a3b68d6b6fc09128d0bb527837abe8f8c1b825e9d41c9d74666b70f8857bd4",
+  "width": 215
+ },
+ "096ebf3f5d7ba0632064": {
+  "alt": "T_(ij)=(A_(i)B_(j)+A_(j)B_(i))L^(10)/720.",
+  "height": 41,
+  "sha": "f562e379869b8da1c6c68efa00d23a609db30ee62e26c3f0587da60b388d5bef",
+  "width": 276
+ },
+ "0a18688f726fd3a83a18": {
+  "alt": "g_(μν)=∑_(A)L^(A)_(μ)L^(A)_(ν)η_(AA)e^(2p_(A)τ),  /  V_(μν)=∑_(A)2p_(A)L^(0)_(0)L^(A)_(μ)L^(A)_(ν)η_(AA)e^(2p_(A)τ).",
+  "height": 113,
+  "sha": "0e2fc5fb3bde86c5e8da40372a495849fa4a823703fb2071c24f0c8836e35cf6",
+  "width": 326
+ },
+ "0cdcc84411d072f85b38": {
+  "alt": "M=(p_(00)−p_(01)−p_(10)+p_(11))/4.",
+  "height": 38,
+  "sha": "0204afa9a2096c983c210644f263418e0296a039d470c9373d587d288b8d09fd",
+  "width": 287
+ },
+ "0cf46b91c9fd613db73d": {
+  "alt": "u_(i)=N(p_(i),c_(i−1)),  /  s_(i)=p_(i)⊕c_(i−1),  /  c_(i)=N(t_(i),u_(i)).",
+  "height": 96,
+  "sha": "1c1b98bf7d4504897cd0168feb67faaab41661fe7e1f67f88588adaf391e983f",
+  "width": 167
+ },
+ "0d089148d748c360ae6f": {
+  "alt": "δ^(−8)(h^(L),h^(R))⟶(128)/(r)(d_(L)^(8)(u^(2)−v^(2))/(√(3))A,d_(R)^(8)(2u)/(√(3))B),  /  δ^(−7)W⟶−(512)/(λ^(8))(e_(+)^(7)+e_(−)^(7))P.",
+  "height": 118,
+  "sha": "64463e37237f483756b20929639bfdf1c13755ebb32bb1e6c8a90deeecc446a3",
+  "width": 432
+ },
+ "0d6ba54cebd0f3da5ab8": {
+  "alt": "∂_(v)[P]=Q_(2)J[P]/√(A),  /  |[P]|=2Bcos⁡(ku_(j))|sin⁡(θ_(j+1)−θ_(j))/(2)|.",
+  "height": 100,
+  "sha": "f1e186a96966d7c3e4708d576e599ade7f734923a0f0974a4cd8960139f3eccc",
+  "width": 328
+ },
+ "0e63f10fd98f49fa2528": {
+  "alt": "‖Y‖_(H^(6))",
+  "height": 20,
+  "sha": "47f5b058ce1c826406660729798aec83719d231807ad979c7d15ca4063a1d2ad",
+  "width": 52
+ },
+ "0eb594415dbcb03623c6": {
+  "alt": "(μ)/(ε^(2))=min{2z_(t)/5000−m,m−2|z_(t)δ|/ε}+O(ε).",
+  "height": 55,
+  "sha": "055e10e8d704716d24446270a1c855c17c5e3369b6b75e1800102a5a18cd1501",
+  "width": 438
+ },
+ "11d4907c95792600da78": {
+  "alt": "F(x,y)=Q+((x−P)(y−P))/(P−Q).",
+  "height": 64,
+  "sha": "5b90aa679f4d10106e810efd86c22a8aeb9d26555ecfb9f6007be372fe94b64b",
+  "width": 295
+ },
+ "129ff1becbf6215a9221": {
+  "alt": "∫xf^(″)=−1",
+  "height": 22,
+  "sha": "2e90740c1bc0d968c8f6b4910e50906615ddeb7b2dae5c0e54d42aa632033817",
+  "width": 87
+ },
+ "1538495807ef46afe201": {
+  "alt": "I=(2^(15))/(uv^(8)√(κ))((1)/(1−v)+(1)/(1+v))(Γ(8)^(3)√(π))/(Γ(51/2)).",
+  "height": 69,
+  "sha": "d22307d9c6e2dcb715d3bbabfa8e49b05e702b72a6b9f70d5c4e11fb19f2b976",
+  "width": 373
+ },
+ "179b94f1849f75cad041": {
+  "alt": "z_(coord)=0",
+  "height": 18,
+  "sha": "88d6cfb46dc151f079769974e898048e028094da9abdd219029731d66632bdf5",
+  "width": 72
+ },
+ "17e21fc31af7c72f8725": {
+  "alt": "3⋅22+3⋅8+22+2=114≤120.",
+  "height": 34,
+  "sha": "1083e752236329a24de928bc87d788eb7b7540b928550ba8b5476c492ff79d84",
+  "width": 322
+ },
+ "1a3e9fe0296b54ca813e": {
+  "alt": "N=√(8)g_(i)T_(i)∑_(j)v_(j)h_(j)",
+  "height": 27,
+  "sha": "9a312128cb7530e97decfc7002b33afd056bd6ef031f43d9fd02d39b543fb3d2",
+  "width": 151
+ },
+ "1b0779bff9ec8934ea3c": {
+  "alt": "X=(x+b,x−b,z),x=(r^(2)−c^(2)+d^(2))/6,P=r^(2)−2x^(2),  /  b=√(P/2)cos⁡ϕ,z=√(P)sin⁡ϕ.",
+  "height": 87,
+  "sha": "a17899d33269a51a43354b35ac3b35f3100cdb5a4be8ef5e8b28dcec385d9d71",
+  "width": 584
+ },
+ "1e250fcb8a1f856fc7da": {
+  "alt": "⟨f⟩=(4π)^(−1)∫fdΩ",
+  "height": 23,
+  "sha": "796fa4c0b82cf115e465a07ee89cafc9d8325253ade8685be7d9bee842629f52",
+  "width": 141
+ },
+ "1e370565915e3dbcfb58": {
+  "alt": "E_(d)=2+∑_(j=1)^(d)(2/k)^(j)⟶2+(2)/(k−2)(k>2).",
+  "height": 78,
+  "sha": "74f23de24031d78e87e8ec4655f6fe71b8e3f66be38839604366016a37710d6a",
+  "width": 406
+ },
+ "1f5d03350ae42887e6c3": {
+  "alt": "(∑p_(i)−∑p_(i)^(2))/s^(2)",
+  "height": 23,
+  "sha": "3d22d2578d3a31bc7c97fcdd9c0ed473e9bfdda0f059781c86751c8f70c22e80",
+  "width": 128
+ },
+ "1ff0135e6ef95df76266": {
+  "alt": "√(R^(2)+h)",
+  "height": 21,
+  "sha": "8ad899b7a7716d9b7ec2d47782ab583afb5e57209ff12a737ffdbe5af994cd47",
+  "width": 68
+ },
+ "21b8e5e0b26ecadd0dc4": {
+  "alt": "(L(−1)^(n))/(2^(n)A_(0)^(n+1))((11)/(n))(δu)^(11−n).",
+  "height": 70,
+  "sha": "b69ad7b9c292ca6b447a45dd028852b056e23b2d1e8544c391442337a07f71d1",
+  "width": 223
+ },
+ "2258b683dbfe20b2d995": {
+  "alt": "|8Δ_(h)ψ+|P|^(2)ψ^(−7)|",
+  "height": 22,
+  "sha": "932ae67dfb8ac08f07155f1d7ed593b9e07d97337cae136d453ad1a3296bd2f2",
+  "width": 129
+ },
+ "22a410a211e5dea945e5": {
+  "alt": "∑_(μ)C_(μ)^(2)",
+  "height": 25,
+  "sha": "fe5721965687dfa78833d2e687f051545972e65878b089681888b7a6a8c7f05c",
+  "width": 54
+ },
+ "23dec8a05301661996d1": {
+  "alt": "E_(H)+(4V)/(T)E_(H)^(2)≤2−(2)/(k).",
+  "height": 59,
+  "sha": "5a50e9ceba92da614cdf2f2a969e02a1951a03935f357c9775bac12e88fcea25",
+  "width": 226
+ },
+ "2423a5452eaddfc103b4": {
+  "alt": "J=8I/3,  /  ‖V_(w)‖_(2)^(2)=(8)/(3)(I+‖Δw‖_(2)^(2)−⟨h,Δw⟩)=2I+(8)/(3)‖Δw−h/2‖_(2)^(2).",
+  "height": 88,
+  "sha": "994deffec2db1fbb20685093a4eb85290837bcda91f965e50dd6dd15eb123671",
+  "width": 529
+ },
+ "251f1fa1afca2ee3a3a0": {
+  "alt": "∇^(α)∇_(α)C_(μ)+R_(μν)C^(ν)=0.",
+  "height": 39,
+  "sha": "b5ec98b4f150258a3d1097a282ea89b0a6f93f12935ce1173026401cac585e14",
+  "width": 228
+ },
+ "2589d3acfeca1868228f": {
+  "alt": "a∫σ^(−2)|T_(λ)|_(δ)^(2)d^(3)x≥aλN/s^(2)",
+  "height": 23,
+  "sha": "7208b61b1d86bec43ecc28e371b188c8db477c4bb2ca6b7cf3c17d1b8071f6c7",
+  "width": 191
+ },
+ "25ed029328dfa12f46d4": {
+  "alt": "γ^(¨)=−2Ric(γ)+γ^(˙)γ^(−1)γ^(˙)−(1)/(2)tr(γ^(−1)γ^(˙))γ^(˙).",
+  "height": 58,
+  "sha": "f9db8001d7e17cf84938232cc6872ffc81645df30da1294c26923b679180b66e",
+  "width": 353
+ },
+ "2708c80a6363bbc39c1c": {
+  "alt": "TE_(C)≥(2)/(J_(f))E_(H)^(2).",
+  "height": 64,
+  "sha": "ae29256f32531b40111224890d72a94a979e1e263f4d7952fc23f385b050cf9c",
+  "width": 157
+ },
+ "273a3f10958bd9e5e717": {
+  "alt": "(1)/(2)exp⁡[−K(L+T)/2]‖p(⋅,0)‖_(2)",
+  "height": 24,
+  "sha": "18f829a2e53ef47b845dbe60f7d7e44409beda692ae97a9ca371ce7cf8a86704",
+  "width": 212
+ },
+ "27c3a6e11fa8f2cd8053": {
+  "alt": "‖Y−εY_(1)‖_(H^(5))=O(ε^(2))",
+  "height": 22,
+  "sha": "3a8d32a3a96568b89933ea8f9068d236253b718ab29cb43ddc40d8ab36873405",
+  "width": 155
+ },
+ "28c03155985858452469": {
+  "alt": "−h^(˙)_(im)h^(˙)_(jm)",
+  "height": 26,
+  "sha": "a1d778d2abf1820898d218edb86f69dbb32049284f1d555f30b488738fa0dddc",
+  "width": 68
+ },
+ "2922c265b44bd0ad44ef": {
+  "alt": "ℓ=∫√((φ^(′))^(2)+e^(−2φ)(W^(′))^(2))dt.",
+  "height": 62,
+  "sha": "8e97f03de9ecfd1266d35ce64469f5e2840159ff63aa0357a91bd58ad4c7d537",
+  "width": 284
+ },
+ "2a388af12df9ac318d71": {
+  "alt": "E_(6)(t)=∑_(|α|≤6)∫(∂_(x)^(α)Y)^(T)A^(0)(Y)∂_(x)^(α)Yd^(3)x.",
+  "height": 73,
+  "sha": "aeb2941ca75c7b9523ec9b82c6ef3cc9bc1af01d1520ad05f3a827dda2111258",
+  "width": 351
+ },
+ "2a95adf0468e5fb50881": {
+  "alt": "−q^(˙)/2",
+  "height": 21,
+  "sha": "23832721ff5d3df62518f0eb60fef942ed9063f44d417153c736d4d2d5c16311",
+  "width": 42
+ },
+ "2b677a6cd3147dfdf600": {
+  "alt": "G_(ε)(x,y)=b_(ε)+k_(ε)(p_(ε)(x,y))/(ε^(2)),|k_(ε)|≤K_(0).",
+  "height": 61,
+  "sha": "9b03175ddad13ff2ce02b45823b9af0290b32eb05d91ce0f7cd8b87bc75e9c2e",
+  "width": 385
+ },
+ "2d5d9dd43e1af8435fdd": {
+  "alt": "μ=min{−A−B−|S+M|,M−S−|A−B|}.",
+  "height": 38,
+  "sha": "0a03f9742a4045aad132be41923aedd1dc9bbcb5c01babff839aa46c3a855e63",
+  "width": 442
+ },
+ "2d76f765ff71c1d041ec": {
+  "alt": "1+t≥√((L+|x|)^(2)+y^(2)+z^(2))≥r+u|x|+v(y−y_(∗)),u=L/r,v=y_(∗)/r.",
+  "height": 55,
+  "sha": "310fda6b1dba69be424ad555ea8418a27cfdaa023763c53c458fce61c12e79b7",
+  "width": 676
+ },
+ "2db3c0491b8abbdcd6c4": {
+  "alt": "sup_(0≤t≤T)‖K(t)−εcos⁡(t|∇|)P_(0)‖_(C^(3)(B))≤C_(T)ε^(2).",
+  "height": 56,
+  "sha": "16ae565c993473963fa5e7ce36c6c64c03de24fc403c8f5af06852745a04cb49",
+  "width": 383
+ },
+ "2de49b6ea9b105a8aa20": {
+  "alt": "D_(f)(s)=(√(1−s))/(π)∫_(0)^(min(s,a))(dt)/(√(t(1−t)(s−t))),  /  H(x,y)=∫_(0)^(x)(D_(f)(s)ds)/(√((x−s)(1−y−s))),  /  ϕ(x,y)=H(x,y)+H(y,x).",
+  "height": 166,
+  "sha": "199ae0597f397ba69ec1b9bc81aacd64cc9b262552f3c5cabb150ebc3d32c106",
+  "width": 415
+ },
+ "2df3cee4823a9e1bcb08": {
+  "alt": "o_(L)=o_(R)=(B)/(‖B‖),G=√(1−(2)/(kE))h.",
+  "height": 70,
+  "sha": "7d5dc04175f63331e525b57ae809f0adcaa5e57c0e02ba101bb0073660320fc6",
+  "width": 361
+ },
+ "2f904e97e75fae29a3f5": {
+  "alt": "(2c_(m)a_(jq))/(m+q+2)(λ^(q+3)−λ^(1−m)ℓ^(m+q+2)).",
+  "height": 63,
+  "sha": "e2694aacb058803a4f8ab3b2a21bb6dd75452fc627bf0017a0d1166633a65d8c",
+  "width": 304
+ },
+ "305220ddba26825fa5c8": {
+  "alt": "Y_(E)=∫_(|x−c|<λ)|SK|^(2)d^(3)x",
+  "height": 26,
+  "sha": "501ebfc7d2a0d1a1904c48d84756b95872d74888af5aa1d2cba94522cc50c0fa",
+  "width": 168
+ },
+ "30712e3ee71430f6bcd4": {
+  "alt": "∫Ndu=0",
+  "height": 22,
+  "sha": "9c71ab575562e0d08cbb6a532a6b9dc330a56dbda6d02de59c36f26c68a62d08",
+  "width": 83
+ },
+ "3191c5d9b202cc0584d3": {
+  "alt": "H_(ij)=(curl_(g)K)_(ij)=ϵ_(i)^(kl)∇_(k)K_(lj).",
+  "height": 42,
+  "sha": "84106c7bc1853c10b7f0ddab5cf4346aac88d1f4444c3ce1183c1ea03be04b6d",
+  "width": 283
+ },
+ "32e8a50ea018519649b6": {
+  "alt": "g_(ij)=ψ^(4)δ_(ij),K_(ij)=ψ^(−2)P_(ab,ij),Δψ=−ρψ^(−7)/8,ψ→1.",
+  "height": 42,
+  "sha": "d17a381b714e5f694cfa7744460db7a5d75a33bcb6b79e38fa91a6432ac1ab12",
+  "width": 579
+ },
+ "3563ca978d71d06aa37c": {
+  "alt": "2(1+t)^(2)≥r_(L)^(2)+r_(R)^(2)≥2(9/4+(B+t)^(2))=H.",
+  "height": 41,
+  "sha": "087a11f5ef4ed9f6603d222e0a7beac441f59800a16ccfc0badfbb9040f29f8d",
+  "width": 415
+ },
+ "3696ced5391f3f5b5e00": {
+  "alt": "lim_(ε→0^(+))(p_(10))/(ε)>(29)/(5000).",
+  "height": 60,
+  "sha": "5998c9fe094ff3ae68f86b713900d2e2f50a56f0de7527970f698493e496ff0c",
+  "width": 180
+ },
+ "3760c88438ac66e08e94": {
+  "alt": "∂_(v)|P|≤h|Q|/D,∂_(u)|Q|≤h|P|/D.",
+  "height": 38,
+  "sha": "612d74e59987e4defe700ddfb68a34d85a28e816919fec00663d9fc538789611",
+  "width": 350
+ },
+ "3a9bacb2274fc248e373": {
+  "alt": "X=(1+ξ)/2,w=(1−ξ^(2))/(n^(2)P_(n−1)(ξ)^(2)).",
+  "height": 67,
+  "sha": "446b3fc0c587658cc3a9ae4e48d8cc64e6b403af236a20ec219971fec0259468",
+  "width": 342
+ },
+ "3bec6bcea8805c997cd0": {
+  "alt": "Y≥(a^(2))/(s^(5)λ)(N^(2))/(J_(∗))>0.62200(a^(2))/(λ).",
+  "height": 64,
+  "sha": "e17ba593a91a1d69ca52294ecd3d53a4284f3297e919df963c48482d3a7cac4a",
+  "width": 268
+ },
+ "3d14039ccd0239ba8cf0": {
+  "alt": "2A^(0)+∑_(i)ν_(i)A^(i)",
+  "height": 23,
+  "sha": "6b2d42646a0a9d22f9bf9c6c01734d215adc87eaf43babad2eaa69e4b8764471",
+  "width": 108
+ },
+ "3eb816787c37d6ba45ae": {
+  "alt": "m(T,λ)=H_(λ)δ^(49/2)+o(δ^(49/2)),H_(λ)>0.",
+  "height": 42,
+  "sha": "fc4c335a91bede873fd9382f8de9e104048991f2bbd12ac4751160d2ec1eb096",
+  "width": 385
+ },
+ "3ebb99b5f5df0bd49ab5": {
+  "alt": "A≥D=1−c(u+v)≥39/160>6/25,0≤U_(u),U_(v)≤k/D.",
+  "height": 38,
+  "sha": "afbc8339e63ea9457b7badc1ffd1c16ff09ffb58eccbb5d4cc018661b286713c",
+  "width": 566
+ },
+ "424fcb89cdcf1209c140": {
+  "alt": "lim_(ε→0^(+))(p_(10))/(ε)=((U−Z)(e⋅u)^(2)+(V−Z)(e⋅v)^(2))/(λN)  /  ≥(147)/(10000)(1−(e⋅z)^(2)).",
+  "height": 114,
+  "sha": "6e0b4b648acd9858a5a3c70d7ac26d73e8a62006b64f696a4b696280ac82a218",
+  "width": 410
+ },
+ "42ab7b2676cfb83977a5": {
+  "alt": "P_(v)=(1)/(2)U_(u)Q+Q_(2)JP/√(A),  /  Q_(u)=(1)/(2)U_(v)P+P_(2)JQ/√(A).",
+  "height": 82,
+  "sha": "6ce2d2630696581695ef5d0b8180f929815728b954c4a292b867a5ad08918c8a",
+  "width": 254
+ },
+ "4310bf892b470608a868": {
+  "alt": "P_(L)=εa(U_(θ)+εηT_(z))_(L),  /  P_(R)=εb(U_(θ+π/2)+εηT_(z))_(R).",
+  "height": 69,
+  "sha": "523fc383a4a7afc5acdb51c00c8e75049cb60f088222c17149567980506db8d0",
+  "width": 245
+ },
+ "432e4e9fe0b68f3a7766": {
+  "alt": "ϕ(z)=(4|z|^(4)−|z|^(16))/(3).",
+  "height": 63,
+  "sha": "924c01e5a282efaf053aba56440c65e651fe47577315b633ff31cd509362222c",
+  "width": 202
+ },
+ "46b7832d85fae1ab9efe": {
+  "alt": "N=∫|T|^(2)=(16/15)∫|∇Δf|^(2)",
+  "height": 23,
+  "sha": "b29ec960a6a421a7449848e37b478d6b521e00837767f6157fd8104c48209d80",
+  "width": 222
+ },
+ "46ce5dd348e465a0dc48": {
+  "alt": "N≃0.01568845662,N/J=273/5,J_(∗)≃0.00021581316.",
+  "height": 38,
+  "sha": "2bb94a7965745bf1a481a0c9ac216d0bcb63f0077c13700e77e62d8a1abfc403",
+  "width": 577
+ },
+ "489d2255cd1c87cf76af": {
+  "alt": "T_(∗)=√((3/2)^(2)+(3/2−λ)^(2))−1",
+  "height": 25,
+  "sha": "cc420bd308131de788a793798a89bd9d8ffe8ac5f2a657a13607a893d474122b",
+  "width": 223
+ },
+ "48fdfaf744eda151568a": {
+  "alt": "q=Q−Q^(¯)",
+  "height": 23,
+  "sha": "ce2059d69d8ebbdab438d53f8754ca41583572256ece2c74d110ff530982fce4",
+  "width": 80
+ },
+ "491bfad25b53a5cf5cff": {
+  "alt": "F(ω)=(1)/(8)∫N_(AB)N^(AB)du,  /  E=⟨F⟩,  /  p=⟨ωF⟩.",
+  "height": 120,
+  "sha": "26243223d762ad92bac60fe1be7cc256e436007070780b638fcf510a94909f83",
+  "width": 249
+ },
+ "4ac41cdac4f0500d2fc1": {
+  "alt": "R_(end)=R_(start)cos⁡k+(τ)/(k)R_(start)^(′)sin⁡k≤cos^(2)⁡k.",
+  "height": 54,
+  "sha": "8d44539fb1fb65a2d1e7cdb3c1ee5063491486b31146a4a04f4357b538dd735f",
+  "width": 388
+ },
+ "4b58c7f53e7d0343199a": {
+  "alt": "∂_(t)h=V,  /  −g^(00)∂_(t)V−2g^(0i)∂_(i)V−g^(ij)∂_(i)W_(j)=−Q,  /  g^(ij)(∂_(t)W_(j)−∂_(j)V)=0.",
+  "height": 103,
+  "sha": "229751e7138fcb4f9e0a62518b1367684cb7ef639f177c428ec14dd4192bf9c9",
+  "width": 338
+ },
+ "4c6f61834bff4e64fb68": {
+  "alt": "2/√(1−0.4)<3",
+  "height": 23,
+  "sha": "af5f8c4d055a5331a563ba2c0f99774d96128848fdf08a292efab3781c55d0ec",
+  "width": 113
+ },
+ "4cd02f80b92fd73fac79": {
+  "alt": "L:K=∑_(ij)(A_(i)B_(j)+A_(j)B_(i))K_(ij)",
+  "height": 23,
+  "sha": "6bc46b352f9266718aef1b750f839a75385ae138c34764d5ff3eb740a92ee1af",
+  "width": 219
+ },
+ "4cd630f56266c802ef09": {
+  "alt": "p_(i)(∑p_(j)−1)s^(2p_(i)−2)",
+  "height": 23,
+  "sha": "9bdbc1d0eeca3ae176508756d7b3acd18496d58f661a2e90d6d4a913605e3a6a",
+  "width": 132
+ },
+ "4d7b93d79c9bfa7fd554": {
+  "alt": "min{m−c−|l−r|,−l−r−|c+m|}.",
+  "height": 38,
+  "sha": "e8f24325da0373c2b5ade5b09f139a1e4e9abddc9bf7d907f75347931f2547f5",
+  "width": 368
+ },
+ "4dfd168f4cfaf09444a8": {
+  "alt": "η_(AA)e^(2p_(A)τ)",
+  "height": 21,
+  "sha": "0a6f8059ee15cf7d17db5da0706a9f2662d5d2d0e3bb257c8081e8e24b621ad5",
+  "width": 66
+ },
+ "52085a4fbb703d4df5fc": {
+  "alt": "η_(L)=η_(R)=−H_(λ)δ^(49/2)/z_(t_(∗))",
+  "height": 23,
+  "sha": "e3dd3e6f4320888e279d3f2ecbffe5b1022848a3bb7acce14f745f363bfe1787",
+  "width": 175
+ },
+ "52ef0a6a17f16c130f21": {
+  "alt": "A^(˙),B^(˙)",
+  "height": 24,
+  "sha": "2b6cf97b1c25fd35a13f16fec4d1a5f4476d836b35ae818e6a2f15329dd68b06",
+  "width": 38
+ },
+ "53df6ad07561fd099d96": {
+  "alt": "ℓ(L)=∫_(1)^(1+w)(|Q(L,v)|)/(√(A(L,v)))dv.",
+  "height": 73,
+  "sha": "a63c56df4d91f9cb25fe8a879d607b1180a6c85c3c6d43b723cf22e971cc7109",
+  "width": 261
+ },
+ "54ebcc1c12ab84350af4": {
+  "alt": "g_(i)(ω)=exp(1−(0.2)/(|ω_(i)|−0.8))when|ω_(i)|>0.8",
+  "height": 65,
+  "sha": "ec666584f1cd9bd4b9cc263b0bcb20194cc19645ab4e34a802392e098e9ed771",
+  "width": 440
+ },
+ "55590bef00d674cb2402": {
+  "alt": "‖ψ−1‖_(H^(8)(B_(9)))=O(ε^(2))",
+  "height": 24,
+  "sha": "fdfd4231dcc730396959ada449d298ba11707c9d3b8515bc034493752a3db738",
+  "width": 160
+ },
+ "5586beac8fe1aef249ec": {
+  "alt": "∂_(v)e−∂_(u)f=(U_(u)−U_(v))p⋅q  /  +(2)/(√(A))(q_(2)p⋅JP^(¯)−p_(2)q⋅JQ^(¯)).",
+  "height": 94,
+  "sha": "8042eed7da6260e1499d1468db44424c61088b6d83b8723b07732e8e6ac8b310",
+  "width": 373
+ },
+ "56faaa739855ee34c6ff": {
+  "alt": "N=∫|T|^(2)",
+  "height": 23,
+  "sha": "51a413866cad370ef76975f2e1c7e8fc6636cd2a816c3e2fa3c8c93e859ff931",
+  "width": 82
+ },
+ "58aecbda8f126ea876c0": {
+  "alt": "(2π)/(ρ)(1)/(3√(2))((−2)^(2))/(2)(1)/(λN)=(4)/(9λ(N/π)),(N)/(π)=(137438953472)/(27521968357125).",
+  "height": 68,
+  "sha": "994b61b43d99c176adca424a22ec62a8a4e68554e3f0dae2faed48c685ed6d5e",
+  "width": 556
+ },
+ "58e3e81a71b298b4e113": {
+  "alt": "∑p_(i)=∑p_(i)^(2)=1",
+  "height": 23,
+  "sha": "1e7f8dd21a22324f717d8c89cab2a50ea51915ea33d0bea17417f035e2cbe369",
+  "width": 125
+ },
+ "5aa386c0951ff0fa6dc3": {
+  "alt": "g_(00)=−1,g_(0i)=0,g_(ij)=mδ_(ij),  /  V_(00)=0,V_(0i)=−(∂_(i)m)/(2m),V_(ij)=−2ψ^(−2)P_(ij).",
+  "height": 89,
+  "sha": "af7148672550067d829f62d67a122c9a9789adb26cfc24a2f664c01f43e7b7ee",
+  "width": 440
+ },
+ "5b69f4bbc7019e993ddc": {
+  "alt": "u^(16)v^(6)[(386394624000−434693952000)w+2(62099136000)v+48299328000u].",
+  "height": 41,
+  "sha": "9b26bda6709d81a35b1b39644375884972b9fde5abbbf869451312c475424c54",
+  "width": 687
+ },
+ "5b7372a47300643e1064": {
+  "alt": "A_(f)=D^(2)f−(1)/(2)qΔf",
+  "height": 24,
+  "sha": "f8cc6d1b550e43b0645d092bc17f8414de09c34412b27aa288e0e628a7b8784d",
+  "width": 141
+ },
+ "5b830f46c22d924a4afe": {
+  "alt": "sin⁡2θ=−(2qm)/(s(1+q^(2))),η_(L)=η_(R)=−(qm)/(z_(t)).",
+  "height": 64,
+  "sha": "2940101f5fe7b99793cf5b61b6c1afb4464ef6228727effeaee38f4d9e89cb8b",
+  "width": 398
+ },
+ "5b87c84097f59de4fee8": {
+  "alt": "−373074<10^(11)z_(t_(∗))<−373073.",
+  "height": 40,
+  "sha": "5ca2ecbe8824205268fc909d2f7ade08044e73d841a3d08b3547bc9c280a9469",
+  "width": 290
+ },
+ "5bbc419570c004df2398": {
+  "alt": "‖W_(0)−W_(1)‖≤2ϵ+‖O_(11)−O_(10)‖=2ϵ+‖O_(00)−O_(01)‖≤4ϵ.",
+  "height": 38,
+  "sha": "4034857737400d34cb83f213a873838c8accd307a2eedc23d3b366f4d5020251",
+  "width": 518
+ },
+ "5beb9033324ea72343cb": {
+  "alt": "Γ_(ij)^(m)=(h_(im,j)+h_(jm,i)−h_(ij,m))/2.",
+  "height": 41,
+  "sha": "5de721868b085f325c536631ac81cffb3108773ee2c74e9054882f6ae4d94fda",
+  "width": 286
+ },
+ "5e244a897ec70d1bcdef": {
+  "alt": "v=e×x,d=16eG^(″)(s)+8(se−(e⋅x)x)G^(‴)(s).",
+  "height": 42,
+  "sha": "1e157437cfee77df14cb42920f458035eab62eb13e1dccc07960b8854062af30",
+  "width": 482
+ },
+ "5e3d86924576e78d0fbb": {
+  "alt": "y=(ab−a−b−1)/(2).",
+  "height": 59,
+  "sha": "052dab2e69bac2b99a7c883dc4c6c60df3df0223011b40809778bfa4bde30287",
+  "width": 197
+ },
+ "5e90d7c6fe639ea872a2": {
+  "alt": "a=ΔX,b=(Δ−a)Y,τ=t_(0)+(t_(1)−t_(0))Z.",
+  "height": 38,
+  "sha": "1e324f22c731ff425fe2028a2c432b7d363c68d2072c49cc05fa076bc6909592",
+  "width": 473
+ },
+ "5fdb8bebe2a866fecc68": {
+  "alt": "∑_(i<j)(λ_(i)−λ_(j))^(2)/(λ_(i)λ_(j))",
+  "height": 25,
+  "sha": "3f147084f059c6bdfa353a78bdc5349f41fbb6225e2b3047a5c081773d808d66",
+  "width": 161
+ },
+ "602079739b9c374467e5": {
+  "alt": "|T|^(2)=2|v|^(2)|d|^(2)≤2(2rL^(8)+8r^(3)L^(7))^(2)<1/2.",
+  "height": 41,
+  "sha": "6c9a5a45275bfa29036b3ccc87f6be7fd668c065e38b4569faa23eb5908b303c",
+  "width": 389
+ },
+ "6133ad39b1f4b55ff0f6": {
+  "alt": "ϵ≥√(2−√(2))/2≃0.38268",
+  "height": 27,
+  "sha": "1adfd766fc29291cec3970fa466a4d8f5fd1217f0d1674a660df22086fa8d3f6",
+  "width": 190
+ },
+ "6248cab5eb1e2207a841": {
+  "alt": "√(−g)g^(00)=−1",
+  "height": 22,
+  "sha": "53a7ca877868839bf297decabfe5865fad28539c3101b1d8e35851b48b36d097",
+  "width": 105
+ },
+ "62bbd1c1ea3c13357f18": {
+  "alt": "|Q(L,v)|≤hB∫_(0)^(L)D(u,v)^(−2)du  /  =(hB)/(c)((1)/(D(L,v))−(1)/(D(0,v))).",
+  "height": 124,
+  "sha": "e41452f0ffbc6c1a658e3888e161e09a45cfccefb89580759fc418d9145194f3",
+  "width": 359
+ },
+ "6385d16eba29919a4d02": {
+  "alt": "D_(λ)(x)=λ^(−1)T((x−c)/λ),  /  p_(ij)=(∫D_(λ):K_(ij)^(row)(τ)d^(3)x)/(∫|D_(λ)|^(2)d^(3)x).",
+  "height": 105,
+  "sha": "cfbb65298907546a60691e2a7200e4ef8d4f3f90b8e7c9f66d44dd4dc85961b0",
+  "width": 278
+ },
+ "64743735528d31b452a5": {
+  "alt": "b_(j)(t)=exp(1−(1)/(1−4t^(2)))sin⁡(2πjt),|t|<1/2,",
+  "height": 65,
+  "sha": "7d141a369c1d565489d74c34e8994317e85aede5b66cd0c25ada91aa8341827e",
+  "width": 437
+ },
+ "6555d2f34bb9f081b792": {
+  "alt": "T_(0)=d−1−λ,T_(0)<T<3/4,δ=T−T_(0).",
+  "height": 38,
+  "sha": "fbcce0e7be1cf885fbfcbcb1130d414082ac5e99363457bd2199dfdad0cfef39",
+  "width": 461
+ },
+ "6574f144e34e9ce7ed71": {
+  "alt": "∫p(t)^(2)dt≥λa^(2)/‖w‖_(2)^(2)",
+  "height": 23,
+  "sha": "a1ec4297977143bc9f2628fa5462dc61434c1cc58707cc2945bbbcc56db1b13f",
+  "width": 158
+ },
+ "66bae40d8aff86355b51": {
+  "alt": "∫_(0)^(L)|p(u,T)|^(2)du  /  ≥exp⁡[−K(L+T)](∫_(0)^(L)|p(u,0)|^(2)du+∫_(0)^(T)|q(L,v)|^(2)dv).",
+  "height": 126,
+  "sha": "75d1013ed8821aaa8cf16811425cdd877be01fb576b2c37c21fde3ee6ba0281b",
+  "width": 508
+ },
+ "66cffdc0f6dac80caef6": {
+  "alt": "(1/10)/(R)(1)/(1−(1/10)/R^(2))≤(1)/(3).",
+  "height": 66,
+  "sha": "a4f490704d9ebac4a522cd375d3aa3d3fa195c122957c11ce435db5843fec7e5",
+  "width": 255
+ },
+ "6920b41bb4ef0604db19": {
+  "alt": "N=2∑_(i)T_(i)h_(i)",
+  "height": 21,
+  "sha": "1aed2ec4f65c3d9b454c4e0dc40c2d7d4736955c9ad33f50f654fa006b8463c3",
+  "width": 107
+ },
+ "6946a5885e683c8eb57e": {
+  "alt": "P_(ab)=(−1)^(a)T_(L)+(−1)^(b)T_(R),ρ=|P_(ab)|^(2)=|T_(L)|^(2)+|T_(R)|^(2).",
+  "height": 41,
+  "sha": "ce40a967d2bb5173c92efd0b93cd3215d6d9fec8a5f359656c1d4d3cf3eca8a9",
+  "width": 518
+ },
+ "6aab681e7b6c843d4c56": {
+  "alt": "148⋅(2⋅10^(8))⋅3^(11)⋅(2⋅10^(5))^(3)⋅4⋅200<10^(40).",
+  "height": 41,
+  "sha": "33543731d8342708b5f81e7dbddf18362b8f6906c7f258637f838be8dfc763da",
+  "width": 401
+ },
+ "6b993e6434c022e032ed": {
+  "alt": "(N|p|)/(√(λJ_(∗)))≤√(Y_(E))≤√(b_(g)Y)+‖R‖_(L^(2)(d^(3)x)),b_(g)=sup_(Ω)√(detg)(maxd_(i))/(mind_(i)).",
+  "height": 67,
+  "sha": "2a2c06960ffd5d65c98506ad40aabac6cea3a814d8f1a12bfcbdb7c24802857b",
+  "width": 594
+ },
+ "6d362f531e0fca9d6df2": {
+  "alt": "p=(⟨K,D_(λ)⟩)/(‖D_(λ)‖_(2)^(2)),Q=(10^(6)p)/(ε^(2)).",
+  "height": 70,
+  "sha": "7d58e618538786a4617f10c86e81b92f466ab518b6576ca0a9441604acf8729e",
+  "width": 281
+ },
+ "6d4086fd407c08c413d8": {
+  "alt": "‖ψ−1‖_(H^(m+2)(B_(r)))≤C(‖ψ−1‖_(L^(2)(B_(r^(′))))+ε^(2)‖|P_(0)|^(2)ψ^(−7)‖_(H^(m)(B_(r^(′))))).",
+  "height": 47,
+  "sha": "8d46004947326d488d8e73fc7403f650d5e2851feb1dec87675694eb4041097f",
+  "width": 528
+ },
+ "6d6c92fb39267d34c8d0": {
+  "alt": "∫h_(i)∫_(−∞)^(t)h_(j)dsdt=0",
+  "height": 26,
+  "sha": "e04a93e17ce5e53a48f2fc8e2b8b27562205ba79e7fdfb8f60a836d30dd7011f",
+  "width": 148
+ },
+ "6dbd28e23f01aa89b637": {
+  "alt": "g_(u)(λ)>(λ^(4))/(25),g_(v)(λ)>(λ^(4))/(25).",
+  "height": 62,
+  "sha": "f4db6124818bffe09c4273b0353d7f72d8f2d1e82e6e90cee444d3866dedb5bb",
+  "width": 280
+ },
+ "6dbdcb66538ce196b54e": {
+  "alt": "sup_(|x−c|≤λ)|∑_(ij)L_(ij)K_(ij)(x)|≥(N)/(I)(1−δ)εk^(4),N/I≃76.4977.",
+  "height": 80,
+  "sha": "4292d00488e690ba35acfecba311a591ad6f30a0f18cc478c56924bb445fd233",
+  "width": 525
+ },
+ "6dbff4c7340949144da6": {
+  "alt": "p_(λ)=−(λ^(4))/(N)∫f(y)∑_(ij)(L_(ij)K_(ij))(c+λy)d^(3)y.",
+  "height": 74,
+  "sha": "0980bf3930c81931a7c05cadee9aaef3c8478adfec768ee595c1fdb3df05bfb5",
+  "width": 384
+ },
+ "6f1eaf6ea8fb55afa412": {
+  "alt": "⟨T[Q],T[P]⟩=(3)/(2)Ntr(QP).",
+  "height": 42,
+  "sha": "ec33cf6b4fccf352c3d280924eea910c4e456b2291ee33865a516f4608d15d0e",
+  "width": 259
+ },
+ "700a4a65a1ab52a9ceb6": {
+  "alt": "J=∫|V|^(2)",
+  "height": 23,
+  "sha": "30fdd498f674411ac9c88cd8a7ab5e7e57f34e787356161a5aa53b436aa392be",
+  "width": 79
+ },
+ "713b89494397ff7c46fa": {
+  "alt": "|δr|≤C_(T)ε^(3)λ^(3)d_(∗).",
+  "height": 41,
+  "sha": "ab85411b6162c470a0714b1f127141cee381f9d2b960477ee85da8d64335f198",
+  "width": 170
+ },
+ "71c9bdf00319e01fd27e": {
+  "alt": "E_(n)=2(1+2z)[z^(2n−1)+(1+z)∑_(r=0)^(n−2)(r+1)z^(2r)]  /  ⟶(2(1+2z))/((1−z)(1−z^(2))).",
+  "height": 134,
+  "sha": "b8d8176fcfb6f63965361b1f125fa5d79960dffee0011c944e1be532e9759835",
+  "width": 420
+ },
+ "73b215b99fa5bcda2a7b": {
+  "alt": "C‖Y‖_(H^(6))",
+  "height": 20,
+  "sha": "fb8147be7ae012bb8f831e11cfb3a13917321d6933ead3edfd89c29a2b778e8d",
+  "width": 64
+ },
+ "76cb760205f8ddbd348c": {
+  "alt": "X_(tot)Y_(tot)≥AB(∑_(i)λ_(i))(∑_(i)λ_(i)^(−1))≥m^(2)AB.",
+  "height": 77,
+  "sha": "52ded1b6c5a953e4f9e5564931200cf84b38e9a50c90c797d583615ef5539d1a",
+  "width": 416
+ },
+ "78cb180539af160d1bc8": {
+  "alt": "H^((j))(d)=2π∫_(−λ)^(λ)h_(λ)(r)h_(1)^((j−1))(r+d)dr,1≤j≤6.",
+  "height": 68,
+  "sha": "73da6527e6e69c4290cad53d68584421d108839b95c32bf2eff733ea04a70739",
+  "width": 479
+ },
+ "791992d6980c34f35ced": {
+  "alt": "I=∂_(k)E_(im)(A_(kl)Γ(B)_(im)^(l)+B_(kl)Γ(A)_(im)^(l))  /  −2E_(im)Γ(A)_(ml)^(k)Γ(B)_(ik)^(l)−E_(im)A^(˙)_(il)B^(˙)_(lm).",
+  "height": 78,
+  "sha": "f4e72e0ac14d5c9cc0df71a060504ec6031ea4263211b092cb22ad9dd69d4d8b",
+  "width": 354
+ },
+ "7a3baae29adfce9c9e8a": {
+  "alt": "S_(t)=sin⁡(t|∇|)/|∇|,C_(t)=cos⁡(t|∇|).",
+  "height": 38,
+  "sha": "0cfbeb3fb5af668708b19e9ddf2c40dbdcd8d5927017c75b03e705339b7d7654",
+  "width": 358
+ },
+ "7abd8cde52e88c0aeaa7": {
+  "alt": "TE_(strip)≥0.0108972E_(history)^(2).",
+  "height": 44,
+  "sha": "8a80fd94538ec77e83a205e267ae3ab9478d6e0222309a927b7f28cf7c968478",
+  "width": 262
+ },
+ "7b77c234559252b2b34e": {
+  "alt": "G(n,H)_(kij)=(n_(i)H_(jk)+n_(j)H_(ik)−n_(k)H_(ij))/2,Γ^(i)=G(∇,h^(i))(i=L,R).",
+  "height": 41,
+  "sha": "a04d54aa416f3bc130e866e06427c01f9e42b75214deff9ad320a6f6d99c5d6f",
+  "width": 645
+ },
+ "7ca13682fb207fe7488e": {
+  "alt": "Y(0)=εY_(1)(0)+O_(H^(6))(ε^(2)),(V_(1))_(ij)(0)=−2χP_(0,ij).",
+  "height": 41,
+  "sha": "e4a5ef065751d60974615faf74eb8e095be95d921e3a03a0e7dc7b3b77faa0c9",
+  "width": 464
+ },
+ "7dc8cbbac6e74729e579": {
+  "alt": "m_(0)=(1)/(4)[(16)/(3)B(5/2,17)−(512)/(15)B(7/2,16)+(1024)/(15)B(9/2,15)]≃0.000624223855.",
+  "height": 65,
+  "sha": "2b70cee519b979d17e4e00919d9ff56bc8de2360132af1805671b532e3a9ffb2",
+  "width": 703
+ },
+ "7e71ff17a0ef468a8ef1": {
+  "alt": "C=√(detg)g^(−1)H+R",
+  "height": 25,
+  "sha": "a80c2c92952b4228bb86b88f3c173bd2b176e3a86935fb3778f6b313bcaff6eb",
+  "width": 161
+ },
+ "7f66f50ac69f9caed77e": {
+  "alt": "h_(1)^((j−1))(r+d)=∑_(q)a_(jq)r^(q)",
+  "height": 28,
+  "sha": "1581b41dbc3c8c72989480cc7139359664b92723da97c177f01afbfbcecddd42",
+  "width": 173
+ },
+ "812f31b116f4dcd7680d": {
+  "alt": "x⟼−(F_(ε)−F_(0))(F_(0)^(−1)(x)).",
+  "height": 42,
+  "sha": "646c730cafa9b28586c1f6ec0523b28c9cd4dc0aceb402f96cd3160bebe40502",
+  "width": 260
+ },
+ "816266109382e8089799": {
+  "alt": "nα_(0)τ_(0)b_(0)a_(0)^(2)≤r∫_(U)|H|^(2)dV_(4).",
+  "height": 63,
+  "sha": "fba40c39116c969180498c3a2dfd642a04ccfc67657279e09b5fab5367aab44d",
+  "width": 253
+ },
+ "850c5c48ff1f6d447895": {
+  "alt": "η≥(1−1/√(2))/(2)≈0.1464466094.",
+  "height": 75,
+  "sha": "f649cc6f3b519fcc8e199b2f4b5e450c2a86fa4773ebc83d21922cccc03c94fd",
+  "width": 307
+ },
+ "852bb54ecbd6240f6839": {
+  "alt": "F_(ε)(w)=ε^(−2)(S+M,A+M,B+M).",
+  "height": 41,
+  "sha": "203dd782562386fd886b5b0e0ddaf82475c6edb336aaf7fb30f8911ec4a6912d",
+  "width": 345
+ },
+ "86e597735ad04db0997d": {
+  "alt": "M=ε^(2)C+o(ε^(2)),  /  C=(1)/(‖D_(λ)‖_(2)^(2))∫_(0)^(τ)∫[∂_(k)D_(ij)h_(km)Γ_(ij)^(m)  /  −D_(ij)(Γ_(jm)^(k)Γ_(ik)^(m)+(1)/(2)h^(˙)_(im)h^(˙)_(mj))]_(ab)d^(3)xdt.",
+  "height": 157,
+  "sha": "fb5858aefa764bfc32eac1773aa8133917d680fcfc4a7b3cf95682b0bb7bde17",
+  "width": 404
+ },
+ "87b0dbbbfa2cb6885be1": {
+  "alt": "TE_(C)≥4VE_(H)^(2),4V≃0.010897203.",
+  "height": 41,
+  "sha": "73b2dfab9218ff82e170a8ad724743cd5c78752f3f766315de8b3c35edac0d9a",
+  "width": 354
+ },
+ "87ef5f1683e2da869357": {
+  "alt": "∫r^(4)P_(2)^(2)d^(3)x=4π/35",
+  "height": 23,
+  "sha": "426e57a6a1e1a724bc9ec695a168a2cdb13527a16aad1b77e19ac4de3dd5a261",
+  "width": 143
+ },
+ "88d4c0e2984b6a02a708": {
+  "alt": "p/ε^(2)=abm−(a+b)z_(T)/5000+O(ε).",
+  "height": 41,
+  "sha": "bf30817b60b83b6db490cb780c61c22fd162788296cf6b0c38a8d13cf8dc7142",
+  "width": 350
+ },
+ "89b4c33e0e1d2591234d": {
+  "alt": "y=(−1−a−b+ab)/(2).",
+  "height": 59,
+  "sha": "90d98af9d594ecb12787e5f74457a920d6b069d7f1b63e904a012f0ef292dfe0",
+  "width": 212
+ },
+ "8a75a6751414fe9d4abc": {
+  "alt": "ψ−1=O_(H^(9))(ε^(2))",
+  "height": 22,
+  "sha": "ed47d0e3b348997c892c0bc304276ee77aa9608b4e1ff41cf9df70f5697f2dcc",
+  "width": 122
+ },
+ "8abce087217d8dae0153": {
+  "alt": "P^(―)_(z)=2q^(2)ξ_(u)^(2)+(3)/(4)qw^(2),P^(―)_(u)=−qw^(2),P^(―)_(v)=−P^(―)_(z)−P^(―)_(u).",
+  "height": 45,
+  "sha": "9b15ae080dfa55a8c03a028cfe8f51a209430851bf2f34e7c78b31bd4c1be17e",
+  "width": 488
+ },
+ "8acdcc4d56c82ad536e7": {
+  "alt": "∫U:∇^(2)w=0",
+  "height": 23,
+  "sha": "483df67570fd418790d0bc66bc0d0e24444382287c62cd18a1e82aa55e003c3f",
+  "width": 106
+ },
+ "8bc94ea97523ee9c7d02": {
+  "alt": "p^((2))=s(d_(L)r_(L)−d_(R)r_(R))+abm(d_(L)r_(R)−r_(L)d_(R)).",
+  "height": 42,
+  "sha": "3bba9ae0dee16f360b84bcd6fea0db8dd3979386cc336f4def70bb2511666d30",
+  "width": 407
+ },
+ "8c74d7a19888d92e5136": {
+  "alt": "F(R)=(H(R−t)+H(R+t))/(2R)=(H(R−t))/(2R),",
+  "height": 61,
+  "sha": "cc3e5d95404447b360a04e8966993c2f61b77416978d33d6f63cf83ede01fc84",
+  "width": 406
+ },
+ "8d2a06c6d9c0638e8c1e": {
+  "alt": "q=minJ,Q=maxJ,p=minI,P=maxI,",
+  "height": 36,
+  "sha": "4e60e4aef3069144ac644537f15c4e489d4e0001fae4c81c2967ee2886b83343",
+  "width": 466
+ },
+ "8d62c57864ae9fa5b5fa": {
+  "alt": "C_(T)ε‖δY‖_(H^(6))",
+  "height": 20,
+  "sha": "78a40671a419937c0ef1d27a7e18f39822e80f340f73303927a554f964b247de",
+  "width": 87
+ },
+ "8ed870ac85597ff58a59": {
+  "alt": "p=(⟨D,K⟩)/(⟨D,D⟩),E=(‖K−εyD‖_(2))/(ε‖D‖_(2)).",
+  "height": 66,
+  "sha": "99e276595d70e74c695c21b429dd83750c19568b571c59373b371d0cd66a6eb0",
+  "width": 337
+ },
+ "8ee90c23f419164b7380": {
+  "alt": "b_(i)^(new)=c+a(n−i)/(n)b_(i)+b(i)/(n)b_(i−1),",
+  "height": 58,
+  "sha": "72d6fcd89d6415ab3910c36ce65fa9182a338f35539a3cc01b2ddf238b9ae8c0",
+  "width": 287
+ },
+ "8f311085da59ae364230": {
+  "alt": "−W_(ij)(h_(km)^(L)∂_(k)Γ_(mij)^(R)+h_(km)^(R)∂_(k)Γ_(mij)^(L)+2Γ_(kjm)^(L)Γ_(mik)^(R)+h^(˙)_(im)^(L)h^(˙)_(mj)^(R)).",
+  "height": 54,
+  "sha": "e1b134dd1258b1382216ea54053cc076b91c6da34e0a2a891bab0370b66f58af",
+  "width": 500
+ },
+ "906454bb7a005089398e": {
+  "alt": "2⋅3⋅10^(40)⋅3⋅10^(−63)<2⋅10^(−22).",
+  "height": 37,
+  "sha": "89dffa25bee1554cd0caebf59e81f807de0c68e14259337cf049ce82a61ad5e1",
+  "width": 296
+ },
+ "911c4fe411e8433d239c": {
+  "alt": "‖δY‖_(H^(6))≤C_(T)εd_(∗)",
+  "height": 20,
+  "sha": "d221ff8818889e8d969a6d02df47ecd63eb4dcd8461eede17218378b2e6c272c",
+  "width": 124
+ },
+ "9159cff2122edcda70eb": {
+  "alt": "46074<10^(15)s(T)<46075.",
+  "height": 41,
+  "sha": "9ae5297b704dc7f0322910bf4f6ee838ea068a470623c7dd8fa0c72a307186b6",
+  "width": 256
+ },
+ "930a33cb6cff7d443238": {
+  "alt": "(M−2ℓ,−M,−M,M+2ℓ).",
+  "height": 38,
+  "sha": "2e25e022938e404e6bb2c6d7befef47fd4e7022916b3e297a1560d43a8d43ac4",
+  "width": 271
+ },
+ "967ab2653a94251083d2": {
+  "alt": "|U_(u)−U_(v)|/2+(|P^(¯)|+|Q^(¯)|)/√(A)",
+  "height": 24,
+  "sha": "a161249dd0ca61e0e34698fd3ec7f963aa850f50152839625f454347f728b8b0",
+  "width": 215
+ },
+ "978118301e8c08e63260": {
+  "alt": "|p|≤(I)/(N)(D_(3))/(k^(4)).",
+  "height": 59,
+  "sha": "e58687915eaff18ad97b8567fed3c18a9d74ace3bcb1fc4179998a8285744f0c",
+  "width": 140
+ },
+ "97bec347e2d04d25c930": {
+  "alt": "(x,y,z,T−t)=(δX,y_(∗)+δY,√(δ)Z,δw),w≥0.",
+  "height": 43,
+  "sha": "f5fe3ea2591d5e6a7d426b5439827abde41b73f35c3773a2b157902209bee683",
+  "width": 470
+ },
+ "98dcf7e22ba394b6e19d": {
+  "alt": "H(s)=2π∫_(0)^(λ)h_(λ)(r)∫_(|r−s|)^(r+s)h_(1)(q)dqdr.",
+  "height": 70,
+  "sha": "48942ef75a5b8802744130a793b09a92952f64848d2fbef9be9b13629c099e1d",
+  "width": 343
+ },
+ "995393fff935ec436263": {
+  "alt": "S_(τ)f(r)=(q_(−)^(11)−q_(+)^(11))/(31680r),  /  C_(τ)f(r)=((r−τ)q_(−)^(10)+(r+τ)q_(+)^(10))/(1440r).",
+  "height": 118,
+  "sha": "9d54b24d060b6216a0f7b1bd5b97f31aac08e7dc9631bc701b5e85b968982816",
+  "width": 316
+ },
+ "9b19f2ad7c346106318f": {
+  "alt": "B_(0)=a_(1)^(2)b_(1)^(2),  /  B_(1)=a_(0)^(2)b_(0)^(2)+a_(0)^(2)b_(1)^(2)+a_(1)^(2)b_(0)^(2).",
+  "height": 73,
+  "sha": "fcef874ee7b9250850b32508d75e604dda91f2d81c60fef71cdbb1c8c18af676",
+  "width": 238
+ },
+ "9b71698919cd052d0fb9": {
+  "alt": "p=P−P^(¯)",
+  "height": 23,
+  "sha": "84155293596de35c38c7a075d94346b96d02cb0fb01d1709fe75f6ab2d971902",
+  "width": 79
+ },
+ "9be0d6372c1573f7df70": {
+  "alt": "s^(˙)=√(2/k)(B)/(‖B‖),  /  h^(˙)=−h(s⋅s^(˙))/(‖h‖^(2)).",
+  "height": 121,
+  "sha": "4ccf75b24b0f318fed86c9d691bc8a6108a6e5c8c1ca893f1d6b4f50f2251758",
+  "width": 167
+ },
+ "9ed55874f0117abb5091": {
+  "alt": "|M−ε/2|≤εδ.",
+  "height": 38,
+  "sha": "fd097c9846d83c22129da270a16e0fea7ee0fa50582d400b6962c21c7c2df4b6",
+  "width": 161
+ },
+ "9f03991af5da756a57c7": {
+  "alt": "(ℓ_(slot))/(B)≤(160)/(33k)≤(5)/(33)(k≥32).",
+  "height": 59,
+  "sha": "e67abe2c890f4214bbd1838993f045f7bfc743e4fd8924a50867a29ad65166e5",
+  "width": 302
+ },
+ "a04cb6f8b447c9a7a67f": {
+  "alt": "Q_(D)=−E_(uv)/√(3),Q_(R)=−(E_(uz)+E_(vz))/√(6).",
+  "height": 43,
+  "sha": "904336cc3d10c1f8ea0cf34655de0dbfa3711be8e684b8ef48f31449f675c1cd",
+  "width": 421
+ },
+ "a10be67eda80b1693d5b": {
+  "alt": "∫th_(i)h_(j)dt=0",
+  "height": 22,
+  "sha": "e217b1a44bc1141692ff3a96e212048cd1b412bc61f920caf18187a5bd2bf594",
+  "width": 100
+ },
+ "a1dade79a3a8ea912ed2": {
+  "alt": "f(x)=2arcsin⁡√(min(x,a))",
+  "height": 25,
+  "sha": "bcc7af7edd3b412ae131d9cd068e36ad701314595e9b5b9535abec05b6729d55",
+  "width": 193
+ },
+ "a23002de0324a885d9fa": {
+  "alt": "(1+ϵ)^(16)−1≤(16ϵ)/(1−16ϵ),",
+  "height": 60,
+  "sha": "655c57c2407574f51130ea4660049ff58cc650008721e78f8b34e923cd293f8c",
+  "width": 235
+ },
+ "a336015401a04f757b19": {
+  "alt": "U=4((H_(4))/(R^(3))−(3H_(3))/(R^(4))+(3H_(2))/(R^(5))),  /  Z=−(H_(6))/(R)+(2H_(5))/(R^(2))−(2H_(4))/(R^(3))−(3)/(4)U,  /  V=−Z−U.",
+  "height": 145,
+  "sha": "866e704d556dfc216ecd5e40a5c42d94a3480a5d83398e1bc671a73442081a61",
+  "width": 314
+ },
+ "a414814aaba4151c708e": {
+  "alt": "Y−εY_(1)=O_(H^(6))(ε^(2))",
+  "height": 22,
+  "sha": "07860d13c9ed4a74086d3c4db646db2e6c96d398f2fbe6688a2f4c8af45ca136",
+  "width": 139
+ },
+ "a498062f9c03656ce4b0": {
+  "alt": "D_(λ,±)(x)=λ^(−1)T_(z)((x−c_(±))/λ),p_(±)=(⟨D_(λ,±),K(t)⟩)/(λN),N=∫|T_(z)|^(2)d^(3)x.",
+  "height": 64,
+  "sha": "909f8335fc9c4156cd608444d37f5b1f8ef1b40e102fd783e3709ad73c098f31",
+  "width": 677
+ },
+ "a6ba19dde683921b0a58": {
+  "alt": "ab−a−b.",
+  "height": 34,
+  "sha": "8472eab4907c4bc64558572664f12dddf0de3d4e6923f3287989b30355b71a81",
+  "width": 119
+ },
+ "a8d9180c1ecfda498121": {
+  "alt": "D=symcurl_(g)V,N=∫_(Ω)|D|^(2)dV_(g),J=∫_(Ω)|V|^(2)dV_(g),  /  p=(1)/(N)∫_(Ω)D:KdV_(g).",
+  "height": 116,
+  "sha": "0ed5b504c83508152633e4b209197289b84a5c0cf321809444ec668c3e085309",
+  "width": 537
+ },
+ "ad424088e97ed0801833": {
+  "alt": "O_(H^(7))(ε^(3))",
+  "height": 22,
+  "sha": "bceda5c2db3012cd273495635611a6835744ce908043ac7de500dfc18b163d4a",
+  "width": 63
+ },
+ "aee2054e7117f772bb1e": {
+  "alt": "O_(H^(5))(ε^(3))",
+  "height": 22,
+  "sha": "a5733f369a1dc6dda5cb35a48475c99072ff90769a7a623a0b67a9392e987c1e",
+  "width": 63
+ },
+ "b05cbce0d1fbb9028df0": {
+  "alt": "s(T)=(8πL^(3))/(3dλ^(8)N)(696960√(2))/(437)δ^(25)∫_(0)^(T_(0))(1+t)^(−3)dt+O(δ^(26)).",
+  "height": 68,
+  "sha": "badfd4ed7793aa22acd108811c7eef0a67eb61c56c0da708e3e62c09d16fdc46",
+  "width": 497
+ },
+ "b1354ee043e3bcfe42e0": {
+  "alt": "4⟨f(F_(+)−F_(−))⟩=⟨A_(f):(M_(+)+M_(−))⟩.",
+  "height": 39,
+  "sha": "66eb6f8c0cfbb2bf5bb1edf38593deea4aa436f195ee241ee80fc94b11635048",
+  "width": 341
+ },
+ "b1c7e93c3ca067fff388": {
+  "alt": "e^(−u)∑_(j=0)^(4)u^(j)/j!",
+  "height": 27,
+  "sha": "ef4f1859d605267f5a92077adf1184ad3f0f0939c354d54ea97746bca70308f4",
+  "width": 107
+ },
+ "b23aa6192086581d9b24": {
+  "alt": "D=(T_(x)−T_(y))/√(3),R=(T_((e_(y)−e_(z))/√(2))−T_((e_(y)+e_(z))/√(2)))/√(3),  /  N=‖T_(z)‖_(2)^(2),D_(λ)(X)=λ^(−1)T_(z)((X−c_(+))/λ).",
+  "height": 80,
+  "sha": "bf678c2e23430c40e0ee9e83781778d82cfc50e9b30e2a328d4eeb583ae9f324",
+  "width": 526
+ },
+ "b2c673780d70970b5de7": {
+  "alt": "x=A_(0)/√(2)+O(δ),P=2A_(0)B_(0)δ(1−u−v)/d+O(δ^(2)).",
+  "height": 43,
+  "sha": "25f783fd470dbc9e97c950d263279aadcc4245be426b5b3b854c03cda9b023ee",
+  "width": 530
+ },
+ "b411abb33f4b2741f23a": {
+  "alt": "du≤6Dh,dv≤8Dh.",
+  "height": 36,
+  "sha": "69cfa5938a84eb0ca493f616d0ce2f7611f00330ff15d589db1bd67c64a7ce96",
+  "width": 249
+ },
+ "b4bff5c1a18300a98b90": {
+  "alt": "H_(λ)=(512)/(λ^(9)N)((1024)/(r))^(2)(2u(u^(2)−v^(2)))/(3)8u^(2)v∫_(w≥0)d_(L)^(7)d_(R)^(7)(e_(+)^(7)+e_(−)^(7))dXdYdZdw.",
+  "height": 70,
+  "sha": "57621f10984e2d9897d55aae7a7a219bb3805b95a91d7c400542db8fcae61e11",
+  "width": 649
+ },
+ "b522443c625b3f50f46c": {
+  "alt": "w=(1−x^(2))^(2),I_(j)=∫_(a)^(b)(x^(j))/(w)dx,μ=I_(1)/I_(0),V=I_(2)−I_(1)^(2)/I_(0).",
+  "height": 67,
+  "sha": "178d8f89a18b8956d1606b0febeeb94c8c2791d491e3402bb6c20a5f0a54bbe7",
+  "width": 569
+ },
+ "b59e9ef47e7e6bfd4be9": {
+  "alt": "(Fψ)(x)=1+(1)/(32π)∫(ρ(y)ψ(y)^(−7))/(|x−y|)d^(3)y",
+  "height": 67,
+  "sha": "7461af936fe59f1aea275c112ddf921ec7e1805bcbfb62694f59290a2cca82fe",
+  "width": 354
+ },
+ "b689732dce0e22529297": {
+  "alt": "F_(±)=(1)/(8)∫|N^(±)|^(2)dt,M_(±)=∫N^(±)dt,E_(±)(R)=⟨1_(R)F_(±)⟩.",
+  "height": 62,
+  "sha": "863312c74c486b8cd8a922d6b156c34eec48e05b62555e7243fd363e4e216dd1",
+  "width": 570
+ },
+ "b69c63c3e6aaee50c6b8": {
+  "alt": "α=(−g^(00))^(−1/2),K_(ij)=−αg^(0μ)Γ_(μij).",
+  "height": 43,
+  "sha": "d545f78e96f9dc03c5c26f3eb51b0fe096651416ef7641f0bf53bb1b5b8a05b7",
+  "width": 349
+ },
+ "b6a87d19d2812a174bac": {
+  "alt": "A=j_(L)z+zj_(L),B=j_(R)j_(R)−zz,P=xz+zx.",
+  "height": 36,
+  "sha": "b4e10c455016b816baf7cb8a844fe4ada113849af2b1b6bdb259f2abe26bb51f",
+  "width": 478
+ },
+ "b7d1211104980694c02d": {
+  "alt": "u^(^)(ξ)=−(3ξ^(i)ξ^(j)Z^(^)_(ij)(ξ))/(2|ξ|^(4)).",
+  "height": 73,
+  "sha": "c9bf7506154e0055a1c5ad837e705e0fc82703781bed22129185489478160526",
+  "width": 208
+ },
+ "b894e0173090972a5cf6": {
+  "alt": "(A^(μ)(0)−A^(μ)(Y))∂_(μ)Y+F(Y)−DF(0)Y.",
+  "height": 42,
+  "sha": "461a34f762cce76b658b8b38115d6ab66443571e130c90f5b10cc51fa8278428",
+  "width": 378
+ },
+ "b96eda2c8eaeef0f9fb2": {
+  "alt": "u_(t)Q_(uu)+v_(t)Q_(vv)+z_(t)Q_(zz)=(3)/(2)z_(t)Q_(zz)±(u_(t)−v_(t))Q_(xy).",
+  "height": 58,
+  "sha": "1c26c2ad55c789beaa31088d5bae15a6c90517beb5950c4b3678fbe1229db76d",
+  "width": 452
+ },
+ "b9e43ab5083f85934ce7": {
+  "alt": "r=1+t−δu,c=λ+T−t−δv.",
+  "height": 36,
+  "sha": "ce4f7dc70579a03d04422229e9c8efbf9e04fbb2970c52ffe1d6e97df680904c",
+  "width": 357
+ },
+ "ba3a94184a49cb0b2d92": {
+  "alt": "h^(˙)=−2C_(t)P",
+  "height": 23,
+  "sha": "ecbfebff92598758908076baef032aeba4ae3c770b60e3e27166032812208642",
+  "width": 86
+ },
+ "ba5a22581233ac8e9adf": {
+  "alt": "‖∂_(t)Y‖_(H^(5))≤C‖Y‖_(H^(6))",
+  "height": 20,
+  "sha": "42aa04b9a33ec268e3aeb21df990af1acfa7809e9d890d732acc3072b9e84725",
+  "width": 144
+ },
+ "bb494564fb1bebd792c4": {
+  "alt": "((S,A,B,M))/(ε^(2))=((s)/(2)(1+q^(2))sin⁡2θ,z_(t)η_(L),z_(t)η_(R),qm)+O(ε).",
+  "height": 61,
+  "sha": "dc50f9e15975fba65ee0a1c4c929c0f4323a5b3de91df1d3d83f35b287921b32",
+  "width": 534
+ },
+ "bb84e3d84677c64980fe": {
+  "alt": "X=∫_(Ω)|K|^(2)dV_(g)≥Np^(2),Y=∫_(Ω)|H|^(2)dV_(g)≥(N^(2))/(J)p^(2).",
+  "height": 65,
+  "sha": "6d0d61622ae3765f33a245a39872cf11aefe7ce50c6909eac45c8cf1e151178b",
+  "width": 497
+ },
+ "bca723e7e3734d40844a": {
+  "alt": "Np=−λ^(4)∫f(y)(L:K)(c+λy)d^(3)y",
+  "height": 23,
+  "sha": "c7165527f22c3ed13c86f9e41ea8fb40f1fe78aedc82b5080aef0dc98b6d386a",
+  "width": 256
+ },
+ "be7bba1d0b42ea849bb1": {
+  "alt": "U_(ij)=A_(i)A_(j)f,V=2U^(TF),T_(ij)=(A_(i)B_(j)+A_(j)B_(i))f.",
+  "height": 42,
+  "sha": "2f265affb6a8ea6b96a166314376ff2ac8020fef3a6267c5fdb3198e442e9474",
+  "width": 468
+ },
+ "c160a586c9bc75845e7c": {
+  "alt": "P_(e)(ξ)=2q(q(e⋅z)−(ξ⋅e)(ξ⋅z))^(2)−2q^(2)(ξ⋅(e×z))^(2).",
+  "height": 46,
+  "sha": "42f5fe9d022cdfcdeee46646297a9d3de96e4905a2eb11f2a905df7fac08a9d6",
+  "width": 481
+ },
+ "c1ad18303a99b63649e8": {
+  "alt": "G(r)=(r−t)/(1440r)(1−(r−t)^(2))_(+)^(10).",
+  "height": 58,
+  "sha": "112c4c8eda255c2e2c45ffb002e1e837d6129cd95d6be43541afa5e8f61565d9",
+  "width": 286
+ },
+ "c2e4d11e92c9fc5ac985": {
+  "alt": "Q(f_(1),f_(2),f_(3),f_(4))=f_(1)f_(2)f_(3)f_(4)^(―).",
+  "height": 43,
+  "sha": "d861d223ed1ce559eab091d0f3b080b6fe5edb91a1b0ed7dd344682ae3ba5283",
+  "width": 261
+ },
+ "c385a357e8b849548e72": {
+  "alt": "m=(1)/(16π)∫ρψ^(−7)d^(3)x,p=0.",
+  "height": 62,
+  "sha": "34c48193a06313252a9ce6b29e48403473a27adb2aba0ab529165ddcd247d6b0",
+  "width": 312
+ },
+ "c53c95689bb423f5a0cd": {
+  "alt": "Z^(^)",
+  "height": 22,
+  "sha": "94cadf838fc54dfe36114fc2acda013868a21a593aa879810a255dd43413472d",
+  "width": 18
+ },
+ "c54787c66508ca9fa0ff": {
+  "alt": "∫D_(ij)∂_(i)∂_(j)ξ^(0)d^(3)x=−∫(∂_(i)D_(ij))∂_(j)ξ^(0)d^(3)x=0.",
+  "height": 62,
+  "sha": "a6cf1cc4568804bca9e84da2a6f497ba78da7194ad65d8683698c7bf8a21b593",
+  "width": 398
+ },
+ "c69b3d397a4afa2cb85c": {
+  "alt": "lim_(ε→0^(+))(p_(10))/(ε)≥(λ^(4))/(25)(1−(e⋅z)^(2)).",
+  "height": 63,
+  "sha": "1d673a1bd8a00d4e90878f3f369be8a0926b51da3ab524377ca61ad9797d9ac3",
+  "width": 269
+ },
+ "c6b6413017b8fd00fbd2": {
+  "alt": "H_(j)=2π∫_(I)h_(λ)(r)h_(1)^((j−1))(r+d)dr,2≤j≤6,  /  U=4(H_(4)/ρ^(3)−3H_(3)/ρ^(4)+3H_(2)/ρ^(5)),  /  Z=−H_(6)/ρ+2H_(5)/ρ^(2)−2H_(4)/ρ^(3)−3U/4,  /  (u_(t),z_(t))=(U,Z)/(λN),v_(t)=−u_(t)−z_(t).",
+  "height": 156,
+  "sha": "38db85b17f1d004d75eed230c28406170c6eca3379c2cdc33d974f8f704089d0",
+  "width": 444
+ },
+ "c703fdc66c1b366b8e3c": {
+  "alt": "P=εa(L_(θ)+εη_(L)T_(z))_(L)+εb(qL_(θ+π/2)+εη_(R)T_(z))_(R).",
+  "height": 40,
+  "sha": "e538b0026d0452bcc86ac9b7eab51761b65c3feb0b44a7bb986c2822bbf49793",
+  "width": 420
+ },
+ "c7a75ae81e40375f975b": {
+  "alt": "X≥Aλ,Y≥B/λ,A=a^(2)N,B=a^(2)N^(2)/J.",
+  "height": 41,
+  "sha": "c2ffdecc342114720eedce6bd122f95b189b3e166adfce8886912885d8c9476a",
+  "width": 508
+ },
+ "c7e8266c9ce65d74361c": {
+  "alt": "d=p−Q,D=P−q,u=P−p,v=Q−q.",
+  "height": 36,
+  "sha": "9e8fb3c272e243b74ed7ca63f9ae865e2cf041ee15a9611b48feaa801edf7721",
+  "width": 521
+ },
+ "c80ba21a2f3173b9b6cb": {
+  "alt": "p_(ab)=ε(aA+bB)+ε^(2)(C+abM+aL+bR)+r_(ab),|r_(ab)|≤C_(T)ε^(3)λ^(4).",
+  "height": 41,
+  "sha": "d14079e7ca77b15318bd93cd52653de73c12a147f993f33f91c4467ca8c84286",
+  "width": 628
+ },
+ "cc0e45333ecb84836424": {
+  "alt": "∑_(n=361)^(∞)((n+24)/(24))q^(n)≤(5)/(2)((385)/(24))q^(361).",
+  "height": 73,
+  "sha": "866bd550aafd8fbd25dc1442227efc7bb9241803a2903bc917576602ecbd99c5",
+  "width": 315
+ },
+ "ccd14834f6b87df779b1": {
+  "alt": "4|⟨f(F_(+)−F_(−))⟩|≤√(8J_(f))(√(T_(+)E_(+)(C))+√(T_(−)E_(−)(C))),",
+  "height": 65,
+  "sha": "243cf30a23ad0f38cd35aa3221fd036ea5eb7af3c7a6fce5401aa8d7c219129a",
+  "width": 501
+ },
+ "cd11b73bf9c0dd540039": {
+  "alt": "∑_(ij)H_(ij)^(2)/d_(i)^(2)≤(maxd_(i)/mind_(i))|H|_(g)^(2)",
+  "height": 25,
+  "sha": "3e59f146e514a401643097d6902162238692c6c453412a0670bcef681511e8c8",
+  "width": 246
+ },
+ "cd4ddd02843e2477e5ab": {
+  "alt": "∫f^(″)=0",
+  "height": 22,
+  "sha": "fcd9928fe13da5e9ec59edadbf5932c7f6c43c5a9348516461d16cb42dea7d58",
+  "width": 65
+ },
+ "ce304adfd574408eba6f": {
+  "alt": "I=∫f",
+  "height": 22,
+  "sha": "b4b3bcdab7147f1b0d6498ae18ab84ee8566259bf6d22dadee45b6a3ed6eb3ac",
+  "width": 57
+ },
+ "ce9fd41e23633a4b16f6": {
+  "alt": "J_(f)=(1)/(2)∫_(a)^(b)(1−x^(2))^(2)f^(″)(x)^(2)dx.",
+  "height": 67,
+  "sha": "c194e6c3f788cbbb3369b74674a97af60c2f4035f01b9107d42e020af3108d30",
+  "width": 286
+ },
+ "ceca44cfb7635a114ea6": {
+  "alt": "|(⟨D_(λ),E_(ε)⟩)/(‖D_(λ)‖_(2)^(2))|≤(λ^(4))/(N)(∫f)sup_(unit ball)|∑_(ij)L_(ij)E_(ε,ij)|=o(ελ^(4))",
+  "height": 80,
+  "sha": "8457991f5420190c9109db1e54296b82b1895b341255a3fef4ccf60f86bbb335",
+  "width": 481
+ },
+ "d010498e0e9ad64fe282": {
+  "alt": "1=(∫(μ−x)f^(″))^(2)≤2VJ_(f)",
+  "height": 23,
+  "sha": "385cc1b04043d9f733c8e9baf734053082568f6cb526a1cc6a40b6576778cb70",
+  "width": 191
+ },
+ "d14776b6aed335686057": {
+  "alt": "⟨y^(2i)z^(2j)⟩=p^(i+j)((2i)!(2j)!)/(4^(i+j)i!j!(i+j)!).",
+  "height": 66,
+  "sha": "a718559bcf7b9a0352e3443763776678dfd62dc27f957a5a6a11e8271af4e196",
+  "width": 280
+ },
+ "d20bde5bd0ca754aecc1": {
+  "alt": "h(t)=−2S_(t)(aT_(L)+bT_(R)),S_(t)=(sin⁡(t|∇|))/(|∇|),C_(t)=cos⁡(t|∇|).",
+  "height": 66,
+  "sha": "2a61307f960321127823402e74d2f8983ca72b9195f89f08e1d3fb976317db26",
+  "width": 584
+ },
+ "d2a002ec8a93075bab35": {
+  "alt": "R(t)=S(t)={cos⁡(kt)t≤1,  /  cos⁡k−ksin⁡k(t−1)t>1.",
+  "height": 65,
+  "sha": "b06736db66bf1649701a78998152252b23bb7b67669527aa5b3149ca0ecd4afe",
+  "width": 408
+ },
+ "d303b82707d7298389a9": {
+  "alt": "p=p^(¯)+aA+bB+abM",
+  "height": 19,
+  "sha": "2c176b46439403de661c85a5324a223b51d4b4239a05c08039a8d546063fcbf2",
+  "width": 174
+ },
+ "d43d8af8eba1f47f104b": {
+  "alt": "‖Y−εY_(1)−ε^(2)Y_(2)‖_(H^(5))≤C_(T)ε^(3)",
+  "height": 22,
+  "sha": "db0f190cab9f0fddb08d3c7df481bc9d6c291b0552beb2b5271caaf040b847f0",
+  "width": 202
+ },
+ "d5ffe7d5d9970bb061c4": {
+  "alt": "v=e×w,  /  d=32g_(2)e+48g_(3)(|w|^(2)e−(e⋅w)w),  /  T=vd^(⊤)+dv^(⊤),∂_(k)g_(j)=2w_(k)(j+1)g_(j+1).",
+  "height": 103,
+  "sha": "7f0f2f80bcd50145c810b989212dbf9abf9b8ec4f248fb719539cc4e494eaf42",
+  "width": 394
+ },
+ "d917c671cdc84f3d45cc": {
+  "alt": "(‖K_(ij)−εy_(ij)D_(λ)‖_(2))/(ε‖D_(λ)‖_(2))≥(|p_(ij)−εy_(ij)|)/(ε)",
+  "height": 67,
+  "sha": "78626f6c4498174c9f1c3db87a0dca69cba0b8f7005748da9ce8c0ddfc2eaab9",
+  "width": 296
+ },
+ "da47cc6ac40a1996385c": {
+  "alt": "Y_(E)≥(N^(2))/(J_(∗))(p^(2))/(λ),(N^(2))/(J_(∗))≃1.140466448,  /  ∫_(|x−c|<λ)|L:K|^(2)d^(3)x≥(N^(2))/(F)(p^(2))/(λ^(5)),(N^(2))/(F)≃2244.212056.",
+  "height": 124,
+  "sha": "9909648311caff92b56929ac3a9c096f2b420c28841ef1797d5d6339d3b217ec",
+  "width": 499
+ },
+ "dae2f0c96de538ace44c": {
+  "alt": "r=√(L^(2)+y_(∗)^(2))",
+  "height": 25,
+  "sha": "ed9fd7084652e604fb41da85b4d5ca07af93bb0ab067c9c8b1509311c8a70805",
+  "width": 104
+ },
+ "db90b5eb96f434a5d1ba": {
+  "alt": "v=e×x,d=2L^(8)e−8L^(7)(r^(2)e−(e⋅x)x),T=v⊗d+d⊗v.",
+  "height": 43,
+  "sha": "44b102605469c0801c0ce80972f101ebbd91dfc9e683ca08bce14f7f7e8dd77e",
+  "width": 620
+ },
+ "dbe040dbc8f1230112b4": {
+  "alt": "E=‖G‖^(2)+(2)/(k),h=G√(1+(2)/(k‖G‖^(2))).",
+  "height": 78,
+  "sha": "82c34cf5c3768d9c25b0e67b49c357db6f5dfc7a8ee7c49dd3ddd14566a57a55",
+  "width": 377
+ },
+ "dc96ab081ce3d4612b76": {
+  "alt": "∫|dF/dλ|^(2)dλ≥B^(2)/Δλ",
+  "height": 62,
+  "sha": "8b92d2ee0604ba5543a26566a2146a28f1fb1e2786a0c4aedfd9508a366a6dfb",
+  "width": 234
+ },
+ "dcb1c054047695e836c9": {
+  "alt": "F(x,y)=(xy−x−y−αx^(2)−(1−α)y^(2))/(2).",
+  "height": 62,
+  "sha": "daa3a469b2ecab96657d71e5d7eea20c8076719ca9dd57a37b0127a848686537",
+  "width": 376
+ },
+ "dd22b952891058f90e12": {
+  "alt": "J_(∗)=‖V_(w_(∗))‖_(2)^(2)=(3J)/(4)+(1120π)/(3)Q^(2).",
+  "height": 59,
+  "sha": "a05ac691c915434192c3396e078b421f8a0000863522fa9bb73551b21ff4c9e6",
+  "width": 299
+ },
+ "ddce56690514b9b20809": {
+  "alt": "⟨b^(2p)z^(2q)⟩_(ϕ)=((2p)!(2q)!)/(2^(p)4^(p+q)p!q!(p+q)!)P^(p+q).",
+  "height": 66,
+  "sha": "b523ceb34fd61cd25c33e6aefd5ccd1f1407c246325893f6e16975ebea92d09c",
+  "width": 329
+ },
+ "de0e3c1801144a668a93": {
+  "alt": "Q=(1)/(√(3))(d0h  /  0−d−r  /  h−r0),T[Q]=dD+rR+hX,  /  D=(T_(x)−T_(y))/√(3),  /  R=(T_((e_(y)−e_(z))/√(2))−T_((e_(y)+e_(z))/√(2)))/√(3),  /  X=(T_((e_(x)+e_(z))/√(2))−T_((e_(x)−e_(z))/√(2)))/√(3).",
+  "height": 214,
+  "sha": "fe25b399a5b4d7097934c2ebc638c6e8c93fae7ef5b7f04b74c912f6a4b39113",
+  "width": 484
+ },
+ "df359a3dbf81c3012353": {
+  "alt": "X_(all)=∫ρψ^(−6)d^(3)x≤(17)/(16)∫ρψ^(−7)d^(3)x=17πm_(ADM).",
+  "height": 62,
+  "sha": "a423367c3b3854180157c385abf4ed19009e58a1b39daac3c50541b315c0fe24",
+  "width": 452
+ },
+ "dfdfadb095f6ac73dca4": {
+  "alt": "x^(3)e^(3)P(−14155776gjJ+10616832h^(2)J)  /  +1769472x^(4)e^(3)h^(2)H−1179648x^(3)e^(4)ghJ+24576x^(2)e^(3)f_(2)^(2)H.",
+  "height": 73,
+  "sha": "deea07086b448f4b22701631427e83e6df218ab5d342c6ae6330bcaf4a3c356b",
+  "width": 531
+ },
+ "e035cffd63adf3ba6585": {
+  "alt": "S_(t)f=(q_(−)^(11)−q_(+)^(11))/(31680ρ),C_(t)f=((ρ−t)q_(−)^(10)+(ρ+t)q_(+)^(10))/(1440ρ).",
+  "height": 67,
+  "sha": "4192722120bfb1cb5c81d6f45bb2acb9ecc14c9eaa483e59bf399a3d4fcdb5ad",
+  "width": 473
+ },
+ "e0553a683d799de3c2ed": {
+  "alt": "max_(ij)(|p_(ij)−εy_(ij)|)/(ε)≥1−C_(T)ελ^(4).",
+  "height": 65,
+  "sha": "f5b46cc0bc3784209724d8f5c86ad4d5b3fbfa530ba3fb2e71be89b608f630b7",
+  "width": 283
+ },
+ "e0f94c95b8ac1568d91c": {
+  "alt": "|∫w(s)p(t_(0)+λs)ds|≥a",
+  "height": 22,
+  "sha": "876c158cdf2a0acd1915b8758ba3aa7387b747d517487028c638cb875f96993d",
+  "width": 177
+ },
+ "e133a30ed5ccb998b76f": {
+  "alt": "P_(ε)=ε(aP+bQ)+ε^(2)(aU+bV).",
+  "height": 41,
+  "sha": "1743bf98d828c2bdc60c09637ee5bc59469395c8e572bbd31d3ccf5f288db22a",
+  "width": 306
+ },
+ "e1357d364f0729e89e4f": {
+  "alt": "symcurl_(g)(σV)=SV.",
+  "height": 39,
+  "sha": "625f5754580b48379df340c4febb9d04b682a15cfb383de797a3786228426f21",
+  "width": 207
+ },
+ "e277ab700503e1b1cd43": {
+  "alt": "V=e×X,W=32ge+48h(|X|^(2)e−(e⋅X)X).",
+  "height": 43,
+  "sha": "0f2a762c730278c999598a4dca4b140596ea80ca38a8550b895f399b075763bc",
+  "width": 476
+ },
+ "e2b3fc4a83f1d3ad9991": {
+  "alt": "Δψ=−|P|^(2)ψ^(−7)/8,ψ⟶1at spatial infinity.",
+  "height": 41,
+  "sha": "ff524fc6a702d94a5634dae5c217547df0004f77321ee7befe20adc07f5d76e1",
+  "width": 467
+ },
+ "e3c080db2e6992ff3a01": {
+  "alt": "P=∂_(k)D_(ij)(A_(km)G_(ij)^(m)(B)+B_(km)G_(ij)^(m)(A))  /  −D_(ij)G_(jm)^(k)(A)G_(ik)^(m)(B)−2D_(ij)V_(im)W_(mj).",
+  "height": 78,
+  "sha": "6c016e00cbe5b6aa2f881a72ab20aa8c9416492fdb7a9f67d1c1dee738752e7a",
+  "width": 379
+ },
+ "e476b1feaa7eacfd8231": {
+  "alt": "Np=∫_(Ω)D:KdV_(g)=∫_(Ω)V:HdV_(g).",
+  "height": 63,
+  "sha": "e7431744d9e7991b5ec5462225e54ec0e32e90e36c52773785788bd6184c9adf",
+  "width": 329
+ },
+ "e4c70b7badb769629e7a": {
+  "alt": "ε^(2)|P_(1)|^(2)+O_(H^(7))(ε^(3))",
+  "height": 22,
+  "sha": "eb2a667246f7bc62ed14f2b2feba8c0bcfef53915cf012b001faa91f9848bdd9",
+  "width": 130
+ },
+ "e6adb99f4177b900215a": {
+  "alt": "f(r)=∑_(m)c_(m)r^(m)",
+  "height": 21,
+  "sha": "9e67299c9b0b3c239524c6aacf03b453fa500e194212870f95cac112e9fa1baf",
+  "width": 124
+ },
+ "e72febe662d3c6a4504b": {
+  "alt": "P_(0)=1,P_(1)=x,jP_(j)=(2j−1)xP_(j−1)−(j−1)P_(j−2).",
+  "height": 39,
+  "sha": "65953c78870e2a8cb2d78da53295672d8e450d9938ab2eb02ad052afc1490a7c",
+  "width": 512
+ },
+ "e922e733bc1bc8abed27": {
+  "alt": "(ℓ(L))/(B)≤w(48)/(55)((25)/(6)−(3)/(2))(25)/(12)  /  =(160w)/(33)≤(5)/(33).",
+  "height": 115,
+  "sha": "01b72398e049ae35985da14807c4e7e375c6e0294490f632f433be51e5b54199",
+  "width": 272
+ },
+ "e992b816b197fa35f4c0": {
+  "alt": "∑_(i)b_(i)((n)/(i))t^(i)(1−t)^(n−i)",
+  "height": 24,
+  "sha": "8f5d76e5ab337372521b1801df358fca39a02e34ed3db9e507d0f8e64655ee46",
+  "width": 142
+ },
+ "eab62412b685451618b3": {
+  "alt": "P=ε(aT_(L)+bT_(R)),  /  γ=ψ^(4)I,K=ψ^(−2)P,  /  Δψ=−|P|^(2)ψ^(−7)/8,ψ→1.",
+  "height": 102,
+  "sha": "8adf6d19bd48da8c78af3206221c0ae1f534f75b76e7a3de417ccac493e7b7ca",
+  "width": 290
+ },
+ "eae45f6bb8b68d2a5545": {
+  "alt": "S_(t)f=(q_(−)^(11)−q_(+)^(11))/(31680r),  /  C_(t)f=((r−t)q_(−)^(10)+(r+t)q_(+)^(10))/(1440r).",
+  "height": 118,
+  "sha": "4ad098e173ccea396101bc81608897d69daafec7c9618c8e16b210999afea541",
+  "width": 284
+ },
+ "eb2c5e73d463b04afb44": {
+  "alt": "±[s_(x)(d_(L)h_(L)+d_(R)h_(R))+abm_(x)(d_(L)h_(R)+h_(L)d_(R))].",
+  "height": 38,
+  "sha": "0c244449c2b227ff2c6509b277af4e11fd236f77e0c9d12a59f27dd018fa9658",
+  "width": 410
+ },
+ "ecef978afcc9a33744f0": {
+  "alt": "q(r)=r^(−3)∫_(0)^(r)u^(2)f(u)du",
+  "height": 24,
+  "sha": "22111a6fac596e9f051dde861857ae32c04ab50c27a4433ff22f88f4dd56a22c",
+  "width": 167
+ },
+ "ed87e853e140d29729e2": {
+  "alt": "C‖Y‖_(H^(6))^(2)",
+  "height": 24,
+  "sha": "03d5edb8834fcaff600a4764c839192d983b3d2464d80d86c7d5dc87473a1c8b",
+  "width": 64
+ },
+ "ede572190fdb288dff05": {
+  "alt": "s=(ϕ(m_(11)),ϕ(m_(00)+m_(01)+m_(10))),  /  h=(ϕ(m_(00)),ϕ(m_(01)),ϕ(m_(10)),ϕ(m_(11))).",
+  "height": 67,
+  "sha": "1f78ff9ae703ea95bf776bfbb701883759dbcf5a71a92af1a27f494f7b0bb0e0",
+  "width": 350
+ },
+ "ee790140fcc603ff02f6": {
+  "alt": "σV_(w_(∗))((x−c)/λ)",
+  "height": 20,
+  "sha": "56a0e8e96e54e35b7e817a30733723f76a41451ad7c9391e169de33a47768a2e",
+  "width": 117
+ },
+ "ef0b8b0f09492fdae04b": {
+  "alt": "D=(T_(x)−T_(y))/√(3),R=(T_((e_(y)−e_(z))/√(2))−T_((e_(y)+e_(z))/√(2)))/√(3),  /  D_(λ)(x)=λ^(−1)T_(z)((x−c_(±))/λ),N=‖T_(z)‖_(2)^(2),p(T)=⟨D_(λ),K(T)⟩/(λN).",
+  "height": 80,
+  "sha": "05d72dfd321bb8b12488ed796ed0ddba548d7947c487800b564885af0ff41848",
+  "width": 631
+ },
+ "f0544e340ae6dcf89b84": {
+  "alt": "J_(f)=(18)/(5)∫_(0)^(1)(16−6t−t^(2))^(2)(1−2t)^(2)dt=(34884)/(175),175E_(H)^(2)≤17442TE_(C).",
+  "height": 67,
+  "sha": "79d1bba4707225d18f797ebb74dd6433b5999ae4ca12c784fbafea567aab5b0a",
+  "width": 664
+ },
+ "f1ea85eab699769a534f": {
+  "alt": "E_(6)^(′)≤C(E_(6)+E_(6)^(3/2)).",
+  "height": 46,
+  "sha": "bebb8ef49996b2f1d9cf7b2f010a15e6137dc552e7f90a6ff2a063fc84e6e7db",
+  "width": 200
+ },
+ "f31f7edc5e6888bb3fc6": {
+  "alt": "m_(⋆)=F_(+)−(1)/(4)D_(A)D_(B)M_(+)^(AB)=F_(−)+(1)/(4)D_(A)D_(B)M_(−)^(AB).",
+  "height": 43,
+  "sha": "f233e0c4f629201eee990835d5a063c03f7c16a1a09eb830451e21e97711acc3",
+  "width": 441
+ },
+ "f47c537c813e24aa3d67": {
+  "alt": "K=−γ^(˙)/2",
+  "height": 21,
+  "sha": "c48989baffa94ba633f98d62ce0d8691661656e9754bef48afebc72bd885195c",
+  "width": 79
+ },
+ "f73d0c23380c2c44233b": {
+  "alt": "ρ−λ−T≤r≤1+T,ρ−1−T≤l≤λ+T.",
+  "height": 36,
+  "sha": "620674921da86c81e493b94a36c007c96af5ad523a4cf12647163e8c6fc88057",
+  "width": 461
+ },
+ "f853425ada9b90277ab2": {
+  "alt": "P_(ij)A_(km)n_(R,k)G_(R,mij)=P_(ij)B_(km)n_(L,k)G_(L,mij)  /  =2P_(ij)G_(L,kjm)G_(R,mik)=P_(ij)A_(im)B_(mj)=2u^(2)v.",
+  "height": 72,
+  "sha": "fff33855a5d2080dae612113607f510e9d52301fddbf0572b07b8afddb321a2a",
+  "width": 536
+ },
+ "f884b7bb0d04215ce95e": {
+  "alt": "[p]_(αβ)=(1)/(λN)∫_(0)^(T)∫_(R^(3))[−(1)/(2)∂_(k)d_(ij)h_(kℓ)∂_(ℓ)h_(ij)+d_(ij)F_(ij)]_(αβ)d^(3)xdt.",
+  "height": 67,
+  "sha": "581b525db49f19f7a4c95616f3988bf2bb6c0c79923165e2b569beca1032d82c",
+  "width": 506
+ },
+ "f8c421e2cd998dd409fa": {
+  "alt": "M=(p_(00)−p_(01)−p_(10)+p_(11))/(4).",
+  "height": 56,
+  "sha": "98bebb159e7b7dbc920b9c3fb1bc05b2e7cba40755f7003fc3e3581188782451",
+  "width": 261
+ },
+ "f8d23d555fea09fc689f": {
+  "alt": "⟨g⟩=(4π)^(−1)∫gdΩ",
+  "height": 23,
+  "sha": "f86fca0ba954c5cc6dc27afe07133de797c2acdd6209fac8908738fbafcb7c45",
+  "width": 139
+ },
+ "f9165691367571e2a62e": {
+  "alt": "f(x)=(1−|x|^(2))_(+)^(10)/720,  /  A=e×∇,B=eΔ−∇(e⋅∇),  /  (T_(e))_(ij)=(A_(i)B_(j)+A_(j)B_(i))f.",
+  "height": 101,
+  "sha": "fc2cdae8ca632931e3cbc9352615387b510b793d10b1d6cac7a14ab1e65dd777",
+  "width": 364
+ },
+ "f9a73b99b6a671e9b976": {
+  "alt": "M=(p_(00)−p_(01)−p_(10)+p_(11))/(4).",
+  "height": 56,
+  "sha": "98bebb159e7b7dbc920b9c3fb1bc05b2e7cba40755f7003fc3e3581188782451",
+  "width": 261
+ },
+ "f9babcc936f83e11fa42": {
+  "alt": "I=∫h^(2)",
+  "height": 23,
+  "sha": "94b91a34e2a6535f5749df6c9082e311f7834f9710dcea2eda4041c10a89d1f8",
+  "width": 65
+ },
+ "fabea4d81f79a0207a62": {
+  "alt": "DY_(2)=(1)/(2)D^(2)F(0)[Y_(1),Y_(1)]−DA^(μ)(0)[Y_(1)]∂_(μ)Y_(1).",
+  "height": 42,
+  "sha": "88c05baed8598807e4f49744d15351f8eefc6cfc15b0f0d962f4b92946577aa7",
+  "width": 394
+ },
+ "fb1e251356d6407e740e": {
+  "alt": "N=∫|T_(z)|^(2)=(16/15)∫|∇Δf|^(2)",
+  "height": 23,
+  "sha": "9f1c63924a8baa75afa79ce564c12d23cf0b71788279896b7d74b5662b710eb7",
+  "width": 226
+ },
+ "fbabc11a8acce603645d": {
+  "alt": "ds^(2)=−2e^(−M)dudv+A[e^(ϕ)dz^(2)+e^(−ϕ)(dξ+Wdz)^(2)],  /  A=R(u)^(2)+S(v)^(2)−1,U=−log⁡A.",
+  "height": 73,
+  "sha": "234148be3a0a328754e32a1a2c7a914e89a8be49b517631d1869913652cac4ef",
+  "width": 448
+ },
+ "fc492c81a3de74f784ee": {
+  "alt": "√(X_(tot)Y_(tot))≥∑_(i)p_(i)^(2)N_(i)^(3/2)/√(J_(i))",
+  "height": 26,
+  "sha": "34e76aa75486285ed01ab839c7a155d9811e776772dc6734799ef5388814c175",
+  "width": 205
+ },
+ "fccf0a6161b5195cdede": {
+  "alt": "sup_([0,T])‖Y‖_(H^(6))=O(|ε|)",
+  "height": 23,
+  "sha": "aa03c1817930d6cd56d99ae3ef623eaf7ba95a0d81e3bee64076004c27504a95",
+  "width": 165
+ },
+ "fdeec39a632fba3efe44": {
+  "alt": "nα_(0)τba^(2)≤rW.",
+  "height": 49,
+  "sha": "ad91c4a8868c6e2e7ed05b027931f3b5f333c3e68533495f51f08cb2e52db5ee",
+  "width": 173
+ },
+ "fe0514e068032247c304": {
+  "alt": "F=∫f^(2)",
+  "height": 23,
+  "sha": "c7c90b5133da3d0a0a7612cc50718efc19e8a926b09f17a444757529c50a4eb9",
+  "width": 69
+ },
+ "fe336e48bc8e6e60b31a": {
+  "alt": "P=√(A)(ϕ_(u),e^(−ϕ)W_(u)),  /  Q=√(A)(ϕ_(v),e^(−ϕ)W_(v)).",
+  "height": 78,
+  "sha": "50803d75acaca186e93151a1be3103da02c00ddc5cec526deea45d68a99c9f31",
+  "width": 209
+ },
+ "fe7d98eed11fd484bf94": {
+  "alt": "x=(r^(2)−l^(2)+ρ^(2))/(2ρ),p=r^(2)−x^(2),(y,z)=√(p)(cos⁡φ,sin⁡φ).",
+  "height": 66,
+  "sha": "a65dde72a997b4cc515a1a5b0548eaed7876c947957c633c3169af9ca5071342",
+  "width": 531
+ }
+}

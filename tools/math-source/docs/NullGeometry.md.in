@@ -1,0 +1,192 @@
+# A pair of receivers that see the interaction
+
+Suppose each receiver measures one component of a wave. A single input can be large yet have zero projection onto that component. Choose both inputs this way and the first possible signal comes from gravity's nonlinear response. A tiny adjustment to each input can then make the response distinguish $`00`$ from $`11`$.
+
+Here we derive which waves give this cancellation and when the resulting signs compute NAND. The calculation concerns a scalar at each receiver. A second gate would need an incoming wave of its own.
+
+## Set up the measurement
+
+Center two unit packets at $`(\pm3/2,0,0)`$. Center the receivers at $`c_\pm=(0,\pm3/2,0)`$. For a unit axis $`e`$ the [compact seed](Constraints.md) is
+
+```math
+\begin{aligned}
+f(x)&=(1-|x|^2)_+^{10}/720,\\[2pt]
+A&=e\times\nabla,\qquad B=e\Delta-\nabla(e\cdot\nabla),\\[2pt]
+(T_e)_{ij}&=(A_iB_j+A_jB_i)f .
+\end{aligned}
+```
+
+Every linear combination is transverse and trace-free (TT). Write $`T_x,T_y,T_z`$ for the coordinate axes. At clock time $`t`$ measure the extrinsic curvature $`K`$ in the [harmonic evolution](Harmonic.md) by
+
+```math
+D_{\lambda,\pm}(x)=\lambda^{-1}T_z((x-c_\pm)/\lambda),
+\qquad
+p_\pm=\frac{\langle D_{\lambda,\pm},K(t)\rangle}{\lambda N},
+\qquad N=\int |T_z|^2\,d^3x .
+```
+
+The pairing integrates the Euclidean tensor contraction. The denominator is the squared norm of the receiver. A wave equal to the template scores one. Many other fields could also score one.
+
+## The full set of linear cancellations
+
+The input depends quadratically on $`e`$. Also $`T_x+T_y+T_z=0`$. To see this directly, apply the symbols of $`A,B`$ at a wave vector $`k`$. Summing over coordinate axes gives an antisymmetric cross product matrix times the projector transverse to $`k`$. The product is antisymmetric and disappears upon symmetrizing. Thus the map from $`ee^\top`$ to $`T_e`$ extends linearly to symmetric matrices and discards their trace. Use $`Q=ee^\top-I/3`$ for one axis and write $`T[Q]`$ for a general symmetric trace-free mixture.
+
+Point $`u`$ from one source to a receiver and set $`v=e_z\times u`$. Let $`u_t,v_t,z_t`$ be the linear readings for $`T_u,T_v,T_z`$ respectively. They depend on the width and sum to zero. In this frame reflecting either transverse coordinate fixes the line of centers. The seed and receiver both acquire the sign of the reflection because both contain a cross product. These signs cancel in the pairing. Every off-diagonal entry of $`Q`$ changes sign under at least one such reflection, so its transfer vanishes.
+
+For the two receivers $`u=(\pm e_x\pm e_y)/\sqrt{2}`$ with opposite signs of $`u_xu_y`$. A single source therefore gives, in some order,
+
+```math
+u_t Q_{uu}+v_t Q_{vv}+z_t Q_{zz}
+=\frac{3}{2}z_t Q_{zz}\ \pm\ (u_t-v_t)Q_{xy}.
+```
+
+Adding and subtracting the readings shows that **both ports are dark to first order at all times and widths** precisely when $`Q_{zz}=Q_{xy}=0`$. Necessity uses just one sample with $`z_t(u_t-v_t)\ne0`$, verified below. For a single axis this means $`e_z^2=1/3`$ and $`e_x e_y=0`$, using subscripts for components. Up to overall sign the axes are $`(\sqrt{2},0,\pm1)/\sqrt{3}`$ and $`(0,\sqrt{2},\pm1)/\sqrt{3}`$.
+
+For mixtures the null space has dimension three. A convenient basis is
+
+```math
+\begin{aligned}
+Q&=\frac{1}{\sqrt{3}}\begin{pmatrix}
+d&0&h\\[2pt]0&-d&-r\\[2pt]h&-r&0
+\end{pmatrix},\qquad T[Q]=dD+rR+hX,\\[2pt]
+D&=(T_x-T_y)/\sqrt{3},\\[2pt]
+R&=(T_{(e_y-e_z)/\sqrt{2}}-T_{(e_y+e_z)/\sqrt{2}})/\sqrt{3},\\[2pt]
+X&=(T_{(e_x+e_z)/\sqrt{2}}-T_{(e_x-e_z)/\sqrt{2}})/\sqrt{3}.
+\end{aligned}
+```
+
+The minus sign on the $`yz`$ entry fixes the sign convention for mixing. Here $`D`$ is a launch polarization. $`D_{\lambda,\pm}`$ denotes the receiver. Rotational invariance and quadratic dependence give $`\langle T_e,T_f\rangle/N=\alpha+\beta(e\cdot f)^2`$. The value at equal axes and the zero sum fix this as $`(3(e\cdot f)^2-1)/2`$. By linearity,
+
+```math
+\langle T[Q],T[P]\rangle=\tfrac{3}{2} N\operatorname{tr}(QP).
+```
+
+Thus $`D,R,X,T_z`$ are orthogonal with the same norm. In particular distinct trace-free matrices give distinct fields.
+
+## Which nonlinear terms survive?
+
+For any orthogonal map $`J`$, pushing the field forward gives $`\det(J)T[JQJ^\top]`$. Use the same clock and coordinates at both ports. Uniqueness of the symmetric evolution then transfers the following identities to the exact readings.
+
+* Rotation by $`\pi`$ about $`x`$ swaps the receivers, keeps both source centers fixed and preserves $`D,R,T_z`$. It negates $`X`$. Setting $`h=0`$ ensures $`p_+=p_-`$ at every order.
+* Reflection in $`z`$ negates $`D,T_z`$ and preserves $`R,X`$. Both centers and both ports stay fixed. For a pure $`D`$ on the left and $`R`$ on the right, flipping only the left input negates the reading. Rows $`00`$ and $`10`$ need the same sign, so these pure launches alone cannot compute NAND.
+* Reflection in $`x`$ exchanges the two launch centers, negates $`D,R,T_z`$ and preserves $`X`$. It fixes the receiver centers.
+
+Let $`a=(-1)^i,b=(-1)^j`$ encode row $`ij`$. Sign the two packets by $`a,b`$ and scale them by $`\varepsilon`$. At second order, reflection in $`z`$ requires one factor of $`D`$ and one of $`R`$ or $`X`$. Reflection in $`x`$ fixes the relative signs under source exchange. For $`h=0`$ this leaves exactly
+
+```math
+p^{(2)}=s(d_L r_L-d_R r_R)+ab\,m(d_L r_R-r_L d_R).
+```
+
+Here $`p^{(2)}`$ is the coefficient of $`\varepsilon^2`$. The first term comes from each packet acting on itself. A lone $`(D+R)/\sqrt{2}`$ on the left gives $`s/2`$. A pure $`D`$ on the left and $`R`$ on the right gives $`ab\,m`$. For arbitrary $`h`$ the remaining terms are
+
+```math
+\pm\left[s_x(d_L h_L+d_R h_R)+ab\,m_x(d_L h_R+h_L d_R)\right].
+```
+
+These terms have opposite signs at the two ports. We set $`h=0`$ from here on. The coefficient multiplying $`ab\,m`$ is the signed area spanned by the two polarization vectors. At fixed norms, perpendicular vectors maximize its magnitude.
+
+## Two independent bits and one mixed term
+
+Define $`L_\theta=\cos\theta\,D+\sin\theta\,R`$. For a right-to-left amplitude ratio $`q\gt0`$ use the seed
+
+```math
+P=\varepsilon a(L_\theta+\varepsilon\eta_L T_z)_L+
+  \varepsilon b(qL_{\theta+\pi/2}+\varepsilon\eta_R T_z)_R .
+```
+
+Each small adjustment carries only its own bit. The supports remain disjoint. Thus $`|P|^2`$ stays the same across the four rows. The [conformal solve](Constraints.md) gives the same spatial metric and finite ADM mass for every row at sufficiently small amplitude.
+
+Decompose the four readings uniquely as $`p=S+aA+bB+abM`$. For fixed width and clock the [weak-field estimate](WeakGate.md) gives
+
+```math
+\frac{(S,A,B,M)}{\varepsilon^2}=
+\left(\frac{s}{2}(1+q^2)\sin 2\theta,\ z_t\eta_L,\ z_t\eta_R,\ qm\right)
++O(\varepsilon).
+```
+
+The leading pair stays perpendicular as it rotates. The one-source term changes while the mixed term stays fixed. The small $`T_z`$ components enter linearly at this order.
+
+We want negative readings on rows $`00,01,10`$ and positive readings on $`11`$. The minimum signed margin is exactly
+
+```math
+\mu=\min\{-A-B-|S+M|,\ M-S-|A-B|\}.
+```
+
+The two entries are the worse margins on equal and unequal bits respectively. With $`q=1`$, $`\theta=0`$, $`m\gt0`$ and $`z_t\ne0`$, choose $`\eta_L=\eta_R=-m/z_t`$. In row order the leading readings divided by $`\varepsilon^2`$ are $`(-m,-m,-m,3m)`$. The strict signs survive for sufficiently small positive $`\varepsilon`$.
+
+For the separate test at $`t=1.97`$ fix $`\eta_L=\eta_R=-1/5000`$. The limiting normalized margin is $`\min(2z_t/5000-m,m)`$. Thus $`0\lt m\lt 2z_t/5000`$ is sufficient. This inequality involves a nonlinear coefficient. The exact linear calculation below fixes only its upper target.
+
+**Sensitivity.** Add $`+\delta`$ and $`-\delta`$ to the two coefficients of $`T_z`$ inside the parentheses in $`P`$. If $`\delta/\varepsilon`$ stays bounded, the two normalized linear contributions shift by $`\pm z_t\delta/\varepsilon`$ at leading order. The margin becomes
+
+```math
+\frac{\mu}{\varepsilon^2}=
+\min\left\{2z_t/5000-m,\ m-2|z_t\delta|/\varepsilon\right\}
++O(\varepsilon).
+```
+
+Smaller input amplitude demands more precise polarization control.
+
+## Equal readings in magnitude at a chosen clock and width
+
+Suppose $`m\gt0`$, $`z_t\ne0`$ and $`2qm\lt |s|(1+q^2)`$. Set
+
+```math
+\sin 2\theta=-\frac{2qm}{s(1+q^2)},\qquad
+\eta_L=\eta_R=-\frac{qm}{z_t}.
+```
+
+This gives $`p=2qm\varepsilon^2 y+O(\varepsilon^3)`$ with $`y=(-1-a-b+ab)/2`$. Equal launch levels require $`|s|\gt m`$ for this strict condition. If $`s\ne0`$, decreasing $`q`$ far enough always meets it at the cost of weaker readings.
+
+**Exact local calibration under these hypotheses.** With $`w=(\theta,\eta_L,\eta_R)`$ define
+
+```math
+F_\varepsilon(w)=\varepsilon^{-2}(S+M,A+M,B+M).
+```
+
+The leading map $`F_0`$ has a zero at the displayed controls. Its Jacobian there is diagonal with entries $`s(1+q^2)\cos 2\theta,z_t,z_t`$, all nonzero. The local inverse exists. On a compact neighborhood the expansion gives $`\lVert F_\varepsilon-F_0\rVert\le C\varepsilon`$ uniformly. Continuous dependence of the development makes $`F_\varepsilon`$ continuous. On the closed ball $`\lVert x\rVert\le C\varepsilon`$ in the image of the inverse chart consider
+
+```math
+x\longmapsto -(F_\varepsilon-F_0)(F_0^{-1}(x)).
+```
+
+It maps the ball into itself for sufficiently small $`\varepsilon\gt0`$. Brouwer's fixed point theorem gives a zero of $`F_\varepsilon`$ with control change $`O(\varepsilon)`$. Hence $`p=2My`$ exactly at both receivers, with $`M=qm\varepsilon^2+O(\varepsilon^3)`$. The argument supplies neither a common calibration over different widths nor a waveform of order $`\varepsilon`$ to drive another gate.
+
+**Rounded controls.** At $`q=1`$ take a rational direction proportional to $`(c,t')=(1-w^2,2w)`$ and divide by $`1+w^2`$. Its perpendicular uses $`(-t',c)`$. Multiply the normalized readings by $`c^2+(t')^2`$. Then the leading mean is $`S'=2sct'`$ and the mixed amplitude is $`M'=m(c^2+(t')^2)`$. Let both scaled linear contributions be $`-g`$. If $`|S'+M'|\le e`$ and each remaining row error has magnitude at most $`e`$, the minimum scaled margin is at least $`2\min(g,M')-2e`$. This is an algebraic guard. Applying it to a numerical evolution requires a separate bound on its errors.
+
+## Exact linear checks
+
+Run the following from the repository root. The Python check uses only the standard library.
+
+~~~bash
+python3 experiments/localized/null_geometry.py
+lean formal/NullGeometry.lean
+~~~
+
+For separation $`\rho=3\sqrt{2}/2`$ set $`d=\rho-t`$ and $`h_\lambda(r)=r\lambda^2 f(r/\lambda)`$ with the radial polynomial extended evenly. At the clocks below $`\rho+t\gt1+\lambda`$. The [radial convolution](Harmonic.md) reduces to polynomial integrals on $`I=[-\lambda,\lambda]\cap[-1-d,1-d]`$.
+
+```math
+\begin{aligned}
+H_j&=2\pi\int_I h_\lambda(r)h_1^{(j-1)}(r+d)\,dr,\quad 2\le j\le6,\\[2pt]
+U&=4(H_4/\rho^3-3H_3/\rho^4+3H_2/\rho^5),\\[2pt]
+Z&=-H_6/\rho+2H_5/\rho^2-2H_4/\rho^3-3U/4,\\[2pt]
+(u_t,z_t)&=(U,Z)/(\lambda N),\qquad v_t=-u_t-z_t.
+\end{aligned}
+```
+
+The [exact check](../experiments/localized/null_geometry.py) expands the shifted polynomial directly and integrates each monomial in $`\mathbb Q(\sqrt{2})`$ after cancelling $`\pi`$. It cross-checks the moment calculation at $`t=9/4`$. At $`t=1.97`$ the following are rounded values. Every row has $`z_t\ne0`$ and $`u_t\ne v_t`$.
+
+| Width | $`z_t`$ | $`u_t`$ | $`v_t`$ | $`2z_t/5000`$ |
+|---|---:|---:|---:|---:|
+| 1 | 0.04747288 | 0.00066817 | −0.04814105 | 0.00001898915 |
+| 3/4 | 0.03831917 | 0.00043323 | −0.03875240 | 0.00001532767 |
+| 1/2 | 0.01561017 | 0.00015218 | −0.01576235 | 0.00000624407 |
+
+**At first contact.** For $`\lambda=7/8`$ the nearest point of the upper receiver to the two expanding fronts is $`(0,5/8,0)`$. Both distances are $`13/8`$, so first simultaneous contact is at $`t_*=5/8`$. Now $`I=[-7/8,13/8-3\sqrt{2}/2]`$. Exact integration gives
+
+```math
+-373074\lt10^{11}z_{t_*}\lt-373073.
+```
+
+In particular $`z_t`$ stays negative at clocks just above $`t_*`$. A positive $`m`$ there calls for **positive** detuning, the opposite of the $`1.97`$ test.
+
+The [Lean file](../formal/NullGeometry.lean) checks the transfer identity and the determinant algebra, including the rational direction and rounded margin. It also checks integer bounds on the exact first-contact expression $`(B\sqrt{2}-A)/D`$ supplied by Python, using consecutive integers around $`10^{44}\sqrt{2}`$. The integration and continuum arguments are outside that formal proof.

@@ -6,11 +6,18 @@ export PYTHONPATH="$PWD/experiments/modal:$PWD"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 export SOLVER_DIR="$work"
+python3 tools/math_pages.py
 python3 tools/check_proofs.py
+python3 experiments/localized/check_self_log.py < results/self_certificate.txt
 python3 experiments/localized/linear_sign.py
 python3 experiments/localized/all_widths.py
 python3 tools/sign_certificate.py
 python3 tools/collision_summary.py
+python3 experiments/localized/null_geometry.py
+python3 experiments/localized/scalar_gate.py
+python3 tools/receiver_audit.py
+python3 tools/perturb_audit.py
+python3 experiments/localized/single_source.py --cross-check
 python3 -c 'import platform,numpy,scipy; print("Python",platform.python_version(),"numpy",numpy.__version__,"scipy",scipy.__version__)'
 python3 -m unittest discover -s tests -v
 for name in cascade xor half_adder add scaling spectral; do
@@ -31,6 +38,8 @@ python3 -u experiments/radiation/collar.py
 python3 -u experiments/localized/constraints.py
 g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/interaction.cpp -o "$work/interaction.so"
 python3 -u experiments/localized/interaction.py
+g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/quadratic_check.cpp -o "$work/quadratic_check.so"
+python3 -u experiments/localized/quadratic_check.py
 python3 -u experiments/localized/scaling.py
 g++ -x c++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/harmonic.cu -o "$work/harmonic.so"
 python3 -u experiments/localized/kasner.py

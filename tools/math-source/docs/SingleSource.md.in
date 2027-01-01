@@ -1,0 +1,157 @@
+# Why one packet can tune the common reading
+
+The mixed signal distinguishes equal from unequal inputs. To make all four scalar readings equal in magnitude we also need a common offset. A single packet can supply it by interacting with itself.
+
+We prove that the coefficient controlling this effect is nonzero at all sufficiently close clocks **after** the first overlap of the two launches with the receiver, at width $`\lambda=7/8`$. The key is to study the earlier time when a wave from just one launch first reaches the receiver.
+
+## The measurement
+
+Use the [compact tensors](Constraints.md) $`T_e`$ for the radial function $`f(r)=(1-r^2)_+^{10}/720`$. Put
+
+```math
+\begin{aligned}
+D&=(T_x-T_y)/\sqrt3,\qquad
+R=(T_{(e_y-e_z)/\sqrt2}-T_{(e_y+e_z)/\sqrt2})/\sqrt3,\\[2pt]
+N&=\lVert T_z\rVert_2^2,\qquad
+D_\lambda(X)=\lambda^{-1}T_z((X-c_+)/\lambda).
+\end{aligned}
+```
+
+Launch $`\alpha D+\beta R`$ at $`(-3/2,0,0)`$ and test the extrinsic curvature against $`D_\lambda`$ at $`c_+=(0,3/2,0)`$. The coefficient of $`\alpha\beta`$ in $`p=\langle D_\lambda,K(T)\rangle/(\lambda N)`$ is $`s(T)`$. The lower port gives the same coefficient. The [second-order calculation](QuadraticCheck.md) explains why the conformal initial correction drops out even when both modes are in the same packet.
+
+## The overlap is a triangle
+
+Let $`d=3/\sqrt2`$ be the source-to-receiver distance. Write $`r,c`$ for distances of an integration point from the source and receiver, and $`t`$ for the interaction time. Take
+
+```math
+T_0=d-1-\lambda,\qquad T_0\lt T\lt 3/4,\qquad \delta=T-T_0.
+```
+
+The source radius is at most $`1+t`$. The backward test radius is at most $`\lambda+T-t`$. Neither shell has a central hole because $`t\lt1`$ and $`T-t\lt\lambda`$. Change variables by
+
+```math
+r=1+t-\delta u,\qquad c=\lambda+T-t-\delta v.
+```
+
+Then $`u,v\ge0`$ and the triangle inequality $`r+c\ge d`$ says $`u+v\le1`$. Conversely those inequalities suffice. The radii are positive since $`\delta\lt\lambda`$, and each is below $`d`$, so $`|r-c|\lt d`$. Rotating around the line of centers by angle $`\phi`$ gives the volume element $`rc\,\delta^2\,du\,dv\,d\phi/d`$. This follows by writing $`c^2=r^2+d^2-2rd\cos\theta`$ in spherical coordinates about the source.
+
+The [radial propagators](Interaction.md) use the two branches $`(1-(r\mp t)^2)_+`$. The reverse branch is active when $`r+t\lt1`$, or $`t\lt\delta u/2`$. Its receiver counterpart is active when $`c+T-t\lt\lambda`$, or $`t\gt T-\delta v/2`$. These caps are disjoint. Their total length in time is at most $`\delta/2`$.
+
+## The exact contraction
+
+Use source-relative Cartesian coordinates
+
+```math
+\begin{aligned}
+X&=(x+b,x-b,z),\qquad x=(r^2-c^2+d^2)/6,\qquad P=r^2-2x^2,\\[2pt]
+b&=\sqrt{P/2}\cos\phi,\qquad z=\sqrt P\sin\phi .
+\end{aligned}
+```
+
+The receiver-relative vector is $`X-(3/2,3/2,0)`$. The following table defines the radial Taylor coefficients. Order $`n`$ means $`(\partial/\partial r^2)^n/n!`$ for a source or $`(\partial/\partial c^2)^n/n!`$ for the test.
+
+| Function | Order 2 | Order 3 | Order 4 |
+|---|---|---|---|
+| $`(S_t f)(r)`$ | $`g`$ | $`h`$ | $`j`$ |
+| $`(C_t f)(r)`$ | $`f_2`$ | $`k`$ | |
+| $`\lambda^2(C_{(T-t)/\lambda}f)(c/\lambda)`$ | $`G`$ | $`H`$ | $`J`$ |
+
+Here $`S_t=\sin(t|\nabla|)/|\nabla|`$ and $`C_t=\cos(t|\nabla|)`$. The factor $`\lambda^2`$ followed by the three spatial derivatives of the tensor operator supplies the required $`\lambda^{-1}`$.
+
+For the first row, the tensor at position $`X`$ with axis $`e`$ is $`V W^\top+W V^\top`$ with
+
+```math
+V=e\times X,\qquad W=32g\,e+48h\left(|X|^2e-(e\cdot X)X\right).
+```
+
+The gradient follows by the product rule with $`\partial_l g=6X_l h`$ and $`\partial_l h=8X_l j`$. Use the corresponding jets in the other rows. Form the two launch differences $`D,R`$ as above, temporarily omitting their common factor $`-2/\sqrt3`$ in the metric waves. Call the resulting first-row fields $`A,B`$ and their second-row velocities $`\dot A,\dot B`$. Let $`E`$ be the third-row test with axis $`e_z`$. Use $`\Gamma(A)^l_{im}=(\partial_i A_{ml}+\partial_m A_{il}-\partial_l A_{im})/2`$. The [synchronous integrand](Interaction.md) with both cross assignments is
+
+```math
+\begin{aligned}
+\mathcal I&=\partial_k E_{im}\left(A_{kl}\Gamma(B)^l_{im}
+ +B_{kl}\Gamma(A)^l_{im}\right)\\[2pt]
+&\quad-2E_{im}\Gamma(A)^k_{ml}\Gamma(B)^l_{ik}
+-E_{im}\dot A_{il}\dot B_{lm}.
+\end{aligned}
+```
+
+For its azimuthal mean, drop terms odd in $`b`$ or $`z`$ and use
+
+```math
+\langle b^{2p} z^{2q}\rangle_\phi=
+\frac{(2p)!(2q)!}{2^p4^{p+q}p!q!(p+q)!}P^{p+q}.
+```
+
+**Analyticity.** This substitution removes all square roots. On each of the three time pieces the radial jets are rational in the radii and times, with denominators only powers of positive radii and constants. Rescale the time interval of each piece linearly to $`[0,1]`$. The full integral is now over a fixed compact domain. Around each clock in $`(T_0,3/4)`$ the denominators stay bounded away from zero uniformly there. Each integrand has a locally uniformly convergent power series in the clock by geometric expansion of its denominators. Hence $`s(T)`$ is real analytic throughout this connected interval, including $`5/8`$.
+
+## The first surviving power
+
+Each source sine jet of order $`n`$ is $`O(\delta^{11-n})`$. Each cosine jet is $`O(\delta^{10-n})`$. These bounds hold uniformly even on the caps. Indeed on its active cap the reverse source branch has $`0\le1-r-t\le\delta u`$. The analogous test bound is $`0\le\lambda-c-(T-t)\le\delta v`$. Differentiation loses at most one power per order. Also $`P=O(\delta)`$ throughout the triangle.
+
+The [exact arithmetic check](../experiments/localized/single_source.py) expands the contraction before inserting the jets. The 148 terms of the mean are monomials in $`x,P`$ and the jets. Give $`x`$ weight zero and $`P`$ weight one. In table order the jets have weights $`(9,8,7,8,7,8,7,6)`$. There are no terms of weight below 23. Put $`e=2x-3`$. All weight-23 terms collect to
+
+```math
+\begin{aligned}
+ &x^3e^3P(-14155776\,gjJ+10616832\,h^2J)\\[2pt]
+ &\quad+1769472\,x^4e^3h^2H-1179648\,x^3e^4ghJ+24576\,x^2e^3 f_2^2H .
+\end{aligned}
+```
+
+The caps therefore contribute at most $`O(\delta^{26})`$ after the $`\delta^2`$ volume factor and their $`O(\delta)`$ length. For the leading term on the middle piece set $`A_0=1+t`$, $`B_0=d-A_0`$, $`L=2^{11}/31680`$. Then
+
+```math
+x=A_0/\sqrt2+O(\delta),\qquad
+P=2A_0B_0\delta(1-u-v)/d+O(\delta^2).
+```
+
+The leading source sine jet is
+
+```math
+\frac{L(-1)^n}{2^n A_0^{n+1}}\binom{11}{n}(\delta u)^{11-n}.
+```
+
+This follows by differentiating $`(1-(r-t)^2)^{11}/(31680r)`$, using $`r-t=1-\delta u`$. For a source cosine jet replace 11 in the power and binomial by 10 and multiply by 11. For the test cosine jet also replace $`A_0,u`$ with $`B_0,v`$ and multiply by $`\lambda^{-7}`$. The remainders gain a power uniformly because all denominators stay separated from zero. The leading time integral may use $`[0,T_0]`$ since this changes the interval by at most $`O(\delta)`$.
+
+After substitution, remove $`\sqrt2 L^3\lambda^{-7}\delta^{23}/(A_0^4 B_0)`$. Put $`w=1-u-v`$. The remaining terms are
+
+```math
+u^{16}v^6\left[
+ (386394624000-434693952000)w+
+ 2(62099136000)v+48299328000u
+\right].
+```
+
+The triangle integral of $`u^iv^jw^k`$ is $`i!j!k!/(i+j+k+2)!`$. Thus the integral of the displayed polynomial is $`696960/437`$. Restore the launch factor $`4/3`$, azimuthal integral and volume. Dividing by $`\lambda N`$ gives
+
+```math
+s(T)=\frac{8\pi L^3}{3d\lambda^8 N}
+\frac{696960\sqrt2}{437}\,
+\delta^{25}\int_0^{T_0}(1+t)^{-3}\,dt
++O(\delta^{26}).
+```
+
+The coefficient is positive, approximately $`79.51078913`$.
+
+## Consequence for a scalar NAND reading
+
+Since $`s`$ is real analytic and nonzero near $`T_0`$, its zeros are isolated. Thus $`s(T)\ne0`$ immediately to the right of $`T_*=5/8`$, even if $`s(T_*)`$ itself vanishes. This clock is the [first two-source contact](FirstContact.md). For sufficiently small positive $`T-T_*`$ we also have $`m(T)\gt0`$ and $`z_T\ne0`$.
+
+Fix any such clock. Choose a positive amplitude ratio $`q`$ small enough that $`2qm\lt |s|(1+q^2)`$. The [scalar calibration argument](NullGeometry.md) now applies. With controls chosen at each sufficiently small launch amplitude, both ports can have identical scalar NAND readings of equal magnitude on all four rows. The magnitude is of order $`\varepsilon^2`$. This argument leaves the size of the useful clock interval unspecified and does not restore the whole field.
+
+The [separate interval certificate](SelfCertificate.md) proves the stronger inequality $`s(T_*)\gt 0`$ with a computer-assisted quadrature bound. Continuity then gives $`s(T)\gt m(T)\gt0`$ for sufficiently close later clocks. This permits equal launch amplitudes $`q=1`$. The earlier analytic argument needs no interval quadrature.
+
+## Reproduction
+
+The exact polynomial calculation uses Python's standard library. The optional numerical check needs [requirements.txt](../requirements.txt) and a C++17 compiler. It integrates the complete source with both reverse branches and uses 12 azimuthal samples, exact for the angular polynomial in exact arithmetic.
+
+~~~bash
+python3 experiments/localized/single_source.py
+work=$(mktemp -d)
+g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared \
+    experiments/localized/quadratic_check.cpp -o "$work/quadratic_check.so"
+SOLVER_DIR="$work" python3 experiments/localized/single_source.py --cross-check --numeric
+~~~
+
+The optional `--cross-check` compares the complete angular polynomial against the separately generated one in [self_certificate.py](../experiments/localized/self_certificate.py). Its frame points along the line of centers. Substitute longitudinal coordinate $`\sqrt2 x`$, separation $`3/\sqrt2`$ and the same squared transverse radius $`P`$. Divide its polynomial by $`2\sqrt2`$ since it doubles the contraction and retains the extra shear normalization from rotating $`R`$. All 148 coefficients agree exactly.
+
+The [recorded check](../results/single_source.txt) at quadrature order 18 gives $`s/\delta^{25}=73.64190`$ at $`\delta=0.01`$, $`79.45068`$ at $`0.0001`$ and $`79.51020`$ at $`0.000001`$. At $`T=5/8`$ it estimates $`s\approx4.60744\times10^{-11}`$. The analyticity argument uses no numerical sign at that clock.

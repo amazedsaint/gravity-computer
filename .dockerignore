@@ -2,6 +2,9 @@
 !README.md
 !results/
 !results/nonlinear.txt
+!results/receiver.csv
+!results/perturb.csv
+!results/self_certificate.txt
 !LICENSE
 !lean-toolchain
 !requirements.txt
@@ -26,3 +29,5 @@
 **/.venv/
 **/.lake/
 **/.*
+!tools/math-source/**
+!docs/equations/**

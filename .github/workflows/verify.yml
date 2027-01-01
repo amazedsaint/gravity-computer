@@ -20,6 +20,8 @@ jobs:
         run: docker build --tag gravity-replay .
       - name: Check Markdown math
         run: docker run --rm --network none gravity-replay python3 tools/check_math.py
+      - name: Check published equations against the sources
+        run: docker run --rm --network none gravity-replay python3 tools/math_pages.py
       - name: Run Python unit tests
         run: docker run --rm --network none gravity-replay python3 -m unittest discover -s tests -v
       - name: Check Lean proofs and axiom reports
@@ -28,3 +30,17 @@ jobs:
         run: |
           docker run --rm --network none gravity-replay python3 tools/sign_certificate.py
           docker run --rm --network none gravity-replay python3 tools/collision_summary.py
+          docker run --rm --network none gravity-replay python3 tools/receiver_audit.py
+          docker run --rm --network none gravity-replay python3 tools/perturb_audit.py
+          docker run --rm --network none gravity-replay bash -ec "python3 experiments/localized/check_self_log.py < results/self_certificate.txt"
+          docker run --rm --network none gravity-replay python3 experiments/localized/single_source.py --cross-check
+          docker run --rm --network none gravity-replay python3 experiments/localized/null_geometry.py
+          docker run --rm --network none gravity-replay python3 experiments/localized/scalar_gate.py
+      - name: Compare quadratic responses in two formulations
+        run: |
+          docker run --rm --network none gravity-replay bash -ec '
+            export SOLVER_DIR=$(mktemp -d)
+            g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/quadratic_check.cpp -o "$SOLVER_DIR/quadratic_check.so"
+            python3 -u experiments/localized/quadratic_check.py'
+      - name: Enclose the single-source coefficient on x86-64
+        run: docker run --rm --network none -e OMP_NUM_THREADS=2 gravity-replay python3 experiments/localized/self_certificate.py

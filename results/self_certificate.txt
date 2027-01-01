@@ -1,0 +1,6 @@
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+Exact azimuthal average: 148 monomials
+Isolated 248 Legendre roots and enclosed all weights
+Directed interval for weighted sum: 0x1.95466cdb4ad76p-35 0x1.95466cdb82934p-35
+Including the quadrature remainder: 46074 < 10^15 s < 46075

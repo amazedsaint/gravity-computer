@@ -1,0 +1,201 @@
+# A certified one-source signal at first contact
+
+At $`T=5/8`$ and receiver width $`\lambda=7/8`$ the two wave fronts just meet the receiver. A single source has already influenced the measurement. How large is the effect of mixing two polarizations **inside the same source**?
+
+For the convention in [NullGeometry.md](NullGeometry.md), the answer at the upper port is
+
+```math
+46074\lt 10^{15}s(T)\lt 46075.
+```
+
+The other port agrees by rotation. This is a computer-assisted bound for the continuum quadratic coefficient. It does not certify a finite-amplitude mesh evolution. The arithmetic below runs separately from the Lean proofs.
+
+The distinction matters. As the clock moves just beyond first contact, the mixed coefficient $`m`$ tends to zero from above. The single-source coefficient $`s`$ remains positive by continuity. Thus $`s\gt m\gt0`$ throughout some right neighborhood. Since the linear transfer $`z_t`$ also stays nonzero there, [the exact scalar calibration](NullGeometry.md#equal-readings-in-magnitude-at-a-chosen-clock-and-width) works with equal leading launch strengths. Fix one such clock first, then choose sufficiently small positive amplitude. The construction still leaves the output of order $`\varepsilon^2`$.
+
+## Reproduce the bound
+
+The [Python driver](../experiments/localized/self_certificate.py) builds the [interval evaluator](../experiments/localized/self_certificate.cpp) in a temporary directory. It uses the Python standard library and a C++17 compiler. Use Python 3.10 or newer and g++ with OpenMP on an x86-64 CPU supporting SSE4.1. We tested CPython 3.12.16 and g++ 14.2.0 on Linux.
+
+~~~bash
+python3 experiments/localized/self_certificate.py
+~~~
+
+The final comparison is rational. The run checked 148 angular monomials and enclosed all 248 nodes and weights. The weighted sum before the quadrature error had binary64 endpoints
+
+~~~text
+0x1.95466cdb4ad76p-35  0x1.95466cdb82934p-35
+~~~
+
+These are approximately $`4.6074444358062\times10^{-11}`$ and $`4.6074444359537\times10^{-11}`$. The code tests a wider interval to allow for implementation differences. A failed arithmetic check or a missing rounding mode stops the calculation.
+
+## 1. Isolate the one-source term
+
+Use the [retarded quadratic formula](Interaction.md#retarded-quadratic-response-in-vacuum) with both incident polarizations at the left source. The initial metric correction of order two is a scalar multiple of the Euclidean metric, even if the pointwise seed norm contains a cross term. Its contraction with any propagated trace-free test vanishes. The initial velocity has no order-two correction for fixed signed seeds. In this section we use only the leading polarizations, before detuning.
+
+Use the orthonormal frame $`u=(e_x+e_y)/\sqrt{2}`$, $`v=e_z\times u`$, $`e_z`$ and let $`E_{ij}=e_i e_j^\top+e_j e_i^\top`$ denote a shear in that frame. The left and upper receiver centers have coordinates $`(0,0,0)`$ and $`(\rho,0,0)`$ after translation, with $`\rho=3\sqrt{2}/2`$. The launch matrices become
+
+```math
+Q_D=-E_{uv}/\sqrt{3},\qquad Q_R=-(E_{uz}+E_{vz})/\sqrt{6}.
+```
+
+Reflection of the $`v`$ coordinate negates the receiver. It preserves the fields from $`E_{uv}`$ and $`E_{vz}`$, because an orientation reversal adds a minus sign to each seed. Consequently their bilinear contribution vanishes. Compute only $`E_{uv}`$ paired with $`E_{uz}`$ and multiply by $`1/(3\sqrt{2})`$.
+
+For scalar wave propagators $`S_\tau`$ and $`C_\tau=\partial_\tau S_\tau`$ on the radial seed $`f(r)=(1-r^2)_+^{10}/720`$, put $`q_\pm=(1-(r\pm\tau)^2)_+`$. Then
+
+```math
+\begin{aligned}
+S_\tau f(r)&=\frac{q_-^{11}-q_+^{11}}{31680r},\\[2pt]
+C_\tau f(r)&=\frac{(r-\tau)q_-^{10}+(r+\tau)q_+^{10}}{1440r}.
+\end{aligned}
+```
+
+At the receiver use $`\lambda^2 C_{(T-\tau)/\lambda} f(l/\lambda)`$ where $`l`$ is distance to its center. The cubic TT operator on this scalar produces the required factor $`\lambda^{-1}`$.
+
+## 2. Describe the integration domain without testing rounded positions
+
+Write $`r,l`$ for distances to the left source and upper receiver. The volume element in these coordinates is $`rl\,dr\,dl\,d\varphi/\rho`$ with azimuth $`\varphi`$ about the line of centers. The support conditions are
+
+```math
+\begin{aligned}
+a&=1+\tau-r\ge0,\qquad b=\lambda+T-\tau-l\ge0,\\[2pt]
+a+b&\le\Delta=1+\lambda+T-\rho .
+\end{aligned}
+```
+
+The last inequality says $`r+l\ge\rho`$. The other triangle condition $`|r-l|\le\rho`$ is automatic since both distances are smaller than $`\rho`$. The inner cutoffs on the outgoing terms are inactive because $`0\le\tau\le T\lt\lambda\lt1`$. The second radial term at the source is present precisely when $`r+\tau\lt1`$, or $`\tau\lt a/2`$. Its receiver counterpart is present for $`\tau\gt T-b/2`$. Since $`\Delta\lt 2T`$, these changes occur in order.
+
+Use three unit cubes with variables $`X,Y,Z`$. Set
+
+```math
+a=\Delta X,\qquad b=(\Delta-a)Y,\qquad
+\tau=t_0+(t_1-t_0)Z .
+```
+
+Use consecutive pairs of endpoints from $`0,a/2,T-b/2,T`$. The Jacobian from the cube to $`(r,l,\tau)`$ has magnitude $`\Delta(\Delta-a)(t_1-t_0)`$. Each distance and time is affine in each variable separately. No decision about a wave front depends on floating-point comparisons.
+
+## 3. Integrate the angle exactly
+
+For the point $`(x,y,z)`$ set
+
+```math
+x=\frac{r^2-l^2+\rho^2}{2\rho},\quad
+p=r^2-x^2,\quad (y,z)=\sqrt p(\cos\varphi,\sin\varphi).
+```
+
+Let $`g_j`$ be the order-$`j`$ Taylor coefficient of a scalar radial propagator as a function of **squared radius**, including $`1/j!`$. To apply the TT operator at displacement $`w`$ with axis $`e`$, compute
+
+```math
+\begin{aligned}
+v&=e\times w,\\[2pt]
+d&=32g_2 e+48g_3(|w|^2e-(e\cdot w)w),\\[2pt]
+T&=vd^\top+dv^\top,\qquad \partial_k g_j=2w_k(j+1)g_{j+1}.
+\end{aligned}
+```
+
+For $`E_{ij}`$ take the result at $`e_i+e_j`$ minus the two coordinate results. The formula is homogeneous quadratic and requires no normalization of these intermediate axes. Use $`S_\tau f`$ for the two incident metric fields $`A,B`$ and $`C_\tau f`$ for their velocities $`V,W`$, temporarily dropping the factor $`-2`$ from each. Denote the propagated test by $`D`$. Define $`G^m_{ij}(A)=\partial_i A_{jm}+\partial_j A_{im}-\partial_m A_{ij}`$. This is twice the first-order connection.
+
+The polynomial generated by the driver is the angular average of
+
+```math
+\begin{aligned}
+\mathcal P={}&\partial_k D_{ij}\big(A_{km}G^m_{ij}(B)+B_{km}G^m_{ij}(A)\big)\\[2pt]
+&-D_{ij} G^k_{jm}(A)G^m_{ik}(B)-2D_{ij}V_{im}W_{mj}.
+\end{aligned}
+```
+
+This equals twice the mixed integrand with the incident factors stripped. Each odd exponent of $`y`$ or $`z`$ integrates to zero. For even powers the normalized azimuthal mean is
+
+```math
+\langle y^{2i}z^{2j}\rangle
+=p^{i+j}\frac{(2i)!(2j)!}{4^{i+j}i!j!(i+j)!}.
+```
+
+The resulting polynomial in $`x,p,\rho`$ and the radial coefficients has 148 nonzero monomials. The code constructs them with integer arithmetic and rational moments, then writes a nested polynomial for the interval evaluator. It checks every coefficient magnitude is below $`2\times10^8`$. Each term contains two incident radial coefficients and one receiver coefficient. In $`x^u p^v\rho^w`$ we have $`u+2v+w\le11`$.
+
+For the total integral multiply the averaged polynomial by $`rl`$ and the cube Jacobian. The remaining constant includes the angular measure, polarization normalization and both incident factors,
+
+```math
+\frac{2\pi}{\rho}\frac{1}{3\sqrt{2}}\frac{(-2)^2}{2}\frac{1}{\lambda N}
+=\frac{4}{9\lambda(N/\pi)},\qquad
+\frac{N}{\pi}=\frac{137438953472}{27521968357125}.
+```
+
+## 4. Bound quadrature error uniformly
+
+**Polynomial degree.** On a fixed patch each active radial expression is a polynomial in radius and time of degree at most 22 divided by radius. Taking the next coefficient in squared radius applies $`(2r)^{-1}\partial_r`$ and divides by an integer. Thus the denominator of an order-$`j`$ coefficient divides $`r^{2j+1}`$ and the numerator has degree at most 22. The receiver has the same property in $`l`$ since $`\lambda`$ is fixed. All orders used are at most four.
+
+Two incident factors and the receiver need denominators at most $`r^{18}l^9`$. The volume element cancels one power of each. After multiplying the full integrand by $`r^{17}l^8`$, a per-variable degree bound is
+
+```math
+3\cdot22+3\cdot8+22+2=114\le120 .
+```
+
+Here the second term allows padding each denominator from order zero to four. The angular polynomial contributes at most 22 after substituting $`x,p`$, and the cube Jacobian contributes at most two.
+
+**Approximate the reciprocal.** From the support bounds,
+
+```math
+\rho-\lambda-T\le r\le 1+T,\qquad \rho-1-T\le l\le\lambda+T .
+```
+
+Hence $`u=8r/9-1`$ and $`v=l-1`$ have magnitudes below $`q=51/100`$. Expand $`(1+u)^{-17}(1+v)^{-8}`$ to total degree 360. The omitted absolute sum is at most
+
+```math
+\sum_{n=361}^{\infty}\binom{n+24}{24}q^n
+\le \frac{5}{2}\binom{385}{24}q^{361}.
+```
+
+The convolution of the two binomial series gives the coefficient bound. Successive terms have ratio at most $`q\cdot386/362\lt3/5`$. Multiplying by $`(1+q)^{25}`$ bounds the **relative** error by $`3\times10^{-63}`$. The fixed factor $`(9/8)^{-17}`$ cancels in this relative estimate.
+
+**Size of the integrand.** The following loose bound leaves room for rounding the constants. In either local radial formula the radius $`R`$ (equal to $`r`$ or $`l/\lambda`$) is at least $`1/2`$ and below 2. The absolute time parameter is at most 1. Use the sum of absolute Taylor coefficients in an increment $`h`$ of squared radius weighted by $`(1/10)^j`$. This norm is submultiplicative. The reciprocal $`(R^2+h)^{-1/2}`$ has norm at most $`2/\sqrt{1-0.4}\lt3`$. The nonconstant part of $`\sqrt{R^2+h}`$ has norm bounded by
+
+```math
+\frac{1/10}{R}\frac{1}{1-(1/10)/R^2}\le\frac{1}{3}.
+```
+
+Each active $`q_\pm`$ therefore has norm at most $`1+1/10+2/3\lt2`$. Inactive branches are zero. The displayed formulas for $`S,C`$ bound their norms by 1 and 6 respectively, using $`C=(q_-^{10}+q_+^{10}+\tau(q_+^{10}-q_-^{10})/R)/1440`$. This gives $`|g_j|\le6\cdot10^4`$ through order four. The receiver scale $`\lambda^{2-2j}`$ increases this by less than a factor of three.
+
+Since $`|x|,\sqrt p,\rho\lt3`$, the angular monomials contribute at most $`3^{11}`$ apart from coefficients and the radial factors. The Jacobian is below one, $`rl\lt4`$, and the common normalization is below 200. Thus each normalized cube integrand has magnitude at most
+
+```math
+148\cdot(2\cdot10^8)\cdot3^{11}\cdot(2\cdot10^5)^3\cdot4\cdot200\lt10^{40}.
+```
+
+**Why the finite sum suffices.** The approximant has degree at most $`120+360=480`$ in each cube variable. A tensor Gauss–Legendre rule with 248 nodes per axis integrates it exactly since $`2\cdot248-1=495`$. Both the unit-cube integral and the positive quadrature weights have total mass one. Their discrepancy for the actual integrand is bounded by twice the uniform approximation error. Summing over all patches gives a total error below
+
+```math
+2\cdot3\cdot10^{40}\cdot3\cdot10^{-63}\lt2\cdot10^{-22}.
+```
+
+The code evaluates the original rational integrand at the nodes. The degree-360 expansion is used only for the error proof.
+
+## 5. Enclose nodes and arithmetic
+
+The Python program proposes positive roots of $`P_n`$ by Newton iteration with $`n=248`$. Trust in these guesses is unnecessary. It brackets each root by dyadics spaced $`3\cdot2^{-512}`$ apart and checks opposite signs at the endpoints. It uses outward-rounded integer intervals with denominator $`2^{1024}`$ and the recurrence
+
+```math
+P_0=1,\quad P_1=x,\qquad
+jP_j=(2j-1)xP_{j-1}-(j-1)P_{j-2}.
+```
+
+The brackets are disjoint. Reflection accounts for all $`n`$ roots. The same recurrence encloses $`P_{n-1}`$ over each full bracket. For a root $`\xi`$ the node and weight on the unit interval are
+
+```math
+X=(1+\xi)/2,\qquad w=\frac{1-\xi^2}{n^2 P_{n-1}(\xi)^2}.
+```
+
+This follows from the Legendre derivative identity at a root. The driver checks that every binary endpoint sent to the evaluator encloses the corresponding rational bound. It sends hexadecimal strings, including the bounds for $`\rho`$ and the common normalization.
+
+The compiled loop stores an interval as $`(-\mathrm{lower},\mathrm{upper})`$. With both lanes rounded toward positive infinity, addition is componentwise and negation swaps lanes. To multiply, scale the first interval by each endpoint of the second, swapping lanes for a negative multiplier and using its absolute value. Take the componentwise maximum of the resulting bounds. Division uses the reciprocal of a strictly positive interval. The code checks the SSE rounding mode on every worker and stops on floating-point exceptions other than inexact rounding.
+
+The result depends on the usual correctness of the compiler and IEEE arithmetic. The algebraic derivation and the error bounds are written arguments. This calculation gives no numerical cutoff for the allowed launch amplitude and no bound on how well the full wave matches a new input.
+
+## What Lean checks
+
+[SelfCertificate.lean](../formal/SelfCertificate.lean) checks the integer inequalities for the geometry and size estimates. It also checks degree arithmetic, the binomial remainder bound and the final endpoint comparison. The [recorded calculation](../results/self_certificate.txt) exports dyadic endpoints. Compare their exact values to the Lean inputs with
+
+~~~bash
+python3 experiments/localized/check_self_log.py < results/self_certificate.txt
+~~~
+
+The [independent angular expansion](SingleSource.md) compares all 148 polynomial coefficients in a second basis. The checker for this identity uses rational arithmetic in Python.
