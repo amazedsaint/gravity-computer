@@ -8,11 +8,20 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 ## Can one gate send its carrier to the next?
 
-**Yes for one input in a tilted plane-wave model.** Two gate orientations let the outgoing wave vector reach the first high-frequency slot of an identical crossing. Each crossing still needs three more inputs and a physical mechanism for emission. With alternating pulses, nearby rays stay bounded but an initially parallel bundle crosses during its second flight. A Gaussian field can diffract through the focus. With three fixed plane pumps, a finite-width beam still cannot match every momentum exactly at fixed null frequency. A separate two-direction experiment fails a causal check.
+**One gravitational carrier can reach one input of an identical gate in a plane-wave model. A finite, reusable gravitational NAND remains open.** The carrier is the rapid oscillation under the signal. Delivering it is one part of the task. A parent NAND must deliver a complete signal to four inputs at each of two child gates, preserve the input history and pay for amplification.
 
-[Change the angle](examples/axis_lab.html) · [Check both routes](docs/Reversal.md) · [Build a voltage analog](docs/Tabletop.md) · [See open dependencies](docs/Program.md)
+| Test | What the calculation establishes | What still fails or remains open |
+|---|---|---|
+| Tilt a row of gates | Two orientations let the output carrier reach a high-frequency input of the next gate. | Each crossing still needs three other inputs and a physical mechanism to emit a new field. |
+| Alternate the pulse signs | Transverse ray errors stay bounded. Gaussian envelopes diffract through a focus in a scalar model. | The calculation prescribes the carrier change at each crossing. The envelope has no net gain. |
+| Give the beam finite width | A fixed nonzero shift in momentum cannot exactly match every component of a square-integrable incident spectrum. | Finite interactions and pumps with a range of momenta may evade the obstruction. |
+| Reverse the second wave | Two parts of a broad front reach separate receivers. | A missing spacetime boundary can influence both receivers. Initial data on the parent side do not determine their readings. |
 
-The proposed tabletop circuit tests the restoration law with two analog multipliers. Its predictions come from a circuit model. No laboratory measurements have been made.
+[Change the angle](examples/axis_lab.html) · [Check the derivations](docs/Reversal.md) · [Inspect the evidence and open dependencies](docs/Program.md)
+
+## What can be built on a bench?
+
+A [two-multiplier feedback circuit](docs/Tabletop.md) tests whether the voltage response 2f/(1+f²) corrects small level errors. Its estimated parts cost is USD 55–145 excluding instruments. With an extra multiplier per gate, three simulated gates settle correctly across all 256 transitions between four-bit input words. A [SPICE model](examples/tabletop.cir) tests loading. This is a proposal for an electronic analog. No bench data or gravitational amplification is claimed.
 
 ## Can gravity change the pitch of a signal?
 
