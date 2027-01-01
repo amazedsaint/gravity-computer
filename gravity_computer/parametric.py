@@ -138,20 +138,32 @@ def add(left,right,*,stages=TWO,steps=0):
     Each result field is used at most once. New logical ones (-1) serve as
     inverter operands. Unused modes can be collected at the gate exits.
     """
-    if len(left)!=len(right) or not left:
+    def mixer(x,y):
+        return switch(x,y,stages=stages,steps=steps).children
+
+    return route_adder(left,right,mixer,1.,-1.)
+
+
+def route_adder(left,right,mixer,zero,one):
+    """Route entire waves, also permitting array or pulse propagation backends.
+
+    zero and one supply fresh identical constant fields on every use.
+    mixer must return two actual fields, each permitted to drive one input.
+    """
+    if len(left)!=len(right) or not len(left):
         raise ValueError("expected two nonempty equal-length words")
     gates=ones=0
 
     def node(x,y):
         nonlocal gates
         gates+=1
-        return switch(x,y,stages=stages,steps=steps).children
+        return mixer(x,y)
 
     def split(x):
         nonlocal ones
         ones+=2
-        inv,_ = node(x,-1.)
-        return node(inv,-1.)
+        inv,_ = node(x,one)
+        return node(inv,one)
 
     def xor_with_carry(x,y):
         x1,x2=split(x)
@@ -163,7 +175,7 @@ def add(left,right,*,stages=TWO,steps=0):
         a,b=node(u,v)
         return a,b,neg_carry
 
-    carry=1.  # logical zero
+    carry=zero
     out=[]
     for x,y in zip(left,right):
         v,_,r=xor_with_carry(x,y)

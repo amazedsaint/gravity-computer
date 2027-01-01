@@ -139,7 +139,7 @@ def check():
     # The reference has real error <= .01 and imaginary error <= .001.
     s3=interval(3).sqrt()
     s2=interval(2).sqrt()
-    # Also allow a complex residual of magnitude .001 at each named junction.
+    # Also allow a complex residual of .001 per quadrature at each named junction.
     pad=hull("-0.001","0.001")
     assert (hull("0.79","3.21")/s3+pad).inside("0.45","1.86")
     assert (interval("0.021")/s3+pad).inside(0,"0.014")
@@ -173,7 +173,26 @@ def check():
     print("Complex error < 0.042. Output box lies inside input box.")
 
 
+def calibration():
+    """Enclose the root-defined three-stage setpoints including 1% variation."""
+    lo,hi=interval("0.6193459"),interval("0.6193460")
+    def signed(x):
+        R=(1+x*x).sqrt()
+        return ((1-x*x)*R/(2*x)).exp()-x-R
+    assert signed(lo).lo>0 and signed(hi).hi<0
+    x=hull(lo,hi)
+    A=interval(2).sqrt()/3
+    for p,v in [("0.291962",x*A),("2.111266",(1-x*x)/(x*A)),("1.333333",interval(4)/3)]:
+        assert v.inside(interval(p)*"0.99999",interval(p)*"1.00001")
+    for p,v,y in [("1.140519",interval(1)/interval(3).sqrt(),interval("1.5").sqrt()+interval("0.5").sqrt()),
+                  ("1.246450",interval(2).sqrt(),3+interval(8).sqrt())]:
+        assert (interval(p)*"0.99999"*v).exp().hi<y.lo
+        assert y.hi<(interval(p)*"1.00001"*v).exp().lo
+    assert (hull("0.99999","1.00001")*hull("0.99","1.01")).inside("0.9899","1.0101")
+
+
 def stationary_check():
+    calibration()
     print("Three stages. Nominal set points rounded to six decimal places.")
     # Enclose one propagation at a time. In this design there is no tap.
     specs=[
@@ -215,8 +234,26 @@ def stationary_check():
     print("Complex error < 0.042. Output box lies inside input box.")
 
 
+def edge_check():
+    """Three-stage design with a unit plateau and tapered guard intervals."""
+    root2,root3=interval(2).sqrt(),interval(3).sqrt()
+    pad=interval("0.001")
+    # The norm estimate propagates only the signal between distinct stages.
+    field=interval("9.02")/root3+pad  # two inputs <=4 and reference <=1.02
+    for pump in ("0.002","0.30","1.35"):
+        field=(field*field+interval(pump)*pump).sqrt()
+        if pump=="1.35":
+            field=field/root2
+        field=field+pad
+    assert field.hi<4*ONE
+    # L2 on the plateau plus two edges having combined length <= 1/12500 of it.
+    assert 42**2*12500+5000**2<62**2*12500
+    print("Edge field bound in trillionths",field.hi,"relative waveform error < 0.062")
+
+
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
     check()
     stationary_check()
+    edge_check()
