@@ -85,6 +85,9 @@ jobs:
           docker run --rm --network none gravity-replay python3 experiments/resonance/equal_exact.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/support.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/packet.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/energy.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/delay.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/cones.py
           docker run --rm --network none gravity-replay python3 experiments/relay/vector_bound.py
           docker run --rm --network none gravity-replay python3 experiments/relay/fork.py --refine
           docker run --rm --network none gravity-replay python3 experiments/relay/two_modes.py

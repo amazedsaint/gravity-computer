@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one gravitational signal drive two more interactions? For ten finite-energy input packets, the retarded vacuum perturbation equations yield two distinct outgoing bands at seventh mixed order. Their amplitudes decay as inverse distance. We enclose the leading coefficients and identify the missing amplification. A tilted plane-wave geometry permits a recurring carrier, and a scheduled spectral NAND passes 4,096 sampled patterns with supplied gain and routing. A separate optical model restores signals exactly. A finite gravitational system delivering two independently reusable answers remains open.
+Can one gravitational signal drive two more interactions? For ten finite-energy input packets, the retarded vacuum perturbation equations yield two distinct outgoing bands at seventh mixed order. At fixed incoming energy the optimal amplitude scales as the seventh power of spectral radius for narrow caps. We bound the auxiliary energy needed at any delay. A tilted plane-wave geometry permits a recurring carrier, and a scheduled spectral NAND passes 4,096 sampled patterns with supplied gain and routing. A separate optical model restores signals exactly. A finite gravitational system delivering two independently reusable answers remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 develop the optical computer. Sections 68--75 compare the manuscripts and verify the models. Sections 76--82 test the resonant relay. Sections 83--90 derive and test frequency conversion.
+Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--107 derive two finite-packet responses, energy bounds and the onset of another internal resonance.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -3447,8 +3447,7 @@ and a Parseval factor $(2\pi)^3$. The physical screen norm is unchanged
 modulo gauge. For illustration $\lambda=10^{-10}$ gives a parent
 incident peak component of order $1.33\cdot10^{-21}$ and a total
 incident energy near $4.97\cdot10^{30}$ J over ten packets.
-This choice is illustrative. No required threshold or production
-efficiency has been established.
+This choice is illustrative. The source efficiency is unknown.
 
 \para{What remains}
 The formal response requires neither a classifier nor an imposed gain
@@ -3468,6 +3467,319 @@ python3 experiments/resonance/support.py
 python3 experiments/resonance/packet.py
 lean formal/Radiation.lean
 \end{verbatim}
+
+\newpage
+\section{Can optimized pulse shapes supply the gain?}
+
+The spectral peak of a wave can grow without bound at fixed energy.
+This makes a pointwise estimate a poor way to decide whether changing
+the pulse shape can rescue a receiver. The angle between crossing
+waves supplies another control. Two packets moving in different
+directions can only spend a limited time together at high intensity.
+
+\para{A bound for the complete signed term}
+Use the seven signed centers for each receiver defined by the
+four shared waves and the three fresh waves. Allow arbitrary complex
+two-polarization spectra on spatial lab balls of radius $0<r\le10^{-3}$,
+with the shared representatives spatial TT in the lab, the fresh
+ones spatial TT in their local frame. Retain the same readout.
+For the mixed outgoing coefficient $A_\sigma$ define
+$N(a)=\norm{|k_0|a}_{L^2(d^3p)}$, including both components. Then
+\[
+ \boxed{\displaystyle
+ N(A_\sigma)\le 1.3\cdot10^{19}\, r^7\prod_{i=1}^7N(a_i).}
+\]
+There is no restriction on delays, chirps or peak spectral density.
+The exponent is optimal as $r$ tends to zero. The constant is
+conservative. The gap $0.04$ to every other signed count through
+order seven exceeds $14r$, so these bands remain isolated at this
+order. The bound does not extend to the full nonlinear field.
+
+\para{Crossing pairs}
+Test $R_0 A_\sigma$ against an arbitrary unit two-component spectrum
+supported within $7r$ of the outgoing center. Reflect the test to
+obtain an eighth signed leaf. This cancels the outer inverse frequency
+and leaves the factor $-i\pi$. Write $U(a)$ for the signed free wave
+integral. Pair leaves $(1,2),(3,4),(5,6),(7,8)$. On each pair the
+derivative of the time sum along the central direction difference,
+holding the spatial sum fixed, has magnitude at least $d=8/5$.
+Indeed the signed frequency gradient is $n=p/k_0$ and the change of
+$n$ is at most twice the spatial radius divided by the absolute
+central frequency. Direct enclosures include the larger test radius.
+
+For a pair of unit unweighted norms,
+\[
+ \norm{U(a)U(b)}_{L^2_{t,x}}\le H r,\qquad
+ H=(2\pi)^2\sqrt{\pi/d}.
+\]
+Eliminate one spatial momentum in the convolution. Along the chosen
+unit direction the time delta has at most one root on the convex
+intersection of balls. The transverse disk of the smaller ball has
+area at most $\pi r^2$. Apply Cauchy--Schwarz on each fiber, integrate
+the squared data and use Parseval in four dimensions.
+
+\para{Regular terms}
+In the conservation integral one may majorize the regular symbol
+by its supremum and take absolute spectral values. Group the eight
+leaves into two quartets. In each use one pair in spacetime $L^2$,
+including the test where present, and two remaining waves in
+$L^\infty$ by the square root of their spectral volume. The quartet
+cost is $H(4\pi/3)r^4$. Their pairing costs order $r^8$.
+
+\newpage
+\section{Controlling the singular term at every delay}
+
+Taking absolute values of the propagator in frequency would introduce
+a logarithmic divergence. Instead, estimate a wave driven by the
+first quartet and measured by the second.
+
+\para{Time integration}
+Begin with a product of separate leaf multipliers of modulus at most
+one. Each quartet contains a pair without the test. That pair has
+spatial Fourier support of radius $2r$ around its center. Passing
+from spatial $L^2$ to $L^\infty$ costs $Jr^{3/2}$ by Fourier
+inversion, with $J^2=(32\pi/3)/(2\pi)^3$. Use the crossing estimate
+on both pairs and Cauchy--Schwarz in time. Each quartet costs at most
+$H^2Jr^{7/2}$ in $L^1_t L^2_x$ for unit unweighted leaf norms.
+
+For $\rho=|P_{\rm space}|\ge2/3-4r>0.66$ the multiplier
+$[\rho^2-(P_0-i\eta)^2]^{-1}$ with $\eta>0$ is the time convolution
+\[
+ {\bf 1}_{t>0}\,e^{-\eta t}\frac{\sin(\rho t)}{\rho}.
+\]
+It maps the first quartet to $L^\infty_t L^2_x$ at cost at most
+$1/0.66$. Pair with the other quartet. Dominated convergence gives
+the retarded limit. The four conservation deltas contribute
+$(2\pi)^{-4}$ in converting to the spacetime pairing.
+
+\para{Why the leaf decomposition is allowed}
+Charge a sum of products of one-leaf multipliers the sum of products
+of their suprema. This cost is submultiplicative. On the unit
+polarization sphere each TT entry has cost at most one in the
+local frame, by the identity
+$P_{ij}^2+X_{ij}^2=(e_i^2+f_i^2)(e_j^2+f_j^2)$.
+In the transported frame the cost is at most $17/16$, since each
+spatial row part of $M_\sigma$ or $M_\sigma^{-T}$ has squared norm
+at most $17/16$ by Lorentz orthogonality. The dual costs $17/32$.
+For center $q$ summing $m$ leaves, each component variation costs
+at most $mr$. The variation of its square costs at most
+$\Delta=2mr\sum_\mu|q_\mu|+4m^2r^2$. A geometric series bounds
+the inverse cost by $1/(|q^2|-\Delta)$ away from the parent pole.
+
+Directed integer arithmetic finds all 118 margins above $0.0697$.
+Majorize the harmonic recursion by positive contractions. For the
+regular symbol $B$ suppress only the parent field. For the pole
+numerator $F$ insert the full first quartic tensor at its actual
+subtotal in the second quartic, counting four leaves for its
+variations. The resulting costs are bounded by
+\[
+ M_F=782461699255949,\qquad M_B=710526381882346348.
+\]
+At fixed $\eta$ the summable expansion applies termwise. The time
+estimate is uniform in $\eta$, so take the limit and then extend
+from smooth data by density. Including the outer $\pi$, the two
+bounds are $3900 M_F r^7$ and $109 M_B r^8$ since
+\[
+ \frac{\pi H^4 J^2}{0.66(2\pi)^4}<3900,\qquad
+ \frac{\pi H^2(4\pi/3)^2}{(2\pi)^4}<109.
+\]
+The product of minimum absolute frequencies exceeds $1/4$, proving
+the weighted claim.
+
+\newpage
+\section{Sharpness with well separated centers}
+
+There is an interval between the pulse length and the diffraction
+length where a receiver can see the full seventh power. In particular
+the inverse-distance asymptotic at fixed width is nonuniform in width.
+
+\para{A simultaneous witness}
+Use real smooth nonnegative bumps positive near zero on all eight
+leaves, scaled as $r^{-3/2}$ on balls of radius $r$. Take the shared
+screens plus, plus, cross, cross, the fresh screens plus, plus, cross
+and a plus test. Translate each fresh triple and its test to time
+$\tau$, longitudinal coordinate $-\tau$ and fixed transverse offset.
+The parent is common to both. Each quartet sum has full rank since
+two signed frequency gradients differ. Use as scaled coordinates the
+total offset divided by $r$, the parent spatial offset divided by $r$
+and $s=(P_0+\rho)/r$. The eight coordinates have independent
+differentials uniformly near the centers. Local changes of variables
+with a partition of unity give smooth compact densities converging
+with their derivatives.
+
+The measures give $r^{24}$, the profiles $r^{-12}$, total conservation
+$r^{-4}$ and the negative-frequency pole $r^{-1}$. The regular
+contribution is $O(r^8)$. Choose $\tau=r^{-3/2}$. The longitudinal
+phase is
+\[
+ e^{i\tau rs}e^{-i\tau(\rho+P_z)},\qquad
+ \rho+P_z=\frac{|P_\perp|^2}{\rho-P_z}=O(r^2).
+\]
+The second factor and fixed transverse phase tend smoothly to one.
+The integral of $e^{i\tau rs}/(s-i0)$ against the densities tends to
+$2\pi i$ times evaluation at zero by the positive-time step transform
+and uniform rapid decay. Reversed delay gives zero in this limit.
+On the limiting fiber the numerator is $-196\sigma$, the factor
+$1/(2\rho)$ tends to $3/4$ and the remaining integral is positive.
+Thus both dual responses divided by $r^7$ have nonzero limits.
+This gives no explicit lower constant at a specified finite radius.
+
+\para{Two delay scales}
+For a numerical check replace the bumps in the limiting integrals by
+unit $L^2$ Gaussians $\pi^{-3/4}e^{-|x|^2/2}$. Let $D,v,W$ be the
+derivatives in the 24 spatial variables of total momentum, $P_0-P_z$
+and $P_\perp$, respectively. Put $Q=[D;v]$ by stacking rows, and
+let $\Pi_D,\Pi_Q$ project onto the respective kernels. The plateau
+of the weighted pairing divided by $r^7$ for unweighted unit inputs is
+\[
+ -196\sigma\pi(3\pi/2)\pi^{-6}
+ (2\pi)^{19/2}/\sqrt{\det(QQ^T)}\simeq-843775.26\sigma .
+\]
+For $\tau r$ fixed the fraction of this plateau is the normal CDF
+at $\tau r\norm{\Pi_Dv^T}\simeq2.21939\tau r$ by differentiation
+of the Gaussian pole integral. For $t=\tau r^2>0$ fixed it is
+$\prod_j(1+1.5it\lambda_j)^{-1/2}$ by integrating the remaining
+quadratic phase, with $\lambda_j\simeq1.95593,2$ the eigenvalues of
+$W\Pi_Q W^T$. Principal value quadrature and angular averaging check
+these separate limits. The infinite Gaussian belongs to the tangent
+model only.
+
+\newpage
+\section{Energy needed to reach both receivers}
+
+Use the free energy of a real TT packet, with both conjugate halves,
+\[
+ E_i=\frac{c^2}{64\pi G}\int
+ \bigl(|\partial_t h|^2+c^2|\nabla h|^2\bigr)\,d^3x
+ =E_0 N(a_i)^2,\qquad E_0=\frac{\pi^2 c^4 L}{G}.
+\]
+Here $L=c/(2\pi f)$ for reference frequency $f$. The two squares
+cancel counterpropagating interference terms. This is a leading
+free energy, with no account of backreaction or generation losses.
+
+\para{The shared input}
+Call one shared wave the signal. Let $g$ be the smaller of the two
+ratios of output $N$ to signal $N$. The same bound holds for
+differences with fixed pumps. Put energy $p$ into the three other
+parent inputs and $a\le b$ into the two fresh triples. Equal sharing
+maximizes the product within a triple. For total $E=p+a+b$,
+\[
+ E^2-8pa=(p-a-b)^2+4p(b-a)\ge0,\qquad
+ g\le1.3\cdot10^{19}r^7\left(\frac{E}{6\sqrt{2}E_0}\right)^3.
+\]
+Half to the shared triple and a quarter to each fresh triple optimizes
+this upper bound. The actual transfer need not attain it.
+
+\para{An independent free-link test}
+Suppose instead the signal is the free radiation within $4r$ of $-K$.
+Take $r\le10^{-7}$, fresh plus, plus, cross screens and combined
+energy $E$ in the six fresh inputs. Pair the link with the low fresh
+wave along $z$ and the lower-frequency high wave with the reflected
+test along $y$. Derivative gaps exceed $1.8$ and $1.2$ respectively.
+Bound the remaining wave by spectral volume. With the enclosed
+two-polarization source norm 40 the weighted constant is below
+\[
+ \frac{40\pi^2\sqrt{4\pi/3}}{\sqrt{1.8\cdot1.2}
+       (0.95)(1.12)(0.55)(0.66)} <1424,\qquad
+ g\le1424r^{7/2}\left(\frac{E}{6 E_0}\right)^{3/2}.
+\]
+The entire link is allowed at both receivers for an upper bound.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Signal, $f=900$ Hz & $r$ & Necessary $E$ for $g\ge1$ & $2GEr/(c^4 L)$\\
+\midrule
+Shared input & $10^{-3}$ & $2.29\cdot10^{51}$ J & $0.712$\\
+Shared input & $10^{-5}$ & $1.06\cdot10^{56}$ J & $331$\\
+Shared input & $10^{-7}$ & $4.92\cdot10^{60}$ J & $1.53\cdot10^5$\\
+Free link & $10^{-7}$ & $6.47\cdot10^{64}$ J & $2.02\cdot10^9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both floors scale as $r^{-7/3}/f$. Frequency cancels in the last
+column. At $r=10^{-3}$ the reference duration $L/(rc)$ is $0.177$ s.
+Delivering the floor in that time takes about $1.29\cdot10^{52}$ W.
+No upper size follows from spectral support. The last column is a
+scale comparison, not a horizon criterion. These formal floors give
+no license to extrapolate the expansion to such fields.
+
+Run \code{energy.py} and \code{delay.py} in \code{experiments/resonance}
+for the integer enclosures, tensor checks and limiting models.
+\code{formal/EnergyBounds.lean} checks finite algebra only.
+
+\newpage
+\section{Where a wider spectrum opens a competing route}
+
+A second group of waves can acquire the momentum of free radiation
+when the pump spectrum is widened. A null subtotal would be irrelevant
+to an outgoing measurement if it could only occur off the final
+radiation shell. Here both conditions can hold together.
+
+\para{First extra cone}
+Keep the seven selected labels and equal spatial radii. Number the
+shared leaves 1 through 4 and the fresh leaves 5 through 7 in their
+given order. Apart from singletons, the full sum and the shared
+parent, there are 118 nonempty subsets. None can be null for
+$r\le0.0120$. By $r=0.0123$ exactly one of these subsets can be
+null on the outgoing shell at each receiver,
+\[
+ I_-=\{1,3,7\},\qquad I_+=\{2,3,7\}.
+\]
+This is a statement about a selected coefficient. Other signed counts
+may enter a detector band at these widths.
+
+\para{Exclusion}
+For each subset with $m$ leaves and subtotal $q$ put
+$D=|q_{\rm space}|-|q_0|$. Its change costs at most $2mr$.
+When this fails to exclude zero, both central magnitudes exceed $mr$.
+Write $\epsilon_i=\operatorname{sgn} k_{i0}$,
+$\epsilon=\operatorname{sgn} q_0$, $u=q_{\rm space}/|q_{\rm space}|$
+and $b=-\operatorname{sgn}D$ at the center. The gradient for leaf
+$i$ is $u-\epsilon n_i$. The increase toward zero satisfies
+\[
+ b\,\Delta D\le r\sum_i|u-\epsilon n_i|+
+ \frac{r^2}{2}\left[
+ \frac{\mathbf 1_{b>0}m^2}{|q_{\rm space}|-mr}
+ +\sum_{-b\epsilon\epsilon_i>0}
+ \frac{1}{|k_{i0}|-r}\right].
+\]
+Indeed the Hessian of a Euclidean norm is positive semidefinite with
+operator norm the reciprocal radius. Discard terms with negative
+coefficient in the directed second derivative. Integer enclosures
+give the claimed exclusions, including the other 117 subsets
+through $0.0123$.
+
+\para{Construction}
+Move the three indicated momenta along their respective unit
+gradients of the inner $D$ by equal distance $t$, recomputing their
+signed null frequencies. The inner gap changes from negative to
+positive between $0.0122$ and $0.0123$. Fix a root. Move the four
+remaining momenta along the unit gradients of the full $D$ at the
+original centers by a common distance $s$. Uniformly for this
+interval of $t$, the full gap is below $-0.0515$ at $s=0$ and above
+$0.0090$ at $s=0.0123$. Continuity supplies a second root with
+positive total frequency and negative inner frequency.
+
+Each extra subset overlaps the shared parent without containing it
+or being contained in it. Subtrees are nested or disjoint. No one
+tree can multiply both poles.
+
+\para{Nonzero tensor numerator}
+The same sign tests work in boxes of radii $10^{-16},10^{-15}$ about
+$t=0.012227078969340277$ and $s=0.010406375631509850$.
+Use lab TT screens on every leaf, projecting the $y$ seed for the
+four high inputs (plus) and the $x$ seed for all low inputs (cross)
+and the output. Insert the full cubic residual into the five-input
+residual with the four remaining waves. The integer enclosures of
+the two components of the coefficient of the inner inverse give
+\[
+ 19.954<\sigma F_+<19.956,\qquad 178.764<F_\times<178.765.
+\]
+The seven-input difference with inverse set to $\pm1$, divided by
+two, agrees numerically. The output is within $7r$ of its center,
+not fixed at that center. The numerator alone gives no finite-packet
+gain. See \code{experiments/resonance/cones.py} for the certificate.
 
 \newpage
 \section*{Reproducing the calculations}

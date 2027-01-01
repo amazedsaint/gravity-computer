@@ -1,0 +1,12 @@
+shared parent square below -0.004 in the narrow witness box
+side -1  118 masks excluded through .0120, all but 69 through .0123
+inner sign change (.0122,.0123), total gap at endpoints < -515/10000 and > 90/10000
+extra cone meets outgoing shell, overlapping masks exclude a double pole in one tree
+cross False bounds in 1e-6 -19955008 -19954978
+cross True bounds in 1e-6 178764837 178764864
+shared parent square below -0.004 in the narrow witness box
+side +1  118 masks excluded through .0120, all but 70 through .0123
+inner sign change (.0122,.0123), total gap at endpoints < -515/10000 and > 90/10000
+extra cone meets outgoing shell, overlapping masks exclude a double pole in one tree
+cross False bounds in 1e-6 19954978 19955008
+cross True bounds in 1e-6 178764837 178764864

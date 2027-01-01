@@ -23,6 +23,8 @@ The default CPU procedure includes these three checks. For the full [strength sw
 
 ## Retarded radiation and two receiving interactions
 
+For [fixed-energy transfer](EnergyBounds.md), the integer inequalities in [energy.txt](../results/energy.txt) use the screen enclosure in packet_support.txt. The [delay calculation](../results/delay.txt) checks the limiting Gaussian formulas, off-shell tensor composition and SI conversions. The [extra cone certificate](../results/cones.txt) encloses the three-input and five-input tensors. The independent numerical control uses both the full seven-input recursion and the TT reduction. EnergyBounds.lean verifies finite algebra.
+
 Read [the packet assumptions](FinitePackets.md) before interpreting the amplitudes. These commands test the local polarization table, enclose the spectral supports and transfer bounds, and compare the seven-input symbol against the contribution carried by the parent pole.
 
 ~~~sh
@@ -31,6 +33,11 @@ python3 experiments/resonance/support.py
 python3 experiments/resonance/packet.py
 python3 -m unittest discover -s tests -p test_radiation.py
 lean formal/Radiation.lean
+python3 experiments/resonance/energy.py
+python3 experiments/resonance/delay.py
+python3 experiments/resonance/cones.py
+python3 -m unittest discover -s tests -p test_cones.py
+lean formal/EnergyBounds.lean
 ~~~
 
 ## Check tilted carriers and diffraction
@@ -86,7 +93,7 @@ python3 experiments/relay/two_modes.py
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 438 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 444 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

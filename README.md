@@ -6,6 +6,16 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can a better pulse shape supply the missing gain?
+
+At fixed incident energy, narrower beams in momentum space spread out in space and time. For the selected seven-input response the best achievable amplitude scales as the **seventh power of spectral radius** as the radius shrinks. The proof allows arbitrary pulse shapes, polarizations and delays in the specified bands. Two receivers can attain this scaling simultaneously.
+
+At a 900 Hz reference frequency and dimensionless radius 0.001, matching the signal amplitude at both outputs would require at least **2.28 × 10⁵¹ J** in nine auxiliary waves in this formal channel. This is a necessary energy floor for one perturbative coefficient. Whether the nonlinear spacetime could transmit or amplify the signal is open.
+
+At wider bandwidth a competing group of three waves can also satisfy the radiation condition. The [cone calculation](docs/EnergyBounds.md#where-does-a-competing-route-open) locates the first such threshold between radii 0.0120 and 0.0123. Both tensor polarizations couple at a specified outgoing state. The finite-pulse strength remains open.
+
+[Try the energy calculator](examples/energy.html) · [Read the proof](docs/EnergyBounds.md) · [Check the integer bounds](results/energy.txt)
+
 ## Can the same wave reach two receiving interactions?
 
 **Two weak responses are possible in vacuum perturbation theory.** Four finite-energy packets produce radiation. Two groups of three fresh packets interact with that same field. Each group produces a distinct outgoing band. The calculation retains the full set of terms involving the seven inputs to each response.

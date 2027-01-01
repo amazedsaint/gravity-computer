@@ -8,6 +8,10 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Pulse shapes and the pump budget
+
+A [uniform energy estimate](docs/EnergyBounds.md) covers arbitrary spectra within two specified sets of seven input bands at every delay. The seventh power of spectral radius is sharp even for well separated packet centers. [Change the frequency and budget](examples/energy.html) to see what this implies for simultaneous transmission. The [Gaussian calculation](results/delay.txt) distinguishes the onset of delayed response from diffraction.
+
 ## Retarded radiation at two destinations
 
 In the [finite-packet calculation](docs/FinitePackets.md), four incoming waves produce a field shared by two receivers. Three fresh packets at each receiver supply the other momenta. The signed seventh-order coefficient in each of two disjoint output bands is nonzero at large delay. Its strength falls as inverse distance. [Change the pump geometry](examples/radiation_lab.html) to see where unwanted resonances enter. A separate norm estimate proves a large loss in the narrow, weak four-input channel. These results establish neither restoration nor two live NANDs.
