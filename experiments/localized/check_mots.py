@@ -7,16 +7,17 @@ import numpy as np
 from mots import search
 
 
-def schwarzschild(n, radius=.45):
-    """Ingoing Kerr–Schild data displaced by a Euclidean distance 0.07."""
+def schwarzschild(n, radius=.45, center=(.06, -.02, .03), stretch=(1, 1, 1)):
+    """Pull back ingoing Kerr–Schild data by X_i = stretch_i (x_i − center_i)."""
     m = 2*n
     coords = (np.arange(m)+.5-m/2)/n
-    xyz = [v-d for v, d in zip(np.ix_(coords, coords, coords), (.06, -.02, .03))]
+    xyz = [s*(v-d) for s, v, d in zip(stretch, np.ix_(coords, coords, coords), center)]
     r = np.sqrt(sum(v*v for v in xyz))
-    k = [1]+[v/r for v in xyz]
+    k = [1]+[s*v/r for s, v in zip(stretch, xyz)]
     u = np.zeros((20, m, m, m))
     for i, (a,b) in enumerate(zip(*np.triu_indices(4))):
         u[i] = radius/r*k[a]*k[b]
+    u[[4,7,9]] += (np.square(stretch)-1)[:,None,None,None]
     return u
 
 
@@ -72,6 +73,17 @@ def check():
     strict = search(u, 1/n, seed=.5, tolerance=1e-8)
     assert strict["converged"] and strict["status"] == "unresolved"
     print("Kerr-Schild horizon position, area and validation residual checks passed.")
+
+    stretch = (1.12, .93, 1.03)
+    u = schwarzschild(24, radius, (0, 0, 0), stretch)
+    low = search(u, 1/24, degree=6)
+    high = search(u, 1/24, degree=8)
+    assert high["status"] == "candidate" and high["inner_trapped"] and high["outer_positive"]
+    assert high["out_max"] < low["out_max"]/2
+    assert abs(high["r_min"]-radius/max(stretch)) < .001
+    assert abs(high["r_max"]-radius/min(stretch)) < .001
+    assert abs(high["area"]-4*pi*radius**2) < .001
+    print("Ellipsoidal Kerr-Schild control, degrees 6 and 8:", low["out_max"], high["out_max"])
 
 
 if __name__ == "__main__":

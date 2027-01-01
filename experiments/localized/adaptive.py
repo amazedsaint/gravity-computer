@@ -67,19 +67,19 @@ def measure(fine, parent, h, t):
                 sphere=sphere, speeds=caps.tolist())
 
 
-def run(n, p, path, rows=1, intervals=4, cfl=.24, fixed=False):
-    if (n not in (16,24,32,40,48,56,64) or p <= 0 or rows not in (1,4)
+def run(n, p, path, rows=1, intervals=4, cfl=.24, fixed=False, eps=.01, cadence=16):
+    if (cadence not in (16,32,64) or eps not in (0,.01) or n not in (16,24,32,40,48,56,64) or p <= 0 or rows not in (1,4)
             or not 0 < cfl <= .32 or intervals < 1):
         raise ValueError("invalid experiment")
     path.mkdir(parents=True, exist_ok=True)
     evolve = solver(True)
     h = 1/n
-    coarse = launch(n//2,p,side=4)
-    data = launch(n,p)
-    steps = math.ceil(n/(16*cfl))
+    coarse = launch(n//2,p,eps,side=4)
+    data = launch(n,p,eps)
+    steps = math.ceil(n/(cadence*cfl))
     schedule = []
     result = dict(data[-1], parent=coarse[-1], steps=steps, cfl=cfl,
-                  fixed=fixed, intervals=intervals, schedule=schedule, rows={})
+                  fixed=fixed, cadence=cadence, intervals=intervals, schedule=schedule, rows={})
     for i,(a,b) in enumerate(SIGNS[:rows]):
         row = f"{i:02b}"
         parent = initial(coarse, a, b)
@@ -89,13 +89,13 @@ def run(n, p, path, rows=1, intervals=4, cfl=.24, fixed=False):
         for j in range(intervals+1):
             try:
                 if j:
-                    status = evolve(fine,*fine.shape[1:],h,1/(16*steps),steps,
+                    status = evolve(fine,*fine.shape[1:],h,1/(cadence*steps),steps,
                                     parent,*parent.shape[1:])
                     if status:
                         raise RuntimeError(f"kernel returned {status}")
                 else:
                     fine = resize(fine, parent, 3*n)
-                sample = measure(fine,parent,h,j/16)
+                sample = measure(fine,parent,h,j/cadence)
                 samples.append(sample)
                 crop = middle(fine.shape[1:],(7*n//4,)*3)
                 np.save(path/f"{row}-{j}.npy",fine[crop])
@@ -103,12 +103,12 @@ def run(n, p, path, rows=1, intervals=4, cfl=.24, fixed=False):
                     break
                 if j == len(schedule):
                     if i:
-                        record.update(stop=(j+1)/16,reason="reference mesh stopped")
+                        record.update(stop=(j+1)/cadence,reason="reference mesh stopped")
                         break
                     schedule.append(3*n if fixed else size(parent,n))
                 fine = resize(fine,parent,schedule[j])
             except (ArithmeticError,np.linalg.LinAlgError) as exc:
-                record.update(stop=j/16,reason=str(exc))
+                record.update(stop=j/cadence,reason=str(exc))
                 break
         print(row, schedule, len(samples), record.get("reason","ok"),flush=True)
     (path/"run.json").write_text(json.dumps(result,allow_nan=False)+"\n")
@@ -122,5 +122,7 @@ if __name__ == "__main__":
     parser.add_argument("--rows",type=int,default=1)
     parser.add_argument("--intervals",type=int,default=4)
     parser.add_argument("--cfl",type=float,default=.24)
+    parser.add_argument("--eps",type=float,default=.01)
+    parser.add_argument("--cadence",type=int,default=16)
     parser.add_argument("--fixed",action="store_true")
     run(**vars(parser.parse_args()))
