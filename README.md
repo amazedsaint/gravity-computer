@@ -12,7 +12,7 @@ Imagine four beams that start at the same frequency. To drive the interaction we
 
 **Two pulse settings give exactly those shifts in a vacuum plane-wave model.** Focusing increases the local field amplitude by 12.47%. The beams must arrive from different directions and start at different times for these settings. One output from an aligned gate carries the wrong momentum to feed any of the four paths directly.
 
-[Open the conversion lab](examples/conversion_lab.html) · [See the measurements](docs/Conversion.md) · [Check the proof](docs/TransportProof.md)
+[Open the conversion lab](examples/conversion_lab.html) · [See the measurements](docs/Conversion.md) · [Repeat the sweep on a CPU](docs/Conversion.md#with-a-cpu) · [Check the proof](docs/TransportProof.md)
 
 Download the lab and open it in a browser. Compare a 16-cycle burst with a 64-cycle burst. The central frequency stays right in both. The longer burst drifts far enough in phase to miss the target.
 

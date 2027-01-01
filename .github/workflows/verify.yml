@@ -71,6 +71,7 @@ jobs:
           docker run --rm --network none gravity-replay python3 experiments/transport/certificate.py
           docker run --rm --network none gravity-replay python3 experiments/transport/spin.py
           docker run --rm --network none gravity-replay python3 experiments/transport/scan.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/cpu_grid.py
       - name: Test both helicities and the branched four-wave circuit
         run: |
           docker run --rm --network none gravity-replay python3 tools/check_sources.py

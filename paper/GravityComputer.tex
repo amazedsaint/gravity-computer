@@ -2922,7 +2922,7 @@ python3 experiments/relay/fork.py --gpu "$tmpdir/fork" --refine
 \para{Reading the verification record}
 The standard-library Lean files \code{Arms}, \code{Helicity}, \code{Carrier}, \code{Bridge} and \code{Relay} check identities, implications, scalar comparisons and induction. In particular the helicity proof takes the table of tensor coefficients as input. The conditional induction uses the error estimate supplied to it. The proofs do not formalize the Einstein recurrence, contour arguments, interval program, quadrature or existence of a suitable geometry. The Mathlib package concerns the classical optical model.
 
-For the full protocol see the \href{\repo/blob/research/time-dependent-transport/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/research/time-dependent-transport/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/research/time-dependent-transport/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/research/time-dependent-transport/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
+For the full protocol see the \href{\repo/blob/b39d2ee1555c3f91aa51b7c9ef3ec8b64ddd3c40/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/b39d2ee1555c3f91aa51b7c9ef3ec8b64ddd3c40/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/b39d2ee1555c3f91aa51b7c9ef3ec8b64ddd3c40/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/b39d2ee1555c3f91aa51b7c9ef3ec8b64ddd3c40/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
 
 \newpage
 \section*{Reproducing the gravitational converter}
@@ -2941,10 +2941,13 @@ The rational preconditioners for both families, in order, are
 \]
 The first check encloses two calibrations of the compact profile in Section 86. It also treats pulses of constant height $m/w$ in the same intervals. For the latter, the transfer inside one pulse is the exponential of the constant generator. The two area pairs are approximately $(-.279837,.354419)$ and $(.181364,-.569534)$. The certificate bounds each coordinate within $10^{-24}$ of its full printed center. These rectangular profiles serve as piecewise controls.
 
-Convolving each rectangle with an even nonnegative smooth kernel of unit integral and support radius at most $0.002$ also admits a retuned solution in each box of radius $0.005$. In the propagator difference formula, integrate the coefficient difference by parts using its primitive. Even smoothing gives a primitive supported in the edge strips. Its integral in absolute value is of second order in the smoothing radius. The boundary term has zero position row. The resulting maximum position error is $0.0006144$ and the maximum entrywise derivative error is $0.0036864$. With these preconditioners the smoothed contraction factors stay below $0.047$. The \href{\repo/blob/research/time-dependent-transport/docs/TransportProof.md}{interval proof} gives the complete bounds and rational checks.
+Convolving each rectangle with an even nonnegative smooth kernel of unit integral and support radius at most $0.002$ also admits a retuned solution in each box of radius $0.005$. In the propagator difference formula, integrate the coefficient difference by parts using its primitive. Even smoothing gives a primitive supported in the edge strips. Its integral in absolute value is of second order in the smoothing radius. The boundary term has zero position row. The resulting maximum position error is $0.0006144$ and the maximum entrywise derivative error is $0.0036864$. With these preconditioners the smoothed contraction factors stay below $0.047$. The \href{\repo/blob/b39d2ee1555c3f91aa51b7c9ef3ec8b64ddd3c40/docs/TransportProof.md}{interval proof} gives the complete bounds and rational checks.
 
-\para{Optional parallel perturbation sweep}
-With a CUDA compiler and compatible device, run
+\para{Checking every grid on a CPU}
+Run \code{python3 experiments/transport/cpu\_grid.py}. Integrate each pulse alone over the full interval. Multiply the second transfer by a free drift of $-9/4$ and then by the first transfer to remove one extra free flight. Evaluate the curvature by the five harmonics of Section 89. This replay shares the fourth-order integrator. Across 330,760 trials it reproduces all eight pass counts, centered radii and worst errors at the displayed precision, including one changed verdict under refinement.
+
+\para{Optional CUDA sweep}
+With a compatible device, run
 \begin{verbatim}
 tmpdir=$(mktemp -d)
 nvcc -O3 -arch=native experiments/transport/sweep.cu \

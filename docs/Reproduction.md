@@ -19,7 +19,7 @@ python3 experiments/transport/scan.py
 python3 experiments/transport/spin.py
 ~~~
 
-The [strength sweep](Conversion.md#repeat-the-strength-sweep) uses a CUDA compiler and a compatible device. The [archived grid](../results/transport_gpu.txt) reports both resolutions and differences from individual CPU replays. The entire CPU procedure below includes all three Python checks.
+The default CPU procedure includes these three checks. For the full [strength sweep](Conversion.md#repeat-the-strength-sweep) on a CPU, also run `python3 experiments/transport/cpu_grid.py`. It recomputes 330,760 trials and checks the [archived grid summaries](../results/transport_gpu.txt) at both resolutions. The optional CUDA version computes both pulses together in each trial.
 
 ## CPU experiments in Docker
 

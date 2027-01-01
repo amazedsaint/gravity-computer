@@ -119,6 +119,22 @@ The [offline lab](../examples/conversion_lab.html) needs only a browser. With No
 
 ## Repeat the strength sweep
 
+### With a CPU
+
+The [CPU replay](../experiments/transport/cpu_grid.py) checks all eight grids. Run it from the repository root after installing the transport dependencies.
+
+~~~sh
+python3 experiments/transport/cpu_grid.py
+~~~
+
+The two pulses have disjoint supports. Integrate each pulse separately over the whole flight using the SDK. Each calculation includes free propagation. To combine them, multiply the second transfer matrix by a free drift of −9/4 and then by the first matrix. The backward drift removes the extra free flight counted by using two full intervals.
+
+For an independent calculation of the clock trace, expand the envelope into five harmonics. Their relative frequencies are 1 + j/16 for j from −2 to 2, with weights (1, 4, 6, 4, 1)/16. Differentiating twice multiplies each weight by the negative square of that relative frequency. The curvature definition cancels the minus sign.
+
+The [CPU record](../results/transport_cpu.txt) reproduces all pass counts, centered radii and worst errors to the displayed precision, including the one change under refinement. The 330,760 evaluations count overlapping ranges and both resolutions. The CPU and GPU implementations share the same integration scheme. The adaptive trajectory check above uses a different scheme.
+
+### With a GPU
+
 With the transport dependencies installed, use a CUDA compiler and compatible device. Each thread integrates a separate two-pulse geometry and compares both clock traces in double precision. The Python driver checks the determinants, the sampled minimum, agreement with CPU calculations and the effect of refinement.
 
 ~~~sh
