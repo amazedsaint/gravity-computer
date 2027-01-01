@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.10.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-A gravitational NAND sign can be measured, but none of the tested vacuum launches restores two reusable children. We derive a reflection obstruction for a polarization-tolerant family and a conditional limit on critical tuning under pump jitter. In a separate classical optical model, three quadratic mixing sections give two exact copies of the signed answer with vanishing first data derivatives. An interval calculation bounds both complex errors below $4.2\%$. Simulated four-bit addition exposes a failure invisible to final sign checks. A physical switch and autonomous vacuum restoration remain open.
+A gravitational NAND sign can be measured, but none of the tested vacuum launches restores two reusable children. We derive a reflection obstruction for a polarization-tolerant family and a conditional limit on critical tuning under pump jitter. In a separate classical optical model, three quadratic mixing sections give two exact copies of the signed answer with vanishing first data derivatives. Independent interval bounds give less than $2\%$ field error per optical child under specified perturbations. A hidden failure in an ideal pulse adder is certified. We distinguish internal spectral computation and conditional Newtonian readouts from autonomous waveform delivery. A physical switch and autonomous vacuum restoration remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 derive the optical switch, error bounds and arithmetic tests.
+Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 develop the optical computer. Sections 68--75 compare the source constructions and give independent proofs and tests.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -1480,7 +1480,7 @@ python3 tools/check_proofs.py
 The first command checks null expansions on analytic slices. The second reads the saved numerical observations. With a compiled kernel in the directory specified by \code{SOLVER\_DIR}, the driver \code{experiments/localized/critical\_cases.sh} takes an empty output directory and repeats the scans. Use the audit's \code{--collect} option to read that directory.
 
 \para{Verification boundary}
-The 286 Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates, common subtraction and conditional travel bounds. The analytic arguments, geometric diagnostics, evolutions and numerical signs require independent review.
+The standard-library Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates, common subtraction and conditional travel bounds. The geometric diagnostics, vacuum evolutions and numerical signs require independent review.
 
 \newpage
 \section{Does the focus precede the inputs?}
@@ -2160,6 +2160,202 @@ First characterize the complex transfer and residual harmonic ports of each sect
 Independent pump and reference distribution, group-delay matching, loss between gates, phase noise, nonlinear parasitic channels, spontaneous emission, synchronization and mode-selective detection require experimental measurements. The error box bounds deterministic classical fields. No quantum noise threshold, fabricated device, speed, wall-plug efficiency or computational advantage is inferred.
 
 \newpage
+\section{Which gravitational computation does the literature establish?}
+
+The December 31 collection [34] describes two gravity programs. The vacuum manuscripts use waves within an evolving spacetime. The Newtonian manuscripts study point masses and maps between sections. We distinguish what the source constructions require from what our finite experiment tested. The source statements are external results here. The local proof checks do not verify the complete external developments.
+
+\para{Amplification and branching}
+Vacuum I [1, Cc1, Cc3.1, Co2.2, Cp2.1] explicitly addresses the small size of a quartic product. In rescaled variables it uses successive bridges with frequency-dependent transit times, gain and diffraction losses. A logic gate has four incident arms and one outgoing target. A graph can deliver a signal to several terminals. On filtered and embedded spectra the scalar product is $f_1 f_2\overline{f_3 f_4}$. Linear combinations, masks, selected delays and embedding are part of the operation. A two-gate stage aligns four terminal spectra. The internal program even includes an interpreter [1, lines 17858--17862]. Sections 50--58 test a different physical interface. A pair of sampled tensors on a fixed grid does not represent that scheduled spectral network.
+
+\para{Orders of interaction}
+Vacuum IV [25, lines 206--245] prescribes a homogeneous quadratic coefficient on a continued spectral subspace of a fixed-inflow return with linear part $I+\sigma A$ for a stable generator $A$. The ray graph is a separate geometric conclusion. The coefficient need not equal a component of a fresh pulse in the coordinates of Section 52. Vacuum V [17, lines 844--895] uses resonant cubic combinations with phase covector $p_1+p_2-p_3$ also null. The example balances amplitudes by propagation and mixes cubic and quartic paths. Neither order identifies a material susceptibility for vacuum. The bounds of Sections 28 and 54 assume a particular fixed family or regularity under retuning. Changing frequencies, timing and the geometry together can leave those hypotheses.
+
+\para{What may be inferred about the field}
+The high-frequency limit in Vacuum III [24] controls beam displacement through caustics. First derivatives of the metric converge weakly in the cited construction. This supplies no strong approximation for the desired child waveform. Vacuum II [35] compares marked asymptotic radiation with matched shear change and angular flux. Equal free seed norms cannot replace those conditions. Vacuum VI [18, lines 467--475] allows a prescribed finite list of continuous linear measurements of incoming news to remain fixed across distinct formation and concealment thresholds. A local outgoing tensor measurement addresses neither threshold. Reflection here requires uniqueness and equivariance on the regular evolution under test. We do not extend that assumption across a Cauchy horizon.
+
+\newpage
+\section{What a zero-preserving spectral update can compute}
+
+\para{Encoding}
+In Vacuum I [1, Vi1.1--Vi1.2], the Boolean update preserves the all-zero state. Each output is represented by a homogeneous polynomial $H_j$ of a common degree that is a positive power of four. For scalar complex data $v$ at a frequency, form $\phi(H_j(|v|^4))$, with $\phi(z)=(4|z|^4-|z|^{16})/3$. The fourth powers act componentwise. A signed pair $+1,-1$ loses its distinction at this step.
+
+Use occupation bits $a,b$ and a third bit $c$. Requiring silence on $000$ rules out an unconditional NAND of $a,b$. The zero-preserving rule $c(1-ab)$ yields NAND at $c=1$. Our prescription for two tracks is the same polynomial on each. With complex inputs $x,y,r$, set
+\[
+ u=|x|^4,\qquad v=|y|^4,\qquad w=|r|^4,\qquad
+ H=w^4-uvw^2,\qquad F=\phi(H).
+\]
+On bits $H=c(1-ab)$, hence $F=c(1-ab)$. With $p=|z|^4$,
+\[
+ 3(1-\phi(z))=(p-1)^2(p^2+2p+3),\qquad 3\phi(z)=p(4-p^3).
+\]
+The first real derivatives vanish at both words. For a common incident profile $z$, homogeneity gives $F(az,bz,cz)=c(1-ab)\phi(|z|^{16})$. All active outputs share the same factor, which generally differs from $z$.
+
+\para{Finite independent errors}
+Impose $|x-a|,|y-b|\le\delta=.04$, $|r-1|\le\rho=.001$. Put $S=|r|^8$ and $P=|x|^4|y|^4$. Then $H=S(S-P)$ increases in $S$ and decreases in $P$, since $2(1-\rho)^8>(1+\delta)^8$. Use the two endpoints $(1\pm\rho)^8$ for $S$. With an occupied answer the extremes of $P$ are $0$ and $\delta^4(1+\delta)^4$. With an empty answer they are $(1\pm\delta)^8$. Each extreme is attainable. For $t\ge0$, $\phi'(t)=16t^3(1-t^{12})/3$, so the worst errors follow from the endpoints and evenness.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Data & Desired occupation & Worst error, rounded up\\
+\midrule
+00, 01, 10 & 1 & .00911810\\
+11 & 0 & .02595872\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each scalar track can tolerate another $.014$ complex error and stay within the input disk. In contrast, $x=y=1.05,r=1$ gives error above $.06928$. The sharper guarantee concerns aligned samples with fresh references. In [1] the ideal frequency shifts, leading model with cutoffs and dilations, and exact instructions are distinct. Our duplicated scalar assignment alone does not implement masks, small errors between peaks, physical branching or a radiation budget.
+
+\newpage
+\section{A conditional three-body readout and its failure on reuse}
+
+\para{Dynamical premise}
+Assume the symplectic approximation theorem of Newtonian II [36, Theorem 1.1]. For three positive masses in the plane at fixed negative energy, smooth symplectic prescriptions on finitely many disjoint closed balls with disjoint images can be approximated by a common iterate of a regularized return in an adapted chart. Choose uniform coordinate accuracy strictly better than $1/200$. The chart, branch, section, positive iterate count $n$ and arbitrarily small nonzero angular momentum can depend on this prescription. The count need not give a common elapsed physical time. The section uses reduced variables and permits regularization of isolated binary collisions.
+
+\para{Four prescriptions}
+Use canonical coordinates $(q,p)\in\mathbb R^2\times\mathbb R^2$. Index words by $i=2a+b$. Put $c_i=(1-2a,1-2b)$ and $Y_i=2ab-1$. For the closed radius-$1/10$ ball about $(c_i,0)$ prescribe the affine map
+\[
+ Q=(Y_i,Y_i)+(q-c_i)/4,\qquad P=(i,0)+4p .
+\]
+It extends smoothly to all of the chart space. The differential scales $dq_j$ by $1/4$ and $dp_j$ by $4$, preserving $\sum_j dq_j\wedge dp_j$. The initial centers are separated by at least 2. The image intervals in $P_1$ each have radius $.4$ about distinct integers, so the images are disjoint. These checks meet the hypotheses on the prescribed maps.
+
+\para{Readability and limits}
+For the approximating return $\Psi^{-1}R^n\Psi$ both readout coordinates differ from $Y_i$ by strictly less than $.1/4+.005=.03$. The first conjugate coordinate differs from $i$ by less than $.4+.005=.405$, giving unique recovery by rounding. However, for $i=1,2,3$ it exceeds $.595$. Every admissible launch has $|p_1|\le .1$. Thus three words leave every input ball and this prescription cannot be reused directly. We have proved a conditional existence claim for section readings. The SDK implements the target, with the dynamical approximation explicitly an assumption.
+
+Newtonian III [37] permits reversible cell permutations on a success set under its scale and resource hypotheses. Its lost flux bound is absolute. Newtonian IV [38] relates the unconditional weights of decoded words to a universal machine and constructs positive-volume sets for halting programs. These results do not certify a finite-accuracy launch for arbitrary programs. Even in the six-body example of Newtonian V [39], a computable limiting probability for each fixed bounded detector does not imply an algorithm choosing the detector size for an arbitrary survival tolerance.
+
+\newpage
+\section{An independent sharp test using both gravitational ports}
+
+In Section 57 write $X,Y$ for the complete measurements of words 1110 and 0110 at a fixed time. For a joint receiver take the root mean square of the two normalized port norms on both input and output. The target pair $T$ has unit norm and the answers are $T,-T$. Put $d=\|X-Y\|$. If a processor expands this pair by a factor of at most $G$ and every child error is at most $e$, the triangle inequality gives
+\[
+                      2\le 2e+Gd .
+\]
+For $G=1$ and $d\le2$, the rule $Z\mapsto(d/2-\|Z-X\|)T$ attains $1-d/2$ on both words. It is nonexpansive by the reverse triangle inequality. This abstract rule stores a prototype. Energy conservation alone does not imply nonexpansion.
+
+\para{Can common subtraction suffice?}
+At one port the optimal common subtraction centers the two residuals $X-T,Y+T$ at their midpoint. With the single-port distance $d_j$, $p=\langle X,T\rangle$ and $q=\langle Y,T\rangle$ the minimax radius has square $1+d_j^2/4-(p-q)$. The six measured projection pairs satisfy $p<q$ on every pair.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Joint optimum at $G=1$ & Subtract at $-y$ & Subtract at $+y$\\
+\midrule
+24 & .969586083 & 1.000684195 & 1.000721678\\
+32 & .969378891 & 1.000688405 & 1.000725042\\
+40 & .969466986 & 1.000685182 & 1.000721502\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=40$ a successful joint pair needs $G>30.65$ for $e=.064$. If unmodeled measurement errors can independently reach $.032$ at each port, even a joint observer with arbitrary gain can receive the midpoint under both labels. The same pair is closest at each port in all 31 four-word tables. The noiseless external detector in Section 58 never had to work on those overlapping uncertainty sets.
+
+A second implementation regenerated the templates from their polynomial coefficients on the half-cell lattice. Replaying the raw fields gave a largest absolute difference of $3.31\cdot10^{-13}$ or less in 30 distances, projections and errors. The same check verifies transverse trace-free identities, parity and continuum ball integrals rationally. A variant of Section 55 takes the two perturbed tensors to be $\sqrt{1+k^2}D_0$ and $\sqrt{1+k^2}R_0$. Their free norms are unchanged, and the relative perturbations are $\sqrt{2-2\cos\theta/\sqrt{1+k^2}}<.00285$. The reflection conflict persists. Each geometry must still satisfy the constraints. This comparison neither preserves the nominal ADM mass by assumption nor bounds the continuum evolution error.
+
+\newpage
+\section{A real analysis proof for the three-section optical gate}
+
+\para{Direct trajectories}
+The separate Lean development in \code{formal/analysis/Optical.lean} checks the real differential equations and their complex variations. It constructs nominal trajectories $s=kE/\cosh(h-Ez)$, $b=E\tanh(h-Ez)$ with $k=\pm1$. For the middle stage choose a positive root $w$ of
+\[
+          (1-\sinh^2w)\cosh w-2w\sinh w=0.
+\]
+The left side is positive at zero and negative at $\operatorname{arsinh}(1)$. Setting $\lambda=\sinh w$ recovers Section 60. The theorem \code{exactNAND} chooses the root before quantifying the two bits. It gives all three paths and the signed field after the split.
+
+\para{Conserved variations}
+Write $x+iy,p+iq$ for first variations about a real solution. Then $x'=bx+sp$, $y'=-by+sq$, $p'=-2sx$, $q'=-2sy$. Direct differentiation gives four first integrals
+\[
+ H=sx+bp,\quad J=2sby-s^2q,\quad
+ p-bx/s+zH,\quad 2sy+bq+zJ .
+\]
+The nominal signal never vanishes. For input $(a,B)$, output $(a,-B)$, length $t$ and $p(0)=q(0)=0$, eliminating the final harmonic gives
+\[
+ (a^2+B^2)(x(t),y(t))=(a^2-B^2-ta^2 B)(x(0),y(0)).
+\]
+The right side vanishes at the calibration. In addition $Bp(t)=-a x(0)$ and $a q(t)=-2B y(0)$. The proof constructs solutions for arbitrary signal directions and establishes cancellation for every such variation.
+
+\para{Beyond first variation}
+Let $D$ be the difference of an actual complex solution and its real nominal trajectory, $V$ the first variation with matching initial data, and $W(x,y,p,q)=2(x^2+y^2)+p^2+q^2$. Put $U=W(D)$ and $R=W(D-V)$. Under the loose initial power ceiling 16 on both solutions, conservation bounds each harmonic component by 4. Expanding at the midpoint gives $U'\le16U$. The remainder follows the linearized equation forced by the quadratic field $F(D)$ with $W(F(D))\le U^2$. The weighted inner-product inequality gives $R'\le17R+U^2$. Consequently $(R+U^2)'\le33(R+U^2)$. Multiply by $e^{-33z}$ and use $R(0)=0$.
+
+At the middle exit the linear signal vanishes. With fixed harmonic supplies throughout, let $x,w$ denote twice the squared signal errors before section one and after section three. The theorem \code{quadraticCascade} gives
+\[
+                  w\le e^{16t_3}e^{33t_2}(e^{16t_1}x)^2 .
+\]
+This proves quadratic suppression of field errors in a neighborhood. The coefficient serves only to establish order. The usual global existence and uniqueness argument for a smooth bounded trajectory is separate. The formal inequality holds for any such solutions.
+
+\newpage
+\section{A second finite-error proof by reciprocal amplitude}
+
+Keep the error box of Section 63. Fold the intended sign into the input of each section. Write $s=r e^{i\theta}$ and $u+iv=b e^{-2i\theta}$, with $a=r(0)>0$, $U=u(0)$ and $V=v(0)$. The flow gives
+\[
+ r'=ru,\quad \theta'=v,\quad u'=-r^2+2v^2,\quad v'=-2uv,\quad
+ E^2=r^2+u^2+v^2.
+\]
+The first equation and bounded $u$ keep $r>0$. Put $Q=a/r$. Then $v=VQ^2$, $Q(0)=1$, $Q'(0)=-U$, and
+\[
+ Q''=E^2Q-3V^2Q^5.
+\]
+Let $Q_0=d e^{Ez}+(1-d)e^{-Ez}$ with $d=(1-U/E)/2$. Variation of constants gives
+\[
+ Q_0(z)-Q(z)=3V^2\int_0^z\frac{\sinh(E(z-h))}{E} Q(h)^5\,dh\ge0 .
+\]
+Thus $Q\le Q_0\le M=\max(1,Q_0(t))$ throughout the section. The difference is convex. With $C=3V^2M^5$, bound its value at $t$ by $A=C(\cosh(Et)-1)/E^2$ and its derivative by $C\sinh(Et)/E$. Intersect the resulting radius bounds from $a/Q$ and $r^2=E^2-(Q'/Q)^2-V^2 Q^4$ when the lower bound for $Q$ is positive. The chord bound on the difference yields
+\[
+ I_0-tMA\le I=\int_0^t Q^2\,dz\le I_0=\int_0^t Q_0^2\,dz.
+\]
+For signal $x+iy$ and pump $B+iq$ define $h=y/x$. The phase is
+\[
+ \theta(t)=h\left(\frac{\arctan h}{h}-\frac{2BI}{1+h^2}\right)
+                       +qI\,\frac{1-h^2}{1+h^2}.
+\]
+Keep the common factor $h$ and enclose the continued quotient by $[1-h^2/3,1]$. Use $\cos\theta\ge1-\theta^2/2$ and $|\sin\theta|\le|\theta|$.
+
+\para{Closed covers}
+A separate integer program uses endpoints in units of $2^{-64}$, bisects closed boxes and propagates their enclosing rectangles, including the injections. The exponential bounds are $(1+z/n)^n\le e^z\le(1-z/n)^{-n}$ for $0\le z<4$, $n=2^{30}$. The two-section run accepts $49+154$ boxes and bounds the real, imaginary and complex errors below $.023,.0032,.024$. The three-section run accepts $9+413+11$ and gives $.019,.003,.020$. Both output rectangles fit inside the input limits. In Section 63 the three-stage squared pulse bound becomes $.020^2+25/12500<.049^2$. This argument covers the same specified classical errors. The integer implementation and comparison integral are separate from the Lean identities.
+
+\newpage
+\section{What happens if all the sources change phase?}
+
+Vacuum V [17, lines 20400--20428] notes that a homogeneous return of degree $\ell>1$ at a nonzero fixed point $h$ obeys $DR(h)h=\ell h$. A phase-equivariant return satisfies $DR(h)(ih)=ih$. The manuscript uses several paths with different interaction orders, matched first variations and the same earlier epoch. Its recurrent pump is selected as part of a periodic solution. Our material design has external harmonic supplies. The phase control below tests exactly which first derivatives it can cancel.
+
+\para{Shared rotation}
+The equations are covariant under
+\[
+       (s,b)\longmapsto(e^{i\delta}s,e^{2i\delta}b).
+\]
+Substitution verifies both equations, and the real couplers commute with the corresponding rotations. The Lean theorem \code{rotate} checks the rotation of a real path. With all sources rotated together each clean child rotates too. Its error against the original fixed unit target is $2|\sin(\delta/2)|$. Thus the nominal $.064$ radius is reached at $2\arcsin(.032)\simeq .064011$ radians. It is essential to state what fixes the reference.
+
+\para{Separate pumps}
+Measure the angular changes of the two nonzero supplies as $2\delta_2,2\delta_3$. In the middle section the input phase sensitivity with fixed pump vanishes. Joint covariance then implies unit response to $\delta_2$ alone. In the last section $b_{\rm out}=0$ and $A^2/E^2=1/9$. The incident signal phase sensitivity in Section 60 therefore gives
+\[
+ g_2=(1-B_3 t_3)/9=-.0735482193\ldots,\qquad
+ g_3=1-g_2=1.0735482193\ldots .
+\]
+The phase derivatives of a child with respect to either input or the fundamental reference vanish at fixed supplies. The two pump derivatives sum to one. All five derivatives agree with independent variational integration on all words.
+
+\para{Finite checks}
+For a shared rotation $.08$ radian, every second-generation child in the 16 combinations fails a fixed-frame test, with error $.07997867$. In the known rotating frame the measured numerical error is below $2\cdot10^{-13}$. Only changing the two data phases by $.08$ gives worst error $.00008766$. These interventions probe outside the local phase budgets.
+
+With the local three-stage error rectangle in Section 73, write the child in the common frame as $\pm(1+r+iy)$. Its squared fixed-frame error is $(1-\cos\delta+r)^2+(\sin\delta+y)^2$. The bounds $|r|<.019$, $|y|<.003$ guarantee success through $|\delta|=.0575$ and failure from $.0672$ to $\pi$ for the wrapped magnitude. A common phase reference is part of the specification.
+
+\newpage
+\section{Certifying a hidden failure and testing the dispersive adder}
+
+\para{An interval lower bound}
+For the ideal order-64 pulses in Section 66, all eight odd ordered inputs summing to 16 have the same gate-78 expression and positive target. It involves 32 distinct expressions including itself. A branch-free real formula for the signal after one section of length $L$ with input $a$ and pump $B$ is
+\[
+ u=|a|L,\; v=BL,\; w=u^2+v^2,\;
+ g(w)=\sinh(\sqrt w)/\sqrt w,\;
+ S=\frac{\operatorname{sign}(a)u}{L D},\; D=\cosh(\sqrt w)-vg(w)
+\]
+with $g(0)=1$. On the certified bins $0\le v<1$ and $w\le4$. Set $J=(\cosh(\sqrt w)-g(w))/w$ by continuity. Comparing series gives $0\le J\le g/3$. Then $D_u=u(g-vJ)\ge0$, $D_v=(v-1)g-v^2J\le0$. The series for $D$ has nonnegative coefficients in $u^2$. Thus $D-uD_u$ is nonincreasing in $u$ and the minimum of $u/D$ on an interval occurs at an endpoint. For the maximum, bound the sign of $D-uD_u$ at each end or use the upper numerator and lower denominator.
+
+Propagate intervals through all ancestors over 1,800 bins partitioning $[.99,1.025]$. For a computed field interval $[a,b]$ and target range $[p,q]$, a lower bound on the pointwise error is $\max(0,p-b,a-q)$. Sum its square times the respective bin widths. Integer enclosures of the setpoints, exponentials and power series give
+\[
+ \int_{.99}^{1.025}(S_{78}-T)^2\,dt\ge .004080635205.
+\]
+Convexity of $e^{-2x}$ on $[0,1]$ bounds the integral of $T^2$ up to one by $1-6/455$. Above one use $t^{64}\ge1+64(t-1)$ and $e^2>7$ to add at most $1/896$. The resulting half-line integral is below $.988$. By evenness the relative error is at least $.064266613>.064$. This certifies at least eight failures. The claims about other wires and final passes are numerical.
+
+\para{An independent propagation calculation}
+For the mild setting of Section 64, a separate static netlist and dealiased Fourier Galerkin solver use fourth-order integration in the interaction picture. With 1,023 retained modes and 32 steps per section the worst error over $256\cdot84$ wire scores was $.0436097120$. The worst final error was $.0388120736$. Every pair passed. Doubling steps changed any score by at most $1.81\cdot10^{-8}$ at this bandwidth. The stronger setting failed all four one-bit cases. These results support the finite simulations and provide no continuum enclosure for dispersion or loss.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The runnable circuits use Python's standard library. The continuum calculations are separate. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -2227,7 +2423,34 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 286 reports across 19 files cover finite statements, including geometric and robustness inequalities, power derivatives and weighted perturbation identities. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 339 standard-library reports across 23 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+
+\newpage
+\section*{Reproducing the independent checks}
+The archived comparison uses a single revision of the December 31 mathematics collection [34]. The exact source file hashes are in \code{results/sources.json}. The local check verifies reference paths. The optional network check verifies the pinned source bytes and line ranges. Neither command verifies an external proof.
+\begin{verbatim}
+python3 tools/check_sources.py
+python3 tools/check_sources.py --fetch
+\end{verbatim}
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks the top-level Lean files separately.
+\begin{verbatim}
+python3 tools/check_optical.py --fetch
+python3 tools/check_optical.py
+python3 tools/check_proofs.py
+python3 -m unittest discover -s tests
+\end{verbatim}
+The SDK modules \code{occupation} and \code{newtonian} implement the scalar rule and affine target in Sections 69--70. To check the gravitational pair and the optical bounds, use Python, NumPy and SciPy as described in the reproduction instructions.
+\begin{verbatim}
+python3 tools/check_pair_verdict.py
+python3 experiments/parametric/independent_bounds.py
+python3 experiments/parametric/phase_control.py
+python3 experiments/parametric/certify_edge.py
+python3 experiments/parametric/independent_adder.py --full
+\end{verbatim}
+The raw field check takes the optional argument \code{--raw} followed by the directory containing the three refined grids. The proof of Section 73 and the integer lower sum of Section 75 require Python assertions. The short independent adder check omits \code{--full} and tests only small circuits together with the four-bit wiring.
+
+\para{Decision}
+A credible vacuum test of the spectral construction must select a common reference and code, propagate all masked terminal profiles with the required delays, follow the energy supply and test a second update on the actual outputs. The localized tensor failures do not decide that experiment. In the material model a physical experiment must also measure relative pump phase and transmission of the full pulse. Passing only a truth table cannot establish reuse.
 
 \newpage
 \section*{References}
@@ -2297,6 +2520,18 @@ The addition uses low-bit-first fields. Only the final assertion decodes the sig
 [32] Q. Guo et al. \href{https://doi.org/10.1038/s41566-022-01044-5}{Femtojoule femtosecond all-optical switching in lithium niobate nanophotonics}\@. \arx{2107.09906}, Figs.\ 1--3.
 
 [33] R. Slav\'ik et al. \href{https://doi.org/10.1038/nphoton.2010.203}{All-optical phase and amplitude regenerator for next-generation telecommunications systems}. Nature Photonics 4, 690--695 (2010).
+
+[34] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md}{Mathematics collection, December 31, 2026}. Families 390 and 391.
+
+[35] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/build/main.tex}{Vacuum gravitational collapse II. Gravitational radiation and the endpoints of null infinity}. Manuscript, December 2026, lines 311--376.
+
+[36] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/build/main.tex}{Symplectic approximation and scattering in the Newtonian three-body problem}. Manuscript, December 2026, Theorem 1.1.
+
+[37] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/build/main.tex}{Tidal observation and steering in the Newtonian N-body problem}. Manuscript, December 2026, lines 110--132.
+
+[38] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/build/main.tex}{Universal computation and algorithmic randomness in Newtonian gravity}. Manuscript, December 2026, lines 121--159 and the program construction.
+
+[39] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex}{Newtonian explosions and superlinear escape in the semiclassical limit}. Manuscript, December 2026, lines 174--183.
 
 }
 \end{document}

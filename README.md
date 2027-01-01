@@ -6,15 +6,23 @@ One piece of their [restoration rule][restore] is easy to try on a calculator.
 
 <p align="center"><img src="docs/equations/432e4e9fe0b68f3a7766.png" alt="ϕ(z)=(4&#124;z&#124;^(4)−&#124;z&#124;^(16))/(3)." width="202"></p>
 
-Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both values, so a small amplitude error shrinks to second order. The manuscript uses this idea with internal copies of spectral data. It leaves a practical question.
+Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both values, so a small amplitude error shrinks to second order. The manuscript uses four aligned spectra, scheduled amplifying paths and branching to regenerate digits. Our question concerns a particular interface between gates.
 
 **Can one collision of gravitational waves send two clean answers into two more copies of the same gate, while the information about the inputs escapes in other radiation?**
 
-**Both receivers can read the NAND answer. A reusable gravitational gate is still open.** We found a pair of wave shapes that cancel the ordinary linear response. This lets the interaction determine the answer. The measured field remains far from a fresh input. We have yet to separate the history and deliver the two full waveforms to new gates.
+**The localized experiment can read NAND at both receivers. It fails to restore two reusable gravitational inputs.** We found a pair of wave shapes that cancel the ordinary linear response. This lets the interaction determine the answer. The measured field remains far from a fresh input. We have yet to separate the history and deliver the two full waveforms to new gates.
 
 The SDK includes a reversible reference model and a gate derived from classical optical field equations. The vacuum experiments test whether gravity alone can provide that interface. The arguments here stand independently of the manuscript's cosmic censorship claim.
 
 [Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
+
+## What do the December 31 manuscripts imply?
+
+The [source comparison](docs/Sources.md) distinguishes three questions that need different tests.
+
+* **Can an internal spectral rule compute NAND?** Yes, at the level of an aligned scalar sample. Vacuum I requires a rule that preserves silence. A separate occupied reference track lets the [occupation code](docs/Occupation.md) meet that condition. With 4% data error and 0.1% reference error the sharp output error is below 2.596%. The two tracks still need physical routing and amplification.
+* **Can our measured gravitational fields drive two more gates?** No in the tested configuration. On the finest grid even a joint processor that never increases distances has a [sharp worst error of 96.95%](docs/PairVerdict.md) for two opposite answers. The bound is specific to these observations and gain condition. Other gravitational architectures remain open.
+* **Could three Newtonian bodies give two readings?** Under the [symplectic approximation theorem](docs/NewtonianReadout.md), a single common return iterate can put both signed answers within 3% of target in an adapted chart. Three of the four words leave the input region. The map cannot be iterated as the same gate without further preparation.
 
 ## Can the waves themselves drive a circuit?
 
@@ -22,7 +30,9 @@ The SDK includes a reversible reference model and a gate derived from classical 
 
 ![Optical transfer through three sections and waveform errors for two designs](docs/switch.svg)
 
-The [finite error proof](docs/Parametric.md) allows 10% real and 1% imaginary input errors, specified supply and coupling errors, and gives a complex output error below **4.2%**. It applies to classical modes with an aligned phase reference. The [propagation study](docs/Pulses.md) separately tests finite pulses with dispersion, loss, timing drift and phase mismatch. With mild disturbances the simulated [four-bit adder](docs/WaveArithmetic.md) passed every wire on **256 of 256** ordered input pairs. Stronger disturbances passed all 16 forks and failed a one-bit addition test. No device has been fabricated.
+The [real analysis proof](docs/Proof.md) verifies the nominal optical trajectories and quadratic error suppression in Lean. A [separate integer enclosure](docs/IndependentBounds.md) allows simultaneous 10% real and 1% imaginary data errors plus specified reference, pump, length and junction errors. It bounds each complex child error below **2.0%** for the three-stage design and **2.4%** for two stages. A [common phase rotation](docs/PhaseControl.md) still rotates both children.
+
+With mild propagation effects, two independent simulations of the [four-bit adder](docs/WaveArithmetic.md) passed every wire on **256 of 256** ordered input pairs. In the ideal time-local order-64 model, an [interval lower bound](docs/AdderCheck.md) proves eight gate-78 failures that final output checks miss. A stronger disturbance setting passed all 16 forks and failed a one-bit adder. These are distinct tests. No device has been fabricated.
 
 [Explore a switch](examples/wave_lab.html) · [Run the SDK](#run-the-research-sdk) · [Which wires fail?](docs/Edges.md) · [Experimental context](docs/ParametricSources.md) · [Reproduce](docs/Reproduction.md)
 
@@ -90,6 +100,8 @@ python3 -m examples.screen
 
 | API | What you can test |
 |---|---|
+| [gravity_computer.occupation](docs/Occupation.md) | Restore two scalar occupation tracks and compute the sharp input-error bound |
+| [gravity_computer.newtonian](docs/NewtonianReadout.md) | Evaluate, invert and decode four symplectic targets with rational coordinates |
 | [gravity_computer.parametric](docs/Parametric.md) | Propagate coherent envelopes, recover unused modes, and route an adder |
 | [gravity_computer.separation](docs/Separation.md) | Test the sharp noise radius, nonlinear gain and affine limits of a measured port |
 | [gravity_computer.pumped](docs/PumpedSDK.md) | Reverse a real-amplitude tree and audit every supply and record |
@@ -373,7 +385,7 @@ bash tools/check.sh
 RUN_CUDA=1 bash tools/check.sh
 ```
 
-Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the CUDA tree test. The [two-polarization sweep](docs/Receiver.md#reproduction) and [nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) run separately. The [directed interval check](docs/SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. For just the formal checks run `python3 tools/check_proofs.py`.
+Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the CUDA tree test. The [two-polarization sweep](docs/Receiver.md#reproduction) and [nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) run separately. The [directed interval check](docs/SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. Run `python3 tools/check_proofs.py` for the standard-library proofs. Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](docs/Proof.md).
 
 | Lean file | Checked statements | Scope |
 |---|---:|---|
@@ -396,8 +408,13 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Separation.lean](formal/Separation.lean) | 18 | Opposite-label separation, robust gain, affine and smooth receiver requirements |
 | [Robustness.lean](formal/Robustness.lean) | 8 | Reflection errors, directional gain and pump jitter arithmetic |
 | [Parametric.lean](formal/Parametric.lean) | 20 | Power and phase invariants, weighted differences, splitter identities and mixer margin |
+| [Occupation.lean](formal/Occupation.lean) | 14 | Zero preservation, scalar restoration and alignment identities |
+| [Newtonian.lean](formal/Newtonian.lean) | 11 | Conditional section readings, history and obstruction to direct reuse |
+| [PairVerdict.lean](formal/PairVerdict.lean) | 11 | Joint readout, optimal subtraction and reflection inequalities |
+| [Polar.lean](formal/Polar.lean) | 17 | Reciprocal-amplitude identities and finite component bounds |
+| [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The 286 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The standard-library suite checks 339 statements across 23 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **368** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The Python interval programs, vacuum evolutions and physical implementation are outside these proofs.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

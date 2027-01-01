@@ -1,0 +1,16 @@
+Phase slopes for X Y R delta2 delta3 0.000000000000 0.000000000000 0.000000000000 -0.073548219301 1.073548219301
+Maximum tangent and SDK derivative discrepancies 5.88418203051333e-15 1.0814497822556423e-12
+Rotations at 0.08 radian. Worst child complex error against a fixed target
+data 0.0000876554
+all fundamental fields 0.0000212079
+second pump 0.0058252607
+third pump 0.0857996681
+both pumps 0.0799908575
+opposed pump offsets 0.0912937529
+all fields 0.0799786684
+76 full output comparisons, max SDK vs independent error 2.055876510268053e-12
+48 full rotation checks, max discrepancy 8.15709699739469e-15
+Max chord discrepancy and shared-frame error 1.758593271006248e-13 1.7719215123207033e-13
+Common rotation at the .064 tolerance in radians 0.06401092770290144
+Three-stage box at fixed target. Guaranteed pass through .0575 radian, guaranteed failure from .0672 to pi.
+16 shared-frame forks at .08. Minimum fixed error and maximum tracked error 0.07997866837327541 1.750956874445723e-13

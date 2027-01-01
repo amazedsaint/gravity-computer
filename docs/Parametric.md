@@ -2,6 +2,8 @@
 
 **Yes in a classical three-wave mixing model.** Three successive interactions return two exact signed NAND signals at the four clean input words. Each child is stationary to first order under changes in either complex input. A finite-error calculation shows that both this design and a shorter two-stage design can tolerate bounded errors without decoding. The two designs have different costs in pump power and length.
 
+The variational proof here gives a 4.2% enclosure. A [second derivation](IndependentBounds.md) using reciprocal amplitude tightens it to 2.0% for three stages and 2.4% for two. The [real analysis proof](Proof.md) covers the exact trajectories and local order of suppression.
+
 This result uses a material quadratic nonlinearity, coherent pump and reference fields, and phase-matched routing. A passive gravitational-wave receiver would need a different physical derivation. No optical device or gravitational transducer was built here.
 
 [Exact design](ExactSwitch.md) · [Interval calculation](../experiments/parametric/certificate.py) · [Independent solver](../experiments/parametric/exact.py) · [Results](../results/parametric.txt) · [Pulse propagation](Pulses.md) · [Arithmetic](WaveArithmetic.md) · [Sources](ParametricSources.md)

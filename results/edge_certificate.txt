@@ -1,0 +1,3 @@
+Ordered odd pairs summing to 16 8 gate 78 ancestor gates including self 32
+Time bins 1800 positive half squared defect lower bound in trillionths 4080635205
+Relative L2 error lower bound in billionths 64266613

@@ -2,6 +2,8 @@
 
 **For order 64, all 256 ordered input pairs give five acceptable final fields, but only 248 pass at every gate.** The eight exceptions are the ordered pairs of odd operands adding to 16. Each fails only at gate 78. A coarse sampling of the pulse can hide the failure. Order 96 passes both tests in the same ideal propagation model, at increased input bandwidth.
 
+A [separate interval proof](AdderCheck.md) certifies the gate-78 failure on all eight highlighted pairs. The counts of passing wires and the crossing between orders 66 and 67 are numerical results.
+
 [Independent calculation](../experiments/parametric/edges.py) · [Convergence tables](../results/edges.txt) · [Pulse equations](Pulses.md) · [Three-stage gate](ExactSwitch.md) · [Circuit routing](../gravity_computer/parametric.py)
 
 ## What is being tested?

@@ -2,6 +2,8 @@
 
 **With opposite pump signs, a change below 0.29% in each input polarization reaches an exact obstruction to robust restoration.** The result applies to the [displaced launch](Delayed.md) with reflection-equivariant evolution and registration. It allows arbitrary nonlinear vacuum dynamics. The tolerance here concerns changes of tensor shape. A promise limited to rescaling a fixed polarization does not include these changes.
 
+A [polynomial check](PairVerdict.md) verifies the tensor identities and gives an obstruction even when the perturbations preserve both incident free norms. Uniqueness and equivariance are assumptions for the regular development being measured.
+
 [Direct checks](../experiments/localized/check_reflection.py) · [Seed definition](Constraints.md) · [Launch code](../experiments/localized/delayed.py) · [Receiver target](../experiments/localized/analyze_delay.py)
 
 ## What reflection changes

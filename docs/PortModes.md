@@ -2,6 +2,8 @@
 
 **The measured fields retain distinguishable input information.** They fail the full child-waveform requirement. Joint linear sensing followed by an external optical gate succeeds on the archived rows. Removing the entire two-data interaction from those readings preserves success. This control locates the useful logic in the external gate.
 
+A [joint bound and independent replay](PairVerdict.md) check whether combining both ports can rescue the measured channel.
+
 [Measured modes](../results/port_modes.json) · [Audit](../results/wave_audit.txt) · [Receiver theorem](Separation.md) · [Four-sign protocol](Delayed.md) · [Optical switch](Parametric.md)
 
 ## One port and one time

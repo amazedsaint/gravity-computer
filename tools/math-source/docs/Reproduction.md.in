@@ -32,6 +32,13 @@ The [port experiment](PortModes.md) retains three contrast vectors through their
 
 Run `python3 -m examples.parametric` for the coherent gate and adder. The [three-stage derivation](ExactSwitch.md) and [finite tolerance enclosure](Parametric.md) distinguish nominal cancellation from finite perturbation control. The default suite runs the certificate with Python assertions enabled and checks an independent SciPy integration. The [finite pulses](Pulses.md), [arithmetic tests](WaveArithmetic.md) and [edge integration](Edges.md) use whole waveforms. A longer four-bit calculation with disturbances is available through `python3 experiments/parametric/arithmetic.py --full`.
 
+## Independent verification
+
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 339 standard-library statements.
+* Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
+* The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
+* The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.
+
 ## Vacuum focusing and two-port tests
 
 For the [displaced pulses](Delayed.md#reproduce), run `python3 tools/delay_audit.py --full` to recompute the Fourier calibration through 48 cells per unit and audit the 128 measured evolutions. The default suite recomputes the smaller grids. The [equation checks](EquationsAudit.md) contract the Ricci tensor independently of the evolution kernel and test the spatial constraints. Use the [raw replay commands](Delayed.md#reproduce) to regenerate the sampled fields and repeat the half-turn check. The [timing SDK](TimingSDK.md) gives the assumptions behind the arrival estimates.

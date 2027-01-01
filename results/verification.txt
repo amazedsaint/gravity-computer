@@ -106,6 +106,17 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Localized.cutoffIntegral' does not depend on any axioms
 'Localized.dark' depends on axioms: [propext, Quot.sound]
 'Localized.collarCost' does not depend on any axioms
+'Newtonian.symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.oneToOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.railUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.ballsSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.historyUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.twoAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.imagesSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newtonian.conditionalReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.firstContact' does not depend on any axioms
 'NullGeometry.twoPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.nullBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -116,6 +127,20 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'NullGeometry.unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.equalized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.roundedGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.absentReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.commonInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.commonProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.stationaryOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.stationaryZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.dividedDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.innerDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occupation.forks' depends on axioms: [propext]
+'Occupation.monotoneDomain' does not depend on any axioms
+'Occupation.occupiedCorners' does not depend on any axioms
+'Occupation.emptyCorners' does not depend on any axioms
+'Occupation.largerFailure' does not depend on any axioms
 'OperatingWindow.mixedError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.attained' depends on axioms: [propext, Quot.sound]
@@ -132,6 +157,17 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'OperatingWindow.optimalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OperatingWindow.onePercent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.centerFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.signedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.offsetFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.pairBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.readNonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.readAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.rmsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.finestError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.perturbationCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.sharedObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairVerdict.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Parametric.signSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Parametric.energyDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Parametric.fluxDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -152,6 +188,23 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Parametric.tapEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Parametric.nandSign' does not depend on any axioms
 'Parametric.nandMargin' depends on axioms: [propext, Quot.sound]
+'Polar.rotatedPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.radialRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.angularRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.realRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.conservedFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.realQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.imaginaryQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.reciprocalEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.recoveredPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.rotateInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.collectPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.comparisonWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.chordGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.componentSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.twoStageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.threeStageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polar.pulseMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.restoreBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.common' depends on axioms: [propext, Quot.sound]
 'Pump.affine' depends on axioms: [propext, Quot.sound]
@@ -286,7 +339,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 286 theorem reports across 19 Lean files.
+Verified 339 theorem reports across 23 Lean files.
 Recorded dyadic endpoints match SelfCertificate.endpoints.
 width 1: normalized gaps U-Z=0.040177234978458 V-Z=0.081776420478716
 width y A_linear B_linear row10_limit
@@ -926,6 +979,48 @@ Order 66 input RMS angular bandwidth 4.10947700
 Order 67 input RMS angular bandwidth 4.13977800
 Order 96 input RMS angular bandwidth 4.93831739
 Order 128 input RMS angular bandwidth 5.69091625
+31 tables, joint max-norm critical radii 0.0307198640 to 0.0313348524
+n   distances             joint RMS floor   optimum subtraction at -y, +y
+24 0.060810381 0.060845281 0.969586083 1.000684195 1.000721678
+32 0.061220729 0.061263698 0.969378891 1.000688405 1.000725042
+40 0.061046140 0.061085908 0.969466986 1.000685182 1.000721502
+Exact TT, parity, orthogonality and norm checks passed
+Norm-preserving shape change < 0.0028499997140
+Shape change < 0.0028499968203, odd fraction > 0.9999959387527
+Phase slopes for X Y R delta2 delta3 0.000000000000 0.000000000000 0.000000000000 -0.073548219301 1.073548219301
+Maximum tangent and SDK derivative discrepancies 5.88418203051333e-15 1.0814497822556423e-12
+Rotations at 0.08 radian. Worst child complex error against a fixed target
+data 0.0000876554
+all fundamental fields 0.0000212079
+second pump 0.0058252607
+third pump 0.0857996681
+both pumps 0.0799908575
+opposed pump offsets 0.0912937529
+all fields 0.0799786684
+76 full output comparisons, max SDK vs independent error 2.055876510268053e-12
+48 full rotation checks, max discrepancy 8.15709699739469e-15
+Max chord discrepancy and shared-frame error 1.758593271006248e-13 1.7719215123207033e-13
+Common rotation at the .064 tolerance in radians 0.06401092770290144
+Three-stage box at fixed target. Guaranteed pass through .0575 radian, guaranteed failure from .0672 to pi.
+16 shared-frame forks at .08. Minimum fixed error and maximum tracked error 0.07997866837327541 1.750956874445723e-13
+Section, accepted boxes, forwarded real lower, real upper, imaginary magnitude
+Field bounds rounded outward in millionths
+two.1 49 465184 624169 4138
+two.2 154 977425 1022999 2745
+Both children have errors below .023 real, .0032 imaginary, .024 complex.
+three.1 9 390626 552244 14521
+three.2 413 450085 482995 4313
+three.3 11 981227 1012645 2545
+Both children have errors below .019 real, .003 imaginary, .020 complex.
+Three stages with total taper fraction 1/12500 of plateau or less give relative L2 error below .049.
+Three stages with total taper fraction 1/6800 of plateau or less give relative L2 error below .064.
+Ordered odd pairs summing to 16 8 gate 78 ancestor gates including self 32
+Time bins 1800 positive half squared defect lower bound in trillionths 4080635205
+Relative L2 error lower bound in billionths 64266613
+Plane wave, steps 24 48 96, max absolute error sums 8.104e-07 4.842e-08 2.953e-09
+Case bits samples half-window steps pairs all-pass final-pass worst-wire worst-final min-projection power-defect
+mild 1 768 2 16 4 4 4 0.0429401707 0.0385248220 0.9820278109 7.95e-07
+strong 1 1536 2 24 4 0 0 0.0704448575 0.0660583991 0.9561313106 1.26e-07
 ADM cone, adaptive tags and ghost exclusion checks passed.
 Flat, shifted, domain and time-dependent checks passed. Rindler error 1.43e-11.
 Flat, manufactured K and time-symmetric throat controls passed.
@@ -985,6 +1080,21 @@ test_aligned_adder_schedule (test_gravity_computer.ProgramTests.test_aligned_add
 test_half_adder_and_xor (test_gravity_computer.ProgramTests.test_half_adder_and_xor) ... ok
 test_third_use_pays_for_recomputation (test_gravity_computer.ProgramTests.test_third_use_pays_for_recomputation) ... ok
 test_three_bit_adder_every_pair_noisy (test_gravity_computer.ProgramTests.test_three_bit_adder_every_pair_noisy) ... ok
+test_at_strict_margins (test_newtonian.NewtonianTests.test_at_strict_margins) ... ok
+test_boundary_round_trips (test_newtonian.NewtonianTests.test_boundary_round_trips) ... ok
+test_domain (test_newtonian.NewtonianTests.test_domain) ... ok
+test_exclude_wrong_tag_or_sign (test_newtonian.NewtonianTests.test_exclude_wrong_tag_or_sign) ... ok
+test_readout_is_weaker_than_exact_image (test_newtonian.NewtonianTests.test_readout_is_weaker_than_exact_image) ... ok
+test_symplectic_on_coordinate_basis (test_newtonian.NewtonianTests.test_symplectic_on_coordinate_basis) ... ok
+test_truth_and_history (test_newtonian.NewtonianTests.test_truth_and_history) ... ok
+test_common_profile (test_occupation.OccupationTests.test_common_profile) ... ok
+test_complex_disks (test_occupation.OccupationTests.test_complex_disks) ... ok
+test_exact_errors (test_occupation.OccupationTests.test_exact_errors) ... ok
+test_forks (test_occupation.OccupationTests.test_forks) ... ok
+test_input_validation (test_occupation.OccupationTests.test_input_validation) ... ok
+test_larger_error_fails (test_occupation.OccupationTests.test_larger_error_fails) ... ok
+test_phase_blind (test_occupation.OccupationTests.test_phase_blind) ... ok
+test_truth (test_occupation.OccupationTests.test_truth) ... ok
 test_closed_form_and_reverse (test_parametric.ParametricTests.test_closed_form_and_reverse) ... ok
 test_complex_phase_covariance_and_invariants (test_parametric.ParametricTests.test_complex_phase_covariance_and_invariants) ... ok
 test_erase (test_parametric.ParametricTests.test_erase) ... ok
@@ -1024,7 +1134,7 @@ test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_require
 test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
 
 ----------------------------------------------------------------------
-Ran 79 tests in 0.371s
+Ran 94 tests in 0.587s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

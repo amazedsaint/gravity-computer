@@ -36,6 +36,11 @@ python3 experiments/parametric/exact.py
 python3 experiments/parametric/pulses.py
 python3 experiments/parametric/arithmetic.py
 python3 experiments/parametric/edges.py
+python3 tools/check_pair_verdict.py
+python3 experiments/parametric/phase_control.py
+python3 experiments/parametric/independent_bounds.py
+python3 experiments/parametric/certify_edge.py
+python3 experiments/parametric/independent_adder.py
 python3 experiments/localized/check_adaptive.py
 python3 experiments/localized/check_rays.py
 python3 experiments/localized/check_mots.py

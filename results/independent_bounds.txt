@@ -1,0 +1,11 @@
+Section, accepted boxes, forwarded real lower, real upper, imaginary magnitude
+Field bounds rounded outward in millionths
+two.1 49 465184 624169 4138
+two.2 154 977425 1022999 2745
+Both children have errors below .023 real, .0032 imaginary, .024 complex.
+three.1 9 390626 552244 14521
+three.2 413 450085 482995 4313
+three.3 11 981227 1012645 2545
+Both children have errors below .019 real, .003 imaginary, .020 complex.
+Three stages with total taper fraction 1/12500 of plateau or less give relative L2 error below .049.
+Three stages with total taper fraction 1/6800 of plateau or less give relative L2 error below .064.

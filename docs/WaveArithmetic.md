@@ -2,6 +2,8 @@
 
 **The three-stage four-bit adder passed every wire on all 256 input pairs in a finite-pulse simulation with mild propagation disturbances.** Its largest relative complex waveform error was 4.36%. A stronger disturbance setting passed all two-child trials yet failed even one-bit addition. These model results establish neither a fabrication tolerance nor a device speed.
 
+An [independent propagation calculation](AdderCheck.md) checks the full wiring under mild disturbances. An integer interval lower sum proves eight failures in the ideal order-64 model.
+
 [Gate and error box](Parametric.md) · [Pulse model](Pulses.md) · [Adder source](../gravity_computer/parametric.py) · [Arithmetic experiment](../experiments/parametric/arithmetic.py) · [Internal wire analysis](Edges.md)
 
 ## Routing a signal once

@@ -1,0 +1,8 @@
+31 tables, joint max-norm critical radii 0.0307198640 to 0.0313348524
+n   distances             joint RMS floor   optimum subtraction at -y, +y
+24 0.060810381 0.060845281 0.969586083 1.000684195 1.000721678
+32 0.061220729 0.061263698 0.969378891 1.000688405 1.000725042
+40 0.061046140 0.061085908 0.969466986 1.000685182 1.000721502
+Exact TT, parity, orthogonality and norm checks passed
+Norm-preserving shape change < 0.0028499997140
+Shape change < 0.0028499968203, odd fraction > 0.9999959387527

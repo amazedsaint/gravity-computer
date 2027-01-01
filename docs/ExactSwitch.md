@@ -2,6 +2,8 @@
 
 **Claim.** With coherent, phase-matched single-mode fields, fixed supplies and ideal couplers, three lossless degenerate three-wave interactions send the four clean input words to two exact signed NAND outputs. At each word the full real Jacobian of either child with respect to the two complex data inputs is zero. The unused coupler outputs and terminal harmonic modes retain information. The complete map can be reversed with those modes.
 
+The [real analysis proof](Proof.md) derives cancellation from four conserved variations and bounds the full nonlinear displacement. See also the [common phase control](PhaseControl.md) and [finite bounds](IndependentBounds.md).
+
 This is an analytic construction for the [optical envelope equations](ParametricSources.md). It requires a specific quadratic interaction, coherent reference and two fresh nonzero harmonic supplies. A physical realization would have to control propagation, loss, noise and mode shape. The result supplies no such coupling for vacuum gravity.
 
 ## From inputs to a signed seed
