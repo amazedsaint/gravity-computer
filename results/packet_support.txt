@@ -1,0 +1,11 @@
+Signed words through degree seven 433905
+Gram determinant in (28281,28282), smallest singular value > 1
+Stationary modulus divided by width^(7/2) in (64000,96000)
+side -1 other-center gap > .04, 118 proper squared norms > .08 in absolute value
+Gram determinant in (28281,28282), smallest singular value > 1
+Stationary modulus divided by width^(7/2) in (64000,96000)
+side 1 other-center gap > .04, 118 proper squared norms > .08 in absolute value
+side -1 stationary plus numerator, integer bounds in 1e-3 159804 232196
+side 1 stationary plus numerator, integer bounds in 1e-3 -232196 -159804
+One-hop entries < 20, time Jacobian > 1, output frequency > .8
+One-hop spectral L2 norm bound < 10^15 width^(7/2) for unit fresh profiles

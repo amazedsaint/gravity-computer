@@ -1,0 +1,27 @@
+Signed input determinant (0-4/9*sqrt(3))
+Squared norms, order 2 -4 4/3 4/3 4/3 4/3 -4/3
+Squared norms, order 3 -4/3 -4/3 4/3 4/3
+t=sqrt(3)/3. Plus=ee-ff, cross=ef+fe. Residual helicities (real, imaginary).
+Cross legs () h+ (14, 0) h- (14, 0) plus 14 cross 0
+Cross legs (1,) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (2,) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (3,) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (4,) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (1, 2) h+ (-14, 0) h- (-14, 0) plus -14 cross 0
+Cross legs (1, 3) h+ (41/3, (0-1/3*sqrt(3))) h- (41/3, (0+1/3*sqrt(3))) plus 41/3 cross (0+1/3*sqrt(3))
+Cross legs (1, 4) h+ (41/3, (0+1/3*sqrt(3))) h- (41/3, (0-1/3*sqrt(3))) plus 41/3 cross (0-1/3*sqrt(3))
+Cross legs (2, 3) h+ (41/3, (0+1/3*sqrt(3))) h- (41/3, (0-1/3*sqrt(3))) plus 41/3 cross (0-1/3*sqrt(3))
+Cross legs (2, 4) h+ (41/3, (0-1/3*sqrt(3))) h- (41/3, (0+1/3*sqrt(3))) plus 41/3 cross (0+1/3*sqrt(3))
+Cross legs (3, 4) h+ (-14, 0) h- (-14, 0) plus -14 cross 0
+Cross legs (1, 2, 3) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (1, 2, 4) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (1, 3, 4) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (2, 3, 4) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (1, 2, 3, 4) h+ (38/3, 0) h- (38/3, 0) plus 38/3 cross 0
+All 16 rows, both helicities and slopes agree with lower-Riemann solver within 1e-10
+Cross legs 3,4. Secular slope per helicity (0, 21/2)
+Adding d plus on leg 3 gives -14 plus - 13 conjugate(d) cross exactly
+Four independent opposite polarization errors, maximum first-order gain 26/7
+All plus. Secular slope per helicity (0, -21/2)
+Shared real cross/plus ratio d gives 2d/(21+19d^2)
+Ratios (d,d,-d,-d) attain the maximum first-order gain 80/21

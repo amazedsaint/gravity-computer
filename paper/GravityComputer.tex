@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-A resonant vacuum interaction preserves a specific polarization. With prescribed routing and gain, seven interactions implement spectral NAND. Both children pass 4,096 sampled patterns. Can gravity deliver the required frequencies? We certify two vacuum plane-wave settings that shift four equal-frequency probes by $4/3$ and $5/6$, increasing the local field by $12.47\%$. Both pass a calibrated 32-cycle test and fail at 64 cycles. Conserved null momentum prevents direct reuse by an aligned gate. Tilting the gates permits one recurring carrier. Alternating pulses bound transverse ray errors but still allow a caustic. With a fixed nonzero pump shift, exact matching excludes a nonzero square-integrable incident spectrum. A separate optical model achieves exact restoration. Delivery of two reusable outputs by a finite-energy vacuum spacetime remains open.
+Can one gravitational signal drive two more interactions? For ten finite-energy input packets, the retarded vacuum perturbation equations yield two distinct outgoing bands at seventh mixed order. Their amplitudes decay as inverse distance. We enclose the leading coefficients and identify the missing amplification. A tilted plane-wave geometry permits a recurring carrier, and a scheduled spectral NAND passes 4,096 sampled patterns with supplied gain and routing. A separate optical model restores signals exactly. A finite gravitational system delivering two independently reusable answers remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -3102,6 +3102,372 @@ Shortening the overlap improves normalized fidelity and also cuts the
 central buildup in proportion to $T$. The calculation specifies a window.
 The tensor coupling, time dependence, phase of the pumps, actual gain and
 history radiation of a physical crossing are still required.
+
+\newpage
+\section{One finite incident field and two receiving interactions}
+
+Can two fresh groups of waves interact with radiation from the same
+parent? We show that two distinct outgoing bands have nonzero retarded
+mixed coefficients. Ten incident packets suffice. The selected terms
+are seventh order in amplitude, and they decay with distance. These are
+formal coefficients about Minkowski space. The result establishes no
+nonlinear remainder bound, restoration or gain.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,rounded corners=2pt] (p) at (0,0) {Parent};
+\node[draw=ink,rounded corners=2pt] (l) at (5,0.85) {Child $-$};
+\node[draw=ink,rounded corners=2pt] (r) at (5,-0.85) {Child $+$};
+\draw[->] (-2.4,0) node[left] {4 packets} -- (p);
+\draw[sea,thick,->] (p.east) -- (l.west);
+\draw[sea,thick,->] (p.east) -- (r.west);
+\node at (2.55,0) {one field};
+\draw[->] (5,1.62) node[above] {3 pumps} -- (l);
+\draw[->] (5,-1.62) node[below] {3 pumps} -- (r);
+\draw[->] (l) -- (7,.85) node[right] {$R_-$};
+\draw[->] (r) -- (7,-.85) node[right] {$R_+$};
+\end{tikzpicture}
+
+{\small The arrows indicate dependence on a common radiation field.
+No external splitter or restoration is included.}
+\end{center}
+
+\para{Choose an equal low frequency}
+Set $t=1/\sqrt3$ in the four-wave geometry. The two positive covectors
+are $(1,\pm1,0,0)$. The conjugated legs are
+$(-2/3,0,\pm1/\sqrt3,1/3)$, with the positive transverse sign on leg 3.
+Their total is $K=(2/3,0,0,2/3)$. The output can therefore enter a low
+slot at the same frequency. The two high slots still need fresh inputs.
+
+Use $n=k_{\rm space}/k_0$. Project the $y$ axis into the high screen and
+the $x$ axis into each low and output screen. Normalize the projection
+to $e$, put $f=n\times e$, and write $P=ee-ff$, $X=ef+fe$. The exact
+mixed Einstein recursion over $\mathbb Q(\sqrt3)$ gives
+\[
+ E_{\rm TT}(P,P,X,X)=-14 P,\qquad E_{\rm TT}(P,P,P,X)=-13 X.
+\]
+The local secular slope for the first case is $10.5i P$.
+An additive $\delta P$ on leg 3 gives relative cross component
+$(13/14)\bar\delta$. Allowing all four independent perturbations of
+the other polarization gives worst first-order gain $26/7$. The
+16 choices of plus and cross agree to $10^{-10}$ with a lower-Riemann
+calculation that solves the unreduced equations and gauge by linear systems.
+
+\para{Where the packets meet}
+Center the parent at the origin and the fresh triples at
+$X_\sigma=(\tau,\sigma b,0,-\tau)$, $\sigma=\pm1$, $b>0$ fixed.
+The two centers are spacelike separated. They interact with a front of
+finite transverse extent and tails. No null ray connects the exact
+origin to a displaced center.
+
+\newpage
+\section{Avoiding spurious resonances}
+
+Rotate covectors about $x$ by $-120^\circ$, then about $z$ by
+$\sigma45^\circ$. The first rotation takes $k_3$ to $-K$. The second
+changes which polarization is incident. A further null rotation keeps
+this common axis but changes the fresh momenta. Put $c=-\sigma/8$,
+$d=1/4$, $q=T-z$, $h=cx+dy+(c^2+d^2)q/2$ and set
+\[
+ N(T,x,y,z)=(T+h,x+cq,y+dq,z+h).
+\]
+Here the arguments are covector components. The map preserves
+$x^2+y^2-(T-z)(T+z)$, has unit determinant and lies in the identity
+component. Write $M_\sigma$ for the composite. It specifies the pump
+directions and local frame. No device acts on the parent wave. We have
+\begin{align*}
+ M_\sigma k_3&=-K, & R_\sigma &= M_\sigma K \\
+ &&&\simeq (0.85882228,-0.53324829\sigma,0.65824829,-0.14117772).
+\end{align*}
+The signed input list is $-k_1,\ldots,-k_4$ followed by the two triples
+$M_\sigma(k_1,k_2,k_4)$. Each output uses the four parent labels and
+one triple. Relative to the child's screen, the parent plus tensor
+becomes $-\sigma X$ modulo gauge, because $N$ adds only multiples of $K$
+to the shared transverse axes. Thus the parent produces $14\sigma X$
+in the third slot. The composed source has plus component $-196\sigma$.
+
+\para{Separation}
+Each of the ten incident waves has a conjugate. Allow repeated uses
+and cancellations up to degree seven. Enumerate every integer vector of
+net counts with sum of absolute values at most seven. There are
+$\sum_{j=0}^7 2^j\binom{10}j\binom7j=433905$ possibilities. For each
+target exactly one count gives the central covector. Every other
+combination differs by more than $0.04$ in maximum component norm.
+The selected count already uses seven labels, one time each.
+
+Of the 119 proper subsets of these seven labels with size two through
+six, only the four parent labels together have null sum. The other 118
+have absolute squared norm above $0.08$ at the centers. Dropping the
+null rotation introduces an extra zero subtotal from the two high pairs.
+The separation check encloses radicals with integer square roots and rounds
+each center component outwards to a grid of $10^{-7}$.
+
+Use smooth incident profiles supported within spatial radius
+$10\varepsilon$ of their lab centers, with $0<\varepsilon\le10^{-8}$.
+The time deviations have the same bound. The squared norms change by
+less than $0.00008$ and the output patches can be chosen disjoint.
+This excludes competing sums in the translation-invariant perturbative
+recursion through this degree with no added homogeneous radiation.
+It does not prove existence of all repeated-label solutions.
+
+\newpage
+\section{The retarded pole in the seven-input Einstein symbol}
+
+Use the reconstruction integral over $d^3p$ without Fourier prefactors,
+with phase $\exp(i k\cdot X)$ and signed time component $\pm|p|$.
+Translate a packet by multiplying its spectrum by $\exp(-ik\cdot X_\sigma)$.
+Work with square-zero incident labels, so the coefficient retains every
+ordered disjoint partition of the specified inputs. In the reduced
+harmonic equations the metric missing at a mask of total covector $Q$
+contributes $-Q^2$ times that metric. Use the retarded propagator
+\[
+ G(Q)=\big[|Q_{\rm space}|^2-(Q_0-i0)^2\big]^{-1}.
+\]
+The four-parent subtotal $P'$ is the only internal pole. No term can
+contain it twice, since its labels cannot recur in a disjoint product.
+Collapsing this subtree to one leaf gives the child quartic source with
+the entire parent residual as that leaf. Expanding the leaf recovers
+each ordered partition once. The other trees are regular. No relative
+gain is specified by hand.
+
+\para{Constraint check}
+Write $L(Q,H)_j=Q^i H_{ij}-Q_j\operatorname{tr}(H)/2$ and strip $i$
+from the lower harmonic source $c$. The contracted Bianchi identity
+with vanishing lower Ricci gives $L(Q,\mathrm{Ric}_{\rm lower})=0$.
+Thus $L(Q,E)=-Q^2c$ and $Q^2G=1$ yields $L(Q,H)=-c$ for the solved
+field. The gauge constraint cancels, hence Ricci vanishes at the mask.
+The four-parent and three-fresh sum maps separately have rank four,
+since each contains at least two distinct cone normals. Integration of
+compact smooth profiles along these fibers yields smooth densities.
+The parent subtotal and total covector can serve as independent variables,
+so the parent inverse and final shell restriction do not multiply
+coincident singular distributions.
+
+\para{Why the screen projection suffices}
+On the parent cone $L(Q,E)=0$. Eliminate the temporal row using a pure
+gauge term $Q\otimes v+v\otimes Q$, possible since $Q_0\ne0$.
+The remaining tensor is spatial TT. To see that a pure gauge input has
+zero child TT symbol, solve the three other waves in harmonic coordinates
+through their nonresonant orders. Pull back by an infinitesimal displacement
+with the remaining square-zero label. Start its generator $V$ with the
+prescribed null plane wave. Solve $\Box_g V^a=0$ through subsets with
+one and two other labels. This preserves the harmonic coordinates through
+all proper masks, because the inverse coordinate change is $x^a-V^a$
+to first order in the label. All required denominators are nonzero.
+Ricci stays zero by covariance. Uniqueness identifies the proper
+coefficients with those of the recursion. At the last mask the remaining
+gauge gradient has zero TT projection, and the top metric enters the
+reduced equation with zero multiplier. This proves the claimed decoupling.
+
+\newpage
+\section{A large-distance coefficient in each outgoing band}
+
+At a positive output $R$ use the phase origin of its own child.
+The forced oscillator $H''+\omega^2H=E$ gives outgoing coefficient
+$\int e^{-i\omega T} E(T)\,dT/(2i\omega)$, hence the factor $-\pi i/R_0$
+on the total shell. After integrating over the four-parent and
+three-pump fibers, the projected coefficient has the form
+\[
+ A_\sigma(R,\tau)=\frac{-\pi i}{R_0}\int e^{iP'\cdot X_\sigma}
+ \left[B(P',R)+G(P')F(P',R)\right]d^4P'.
+\]
+The smooth compact densities $B,F$ include the spectral factors and
+the projected tensors. The regular term decreases faster than any
+inverse power by integration by parts in $P'_0$.
+
+Put $p=-P'_{\rm space}$, $\rho=|p|$, $l=P'_0+\rho$. Near the
+negative parent shell the singular part is $(l-i0)^{-1}/(2\rho)$.
+For positive $\tau$ the time integral yields $\pi i/\rho$ times the
+on-shell density up to rapidly decreasing errors. Indeed subtract its
+value at zero times a smooth cutoff equal to one there. The quotient of
+the difference by $l$ is smooth. The removed tail of the full pole has
+integrable derivatives of positive order. For negative delay the pole
+does not contribute to any algebraic order.
+
+The remaining phase is $\exp[-i\tau(\rho-p_z)-i\sigma bp_x]$.
+At fixed $p_z>0$ set $s=\rho-p_z$. The transverse area element
+$\rho\,ds\,d\theta$ cancels the pole weight. The angular average is
+smooth at zero since odd transverse powers integrate to zero. Two
+integrations by parts yield
+\[
+ A_\sigma(R,\tau)=\frac{-2\pi^3 i}{\tau R_0}
+ \int F((-z,0,0,-z),R)\,dz+O(\tau^{-2}).
+\]
+The leading term is independent of the fixed transverse displacement.
+The bounds are uniform on a small output patch at fixed width and fixed
+$b$. They need not hold for $b$ growing with $\tau$.
+
+\para{Result}
+For real nonnegative incident profiles positive near the selected
+centers the integral has sign $-\sigma$. The rank condition gives
+positive fiber measure near each central point, and the enclosure below
+precludes cancellation. Thus on an open patch about each target,
+\[
+ A_\sigma(R,\tau)=i\sigma C_\sigma(R)/\tau+O(\tau^{-2}),
+ \qquad C_\sigma(R)>0 .
+\]
+Erasing any one fresh label eliminates the associated mixed term.
+The other channel uses a different triple. These two weak responses
+do not implement independent copies of a restored bit.
+
+\newpage
+\section{Finite spectral width and absolute normalization}
+
+Write $x_j$ for the signed lab spatial offset divided by $\varepsilon$.
+Each half spectrum has scalar coefficient
+$\pi^{-3/4}\varepsilon^{-3/2}\exp(-|x_j|^2/2)\chi(|x_j|)$, where the
+smooth cutoff lies in $[0,1]$, equals one through radius 9 and vanishes
+from radius 10. The stationary integral at $R_\sigma$ has seven delta
+constraints. The components $P'_x,P'_y,P'_0-P'_z$ vanish and the four total components
+equal $R_\sigma$. Rescaling the measures, deltas and profiles contributes
+$\varepsilon^{21-7-21/2}=\varepsilon^{7/2}$.
+
+\para{Bounds on the fiber}
+Write the scaled constraints as $Dx+N(x)$ with $D$ their derivative
+at zero. Each signed time component has derivative $k_{\rm space}/k_0$.
+Interval elimination gives positive pivots for $DD^T-I$ and
+$28281<\det(DD^T)<28282$. Resolve $x=y+q$ orthogonally along
+$\ker D$ and its normal space. On $|x|<28$ the unscaled time Hessians
+have norm below two, so
+$|N|\le2\varepsilon |x|^2$ and $\|N'\|\le4\varepsilon |x|$.
+For $|y|\le27$ the equation $q=-D_{\rm normal}^{-1}N(y+q)$ contracts
+the ball of radius $0.00002$ with factor below $0.0000012$.
+Every supported solution is in this ball since $|x|\le10\sqrt7$.
+Integration in the normal coordinates gives the inverse absolute normal
+Jacobian. Together with $\exp(-|q|^2/2)$ its factor relative to the
+linear case lies between 0.99999 and 1.00001. For $|y|\le8$ all
+cutoffs equal one. The omitted 14-dimensional Gaussian mass is at most
+$e^{-32}\sum_{j=0}^6 32^j/j!<10^{-7}$.
+
+The stationary parent lies along the shared axis, so its deviation in
+the child frame is at most $40\varepsilon$ per component. The inverse
+frame has maximum absolute row sum below four, giving the same bound
+for the fresh legs. Outward integer intervals for the two quartic
+recursions enclose the signed projected numerator between 159 and 233
+in magnitude throughout these boxes. Multiplying by
+$256\pi^{19/4}/(R_0\sqrt{\det DD^T})$ and the bounds above gives
+\[
+ 64000\varepsilon^{7/2}< C_\sigma(R_\sigma)
+                       <96000\varepsilon^{7/2}.
+\]
+This bounds the limiting coefficient. It gives no finite distance
+threshold for the asymptotic error. At $\varepsilon=10^{-8}$, sampling
+128 Gaussian points on the tangent plane with Newton correction gives
+$C_\sigma/\varepsilon^{7/2}\simeq79855.85$. The full 127-mask recursion
+and the collapsed tree agree within $10^{-8}$ on the checked points.
+The regular central source has cross component about 29808, so discarding
+it at arbitrary finite separations is unjustified.
+
+\newpage
+\section{A uniform small-gain bound for the child channel}
+
+One can ask about gain independently of the large-distance expansion.
+Treat the parent radiation as a free incident field and consider the
+selected signed four-input scattering coefficient with three fresh waves
+of fixed local polarizations plus, plus and cross. Allow any
+two-component input spectrum supported within radius $40\varepsilon$
+of the signed link center $-K$ in lab spatial momentum. This includes the
+parent band. Give each fresh packet the profile bound
+$\varepsilon^{-3/2}$ and support radius $10\varepsilon$ about its own
+center. Define the spectral norm using Lebesgue measure in the same lab
+momenta and the Euclidean norm of the two physical polarizations.
+
+\para{Bound}
+For either child the resulting conjugate-linear map on the positive
+incident spectrum satisfies
+\[
+ \|T\| < 10^{15}\varepsilon^{7/2}\le10^{-13},
+ \qquad 0<\varepsilon\le10^{-8}.
+\]
+Independent amplitude multipliers on the three fresh waves multiply
+the bound by their absolute product. Arbitrary translations of these
+inputs do not change this bound.
+
+\para{Proof}
+Fix the link and output momenta. Use the spatial delta to eliminate the
+second high momentum. The derivative of the total time component with
+respect to the first high $x$ momentum is $n_{1x}-n_{2x}>1$ throughout
+the beam supports, as checked by intervals. The intersection of the
+two bounding balls on that line is an interval, so at most one root
+contributes to the time delta. The other five integration variables
+occupy volume at most $(20\varepsilon)^5$.
+
+Allow both link polarizations and project onto both output polarizations.
+The link has component radius at most $160\varepsilon$ in the child
+frame by the bound on the inverse frame. Interval evaluation of the
+quartic source bounds each matrix entry by 20 in absolute value and
+hence the operator norm by 40. Physical polarization norms are invariant
+under changes of screen modulo gauge. The lab output time component
+exceeds $0.8$, so the outgoing factor has modulus below four. With
+the three scalar input bounds the kernel norm is at most
+\[
+ 4\cdot40\cdot20^5\varepsilon^{5-9/2}.
+\]
+The output support has radius at most $70\varepsilon$. Apply
+Cauchy--Schwarz in the input and integrate in the output. The square
+root of the product of the two bounding box volumes is
+$(80\cdot140)^{3/2}\varepsilon^3$. Multiplication proves the claim.
+
+The kernel also defines a compact map on these bounded supports.
+The estimate gives a loss for the selected weak radiative term at any
+separation. It does not control the regular seven-input contribution
+at finite delay, a nonlinear background, or the effect of increasing
+pump energy beyond the fixed spectral bounds.
+
+\newpage
+\section{Energy and the meaning of two weak responses}
+
+The finite-width result concerns the product of seven distinct incident
+amplitudes. A common multiplier $\lambda$ on all the packets makes the
+parent coefficient fourth order and each child seventh order. On a
+fixed sufficiently small output patch at fixed width the squared norms
+of the child terms scale as $\lambda^{14}/\tau^2$ at large separation.
+The two terms cannot sustain a fixed input level in that weak regime.
+No resource bound for strong fields follows.
+
+\para{Physical scale}
+Choose $L=c/(2\pi\cdot900\,\mathrm{Hz})\simeq53.0$ km.
+The parent high and low frequencies are 900 and 600 Hz. The two received
+outputs have frequency about 773 Hz on the lab clock.
+At $\varepsilon=10^{-8}$ the width $L/\varepsilon$ is about
+$5.30\cdot10^{12}$ m, with time scale 4.91 hours. Angular dephasing
+on the scale $\varepsilon$ becomes appreciable over a distance of order
+$L/\varepsilon^2\simeq5.30\cdot10^{20}$ m. This estimates a diffraction
+scale. It does not prescribe a working distance.
+
+For a real free packet with scalar half spectrum $a$ the leading
+weak-wave energy in the free region is
+\[
+ \frac{\pi^2 c^4 L}{G}\int |k_{\rm space}|^2 |a(k)|^2\,d^3k.
+\]
+Indeed the averaged TT density is
+$c^4\langle\partial_0h_{ij}\partial_0h_{ij}\rangle/(32\pi G)$.
+There are two conjugate halves, a polarization squared norm of two
+and a Parseval factor $(2\pi)^3$. The physical screen norm is unchanged
+modulo gauge. For illustration $\lambda=10^{-10}$ gives a parent
+incident peak component of order $1.33\cdot10^{-21}$ and a total
+incident energy near $4.97\cdot10^{30}$ J over ten packets.
+This choice is illustrative. No required threshold or production
+efficiency has been established.
+
+\para{What remains}
+The formal response requires neither a classifier nor an imposed gain
+between its two interactions. The calculation leaves the full nonlinear
+remainder and interactions involving repeated labels uncontrolled.
+The wave packets also have spatial tails. Demonstrating a computational
+gate would require a finite source, sufficient amplification at accessible
+distances, verified pump and history radiation, and two outputs that meet
+the complete input specification. A finite-amplitude evolution with
+constraint and horizon checks is still needed.
+
+\para{Reproduction}
+Run the following from the repository root with NumPy and SciPy.
+\begin{verbatim}
+python3 experiments/resonance/equal_exact.py
+python3 experiments/resonance/support.py
+python3 experiments/resonance/packet.py
+lean formal/Radiation.lean
+\end{verbatim}
 
 \newpage
 \section*{Reproducing the calculations}

@@ -1,4 +1,4 @@
-CPU verification record. The Lean and Gaussian sections use their final standalone reruns.
+CPU verification record including the standalone packet support and gain rerun.
 2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 'Arms.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -290,6 +290,15 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Pump.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.cascade' depends on axioms: [propext]
+'Radiation.trine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radiation.powers' does not depend on any axioms
 'Relay.moments' does not depend on any axioms
 'Relay.active' does not depend on any axioms
 'Relay.quiet' does not depend on any axioms
@@ -430,7 +439,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 429 theorem reports across 31 Lean files.
+Verified 438 theorem reports across 32 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -811,6 +820,66 @@ A = 16/((1-t^2)(1+t^2)^2), B = t^8 A
 Four off-grid geometries, both residual and secular helicities within 1e-10
 16 complex amplitude quartets, fixed polarization and signed product within 1e-10
 30 complex polarization quartets, largest ratio error factor 0.03771881
+Signed input determinant (0-4/9*sqrt(3))
+Squared norms, order 2 -4 4/3 4/3 4/3 4/3 -4/3
+Squared norms, order 3 -4/3 -4/3 4/3 4/3
+t=sqrt(3)/3. Plus=ee-ff, cross=ef+fe. Residual helicities (real, imaginary).
+Cross legs () h+ (14, 0) h- (14, 0) plus 14 cross 0
+Cross legs (1,) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (2,) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (3,) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (4,) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (1, 2) h+ (-14, 0) h- (-14, 0) plus -14 cross 0
+Cross legs (1, 3) h+ (41/3, (0-1/3*sqrt(3))) h- (41/3, (0+1/3*sqrt(3))) plus 41/3 cross (0+1/3*sqrt(3))
+Cross legs (1, 4) h+ (41/3, (0+1/3*sqrt(3))) h- (41/3, (0-1/3*sqrt(3))) plus 41/3 cross (0-1/3*sqrt(3))
+Cross legs (2, 3) h+ (41/3, (0+1/3*sqrt(3))) h- (41/3, (0-1/3*sqrt(3))) plus 41/3 cross (0-1/3*sqrt(3))
+Cross legs (2, 4) h+ (41/3, (0-1/3*sqrt(3))) h- (41/3, (0+1/3*sqrt(3))) plus 41/3 cross (0+1/3*sqrt(3))
+Cross legs (3, 4) h+ (-14, 0) h- (-14, 0) plus -14 cross 0
+Cross legs (1, 2, 3) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (1, 2, 4) h+ (0, -41/3) h- (0, 41/3) plus 0 cross 41/3
+Cross legs (1, 3, 4) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (2, 3, 4) h+ (0, 13) h- (0, -13) plus 0 cross -13
+Cross legs (1, 2, 3, 4) h+ (38/3, 0) h- (38/3, 0) plus 38/3 cross 0
+All 16 rows, both helicities and slopes agree with lower-Riemann solver within 1e-10
+Cross legs 3,4. Secular slope per helicity (0, 21/2)
+Adding d plus on leg 3 gives -14 plus - 13 conjugate(d) cross exactly
+Four independent opposite polarization errors, maximum first-order gain 26/7
+All plus. Secular slope per helicity (0, -21/2)
+Shared real cross/plus ratio d gives 2d/(21+19d^2)
+Ratios (d,d,-d,-d) attain the maximum first-order gain 80/21
+Signed words through degree seven 433905
+Gram determinant in (28281,28282), smallest singular value > 1
+Stationary modulus divided by width^(7/2) in (64000,96000)
+side -1 other-center gap > .04, 118 proper squared norms > .08 in absolute value
+Gram determinant in (28281,28282), smallest singular value > 1
+Stationary modulus divided by width^(7/2) in (64000,96000)
+side 1 other-center gap > .04, 118 proper squared norms > .08 in absolute value
+side -1 stationary plus numerator, integer bounds in 1e-3 159804 232196
+side 1 stationary plus numerator, integer bounds in 1e-3 -232196 -159804
+One-hop entries < 20, time Jacobian > 1, output frequency > .8
+One-hop spectral L2 norm bound < 10^15 width^(7/2) for unit fresh profiles
+Full seven-label recursion, replace parent inverse symbol by a variable
+side -1 output 0.858822276 0.533248290 0.658248290 -0.141177724
+regular part -16549.43208279 29807.64975426  pole 196.00000000 -0.00000000
+raw residue relative errors at detuning 1e-4 through 1e-7 3.7009e-02 3.7017e-03 3.7018e-04 3.7018e-05
+Stationary coefficient divided by width^(7/2), imaginary parts in the child screen
+samples  32  plus -79855.849871 cross +0.000002
+samples  64  plus -79855.849878 cross -0.000003
+samples 128  plus -79855.849891 cross +0.000000
+maximum absolute seven vs nested symbol discrepancy 8.193e-12
+side 1 output 0.858822276 -0.533248290 0.658248290 -0.141177724
+regular part 16549.43208279 29807.64975426  pole -196.00000000 0.00000000
+raw residue relative errors at detuning 1e-4 through 1e-7 3.7220e-02 3.7178e-03 3.7173e-04 3.7173e-05
+Stationary coefficient divided by width^(7/2), imaginary parts in the child screen
+samples  32  plus 79855.849851 cross -0.000006
+samples  64  plus 79855.849872 cross +0.000000
+samples 128  plus 79855.849886 cross -0.000001
+maximum absolute seven vs nested symbol discrepancy 3.922e-12
+Retarded sign control, normalized modulus for forward and reversed delay
+2 0.874078854 0.020348337
+8 0.992277877 0.000000000
+32 0.999512076 0.000000000
+128 0.999969484 0.000000000
 Input halfwidth 210000000000000000000 / 100000000000000000000000000
 000 1 1 1 1
 001 62927704 63010984 336527 338601
@@ -1638,6 +1707,10 @@ test_corruption_and_missing_ports (test_pumped.TreeTests.test_corruption_and_mis
 test_noisy_levels (test_pumped.TreeTests.test_noisy_levels) ... ok
 test_partial_tree_uses_actual_ports_and_preserves_the_spare (test_pumped.TreeTests.test_partial_tree_uses_actual_ports_and_preserves_the_spare) ... ok
 test_valid_alternative_history_needs_trusted_inputs (test_pumped.TreeTests.test_valid_alternative_history_needs_trusted_inputs) ... ok
+test_both_children (test_radiation.Radiation.test_both_children) ... ok
+test_degenerate (test_radiation.Radiation.test_degenerate) ... ok
+test_frames_and_isolation (test_radiation.Radiation.test_frames_and_isolation) ... ok
+test_gauge_and_cross (test_radiation.Radiation.test_gauge_and_cross) ... ok
 test_all_inputs_on_elliptic_line (test_relay.ResonanceTest.test_all_inputs_on_elliptic_line) ... ok
 test_fork (test_relay.ResonanceTest.test_fork) ... ok
 test_mask (test_relay.ResonanceTest.test_mask) ... ok
@@ -1681,7 +1754,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 126 tests in 0.814s
+Ran 130 tests in 0.912s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

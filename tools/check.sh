@@ -19,6 +19,9 @@ python3 experiments/tabletop.py
 python3 -m examples.bridge
 python3 experiments/resonance/quartic.py
 python3 experiments/resonance/check_riemann.py
+python3 experiments/resonance/equal_exact.py
+python3 experiments/resonance/support.py
+python3 experiments/resonance/packet.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine
 python3 experiments/relay/two_modes.py
