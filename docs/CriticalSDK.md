@@ -58,7 +58,7 @@ The two ports agree to the precision shown. The half-width increases have consis
 
 ## Remove an arbitrary common field
 
-For each port the SDK can bound the smallest possible maximum error after subtracting one common waveform, even if it is selected after seeing the data. The [DGX1 experiment](Pilot.md) explains why this matters. Feed a single port and width from the archive to the following routine.
+For each port the SDK can bound the smallest possible maximum error after subtracting one common waveform, even if it is selected after seeing the data. The [vacuum experiment](Pilot.md) explains why this matters. Feed a single port and width from the archive to the following routine.
 
 ~~~python
 import json

@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.7.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.8.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational waves power a reusable NAND? A weak vacuum interaction gives equal scalar readings at two ports. A finite pump increases one signed projection but worsens the full sampled waveform. Even the best common background subtraction leaves over 100\% worst error in the tested stronger receiver case. In a separate high-amplitude experiment both future light expansions are negative at every sampled direction on one sphere. We have no resolved collapse threshold. A prescribed reversible model gives a sharp error below 3.747\% on real errors and a cubic design corrects phase and amplitude. Gravitational restoration and isolated radiation of history remain open.
+Can gravitational waves power a reusable NAND? A weak vacuum interaction gives equal scalar readings at two ports. A finite pump increases one signed projection but worsens the full sampled waveform. Even the best common background subtraction leaves over 100\% worst error in the tested stronger receiver case. A strong pump gives a marginal surface candidate before the sampled input rays reach it. The warning survives erasure of both inputs. The collapse threshold remains unresolved. A prescribed reversible model gives a sharp error below 3.747\% on real errors and a cubic design corrects phase and amplitude. Gravitational restoration and isolated radiation of history remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -1463,12 +1463,12 @@ Boundary one unit farther & 2.90102 & 3.44719\\
 The increase survives both numerical controls. Halving $\varepsilon$ halves the normalized increment to good accuracy. Since $q$ already divides by $\varepsilon$, the absolute projected increment falls by about four. This is consistent with a quadratic interaction at these two launch strengths. It does not establish asymptotic scaling. The larger projection is still far below reuse and the error in the whole tensor increases.
 
 \para{What the scan covers}
-We recorded 123 evolution attempts on DGX1 using one NVIDIA GB10 with CUDA 13. These comprise 21 isolated profiles, 12 refined profiles, three angular, step and box controls, 12 loaded rows at early time, 24 four-row receiver evolutions at two pump strengths, three erasures and 48 sensitivity evolutions. This count includes the 13 short profiles that stopped early. It excludes an aborted kernel job rerun from initial data. The matched zero-pump baseline is from the 75-run archive of Section 29. The 55 initial constraint calculations of Section 36 contain no evolutions.
+We recorded 123 evolution attempts using one NVIDIA GB10 with CUDA 13. These comprise 21 isolated profiles, 12 refined profiles, three angular, step and box controls, 12 loaded rows at early time, 24 four-row receiver evolutions at two pump strengths, three erasures and 48 sensitivity evolutions. This count includes the 13 short profiles that stopped early. It excludes an aborted kernel job rerun from initial data. The matched zero-pump baseline is from the 75-run archive of Section 29. The 55 initial constraint calculations of Section 36 contain no evolutions.
 
 At every intensity we keep the four input signs separate. In the early high-intensity test the sphere diagnostic gives no usable dispersal endpoint. In the receiver study the half-width increase coexists with a loss of waveform fidelity. Neither test qualifies a common interval for the 108-run perturbation screen. We do not claim a near-critical gain exponent, a gravitational cascade or an isolated history channel.
 
-\para{Priority for the next experiment}
-Track several curvature maxima with adaptive resolution, an independent slicing and a general surface finder. Resolve the intermediate strengths that left the current solver's domain. Verify causal overlap of the two data fronts with the focus before tuning a delayed pump. Only use the same setting for every word once the dispersal range and timing margin are measured.
+\para{Timing control}
+A focus common to the pump-only and signed runs could precede any joint influence of the two data waves. Sections 43--47 test this alternative with a variable central mesh, a deformed surface calculation and estimates of causal travel.
 
 \para{How to check the evidence}
 Run the following commands from the source checkout.
@@ -1480,7 +1480,145 @@ python3 tools/check_proofs.py
 The first command checks null expansions on analytic slices. The second reads the saved numerical observations. With a compiled kernel in the directory specified by \code{SOLVER\_DIR}, the driver \code{experiments/localized/critical\_cases.sh} takes an empty output directory and repeats the scans. Use the audit's \code{--collect} option to read that directory.
 
 \para{Verification boundary}
-The 200 Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates and common subtraction for finite rational data. The analytic arguments, geometric diagnostics, evolutions and numerical signs require independent review.
+The 215 Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates, common subtraction and conditional travel bounds. The analytic arguments, geometric diagnostics, evolutions and numerical signs require independent review.
+
+\newpage
+\section{Does the focus precede the inputs?}
+
+The central pump and the data are present on the same initial slice. This does not ensure that the signs can control focusing. We ask a narrower question than restoration. In the time that a finite auxiliary pulse takes to develop evidence of trapping, can the two inputs influence a common event near the focus? A launch which fails this test has no role as a regular, data-controlled amplifier in this design.
+
+\para{A controlled comparison}
+Use the three disjoint seeds with unit data supports centered at $x=\pm 1.5$, data amplitude $0.01$ and a central R pump of radius $1/2$ and multiplier $2p$. Hold the pump fixed under sign reversal. The Hamiltonian source is common to all four words, so the initial metric carries no sign contrast. Erasing both inputs changes the source, hence we solve the constraint afresh in that control.
+
+We integrate the harmonic equations with a fine spacing $1/n$ and parent spacing $2/n$. The parent box measures $6\times4\times4$. We compute the full initial data on a $6\times3\times3$ fine box and retain a centered cube. Each fourth-order Runge--Kutta stage supplies two fine ghost layers by degree-five interpolation from the parent at the same stage. The parent has frozen outer layers. There is no time subcycling or restriction from fine to coarse.
+
+\para{Adaptive region}
+In the central unit half-width cube on the parent, tag cells where the largest absolute spatial metric time derivative reaches 8\% of the peak. Enclose the tags in a centered cube with an extra $0.8$ per face. Round the side up to a multiple of four fine cells, enforce a half-width of at least $1+2/n$ and reserve four parent cells at each outer face. On growth, prolong the new grid and copy back the evolved overlap excluding the two old ghost layers. Freeze the schedule from 00 for all signs to prevent a change of mesh from producing a spurious interaction.
+
+At $p=2500$, $n=32$ the eight side lengths were $76,76,76,76,76,72,72,68$. A control kept 96 throughout. On intervals of duration $\Delta$ take $\lceil n\Delta/0.24\rceil$ equal steps, with a separate $0.12$ control. At each returned slice require finite data and the metric margins of Section 39 on both levels, excluding stale fine ghosts. Measure the relative harmonic residual in the ball $r<0.625$. At $t=1/16$ it fell from $1.72\cdot10^{-4}$ to $3.28\cdot10^{-6}$ between $n=16$ and 48. The initial relative Hamiltonian defect fell from $0.01056$ to $0.000572$.
+
+\para{Extent of the test}
+The 36 trajectories comprise 12 signed evolutions at $p=2500$, 15 single-word scans and nine controls. We retain 296 valid checkpoints including initial slices. Eight runs stopped at a metric check. On the three grids shared with the uniform loaded study the four expansion extrema at $r=3/8,t=1/4$ agree within $4\cdot10^{-7}$ for all words. This comparison checks a short interior diagnostic. One-way refinement leaves long-time boundary influence, constraint propagation and the behavior of off-center foci open.
+
+\newpage
+\section{A separate search for marginal surfaces}
+
+A fixed sphere may sit inside or outside a narrow trapped region. Fit a radial graph $X=R(\omega)\omega$ around the origin with all real spherical harmonics through degree $L$. This allows displacements and asymmetric shapes. It misses surfaces which are not star-shaped about this origin. In particular, a failed fit cannot establish dispersal.
+
+\para{Independent geometry}
+From the harmonic metric and its time derivative, interpolate with tensor-product quintic Hermite segments matching fourth-order centered first and second spatial derivatives. Differentiate the same interpolant. Let $\gamma$ be the spatial metric, $\beta_i=g_{0i}$ and $\alpha^2=\gamma^{ij}\beta_i\beta_j-g_{00}$. With $D$ the spatial connection, reconstruct
+\[
+ K_{ij}=(D_i\beta_j+D_j\beta_i-\partial_t\gamma_{ij})/(2\alpha).
+\]
+For tangents $X_A$ let $q_{AB}=\gamma(X_A,X_B)$ and let $s_i$ be the unit outward covector. With the unit sphere connection used in the angular Hessian, evaluate
+\[
+ \theta_\pm=\mp q^{AB}s_i
+ \bigl(\operatorname{Hess}_{AB}X^i+\Gamma^i_{jk}X^j_A X^k_B\bigr)
+ -q^{AB}K_{ij}X^i_A X^j_B .
+\]
+This implementation shares the evolved data with the fixed-sphere calculation. Its interpolation, computation of $K$ and surface geometry are independent.
+
+\para{Operational rule}
+At $L=8$ the 81 coefficients solve a projected outgoing-expansion equation on 351 angular samples. Damped Newton steps must reduce the Euclidean norm of the retained projections to at most $10^{-8}$. On 1,081 separate directions with shifted azimuths, require
+\[
+ E=\max|\theta_+|\le 0.01,\qquad \max\theta_-<-E .
+\]
+We call a pass a candidate. As separate evidence, test both maxima for negativity on $0.96R$ and the outgoing minimum for positivity on $1.04R$. These are sampled inequalities without rigorous error enclosures.
+
+\para{Known solutions}
+In ingoing Kerr--Schild Schwarzschild data with $2M=0.45$, displace the center by $(0.06,-0.02,0.03)$. The exact radial extrema are 0.38 and 0.52. The area is $4\pi(2M)^2$ and the normalized ingoing expansion is $-2\sqrt{2}/(2M)$. At $n=16,24,32$, validation errors $E$ were $0.01219,0.002145,0.000729$. The coarsest fit fails despite projected convergence. Area errors fell from $0.000646$ to $0.000041$.
+
+Stretching the spatial coordinates by $(1.12,0.93,1.03)$ gives an ellipsoid. At $n=24$, increasing $L$ from six to eight reduces $E$ from $0.01142$ to $0.00297$. Flat space gives no candidate. A time-symmetric throat fails the strict ingoing test, as required. A manufactured $K_{ij}=\gamma_{ij}/0.45$ on a flat slice checks the time derivative sign at a known root.
+
+\newpage
+\section{An early surface with the data erased}
+
+For $p=2500$ the independent finder sees a candidate before the fixed sphere records both future expansions as negative. At $t=1/16$ the $n=32$ sphere has maxima $+0.02045,+0.09113$. Both first become negative together at $3/16$ on this sampling schedule. The fitted surface at $1/16$ lies entirely outside that sphere at the validation points. Here are the 00 measurements at $1/16$ from seed radius 0.45.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $R_{\min}$ & $R_{\max}$ & Area & $E$ & $\max\theta_-$\\
+\midrule
+16 & 0.40956 & 0.42621 & 32.03116 & 0.016914 & $-0.03863$\\
+24 & 0.40925 & 0.42458 & 32.05051 & 0.004393 & $-0.04309$\\
+32 & 0.40929 & 0.42457 & 32.05369 & 0.000889 & $-0.04404$\\
+40 & 0.40929 & 0.42462 & 32.05436 & 0.000358 & $-0.04479$\\
+48 & 0.40929 & 0.42462 & 32.05458 & 0.000152 & $-0.04490$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $n=16$ result is unresolved. All four signs were tested at $n=16,24,32$ and agree on the classification at each grid. On the finest slice the maxima at $0.96R$ are $-0.01857,-0.02380$, while the outgoing minimum at $1.04R$ is $+0.01869$. The area scale $\sqrt{A/(16\pi)}=0.798565$ is close to the initial estimated mass $0.798602$. The difference is too small to infer a radiated energy.
+
+\para{Sampling the onset}
+For 00 at $n=24,32,40,48$ the initial fits lack a strictly negative ingoing expansion. At the first refined checkpoint $1/64$ all four grids pass the candidate rule. The outgoing maximum on $0.96R$ remains negative. Its ingoing maximum changes sign as follows.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & $n=24$ & $n=32$ & $n=40$ & $n=48$\\
+\midrule
+$1/64$ & $+0.02463$ & $+0.02065$ & $+0.01752$ & $+0.01663$\\
+$2/64$ & $+0.01178$ & $+0.00597$ & $+0.00355$ & $+0.00288$\\
+$3/64$ & $-0.00148$ & $-0.00824$ & $-0.01022$ & $-0.01061$\\
+$4/64$ & $-0.01537$ & $-0.02210$ & $-0.02395$ & $-0.02380$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $3/64$ margin at $n=24$ is small. We compare controls at $4/64$. These times depend on slicing, radial offset and sampling. They cannot date event horizon formation.
+
+\para{Controls}
+Seeds 0.38 and 0.52 recover the same branch at $n\ge24$. Raising $L$ to 12 moves the largest radius by less than 0.00003 and sometimes increases $E$. At $n=32$, fixing the patch, halving the Courant limit, quadrupling the snapshot rate or removing both inputs individually shifts $R_{\max}$ by less than $4\cdot10^{-9}$. Spatial resolution has a much larger effect. The pump alone reproduces the warning. We exclude this launch from the regular gate search.
+
+\newpage
+\section{What can a sign influence in time?}
+
+Launch 17 future null normals from each facing cap of the two unit input supports. Use the tip and two rings of eight directions at transverse radii $3/32,3/16$. The smooth seeds vanish on these boundaries. These paths sample a limiting front. For spatial covector $p_i$ choose $p^t=\sqrt{\gamma^{ij}p_i p_j}/\alpha$. With $v=(1,dx/dt)$ the equations in coordinate time are
+\[
+ \frac{dx^i}{dt}=\frac{\gamma^{ij}p_j}{p^t}-\beta^i,\qquad
+ \frac{dp_i}{dt}=\frac{p^t}{2}\partial_i g_{ab}v^av^b.
+\]
+Use cubic Hermite interpolation in space and linear interpolation in snapshot time, with fourth-order steps at most $1/(4n)$. Analytic tests include a shift, a varying spatial scale and transverse deflection in Rindler coordinates. The null contraction checks the algebraic root. It cannot assess accumulated path error.
+
+\begin{center}
+\includegraphics[width=.93\linewidth]{adaptive.pdf}
+
+\parbox{.98\linewidth}{\small\textbf{Figure 5.} Word 00 at $p=2500$, $n=32$ on the $1/16$ schedule. Bars span the sampled fitted radii. Connecting segments guide the eye. The ray and surface extrema can belong to different directions. Their intersection in this graph cannot establish spacetime contact.}
+\end{center}
+
+At $1/16$ the closest sampled ray reached radius $0.48108$, outside the largest fitted radius $0.42457$. The first crossings of the separate $3/8$ sphere occurred at $0.427622,0.427360,0.427258,0.427233$ for $n=16,24,32,40$ on either side to six decimals. At $n=32$ nine rays per side entered by $1/2$. Arrivals at opposite points do not establish a common causal event. A finite set of rays can miss the fastest route.
+
+\para{A conditional bound}
+For each slab of duration $\Delta_j$, let $V_j^\pm$ bound $\pm dx/dt$ everywhere relevant. The pointwise maxima are $\mp\beta^x+\alpha\sqrt{\gamma^{xx}}$. Clip each path's $x$ coordinate to $[-1/2,1/2]$ and integrate. The left input can advance by at most $P=\sum_j\Delta_j V_j^+$, the right by $Q=\sum_j\Delta_j V_j^-$. A common event needs $P+Q\ge1$. To reach a ball of radius $r$, each must cover at least $1/2-r$.
+
+\newpage
+\section{A clearance test and the next launch}
+
+\para{Separating hypotheses from measurements}
+At $t=0,1/16$ the measured one-sided speeds on the two grids were below 0.83 for $n=24$ through 48 in the main experiment. The fitted radius at $1/16$ was below 0.425. Suppose a further 0.20 on each speed covers the whole slab and a further 0.010 covers the surface radius. Each signal is then short of the enlarged target by at least
+\[
+ \tfrac12-(0.425+0.010)-\tfrac1{16}(0.83+0.20)=\tfrac1{1600}.
+\]
+The finite travel and clearance arithmetic is checked in Lean. These allowances are a sensitivity test. To certify causal exclusion one must control spatial and temporal interpolation errors, continuum evolution error, paths through the transverse exterior and possible artificial boundary influence. The assumed allowances are not established by our data.
+
+Taking maxima over the two endpoints of each slab as illustrative caps yields $1-P-Q=0.17068$ through $t=1/2$ in the $n=32$ run. The software accumulates exact fractions of supplied values and returns the earliest projected crossing allowed by those budgets. The erasure experiment and the sampled trajectories reinforce the timing concern independently of a universal speed guarantee.
+
+\para{Limits of the scan}
+For $p=10$ the single-word search found no surface by $1/2$. At $p=1000$ only $n=32$ yielded a candidate before the metric stop, without both negative inner signs at first detection. At 1500 and 2000 the first detections and survival times vary across grids. At 3000 the two finer grids gave early candidates. None of these outcomes supplies a regular dispersal endpoint. There is no measured critical exponent, demonstrated restored gate or isolated history channel.
+
+\para{A decisive change of initial data}
+Launch a weaker incoming shell from farther out, solving the constraints jointly. Calibrate a delay with pump-only and isolated-input controls. Repeat in a second slicing with moving patches around each curvature maximum and a larger exterior. Bound front arrivals at a shared region and compare them with the earliest evidence of trapping. Require both signals to influence that region before focusing and verify regular dispersal in all four words. Only then measure full child inputs, radiation and branching in the same evolution.
+
+\para{Reproduction}
+The numerical archive contains the 27 records with all returned diagnostics and stop reasons. Run the offline checks below. The \href{\repo/blob/main/docs/Adaptive.md}{adaptive protocol} gives the CUDA and CPU build commands, the full case list and instructions for regenerating the field crops from initial data.
+\begin{verbatim}
+python3 experiments/localized/check_adaptive.py
+python3 experiments/localized/check_mots.py
+python3 experiments/localized/check_rays.py
+python3 tools/adaptive_audit.py
+\end{verbatim}
 
 \newpage
 \section*{Reproducing the calculations}

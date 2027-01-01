@@ -6,6 +6,7 @@
 !results/perturb.csv
 !results/pump.json
 !results/critical.json
+!results/adaptive.json
 !results/strong_pump.txt
 !results/directional.txt
 !results/self_certificate.txt

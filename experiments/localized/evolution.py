@@ -108,11 +108,11 @@ def load_row(u, metric, w, left, right, a, b, eps, h):
         u[10+FOLD[i+1, j+1]][w] = scale*(a*left[..., i, j]+b*right[..., i, j])
 
 
-def read(u, axes, h, center, target, widths=WIDTHS, details=False, fields=False):
-    w = box(axes, (0, center, 0), (1, 1, 1))
+def read(u, axes, h, center, target, widths=WIDTHS, details=False, fields=False, radius=1.):
+    w = box(axes, (0, center, 0), (radius,)*3)
     x, y, z = np.ix_(*(x[j] for x, j in zip(axes, w)))
     r = np.stack(np.broadcast_arrays(x, y-center, z), axis=-1)
-    inside = np.sum(r*r, axis=-1) < 1
+    inside = np.sum(r*r, axis=-1) < radius**2
     r = r[inside]
     samples = u[(slice(None),)+w][:, inside].T
     g = samples[:, FOLD] + np.diag([-1., 1., 1., 1.])

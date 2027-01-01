@@ -16,9 +16,19 @@ The runnable computer below uses an explicitly specified interaction between wav
 
 [Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
 
+## Does the pump focus before the data arrive?
+
+**At strength 2,500 the pump appears to focus too early.** In the [adaptive study](docs/Adaptive.md) an [independent search](docs/Horizon.md) found a distorted marginal surface candidate by time 0.0625 on four grids. A slightly smaller surface had negative inward and outward expansions in every sampled direction. The same warning appeared with both inputs removed. At that time the fixed sphere alone still missed it.
+
+![Fitted radius range and closest sampled ray at 32 cells per unit](docs/adaptive.svg)
+
+At time 0.0625 the candidate extended to radius 0.425, while the nearest of the [34 tracked rays](docs/Rays.md) was still at radius 0.481. The first ray crossed the separate radius 0.375 sphere around time 0.427. Each bar shows sampled radii on a fitted surface. A crossing of curves in this plot cannot identify a shared event. The [travel calculation](docs/CausalSDK.md) explains what additional bounds would rule out influence from either input.
+
+We exclude this launch from the search for a regular gate. A local numerical surface cannot establish an event horizon, a collapse threshold or the earliest causal path. The [data and checks](docs/Adaptive.md#reproduce) include early stops and failed searches.
+
 ## Does gravitational focusing help the gate?
 
-The [DGX1 experiment](docs/Pilot.md) measures two effects separately. First, we follow the inward and outward motion of light around an intense pump. Then, in runs that reach the receivers, we measure how much of the field has the correct shape and sign to drive a child. The [experiment goal and stopping rules](docs/Critical.md#experiment-goal) require both properties to be tested at a shared setting before claiming a working device.
+The [vacuum experiment](docs/Pilot.md) measures two effects separately. First, we follow the inward and outward motion of light around an intense pump. Then, in runs that reach the receivers, we measure how much of the field has the correct shape and sign to drive a child. The [experiment goal and stopping rules](docs/Critical.md#experiment-goal) require both properties to be tested at a shared setting before claiming a working device.
 
 ![Isolated sphere and receiver measurements](docs/critical.svg)
 
@@ -56,6 +66,7 @@ python3 -m examples.screen
 |---|---|
 | [gravity_computer.pumped](docs/PumpedSDK.md) | Reverse a real-amplitude tree and audit every supply and record |
 | [gravity_computer.coherent](docs/Coherent.md) | Perturb complex coefficients separately at two ports and compute worst-case error |
+| [gravity_computer.causal](docs/CausalSDK.md) | Bound earliest possible entry and overlap with uncertain directional speeds |
 | [gravity_computer.critical](docs/CriticalSDK.md) | Compare matched pump runs and find a shared nominal interval under pump uncertainty |
 | [gravity_computer.diagnostics](docs/Diagnostics.md) | Supply four measured waveforms per port and a fixed child template |
 | [gravity_computer.Circuit](examples/README.md) | Compile arithmetic on dual rails and account for the input pulses |
@@ -351,10 +362,11 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Coherence.lean](formal/Coherence.lean) | 17 | Sharp rational error, complex cubic identities, path tolerances and scalar ambiguity |
 | [OperatingWindow.lean](formal/OperatingWindow.lean) | 16 | Common settings, endpoint uncertainty, optimal clearance and signed projection errors |
 | [Background.lean](formal/Background.lean) | 16 | Common subtraction, midpoint optimality and reconstruction from Gram matrices |
+| [Causal.lean](formal/Causal.lean) | 15 | Travel budgets, target clearance, overlap, uncertainty and crossing times |
 
-The 200 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 215 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
-To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses the included [figure](paper/critical.pdf). The [plot script](tools/critical_plot.py) regenerates it from the archived data with Matplotlib.
+To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses two external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py) and the [causal plot](tools/adaptive_plot.py).
 
 Equations use ordinary text and local high-resolution images so readers can see them without a math renderer. Run `python3 tools/math_pages.py` to check all pages against their [editable sources](tools/math-source). See the [rebuild instructions](docs/Reproduction.md#equations-on-github).
 
