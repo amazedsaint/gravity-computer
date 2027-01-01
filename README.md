@@ -16,6 +16,16 @@ The runnable computer below uses an explicitly specified interaction between wav
 
 [Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
 
+## Does gravitational focusing help the gate?
+
+The [DGX1 experiment](docs/Pilot.md) measures two effects separately. First, we follow the inward and outward motion of light around an intense pump. Then, in runs that reach the receivers, we measure how much of the field has the correct shape and sign to drive a child. The [experiment goal and stopping rules](docs/Critical.md#experiment-goal) require both properties to be tested at a shared setting before claiming a working device.
+
+![Isolated sphere and receiver measurements](docs/critical.svg)
+
+At strength 10, the signed mixed projection at half width rose from 1.006 × 10⁻⁸ to 4.497 × 10⁻⁸ on the finest receiver grid. A clean child needs 0.5. The increase survived a smaller time step and a farther boundary. Halving the launch reduced the absolute interaction increment by about four. The full relative error rose from 1.007 to 36.342 at the nominal amplitude. Even the [best possible common subtraction](docs/Pilot.md#could-perfect-removal-of-the-pump-fix-the-error) leaves an error above 100%.
+
+At strength 2,500, both future light expansions were negative everywhere we sampled on a sphere, with or without the data waves. This warns against using the setting. We lack a resolved dispersal endpoint, so this measurement cannot locate the collapse threshold.
+
 ## A gate that corrects phase errors
 
 [OpenAI’s fifth vacuum paper](docs/Sources.md) shows how several precisely timed interactions can cancel first-order errors around one state. A signed bit has two states. We found a combination of three cubic interactions whose first derivatives vanish at **both +1 and −1**, for amplitude and phase errors alike.
@@ -46,6 +56,7 @@ python3 -m examples.screen
 |---|---|
 | [gravity_computer.pumped](docs/PumpedSDK.md) | Reverse a real-amplitude tree and audit every supply and record |
 | [gravity_computer.coherent](docs/Coherent.md) | Perturb complex coefficients separately at two ports and compute worst-case error |
+| [gravity_computer.critical](docs/CriticalSDK.md) | Compare matched pump runs and find a shared nominal interval under pump uncertainty |
 | [gravity_computer.diagnostics](docs/Diagnostics.md) | Supply four measured waveforms per port and a fixed child template |
 | [gravity_computer.Circuit](examples/README.md) | Compile arithmetic on dual rails and account for the input pulses |
 
@@ -338,10 +349,12 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [WeakGate.lean](formal/WeakGate.lean) | 17 | Sign margins and algebra for the scalar reuse bounds |
 | [Pump.lean](formal/Pump.lean) | 16 | Common-field cancellation, history contrasts, reversible rotation and restoration bounds |
 | [Coherence.lean](formal/Coherence.lean) | 17 | Sharp rational error, complex cubic identities, path tolerances and scalar ambiguity |
+| [OperatingWindow.lean](formal/OperatingWindow.lean) | 16 | Common settings, endpoint uncertainty, optimal clearance and signed projection errors |
+| [Background.lean](formal/Background.lean) | 16 | Common subtraction, midpoint optimality and reconstruction from Gram matrices |
 
-The 168 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 200 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
-To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagrams and bibliography.
+To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses the included [figure](paper/critical.pdf). The [plot script](tools/critical_plot.py) regenerates it from the archived data with Matplotlib.
 
 Equations use ordinary text and local high-resolution images so readers can see them without a math renderer. Run `python3 tools/math_pages.py` to check all pages against their [editable sources](tools/math-source). See the [rebuild instructions](docs/Reproduction.md#equations-on-github).
 

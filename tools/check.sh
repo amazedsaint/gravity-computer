@@ -22,6 +22,8 @@ python3 -m examples.pumped
 python3 -m examples.coherent
 python3 -m examples.screen
 python3 experiments/localized/check_strong.py
+python3 experiments/localized/check_focus.py
+python3 tools/critical_audit.py
 python3 experiments/localized/single_source.py --cross-check
 python3 -c 'import platform,numpy,scipy; print("Python",platform.python_version(),"numpy",numpy.__version__,"scipy",scipy.__version__)'
 python3 -m unittest discover -s tests -v
