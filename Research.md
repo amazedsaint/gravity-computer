@@ -8,6 +8,10 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Retarded radiation at two destinations
+
+In the [finite-packet calculation](docs/FinitePackets.md), four incoming waves produce a field shared by two receivers. Three fresh packets at each receiver supply the other momenta. The signed seventh-order coefficient in each of two disjoint output bands is nonzero at large delay. Its strength falls as inverse distance. [Change the pump geometry](examples/radiation_lab.html) to see where unwanted resonances enter. A separate norm estimate proves a large loss in the narrow, weak four-input channel. These results establish neither restoration nor two live NANDs.
+
 ## Repeated carriers and finite beams
 
 A [tilted gate](docs/Reversal.md) can send the carrier to one high slot at the next crossing. [Change the angle](examples/axis_lab.html) to check the conserved momentum and follow transverse errors. A [two-multiplier tabletop test](docs/Tabletop.md) separately implements the signed feedback law as a voltage. The [research plan](docs/Program.md) tracks what is missing for two independently powered child gates.

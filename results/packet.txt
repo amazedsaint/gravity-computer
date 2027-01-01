@@ -1,0 +1,22 @@
+Full seven-label recursion, replace parent inverse symbol by a variable
+side -1 output 0.858822276 0.533248290 0.658248290 -0.141177724
+regular part -16549.43208279 29807.64975426  pole 196.00000000 -0.00000000
+raw residue relative errors at detuning 1e-4 through 1e-7 3.7009e-02 3.7017e-03 3.7018e-04 3.7018e-05
+Stationary coefficient divided by width^(7/2), imaginary parts in the child screen
+samples  32  plus -79855.849871 cross +0.000002
+samples  64  plus -79855.849878 cross -0.000003
+samples 128  plus -79855.849891 cross +0.000000
+maximum absolute seven vs nested symbol discrepancy 8.193e-12
+side 1 output 0.858822276 -0.533248290 0.658248290 -0.141177724
+regular part 16549.43208279 29807.64975426  pole -196.00000000 0.00000000
+raw residue relative errors at detuning 1e-4 through 1e-7 3.7220e-02 3.7178e-03 3.7173e-04 3.7173e-05
+Stationary coefficient divided by width^(7/2), imaginary parts in the child screen
+samples  32  plus 79855.849851 cross -0.000006
+samples  64  plus 79855.849872 cross +0.000000
+samples 128  plus 79855.849886 cross -0.000001
+maximum absolute seven vs nested symbol discrepancy 3.922e-12
+Retarded sign control, normalized modulus for forward and reversed delay
+2 0.874078854 0.020348337
+8 0.992277877 0.000000000
+32 0.999512076 0.000000000
+128 0.999969484 0.000000000

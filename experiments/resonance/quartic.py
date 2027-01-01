@@ -130,7 +130,7 @@ def first_kind(k, h):
     return tensor(lambda r, i, j: Q(1, 2)*(k[i]*h[r][j] + k[j]*h[r][i] - k[r]*h[i][j]))
 
 
-def residual(s, k, inv, lower, gamma):
+def residual(s, k, inv, lower, gamma, *, compatible=lambda a, b: a == b):
     """Compute the connection, full Ricci, gauge vector and normalized residual."""
     terms = [(inv[s ^ a], lower[a]) for a in (s, *proper(s))]
     upper = tensor(lambda r, i, j: sum(u[r][l]*g[l][i][j]
@@ -146,7 +146,7 @@ def residual(s, k, inv, lower, gamma):
 
     r = matrix(ricci)
     e = matrix(lambda i, j: -2*r[i][j] - k[i]*c[j] - k[j]*c[i])
-    assert all(r[i][j] == r[j][i] for i in D for j in D)
+    assert all(compatible(r[i][j], r[j][i]) for i in D for j in D)
     return upper, r, c, e
 
 

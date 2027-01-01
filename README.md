@@ -6,9 +6,17 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can the same wave reach two receiving interactions?
+
+**Two weak responses are possible in vacuum perturbation theory.** Four finite-energy packets produce radiation. Two groups of three fresh packets interact with that same field. Each group produces a distinct outgoing band. The calculation retains the full set of terms involving the seven inputs to each response.
+
+The signal weakens with distance. Scaling every incident amplitude by one half cuts each seventh-order term by a factor of 128. For the specified narrow spectra, the four-input child channel has a spectral gain below 10⁻¹³ at unit pump normalization. This leaves amplification, restoration and control of the nonlinear error unresolved.
+
+[Explore the two bands](examples/radiation_lab.html) · [Check the proof and physical scale](docs/FinitePackets.md) · [Read the measurements from the calculation](results/packet.txt)
+
 ## Can one gate send its carrier to the next?
 
-**One gravitational carrier can reach one input of an identical gate in a plane-wave model. A finite, reusable gravitational NAND remains open.** The carrier is the rapid oscillation under the signal. Delivering it is one part of the task. A parent NAND must deliver a complete signal to four inputs at each of two child gates, preserve the input history and pay for amplification.
+**One gravitational carrier can reach one input of an identical gate in a plane-wave model. A finite, reusable gravitational NAND remains open.** The carrier is the rapid oscillation under the signal. Delivering it is one part of the task. In the spectral NAND design a parent must deliver a complete signal to four inputs at each of two child gates, preserve the input history and pay for amplification.
 
 | Test | What the calculation establishes | What still fails or remains open |
 |---|---|---|
@@ -25,7 +33,7 @@ A [two-multiplier feedback circuit](docs/Tabletop.md) tests whether the voltage 
 
 ## Can gravity change the pitch of a signal?
 
-Imagine four beams that start at the same frequency. To drive the interaction we study, two must arrive one third higher and two must arrive one sixth lower. A passing gravitational wave can bend the beams and change the frequencies that a stationary observer measures.
+Imagine four beams that start at the same frequency. For the crossing with shape parameter 1/2, two must arrive one third higher and two must arrive one sixth lower. A passing gravitational wave can bend the beams and change the frequencies that a stationary observer measures.
 
 **Two pulse settings give exactly those shifts in a vacuum plane-wave model.** Focusing increases the local field amplitude by 12.47%. The beams must arrive from different directions and start at different times for these settings. One output from an aligned gate carries the wrong momentum to feed any of the four paths directly.
 

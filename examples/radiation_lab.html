@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Two outgoing bands · Gravity Computer</title>
+<style>
+:root{font:17px/1.55 system-ui;color:#173a43;background:#f6f5ef}
+body{max-width:940px;margin:3% auto;padding:0 4%}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13;margin:.35em 0}
+h1{font-size:clamp(2.1rem,6vw,3.7rem)}h2{font-size:1.65rem}small{color:#006e6c;font-weight:700;letter-spacing:.11em}
+section{padding:clamp(14px,3vw,28px);border:1px solid #ced9d5;border-radius:14px;margin:18px 0;background:white}
+.grid{display:grid;gap:20px;grid-template-columns:1fr 1fr}label{display:block;margin:14px 0}input[type=range]{width:100%}
+input{accent-color:#006e6c}output{font:600 1rem monospace}.bad{color:#ad4121}.good,a{color:#006e6c}
+svg{display:block;width:100%}code{overflow-wrap:anywhere}p{max-width:78ch}.summary{font-size:1.12rem}button{color:inherit;background:#f6f5ef;border:1px solid #b7c9c4;padding:.5em .9em;border-radius:6px;cursor:pointer;font:inherit}
+@media(max-width:630px){.grid{grid-template-columns:1fr;gap:6px}}
+</style>
+<main>
+<small>GRAVITY COMPUTER  /  FINITE PACKETS</small>
+<h1>Can two receivers share one wave?</h1>
+<p class="summary">Four overlapping waves produce a weak outgoing signal. Each receiver supplies three more waves. Explore the two resulting spectral terms in the vacuum perturbation calculation.</p>
+<section>
+<h2>1. Separate the interactions</h2>
+<div class="grid">
+<div>
+<label for="tilt">Change the pump directions and frequencies<br>
+<input type="range" id="tilt" min="0" max="100" value="100">
+<output id="setting"></output></label>
+<p>At each setting we add up all 118 intermediate groups of waves in one channel, excluding the desired parent. An unwanted zero means another group can radiate on its own.</p>
+<output id="gap"></output>
+</div>
+<div>
+<svg viewBox="0 0 340 254" role="img" aria-label="Projection of the two outgoing wave vectors on lab momentum axes x and y">
+<circle cx="170" cy="124" r="105" stroke="#dadee0" fill="none" stroke-dasharray="4 5"/>
+<path d="M20 124h300 M170 10v225" stroke="#bacbca"/>
+<g font-family="system-ui" font-size="13" fill="#173a43"><text x="300" y="142">kₓ</text><text x="178" y="15">kᵧ</text><text x="170" y="252" text-anchor="middle">Transverse momentum / frequency</text></g>
+<g id="vectors"></g>
+</svg>
+</div>
+</div>
+<p id="scope"></p>
+</section>
+<section>
+<h2>2. Vary the signals in the certified geometry</h2>
+<p>These controls always use the full tilt. The numbers are relative magnitudes of the leading terms at fixed spectral width. Each branch can lose its own signal if its pumps go dark.</p>
+<div class="grid">
+<div>
+<label>Common input factor <output id="av"></output><input id="amp" type="range" min="0" max="100" value="100"></label>
+<label>Relative far-field distance <output id="dv"></output><input id="dist" type="range" min="1" max="16" value="1"></label>
+<label><input type="checkbox" id="l" checked> Left pumps</label>
+<label><input type="checkbox" id="r" checked> Right pumps</label>
+<button id="reset">Reset controls</button>
+</div>
+<div>
+<svg viewBox="0 0 360 210" role="img" aria-label="Relative leading signal amplitudes for one parent and two children">
+<g font-size="15" fill="#173a43" font-family="system-ui"><text x="0" y="27">Parent</text><text x="0" y="94">Left</text><text x="0" y="161">Right</text></g>
+<g id="bars"></g></svg>
+<p>Parent emission scales as λ⁴. The two children scale as λ⁷ divided by distance. Each bar is normalized to its own reference setting.</p>
+</div></div>
+<p>These coefficients do not give the voltage of a detector or the gain of a finite machine. The calculation has no control on higher orders or a minimum distance where this approximation works.</p>
+</section>
+<a href="../docs/FinitePackets.md">Read the derivation and physical budget</a>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function geometry(s,t){
+ const a=Math.SQRT1_2,b=1/Math.sqrt(3),c=-s*t/8,d=t/4
+ function tilt([T,x,y,z]){
+  const q=T-z,h=c*x+d*y+(c*c+d*d)*q/2
+  return [T+h,x+c*q,y+d*q,z+h]
+ }
+ const v=[[-1,-1,0,0],[-1,1,0,0],[2/3,0,-b,-1/3],[2/3,0,b,-1/3],
+          tilt([1,a,s*a,0]),tilt([1,-a,-s*a,0]),tilt([-2/3,-s*a*b,a*b,1/3])]
+ let gap=Infinity,final
+ for(let m=1;m<=127;m++){
+  if((m&(m-1))===0||m===15)continue
+  const q=[0,0,0,0]
+  v.forEach((k,i)=>{if(m&(1<<i))k.forEach((n,j)=>q[j]+=n)})
+  if(m===127)final=q
+  else gap=Math.min(gap,Math.abs(-(q[0]**2)+q[1]**2+q[2]**2+q[3]**2))
+ }
+ return [gap,final]
+}
+function draw(){
+ const t=el('tilt').value/100
+ el('setting').value=Math.round(t*100)+'% tilt'
+ const [g]=geometry(1,t)
+ el('gap').value='Smallest |Q²| = '+g.toFixed(7)
+ el('gap').className=g<1e-9?'bad':'good'
+ el('scope').textContent=t===1?'The full setting has a certified gap above 0.08 at the centers.':t===0?'The two high pairs cancel. This setting fails the one-pole test.':'Exploratory setting. A positive gap alone does not establish delivery or stability.'
+ el('vectors').innerHTML=[-1,1].map((s,i)=>{
+  const [g,[w,x,y]]=geometry(s,t),u=170+105*x/w,v=124-105*y/w,color=i?'#ad4121':'#006e6c'
+  return '<path stroke="'+color+'" stroke-width="3" d="M170 124L'+u+' '+v+'"/><circle fill="'+color+'" cx="'+u+'" cy="'+v+'" r="6"/><text fill="'+color+'" text-anchor="middle" x="'+u+'" y="'+(v-12)+'">'+w.toFixed(4)+'</text>'
+ }).join('')
+ const a=el('amp').value/100,d=+el('dist').value
+ el('av').value=a.toFixed(2);el('dv').value=d+'×'
+ el('bars').innerHTML=[a**4,+el('l').checked*a**7/d,+el('r').checked*a**7/d].map((x,i)=>{
+  const y=67*i,c=['#173a43','#006e6c','#ad4121'][i]
+  return '<rect x="0" y="'+(y+35)+'" width="358" height="16" fill="#e6edeb"/><rect x="0" y="'+(y+35)+'" width="'+(358*x)+'" height="16" fill="'+c+'"/><text x="358" y="'+(y+27)+'" text-anchor="end" fill="'+c+'" font-family="monospace" font-size="16">'+x.toPrecision(4)+'</text>'
+ }).join('')
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=draw)
+el('reset').onclick=()=>{el('amp').value=el('tilt').value=100;el('dist').value=1;el('l').checked=el('r').checked=true;draw()}
+draw()
+</script>
+</html>
