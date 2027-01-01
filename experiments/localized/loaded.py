@@ -55,8 +55,9 @@ def run(n,p):
     result.update(steps=steps,status="unresolved",rows={})
     for i,(a,b) in enumerate(SIGNS):
         load_row(u,metric,w,left+a*aux,right,a,b,1,h)
-        if evolve(u,*shape,h,.25/steps,steps):
-            raise RuntimeError("kernel error")
+        status = evolve(u,*shape,h,.25/steps,steps)
+        if status:
+            raise RuntimeError(f"kernel returned {status} on row {i:02b}")
         try:
             space,time = margins(u)
             gauge = read(u,axes,h,0.,1,fields=True)[2]
