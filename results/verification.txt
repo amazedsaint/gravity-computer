@@ -97,6 +97,13 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Conversion.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conversion.staggered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conversion.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.com' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.conjugatePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.pumpCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.counts' does not depend on any axioms
 'EnergyBounds.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyBounds.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EnergyBounds.exponents' does not depend on any axioms
@@ -444,7 +451,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 444 theorem reports across 33 Lean files.
+Verified 451 theorem reports across 34 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -920,6 +927,45 @@ delay in diffraction lengths 100.00  factor 0.000011362 -0.003370639i
 1e-05  False 1.0607026e+56 3.3063453e+02 2.1278676e-19
 1e-07  False 4.9233452e+60 1.5346695e+05 2.1278676e-33
 1e-07   True 6.4672515e+64 2.0159248e+09 3.0639602e-23
+shared parent square below -0.004 in the narrow witness box
+side -1  118 masks excluded through .0120, all but 69 through .0123
+inner sign change (.0122,.0123), total gap at endpoints < -515/10000 and > 90/10000
+extra cone meets outgoing shell, overlapping masks exclude a double pole in one tree
+cross False bounds in 1e-6 -19955008 -19954978
+cross True bounds in 1e-6 178764837 178764864
+shared parent square below -0.004 in the narrow witness box
+side +1  118 masks excluded through .0120, all but 70 through .0123
+inner sign change (.0122,.0123), total gap at endpoints < -515/10000 and > 90/10000
+extra cone meets outgoing shell, overlapping masks exclude a double pole in one tree
+cross False bounds in 1e-6 19954978 19955008
+cross True bounds in 1e-6 178764837 178764864
+Four test legs agree. Circular coefficient (-31679/30600, 644/255) opposite zero.
+side -1 signed counts 7183 gap >= 4/25 24 proper margins >= 3239/12500
+Gram determinant 981471744/390625 transverse eigenvalues in (1, 1.4)
+side 1 signed counts 7183 gap >= 4/25 24 proper margins >= 16227/62500
+Gram determinant 981471744/390625 transverse eigenvalues in (1, 1.4)
+Weighted cubic bound 110 r^2. Plateau in (5000,6000). Cutoff cost < 0.0006.
+21 rational COM nodes, 168 circular contractions checked including Ricci and gauge
+The finite-width control samples only the retarded minus advanced difference.
+side -1 Gaussian paired limit 274.893670 +97.302239i
+width 0.0001 4 x 16 jump 276.1699 +97.5315i correction rms across runs 2.0734
+width 0.0001 4 x 64 jump 275.3260 +98.0930i correction rms across runs 1.1897
+width 1e-05 4 x 16 jump 275.0212 +97.3251i correction rms across runs 0.2068
+width 1e-05 4 x 64 jump 274.9367 +97.3814i correction rms across runs 0.1189
+side +1 Gaussian paired limit 261.460941 +89.977929i
+width 0.0001 4 x 16 jump 261.1026 +89.9778i correction rms across runs 1.4737
+width 0.0001 4 x 64 jump 262.0968 +90.3063i correction rms across runs 0.7586
+width 1e-05 4 x 16 jump 261.4252 +89.9779i correction rms across runs 0.1474
+width 1e-05 4 x 64 jump 261.5245 +90.0108i correction rms across runs 0.0759
+900 Hz, cap .001, combined four-pump floor 2.302727e+54 J, compactness at L/.001 717.789
+width .0001, delay 1.7684e+05 s, transverse separation 1.0603e+10 m
+Ideal circuit, 1 V peak seed phase 0.4 rad, pumps 5 V peak phases 0,0,pi/2
+parent peak 1.0000000 V phase 2.7415927 rad
+left peak 0.9895454 V phase 0.3611846 rad
+right peak 1.0119289 V phase 2.0087528 rad
+32 steps/period max complex error 1.2288e-04 V
+64 steps/period max complex error 7.2261e-06 V
+128 steps/period max complex error 4.3888e-07 V
 Input halfwidth 210000000000000000000 / 100000000000000000000000000
 000 1 1 1 1
 001 62927704 63010984 336527 338601
@@ -1686,6 +1732,7 @@ test_clean_forks (test_coherent.CoherentTests.test_clean_forks) ... ok
 test_reject_invalid_measurements (test_coherent.CoherentTests.test_reject_invalid_measurements) ... ok
 test_sharp_and_transition (test_coherent.CoherentTests.test_sharp_and_transition) ... ok
 test_two_components_contract (test_coherent.CoherentTests.test_two_components_contract) ... ok
+test_both_poles (test_cones.ConeTests.test_both_poles) ... ok
 test_explicit_vectors_with_nonunit_child (test_critical.BackgroundTests.test_explicit_vectors_with_nonunit_child) ... ok
 test_midpoint_attainment_both_ports (test_critical.BackgroundTests.test_midpoint_attainment_both_ports) ... ok
 test_matched_signed_changes (test_critical.ResolutionTests.test_matched_signed_changes) ... ok
@@ -1696,6 +1743,8 @@ test_exact_one_percent_boundary (test_critical.ThresholdTests.test_exact_one_per
 test_incomplete_or_invalid_intervals (test_critical.ThresholdTests.test_incomplete_or_invalid_intervals) ... ok
 test_midpoint_and_unresolved (test_critical.ThresholdTests.test_midpoint_and_unresolved) ... ok
 test_no_collapse_inference (test_critical.ThresholdTests.test_no_collapse_inference) ... ok
+test_conjugation (test_cubic.Cubic.test_conjugation) ... ok
+test_limits_and_budget (test_cubic.Cubic.test_limits_and_budget) ... ok
 test_common_offset_cancels_but_is_not_removed (test_diagnostics.DiagnosticTests.test_common_offset_cancels_but_is_not_removed) ... ok
 test_exact_copy_at_zero_tolerance (test_diagnostics.DiagnosticTests.test_exact_copy_at_zero_tolerance) ... ok
 test_exact_nonunit_template (test_diagnostics.DiagnosticTests.test_exact_nonunit_template) ... ok
@@ -1797,7 +1846,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 133 tests in 0.894s
+Ran 136 tests in 1.067s
 
 OK
  a b c d | left right | supplied   history   terminals   residual
@@ -2167,158 +2216,3 @@ Refined grid, pair distances, max readout error 40 0.06104613965860589 0.0610859
 3 clean 256 four-bit additions, worst error 1.11022302e-16
 3 perturbed 256 four-bit additions, worst error 1.11022302e-16
 All requested tests passed.
-
-Interval check of the competing internal cone and its tensor numerator
-shared parent square below -0.004 in the narrow witness box
-side -1  118 masks excluded through .0120, all but 69 through .0123
-inner sign change (.0122,.0123), total gap at endpoints < -515/10000 and > 90/10000
-extra cone meets outgoing shell, overlapping masks exclude a double pole in one tree
-cross False bounds in 1e-6 -19955008 -19954978
-cross True bounds in 1e-6 178764837 178764864
-shared parent square below -0.004 in the narrow witness box
-side +1  118 masks excluded through .0120, all but 70 through .0123
-inner sign change (.0122,.0123), total gap at endpoints < -515/10000 and > 90/10000
-extra cone meets outgoing shell, overlapping masks exclude a double pole in one tree
-cross False bounds in 1e-6 19954978 19955008
-cross True bounds in 1e-6 178764837 178764864
-
-Unit test replay including both screen choices and both mirrors
-test_delay_weights (test_arms.ArmsTests.test_delay_weights) ... ok
-test_error_bounds (test_arms.ArmsTests.test_error_bounds) ... ok
-test_exact_agreement (test_arms.ArmsTests.test_exact_agreement) ... ok
-test_fork (test_arms.ArmsTests.test_fork) ... ok
-test_topology (test_arms.ArmsTests.test_topology) ... ok
-test_unaligned (test_arms.ArmsTests.test_unaligned) ... ok
-test_validation (test_arms.ArmsTests.test_validation) ... ok
-test_calibration (test_bridge.BridgeTests.test_calibration) ... ok
-test_cost_against_netlist (test_bridge.BridgeTests.test_cost_against_netlist) ... ok
-test_fractional_schedule (test_bridge.BridgeTests.test_fractional_schedule) ... ok
-test_invalid_inputs (test_bridge.BridgeTests.test_invalid_inputs) ... ok
-test_matching_and_limits (test_bridge.BridgeTests.test_matching_and_limits) ... ok
-test_additive_error_counts_twice_for_overlap (test_causal.CausalTests.test_additive_error_counts_twice_for_overlap) ... ok
-test_center_and_refinement (test_causal.CausalTests.test_center_and_refinement) ... ok
-test_exact_values_resolve_strict_separation (test_causal.CausalTests.test_exact_values_resolve_strict_separation) ... ok
-test_flat_speeds_and_distinct_entry_points (test_causal.CausalTests.test_flat_speeds_and_distinct_entry_points) ... ok
-test_invalid_inputs (test_causal.CausalTests.test_invalid_inputs) ... ok
-test_slab_interpolation_including_idle_segment (test_causal.CausalTests.test_slab_interpolation_including_idle_segment) ... ok
-test_unequal_caps_outside_target (test_causal.CausalTests.test_unequal_caps_outside_target) ... ok
-test_zero_rates_and_finite_horizon (test_causal.CausalTests.test_zero_rates_and_finite_horizon) ... ok
-test_clean_forks (test_coherent.CoherentTests.test_clean_forks) ... ok
-test_reject_invalid_measurements (test_coherent.CoherentTests.test_reject_invalid_measurements) ... ok
-test_sharp_and_transition (test_coherent.CoherentTests.test_sharp_and_transition) ... ok
-test_two_components_contract (test_coherent.CoherentTests.test_two_components_contract) ... ok
-test_both_poles (test_cones.ConeTests.test_both_poles) ... ok
-test_explicit_vectors_with_nonunit_child (test_critical.BackgroundTests.test_explicit_vectors_with_nonunit_child) ... ok
-test_midpoint_attainment_both_ports (test_critical.BackgroundTests.test_midpoint_attainment_both_ports) ... ok
-test_matched_signed_changes (test_critical.ResolutionTests.test_matched_signed_changes) ... ok
-test_mismatches_rejected (test_critical.ResolutionTests.test_mismatches_rejected) ... ok
-test_synthetic_clean_gain_on_one_port (test_critical.ResolutionTests.test_synthetic_clean_gain_on_one_port) ... ok
-test_common_setting_covers_every_row_and_group (test_critical.ThresholdTests.test_common_setting_covers_every_row_and_group) ... ok
-test_exact_one_percent_boundary (test_critical.ThresholdTests.test_exact_one_percent_boundary) ... ok
-test_incomplete_or_invalid_intervals (test_critical.ThresholdTests.test_incomplete_or_invalid_intervals) ... ok
-test_midpoint_and_unresolved (test_critical.ThresholdTests.test_midpoint_and_unresolved) ... ok
-test_no_collapse_inference (test_critical.ThresholdTests.test_no_collapse_inference) ... ok
-test_common_offset_cancels_but_is_not_removed (test_diagnostics.DiagnosticTests.test_common_offset_cancels_but_is_not_removed) ... ok
-test_exact_copy_at_zero_tolerance (test_diagnostics.DiagnosticTests.test_exact_copy_at_zero_tolerance) ... ok
-test_exact_nonunit_template (test_diagnostics.DiagnosticTests.test_exact_nonunit_template) ... ok
-test_malformed_inputs (test_diagnostics.DiagnosticTests.test_malformed_inputs) ... ok
-test_orthogonal_history_fails_on_one_port (test_diagnostics.DiagnosticTests.test_orthogonal_history_fails_on_one_port) ... ok
-test_pump_archive (test_diagnostics.DiagnosticTests.test_pump_archive) ... ok
-test_sharp_bound_and_sign (test_diagnostics.DiagnosticTests.test_sharp_bound_and_sign) ... ok
-test_optimal_pump_division (test_energy.EnergyBounds.test_optimal_pump_division) ... ok
-test_scaling_and_inverse (test_energy.EnergyBounds.test_scaling_and_inverse) ... ok
-test_units_and_domain (test_energy.EnergyBounds.test_units_and_domain) ... ok
-test_gate_domain (test_gravity_computer.GateTests.test_gate_domain) ... ok
-test_restoration_at_noise_extremes (test_gravity_computer.GateTests.test_restoration_at_noise_extremes) ... ok
-test_truth_table_and_history_collision (test_gravity_computer.GateTests.test_truth_table_and_history_collision) ... ok
-test_both_noisy_ports_flow_without_a_read (test_gravity_computer.NetworkTests.test_both_noisy_ports_flow_without_a_read) ... ok
-test_fork_all_rows (test_gravity_computer.NetworkTests.test_fork_all_rows) ... ok
-test_inconsistent_traces (test_gravity_computer.NetworkTests.test_inconsistent_traces) ... ok
-test_reuse_and_mixed_clock_are_rejected (test_gravity_computer.NetworkTests.test_reuse_and_mixed_clock_are_rejected) ... ok
-test_tree_compression_law (test_gravity_computer.NetworkTests.test_tree_compression_law) ... ok
-test_valid_same_output_substitution_needs_reference (test_gravity_computer.NetworkTests.test_valid_same_output_substitution_needs_reference) ... ok
-test_aligned_adder_schedule (test_gravity_computer.ProgramTests.test_aligned_adder_schedule) ... ok
-test_half_adder_and_xor (test_gravity_computer.ProgramTests.test_half_adder_and_xor) ... ok
-test_third_use_pays_for_recomputation (test_gravity_computer.ProgramTests.test_third_use_pays_for_recomputation) ... ok
-test_three_bit_adder_every_pair_noisy (test_gravity_computer.ProgramTests.test_three_bit_adder_every_pair_noisy) ... ok
-test_at_strict_margins (test_newtonian.NewtonianTests.test_at_strict_margins) ... ok
-test_boundary_round_trips (test_newtonian.NewtonianTests.test_boundary_round_trips) ... ok
-test_domain (test_newtonian.NewtonianTests.test_domain) ... ok
-test_exclude_wrong_tag_or_sign (test_newtonian.NewtonianTests.test_exclude_wrong_tag_or_sign) ... ok
-test_readout_is_weaker_than_exact_image (test_newtonian.NewtonianTests.test_readout_is_weaker_than_exact_image) ... ok
-test_symplectic_on_coordinate_basis (test_newtonian.NewtonianTests.test_symplectic_on_coordinate_basis) ... ok
-test_truth_and_history (test_newtonian.NewtonianTests.test_truth_and_history) ... ok
-test_common_profile (test_occupation.OccupationTests.test_common_profile) ... ok
-test_complex_disks (test_occupation.OccupationTests.test_complex_disks) ... ok
-test_exact_errors (test_occupation.OccupationTests.test_exact_errors) ... ok
-test_forks (test_occupation.OccupationTests.test_forks) ... ok
-test_input_validation (test_occupation.OccupationTests.test_input_validation) ... ok
-test_larger_error_fails (test_occupation.OccupationTests.test_larger_error_fails) ... ok
-test_phase_blind (test_occupation.OccupationTests.test_phase_blind) ... ok
-test_truth (test_occupation.OccupationTests.test_truth) ... ok
-test_closed_form_and_reverse (test_parametric.ParametricTests.test_closed_form_and_reverse) ... ok
-test_complex_phase_covariance_and_invariants (test_parametric.ParametricTests.test_complex_phase_covariance_and_invariants) ... ok
-test_erase (test_parametric.ParametricTests.test_erase) ... ok
-test_invalid (test_parametric.ParametricTests.test_invalid) ... ok
-test_inverse_with_history (test_parametric.ParametricTests.test_inverse_with_history) ... ok
-test_ripple (test_parametric.ParametricTests.test_ripple) ... ok
-test_stationary_both_quadratures (test_parametric.ParametricTests.test_stationary_both_quadratures) ... ok
-test_exact_noise_corners (test_pumped.RotationTests.test_exact_noise_corners) ... ok
-test_nonfinite_amplitudes (test_pumped.RotationTests.test_nonfinite_amplitudes) ... ok
-test_sharp_bound_is_attained (test_pumped.RotationTests.test_sharp_bound_is_attained) ... ok
-test_signed_nand_and_history (test_pumped.RotationTests.test_signed_nand_and_history) ... ok
-test_clean_fork_energy (test_pumped.TreeTests.test_clean_fork_energy) ... ok
-test_corruption_and_missing_ports (test_pumped.TreeTests.test_corruption_and_missing_ports) ... ok
-test_noisy_levels (test_pumped.TreeTests.test_noisy_levels) ... ok
-test_partial_tree_uses_actual_ports_and_preserves_the_spare (test_pumped.TreeTests.test_partial_tree_uses_actual_ports_and_preserves_the_spare) ... ok
-test_valid_alternative_history_needs_trusted_inputs (test_pumped.TreeTests.test_valid_alternative_history_needs_trusted_inputs) ... ok
-test_both_children (test_radiation.Radiation.test_both_children) ... ok
-test_degenerate (test_radiation.Radiation.test_degenerate) ... ok
-test_frames_and_isolation (test_radiation.Radiation.test_frames_and_isolation) ... ok
-test_gauge_and_cross (test_radiation.Radiation.test_gauge_and_cross) ... ok
-test_all_inputs_on_elliptic_line (test_relay.ResonanceTest.test_all_inputs_on_elliptic_line) ... ok
-test_fork (test_relay.ResonanceTest.test_fork) ... ok
-test_mask (test_relay.ResonanceTest.test_mask) ... ok
-test_nonperiodic_observation (test_relay.ResonanceTest.test_nonperiodic_observation) ... ok
-test_signed_complex_polynomial (test_relay.ResonanceTest.test_signed_complex_polynomial) ... ok
-test_tilted_polarization (test_relay.ResonanceTest.test_tilted_polarization) ... ok
-test_exclusions (test_reversal.Reversal.test_exclusions) ... ok
-test_fixed_clock (test_reversal.Reversal.test_fixed_clock) ... ok
-test_identical_gate (test_reversal.Reversal.test_identical_gate) ... ok
-test_order_and_certificate (test_reversal.Reversal.test_order_and_certificate) ... ok
-test_transverse_stability (test_reversal.Reversal.test_transverse_stability) ... ok
-test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
-test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
-test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
-test_radius_can_remove_the_entire_mixed_component (test_separation.SeparationTests.test_radius_can_remove_the_entire_mixed_component) ... ok
-test_ramp_attains_gain_in_two_dimensions (test_separation.SeparationTests.test_ramp_attains_gain_in_two_dimensions) ... ok
-test_same_label_coincidences_and_opposite_collision (test_separation.SeparationTests.test_same_label_coincidences_and_opposite_collision) ... ok
-test_separate_affine_mixed_constraint (test_separation.SeparationTests.test_separate_affine_mixed_constraint) ... ok
-test_sharp_smooth_contrast_for_additive_data (test_separation.SeparationTests.test_sharp_smooth_contrast_for_additive_data) ... ok
-test_translation_invariance (test_separation.SeparationTests.test_translation_invariance) ... ok
-test_inactive_sign_and_sharp_error (test_timing.ContrastTests.test_inactive_sign_and_sharp_error) ... ok
-test_invalid_tables (test_timing.ContrastTests.test_invalid_tables) ... ok
-test_mixed_term_and_parseval (test_timing.ContrastTests.test_mixed_term_and_parseval) ... ok
-test_walsh_basis_and_reversed_mapping (test_timing.ContrastTests.test_walsh_basis_and_reversed_mapping) ... ok
-test_invalid_values (test_timing.TimingTests.test_invalid_values) ... ok
-test_late_projected_entry (test_timing.TimingTests.test_late_projected_entry) ... ok
-test_offset_scales_length_only (test_timing.TimingTests.test_offset_scales_length_only) ... ok
-test_pairwise_projection_misses_corner (test_timing.TimingTests.test_pairwise_projection_misses_corner) ... ok
-test_rectangle_against_enumerated_lattice (test_timing.TimingTests.test_rectangle_against_enumerated_lattice) ... ok
-test_sharp_flat_ball_time (test_timing.TimingTests.test_sharp_flat_ball_time) ... ok
-test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_requires_a_common_point) ... ok
-test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
-test_clock_is_frozen (test_transport.TransportTests.test_clock_is_frozen) ... ok
-test_control_area (test_transport.TransportTests.test_control_area) ... ok
-test_exact_clock (test_transport.TransportTests.test_exact_clock) ... ok
-test_flat (test_transport.TransportTests.test_flat) ... ok
-test_invalid_geometry (test_transport.TransportTests.test_invalid_geometry) ... ok
-test_profile_symmetry_and_order (test_transport.TransportTests.test_profile_symmetry_and_order) ... ok
-test_quartic_convergence (test_transport.TransportTests.test_quartic_convergence) ... ok
-test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ... ok
-test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
-
-----------------------------------------------------------------------
-Ran 134 tests in 1.153s
-
-OK

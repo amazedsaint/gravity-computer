@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one gravitational signal drive two more interactions? For ten finite-energy input packets, the retarded vacuum perturbation equations yield two distinct outgoing bands at seventh mixed order. At fixed incoming energy the optimal amplitude scales as the seventh power of spectral radius for narrow caps. We bound the auxiliary energy needed at any delay. A tilted plane-wave geometry permits a recurring carrier, and a scheduled spectral NAND passes 4,096 sampled patterns with supplied gain and routing. A separate optical model restores signals exactly. A finite gravitational system delivering two independently reusable answers remains open.
+Can one gravitational signal drive two more interactions? Seven finite-energy packets yield two distinct fifth-order radiation terms at a recurring central frequency in retarded vacuum perturbation theory. Two phase conjugations preserve the sign of the input phase dependence. We prove that the optimal response at fixed energy scales as the fourth power of narrow spectral radius and bound the pump budget of a free-link test. A separate optical model restores signals exactly. A finite gravitational system delivering two independently reusable answers remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--107 derive two finite-packet responses, energy bounds and the onset of another internal resonance.
+Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--113 derive finite-packet responses, two resonant routes, energy bounds and a tabletop phase test.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -3780,6 +3780,369 @@ The seven-input difference with inverse set to $\pm1$, divided by
 two, agrees numerically. The output is within $7r$ of its center,
 not fixed at that center. The numerator alone gives no finite-packet
 gain. See \code{experiments/resonance/cones.py} for the certificate.
+
+\newpage
+\section{Two receivers at one recurring frequency}
+
+A nonzero numerator can be useless if the incident packets never
+meet. The competing triple of Section 107 contains two shared waves
+and a fresh receiver wave. For fixed smooth spectra its contribution
+decays faster than every inverse power of the common translation of
+the fresh waves and readout.
+
+\para{Separation test}
+Freeze the triple and the output. The two remaining shared waves have
+sum $A$ and the two remaining fresh waves have sum $B$. Each sum is
+a submersion since the signed frequency gradients differ throughout
+the specified caps. Integrate on the pair fibers and eliminate $B$
+by total conservation. Integrating by parts in $A$ against
+$\exp(iA\cdot X)$ gains arbitrary powers of $1/|X|$. The triple
+propagator is independent of $A$. As a distribution on a compact
+set it costs only finitely many derivatives of the remaining phase,
+since the triple sum is itself submersive. The other denominators
+in each such tree are smooth by the overlapping-mask exclusion.
+The bound is nonuniform in the profiles. This motivates moving all
+three waves to the source.
+
+\para{A seven-packet geometry}
+Let $a=3/5$, $b=4/5$. Use lab covectors, metric $(-+++)$,
+phase $\exp(ik\cdot X)$ and the four positive-frequency null centers
+\[
+ S=(1,a,b,0),\quad H=(1,-a,0,b),\quad
+ D=(1,a,0,b),\quad R=(1,-a,b,0).
+\]
+The signal is $D$. Two pumps $S,H$ satisfy $S+H-D=R$.
+Use screen seed $z$ for $S,R$ and $y$ for $H,D$. Project and
+normalize the seed perpendicular to $n=p/k_0$ to obtain $e$,
+and set $f=n\times e$. At each receiver use a spatial rotation
+$U_\sigma$, $\sigma=\pm1$, sending $(e_D,f_D,n_D)$ to
+$(\sigma f_R,-\sigma e_R,n_R)$ at the centers. Thus $U_\sigma D=R$.
+There is no intermediate rotation of the radiation. The rotated
+pumps accept the carrier it already has.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,rounded corners=2pt] (p) at (0,0) {$S+H-D$};
+\node[draw=ink,rounded corners=2pt] (l) at (5,.58) {$U_- S+U_- H-R$};
+\node[draw=ink,rounded corners=2pt] (r) at (5,-.58) {$U_+ S+U_+ H-R$};
+\draw[->,sea,thick] (p.east)--(l.west);
+\draw[->,sea,thick] (p.east)--(r.west);
+\draw[->] (l.east)--+(1,0) node[right] {$U_-R$};
+\draw[->] (r.east)--+(1,0) node[right] {$U_+R$};
+\node at (2.1,.87) {one field};
+\end{tikzpicture}
+\end{center}
+
+Each output involves $-S,-H,D,U_\sigma S,U_\sigma H$. The spatial
+sums are $(-.424,-.768,.480)$ and $(.856,.192,-.480)$,
+both at frequency one. For spatial radii $r\le.001$, the 24 proper
+denominators apart from singletons and the source subtotal have
+absolute square above $.2$ by the variation bound in Section 104.
+Exact enumeration of 7,183 signed counts through degree five leaves
+a gap of at least $.16>10r$ in maximum component norm to every
+other count. Each target uses five distinct leaves. This isolates
+the fifth-order response through that order.
+
+\newpage
+\section{Exact scattering and the sign of the phase}
+
+Write $P=ee-ff$, $X=ef+fe$ and $h_\pm=(P\pm iX)/2$.
+A real wave includes its conjugate half. At the three signed source
+leaves $S,H,-D$ use $h_+,h_+,h_-$. The cubic residual of the
+harmonic vacuum recursion gives only the $h_+$ component at $R$,
+with coefficient
+\[
+ V=-\frac{31679}{30600}+i\frac{644}{255},\qquad
+ |V|=\frac{4913}{1800}.
+\]
+The four choices of test leg give identical bilinear contractions.
+The unit circular vector in plus/cross norm is $\sqrt2 h_+$, so
+the unit-normalized cubic coefficient is $2V$. At the link the
+negative-frequency contribution conjugates the source. The quarter
+turn of either sign multiplies a circular spin-two tensor by $-1$.
+By the on-shell gauge argument of Section 98, now with two other
+inputs, the unit-normalized pole numerator is
+\[
+ F=-4|V|^2\simeq-29.79947
+\]
+on both sides with zero opposite helicity. A separate five-leaf
+recursion retains the full unprojected source and recovers this
+coefficient by differencing the values at internal inverse $\pm1$.
+The signal phase enters once with positive sign. The two source
+pump phases enter negatively and the local pump phases positively.
+Propagation contributes an additional phase.
+
+\para{All angles and polarizations}
+Use $s=-(S+H)^2$, $t=(S-D)^2$, $u=(H-D)^2$ on the four-wave shell.
+Then $s=t+u$. In the center of momentum take unit frequencies,
+incoming directions $\pm z$ and outgoing directions
+$\pm(2x,0,1-x^2)/(1+x^2)$ with $x=\tan(\theta/2)>0$.
+Use $e=y$. In $h$ units the only nonzero contractions with positive
+first helicity in the order $S,H,-D,-R$ are
+\[
+ \begin{array}{c|ccc}
+ &++--&+-+-&+--+\\ \hline
+ &s^3/(4tu)&t^3/(4su)&u^3/(4st)\\
+ \text{unit frequency}&d^2/x^2&x^6/d^2&1/(x^2d^2)
+ \end{array}
+ \qquad d=1+x^2.
+\]
+Reverse all signs by conjugation. Clear $x^2d^8$. Two moving
+polarizations contribute at most $d^4$ in denominators, four
+derivatives at most $d^4$, and the single possible inverse is
+$-1/4,d/(4x^2)$ or $d/4$. The cleared degree is at most 20.
+The exact Ricci and gauge calculation agrees at $x=j/11$ for
+$j=1,\ldots,21$ and all eight signs. Frequency homogeneity of degree
+two and Lorentz covariance modulo gauge give the general result.
+
+For unit plus/cross data double the coefficients. As a matrix from
+the two incoming indices to the two outgoing indices the equal
+helicities give magnitude $M=s^3/(2tu)$. The mixed block has row
+and column sums at most $M$ by $t^4+u^4\le s^4$. Its operator norm
+is thus bounded by $M$, unchanged by screen choices.
+
+\newpage
+\section{Spacelike separated receiver centers}
+
+Give each incident half and the reflected output test the spectrum
+$\pi^{-3/4}\varepsilon^{-3/2}e^{-|x|^2/2}\chi(|x|)$ in signed spatial
+offsets $\varepsilon x$, where a smooth cutoff between zero and one
+equals one through radius eight and vanishes from nine. Take
+$r=9\varepsilon\le.001$. Translate the fresh pumps and readout to
+\[
+ \tau=T/\varepsilon^2,\qquad
+ X_\sigma=(\tau,-\tau n_R+\sigma B e_R/\varepsilon),
+ \qquad T=B=10.
+\]
+The two centers are twenty inverse widths apart at equal time.
+The centers lie outside the light cone of the exact origin by
+a distance tending to $B^2/(2T)=5$ in dimensionless units.
+The packet scale $1/\varepsilon$ diverges. A retarded field can
+reach the centers from the extended source, without any causal path
+from the exact origin. Test the outgoing amplitude weighted
+by its absolute frequency with the indicated circular test.
+
+\para{Retarded limit}
+Write $P$ for the subtotal near $-R$, $\rho=|P_{\rm space}|$.
+The negative-frequency pole contributes
+$1/[2\rho\varepsilon(l-i0)]$ with $l=(P_0+\rho)/\varepsilon$.
+Both triples including the reflected test have submersive sums.
+Consequently the four total offsets and $l$ form independent scaled
+coordinates, with smoothly converging compact densities by local
+changes of variables. The longitudinal phase contains
+$\exp(i\tau\varepsilon l)$. Fourier inversion gives $2\pi i$
+times evaluation at zero, cancelling the imaginary factor in the
+outer $-i\pi$. The remaining phase converges smoothly since
+$\rho+n_R\cdot P_{\rm space}=|P_\perp|^2/(\rho-n_R\cdot P_{\rm space})$.
+The exponent of width is $18-9-4-1=4$. Smooth terms cost
+$O(\varepsilon^5)$. Reversing the delay kills the leading pole.
+
+\para{Size}
+In the 18 spatial variables let $Q$ differentiate total momentum
+including the reflected test and append the derivative of
+$P_0-n_R\cdot P_{\rm space}$. Let $W$ differentiate the two
+transverse subtotal components. Write $\lambda_j$ for the eigenvalues
+of $W\Pi_{\ker Q} W^T$ and $v_j$ for the coordinates of the offset
+unit vector in its eigenbasis. The limiting Gaussian integral divided
+by $\varepsilon^4$, before cutoff, is
+\[
+ C_0\prod_j\frac{\exp[-B^2\lambda_jv_j^2/(2(1+iT\lambda_j))]}
+ {\sqrt{1+iT\lambda_j}},\qquad
+ C_0=\frac{\pi^2 F\pi^{-9/2}(2\pi)^{13/2}}{\sqrt{\det(QQ^T)}} .
+\]
+This integrates $\exp(-iT|Wx|^2/2+i\sigma B(Wx)_1)$ on the tangent
+fiber. Schur elimination gives $\det(QQ^T)=981471744/390625$,
+$1<\lambda_j<1.4$ and $5000<|C_0|<6000$. The product has modulus
+at least $e^{-1/2}/\sqrt{197}$. A 14-dimensional Gaussian radial
+tail bounds the excluded 13-dimensional mass by $10^{-7}$.
+The cutoff changes the coefficient by less than $.0006$.
+Both compact limits therefore have modulus above 200.
+
+Numerical quadrature gives Gaussian values $274.89+97.30i$ and
+$261.46+89.98i$. At $\varepsilon=.0001$, sampling the exact shared
+and final shells gives about $275.33+98.09i$ and $262.10+90.31i$
+for the normalized retarded minus advanced difference. This control
+does not evaluate the full finite-width principal value.
+
+\newpage
+\section{A uniform fourth-power estimate}
+
+For arbitrary two-component $L^2$ incident spectra with radius $r$
+in this geometry the fifth-order amplitude satisfies
+\[
+ N(A_\sigma)\le C r^4\prod_{j=1}^5 N(a_j).
+\]
+The unquantified constant is independent of shape, timing and $r$.
+The preceding construction shows sharpness in the exponent. Here
+are details because an absolute pole integral would diverge.
+
+\para{Scaling}
+Test the weighted amplitude with a unit spectrum reflected onto the
+sixth leaf of radius $5r$. The regular and pole numerators are smooth
+in the separately scaled offsets with uniformly bounded derivatives.
+Cut off on slightly larger fixed balls and expand in absolutely
+summable Fourier series. Thus it suffices to treat scalar unit leaves.
+The regular term costs $O(r^5)$ by two transverse pairs in spacetime
+$L^2$ and two single supremum norms. For the pole remove carrier
+modulations and scale coordinates by $r$. Each free wave is $r^{3/2}$
+times a wave $u_i$ on fixed spectral support with phase
+$\phi_i(\xi)=n_i\cdot\xi+O(r)$ in every fixed derivative norm.
+The two spacetime measures and the cutoff spatial propagator give
+$r^{-8}$ and $r^3$, hence $r^9r^{-8}r^3=r^4$.
+
+\para{Boxes}
+Tile scaled spacetime in cubes $Q$ of side $L=1/r$ with centers
+$(t_Q,x_Q)$. Put $w(z)=(1+|z|^2)^{-6}$ and
+\[
+ W_i(t,x)=\int w((x-y)/L)|u_i(t,y)|^2dy,\quad
+ m_i(Q)^2=W_i(t_Q,x_Q).
+\]
+Over one slab the cutoff propagator translates by the central
+velocity with a uniformly rapidly decaying convolution envelope,
+by differentiating the multiplier after removing the linear phase.
+Applying this forward and backward gives $W_i\asymp m_i^2$ on $Q$.
+
+For distinct velocities $\sum_Q m_i^2 m_j^2\lesssim
+L^{-4}\int W_i W_j\lesssim1$. Indeed spatial Fourier expansion with
+Gaussian time cutoff supplies $L^6|\widehat w(Lv)|^2$ times the
+time delta approximation at
+\[
+ \phi_i(p+v)-\phi_i(p)+\phi_j(q-v)-\phi_j(q).
+\]
+Bound the four spectral factors by half the sum of squared pair
+products at $(p,q)$ and $(p+v,q-v)$, retaining all support balls.
+The integrals agree by endpoint exchange. In the central velocity
+difference direction the derivative in $v$ stays separated from
+zero on the convex intersection. The other two coordinates cost
+$O(L^{-2})$ by decay. Let the time cutoff increase to one.
+
+\para{Triples}
+For each triplet $A_Q=\int_Q|u_1u_2u_3|\lesssim m_1m_2m_3$.
+Use the straight translated envelopes restricted to distances $O(L)$.
+Each has spatial $L^2$ and supremum of planar $L^2$ slice norms
+bounded by $C m_i$, by weighted convolution and Cauchy--Schwarz
+in the normal coordinate. Choose the normal perpendicular to both
+velocity differences and remove the common normal drift. At fixed
+normal coordinate the three planar transport maps have independent
+kernel directions since three distinct unit velocities are noncollinear.
+Changing to those directions gives the Loomis--Whitney inequality
+for $f(y,z)g(x,z)h(x,y)$. Use two $L^2$ and one supremum estimate
+in the last coordinate. H\"older on the three pair sums now gives
+$\sum_Q A_Q^{4/3}\lesssim1$.
+
+\newpage
+\section{Summing the retarded propagation}
+
+Each of the two triplets satisfies the box estimate. To pair them,
+the internal wave must travel between the boxes. The following
+argument keeps the retarded time ordering and the oscillations.
+
+\para{Separated time slabs}
+Select one arbitrary spacetime point per spatial box in each of two
+time slabs $n,m$, $n\ge m+2$. The retarded step is one.
+The sine propagator is a difference of two half-waves with smooth
+spatial cutoff and bounded amplitude since the internal momentum
+stays near unit length. For each sign the matrix of sampled kernel
+values satisfies
+\[
+ \|K_{nm}\|_{\ell^1\to\ell^\infty}\lesssim (1+|n-m|)^{-1},
+ \qquad \|K_{nm}\|_{\ell^2\to\ell^2}\lesssim1 .
+\]
+For the first bound, freeze the longitudinal frequency. In the
+transverse plane the scaled phase Hessian divided by $r$ is uniformly
+definite with bounded derivatives on the enlarged support. Uniform
+two-dimensional stationary phase gives $C/(r|t-s|)$, independently
+of the spatial linear term. One can split at gradient size
+$(r|t-s|)^{-1/2}$ and integrate by parts twice on outer dyadic
+annuli. Strong convexity bounds their areas by constants times the
+squared gradient radii.
+
+For the second bound factor through the common spatial Fourier
+variable. Use a smooth cutoff amplitude on one factor and a larger
+cutoff equal to one on its support on the other. Each sampling map
+from $L^2$ spectra to $\ell^2$ is bounded. Indeed evolve to the
+slab center by a unitary phase and use the translated convolution
+envelope within the slab. Each squared sample is controlled by a
+weighted spatial mass. The weights sum to a bounded function on a
+grid of spacing $L$ with displacements $O(L)$. Positive time damping
+factors into contractions about the separating time boundary.
+
+\para{All time indices}
+Interpolation gives an $\ell^{4/3}\to\ell^4$ bound by
+$C(1+|n-m|)^{-1/2}$. For adjacent and identical slabs retain the
+step. The kernel is bounded and decays rapidly in spatial box
+distance outside $O(L)$ by integration by parts. Bounded row and
+column sums suffice. Reverse separated slabs contribute zero.
+
+In each source and test box independently sample a point with density
+proportional to the absolute triplet product. Multiply its mass by
+the phase at the sampled point. Average the matrix pairing, using the
+same sample against every other box. Entrywise suprema would lose the
+second bound.
+
+Finally the time convolution with $(1+|j|)^{-1/2}$ maps
+$\ell^{4/3}$ to $\ell^4$. Split against $f$ at distance $H\ge1$.
+Dyadic summation and H\"older give $C\sqrt H\,Mf+
+CH^{-1/4}\|f\|_{4/3}$ with $M$ the centered maximal average.
+Take $H=(\|f\|_{4/3}/Mf)^{4/3}$ and use the maximal inequality on
+$\ell^{4/3}$. Apply this to the spatial $\ell^{4/3}$ norms by slab.
+Truncation and the same bounds on tails justify the retarded limit,
+then density gives the result for arbitrary $L^2$ spectra. This is
+a bound on the selected mixed term alone.
+
+\newpage
+\section{A pump test and a tabletop phase control}
+
+\para{Which port can draw energy?}
+In a closed four-port ledger with the exact central directions,
+momentum along $y$ fixes the sum of energies in $S$ and $R$.
+Energy and $x$ momentum then imply
+$\Delta S=\Delta H=-\Delta D=-\Delta R$. Using $S$ as signal
+permits conversion into $R$ but forbids growth of their sum.
+Using $D$ as signal allows both $D$ and $R$ to grow at the expense
+of the pumps. This is only a kinematic allowance. Off-axis flux,
+recoil and other channels must be accounted for in a real device.
+
+\para{A quantitative free-link bound}
+Give both receivers the entire free link of radius $3r$ about $D$
+in their own frames. Each fresh pump has radius $r\le.001$.
+In the weighted four-leaf test pair $S,H$ and pair $D$ with the
+reflected output of radius $5r$. Derivative gaps exceed $1.63$
+since $\sqrt{2.72}-16r>1.63$. The smaller radii are $r,3r$.
+The invariant bounds from the component perturbation estimate give
+$s\le2.72+14.4r+16r^2$, $t\ge1.28-12.8r-64r^2$ and
+$u\ge1.44-9.6r-64r^2$. Thus $M<5.7$. The weighted cubic
+coefficient is bounded by
+\[
+ \frac{3\pi^2 M r^2}{1.63(1-r)^2(1-3r)}<110 r^2.
+\]
+At combined fresh energy $E$ in four pumps the smaller amplitude
+ratio is at most $110 r^2 E/(4E_0)$ with the energy convention of
+Section 106. Unity at 900 Hz and radius $.001$ requires at least
+$2.30\cdot10^{54}$ J for these terms. At size $L/r$ the compactness
+comparison is about 718. The spectrum supplies no upper size.
+This is neither a horizon test nor a controlled strong-field prediction.
+For $\varepsilon=.0001$ the receiver example corresponds to
+49.1 hours and a separation of 10.6 million km.
+
+\para{A phase measurement that can fail}
+An electronic analog takes a 1 V peak seed at $f$ and a 5 V peak
+pump at $2f$. Use an AD633 multiplier followed by four buffered
+RC sections of gain two, each with $10$ k$\Omega$ and $15.9$ nF.
+Set $2\pi f RC=1$. At harmonic $m$ the filter response is
+$H_m=[2/(1+im)]^4$. With seed phasor $x$ and pump phase
+$\theta$, put $p=e^{i\theta}/4$. The parent generates
+$A=H_1p\bar x$ and $B=H_3px$. A second mixer with pump $q$ yields
+$H_1(q\bar A+\bar q B)$ at the carrier. The second term is a four
+percent contamination with the same seed phase slope. Sweep the
+local pump by a quarter cycle to reverse the relative sign.
+An ideal time integration agrees within $0.5$ microvolt at 128 steps
+per cycle. There are no hardware measurements. The test supplies the
+pump phases electrically and has no gravitational input.
+
+In \code{experiments/resonance}, run the three scripts
+\code{cubic\_exact.py}, \code{cubic\_packets.py} and \code{mixer.py}.
+\code{formal/Cubic.lean} covers finite algebra only.
 
 \newpage
 \section*{Reproducing the calculations}

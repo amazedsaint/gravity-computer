@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two receivers in a diffracting beam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f0;color:#153845;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1020px;padding:32px 4%;margin:auto}
+h1{font:clamp(32px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:.3em 0}
+p{max-width:75ch}header{color:#006c70;font-size:12px;font-weight:700;letter-spacing:.15em}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin:24px 0}
+section{padding:20px;background:white;min-width:0;border:1px solid #d1dfdb;border-radius:14px}
+label{display:block;font-size:15px;font-weight:600}input{width:100%;accent-color:#006c70;margin:12px 0 18px}
+output{float:right;color:#006c70}svg{display:block;width:100%}text{font:14px system-ui;fill:#345864}
+small{color:#48626b}button{font:inherit;background:#e4f2ee;border:none;color:#006c70;padding:6px 12px;cursor:pointer;border-radius:6px}
+b{font-size:24px;font-variant-numeric:tabular-nums}a{color:#006c70}
+hr{border:0;border-top:1px solid #d1dfdb;margin:18px 0}.read{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:22px 4%}section{padding:15px}}
+</style>
+<main>
+<header>GRAVITY COMPUTER &nbsp; / &nbsp; DIFFRACTION LAB</header>
+<h1>How far apart can two receivers sit?</h1>
+<p>A common gravitational wave spreads as it travels. Close to the source it can miss both receivers. Far away it reaches both, but the signal weakens. Move the receivers and watch the magnitude and phase of their selected radiation modes.</p>
+<div class="grid">
+<section>
+<strong>Response across the wavefront</strong>
+<svg viewBox="0 0 460 292" role="img" aria-label="Predicted mode magnitude versus transverse offset, with two movable receiver markers">
+<path d="M52 24V248H435 M52 136H435M243.5 24V248" stroke="#c6d9d6" fill="none"/>
+<text x="47" text-anchor="end" y="30" id="yaxis"></text>
+<text x="47" text-anchor="end" y="252">0</text>
+<g text-anchor="middle"><text x="52" y="266">−25</text><text x="243" y="266">0</text><text x="435" y="266">25</text><text x="243" y="287">Transverse position in inverse widths</text></g>
+<path id="left" fill="none" stroke="#006c70" stroke-width="3"/>
+<path id="right" fill="none" stroke="#ae4625" stroke-width="3" stroke-dasharray="6 4"/>
+<circle id="a" r="6" fill="#006c70" stroke="white" stroke-width="2"/><circle id="b" r="6" fill="#ae4625" stroke="white" stroke-width="2"/>
+</svg>
+<small>Each curve uses its own pump orientation. The vertical scale follows the on-axis magnitude. The plotted quantity is the weighted Gaussian mode pairing divided by the fourth power of spectral width.</small>
+<hr>
+<div class="read" aria-live="polite">
+<div style="color:#006c70">Left mode<br><b id="m0"></b><br><span id="p0"></span></div>
+<div style="color:#ae4625">Right mode<br><b id="m1"></b><br><span id="p1"></span></div>
+</div>
+</section>
+<section>
+<label for="t">Diffraction delay <output id="time"></output></label>
+<input id="t" type="range" min="1" max="40" step=".5" value="10">
+<label for="d">Half separation <output id="offset"></output></label>
+<input id="d" type="range" min="0" max="24" step=".5" value="10">
+<label for="phi">Seed phase <output id="phase"></output></label>
+<input id="phi" type="range" min="-180" max="180" step="5" value="0">
+<button id="reset">Reset example</button>
+<hr>
+<strong>At 900 Hz and width 0.0001</strong>
+<p id="physical"></p>
+<small>Time is measured in diffraction lengths divided by light speed. The two pumps at each receiver have fixed phases. Changing the seed phase changes both output phases equally.</small>
+</section>
+</div>
+<p><strong>Scope.</strong> This is a narrow-packet limiting model. The physical scales illustrate the geometry. The plotted magnitudes are normalized coefficients, not amplifier gains or finite-width predictions. The real gravitational field would require controlled generation, propagation, energy accounting and readout.</p>
+<a href="https://github.com/amazedsaint/gravity-computer/blob/main/docs/Cubic.md">Scattering derivation and limitations</a>
+</main>
+<script>
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+function model(i,x,t,phase){
+ const a=i?1.1472184531886025:1.3100407055630936, c=2.457259158751696-a;
+ const h=(a+c)/2, g=Math.hypot(a-h,.04341926729986432);
+ let log=Math.log(5241.361192404017), arg=Math.PI+phase;
+ for(const s of [-1,1]){
+  const lambda=h+s*g, v2=(1+s*(a-h)/g)/2, z=t*lambda;
+  const u=x*x*lambda*v2/(2*(1+z*z));
+  log-=.25*Math.log1p(z*z)+u;arg+=u*z-.5*Math.atan(z);
+ }
+ return [Math.exp(log),Math.atan2(Math.sin(arg),Math.cos(arg))*180/Math.PI];
+}
+function draw(){
+ const t=+el('t').value,d=+el('d').value,p=+el('phi').value;
+ put('time',t);put('offset',d);put('phase',p+'°');
+ const ymax=Math.ceil(model(0,0,t,0)[0]);
+ put('yaxis',ymax);
+ for(const i of [0,1]){
+  let path='';
+  for(let j=0;j<=400;j++){
+   const x=j/8-25,y=model(i,x,t,0)[0];
+   path+=(j?'L':'M')+(52+j*383/400)+' '+(248-224*y/ymax);
+  }
+  el(i?'right':'left').setAttribute('d',path);
+  const [v,angle]=model(i,d,t,p*Math.PI/180);
+  put('m'+i,v<.01?v.toExponential(2):v.toFixed(2));put('p'+i,angle.toFixed(2)+'°');
+  const dot=el(i?'b':'a');dot.setAttribute('cx',243.5+(i?1:-1)*d*383/50);dot.setAttribute('cy',248-224*v/ymax);
+ }
+ const L=299792458/(2*Math.PI*900);
+ put('physical',(t*1e8/(2*Math.PI*900*3600)).toFixed(2)+' hours of travel and '+(2*d*L*1e4/1e9).toFixed(2)+' million km between receiver centers.');
+}
+document.addEventListener('input',draw);
+el('reset').onclick=()=>{el('t').value=10;el('d').value=10;el('phi').value=0;draw()};draw();
+</script>
+</html>

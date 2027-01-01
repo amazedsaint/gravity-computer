@@ -8,6 +8,10 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Repeating a frequency with two phase conjugations
+
+The [cubic vacuum calculation](docs/Cubic.md) carries a shared field to two spacelike separated receiver centers. [Explore the delay](examples/cubic.html) and compare the [uniform amplitude bound](docs/CubicBound.md) with the explicit compact spectra. [Three electronic mixers](docs/Mixer.md) can test a failure of phase-based readout. This bench experiment uses electrical supplies.
+
 ## Pulse shapes and the pump budget
 
 A [uniform energy estimate](docs/EnergyBounds.md) covers arbitrary spectra within two specified sets of seven input bands at every delay. The seventh power of spectral radius is sharp even for well separated packet centers. [Change the frequency and budget](examples/energy.html) to see what this implies for simultaneous transmission. The [Gaussian calculation](results/delay.txt) distinguishes the onset of delayed response from diffraction.

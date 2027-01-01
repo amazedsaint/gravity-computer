@@ -1,0 +1,7 @@
+Ideal circuit, 1 V peak seed phase 0.4 rad, pumps 5 V peak phases 0,0,pi/2
+parent peak 1.0000000 V phase 2.7415927 rad
+left peak 0.9895454 V phase 0.3611846 rad
+right peak 1.0119289 V phase 2.0087528 rad
+32 steps/period max complex error 1.2288e-04 V
+64 steps/period max complex error 7.2261e-06 V
+128 steps/period max complex error 4.3888e-07 V

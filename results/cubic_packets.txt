@@ -1,0 +1,13 @@
+The finite-width control samples only the retarded minus advanced difference.
+side -1 Gaussian paired limit 274.893670 +97.302239i
+width 0.0001 4 x 16 jump 276.1699 +97.5315i correction rms across runs 2.0734
+width 0.0001 4 x 64 jump 275.3260 +98.0930i correction rms across runs 1.1897
+width 1e-05 4 x 16 jump 275.0212 +97.3251i correction rms across runs 0.2068
+width 1e-05 4 x 64 jump 274.9367 +97.3814i correction rms across runs 0.1189
+side +1 Gaussian paired limit 261.460941 +89.977929i
+width 0.0001 4 x 16 jump 261.1026 +89.9778i correction rms across runs 1.4737
+width 0.0001 4 x 64 jump 262.0968 +90.3063i correction rms across runs 0.7586
+width 1e-05 4 x 16 jump 261.4252 +89.9779i correction rms across runs 0.1474
+width 1e-05 4 x 64 jump 261.5245 +90.0108i correction rms across runs 0.0759
+900 Hz, cap .001, combined four-pump floor 2.302727e+54 J, compactness at L/.001 717.789
+width .0001, delay 1.7684e+05 s, transverse separation 1.0603e+10 m
