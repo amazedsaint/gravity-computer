@@ -25,6 +25,9 @@ python3 experiments/resonance/packet.py
 python3 experiments/resonance/energy.py
 python3 experiments/resonance/delay.py
 python3 experiments/resonance/cones.py
+python3 experiments/resonance/cubic_exact.py
+python3 experiments/resonance/cubic_packets.py
+python3 experiments/resonance/mixer.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine
 python3 experiments/relay/two_modes.py

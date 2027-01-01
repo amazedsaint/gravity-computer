@@ -95,11 +95,11 @@ def residual(legs, waves, *, parent_inverse=None, parent_mask=15):
     if parent_inverse is not None and not (
             0 < parent_mask < count-1 and parent_mask.bit_count() > 1):
         raise ValueError("the replaced propagator must be a proper internal mask")
-    inv = np.zeros((count, 4, 4))
+    inv = np.zeros((count, 4, 4), dtype=np.result_type(np.asarray(waves), float))
     inv[0] = ETA
     field = np.zeros_like(inv)
     field[1 << np.arange(n)] = waves
-    lower = np.zeros((count, 4, 4, 4))
+    lower = np.zeros((count, 4, 4, 4), dtype=inv.dtype)
     gamma = np.zeros_like(lower)
     for s in range(1, count):
         bits = [i for i in range(n) if s & (1 << i)]

@@ -1,0 +1,7 @@
+Four test legs agree. Circular coefficient (-31679/30600, 644/255) opposite zero.
+side -1 signed counts 7183 gap >= 4/25 24 proper margins >= 3239/12500
+Gram determinant 981471744/390625 transverse eigenvalues in (1, 1.4)
+side 1 signed counts 7183 gap >= 4/25 24 proper margins >= 16227/62500
+Gram determinant 981471744/390625 transverse eigenvalues in (1, 1.4)
+Weighted cubic bound 110 r^2. Plateau in (5000,6000). Cutoff cost < 0.0006.
+21 rational COM nodes, 168 circular contractions checked including Ricci and gauge

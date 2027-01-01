@@ -6,6 +6,14 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can two receivers keep the same frequency?
+
+**Yes for two selected weak radiation terms.** A signal and two pumps generate a shared gravitational field. Two pairs of local pumps interact with it at separate locations. The two outgoing terms return to the original central frequency and preserve the sign of the input phase dependence. They are fifth order in incident amplitude.
+
+The optimal response at fixed energy scales as the fourth power of spectral radius for this geometry. Even with a free incoming link, matching its amplitude at both receivers at 900 Hz and radius 0.001 requires at least 2.30 × 10⁵⁴ J in the four local pumps for the cubic terms. The calculation leaves the nonlinear energy transfer, logic and restoration open.
+
+[Explore diffraction](examples/cubic.html) · [Read the scattering calculation](docs/Cubic.md) · [Check the uniform bound](docs/CubicBound.md) · [Try an electronic phase test](docs/Mixer.md)
+
 ## Can a better pulse shape supply the missing gain?
 
 At fixed incident energy, narrower beams in momentum space spread out in space and time. For the selected seven-input response the best achievable amplitude scales as the **seventh power of spectral radius** as the radius shrinks. The proof allows arbitrary pulse shapes, polarizations and delays in the specified bands. Two receivers can attain this scaling simultaneously.

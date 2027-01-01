@@ -151,19 +151,20 @@ def residual(s, k, inv, lower, gamma, *, compatible=lambda a, b: a == b):
 
 
 def symbol(legs):
-    """Return the mixed residual, Ricci and gauge on four input legs."""
-    assert len(legs) == 4
+    """Return the mixed residual, Ricci and gauge on three or four legs."""
+    n = len(legs)
+    assert n in (3, 4)
     h = {1 << i: v for i, (k, v) in enumerate(legs)}
     inv, lower, gamma = {0: FLAT}, {}, {}
-    for s in range(1, 16):
+    for s in range(1, 1 << n):
         k = tuple(sum(p[j] for i, (p, _) in enumerate(legs) if s & (1 << i)) for j in D)
         q = square(k)
         degree = s.bit_count()
-        assert (q == 0) == (degree in (1, 4))
+        assert (q == 0) == (degree in (1, n))
         if degree > 1:
             lower[s] = first_kind(k, ZERO)
             _, r, c, e = residual(s, k, inv, lower, gamma)
-            if degree == 4:
+            if degree == n:
                 assert any(k) and lorenz(k, e) and lorenz(k, r)
                 return e, r, c
             h[s] = matrix(lambda i, j: e[i][j]/q)
