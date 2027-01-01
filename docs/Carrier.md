@@ -10,6 +10,8 @@ Use the covectors of the [local calculation](Resonance.md#geometry-and-normaliza
 
 For example, in a stationary region with timelike Killing field X, the magnitude of the carrier covector evaluated on X supplies a conserved frequency along a null geodesic. The derivative of the contraction along the ray vanishes by the geodesic and Killing equations. Local frames at rest with respect to X measure the four frequencies and the output with a common lapse factor at each event. Such factors cancel in a local ratio. Taking arbitrarily boosted local frames while retaining the same time-component ratios in the stationary clock would require an additional argument.
 
+The [time-dependent experiment](Conversion.md) changes this assumption. Two pulses achieve both frequency shifts for four prepared beams. A separate [momentum constraint](ConversionProof.md) still blocks direct reuse in an aligned sequence.
+
 ## Frequency arithmetic
 
 Write x for each positive slot's frequency and y for the magnitude in each conjugated slot. For a vertex at scale s, the [signed interaction](Resonance.md) gives

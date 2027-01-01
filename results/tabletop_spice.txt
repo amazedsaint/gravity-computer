@@ -1,0 +1,20 @@
+ngspice 44.2 behavioral voltage model, 1 megohm scope
+before_parent       =  -3.999968e+00
+before_left         =  3.999996e+00
+before_right        =  -3.999996e+00
+min_parent          =  3.999976e+00 at=  1.904103e-03
+max_parent          =  3.999977e+00 at=  1.701103e-03
+min_left            =  -4.000002e+00 at=  1.701103e-03
+max_left            =  -3.999994e+00 at=  1.843103e-03
+min_right           =  -3.999996e+00 at=  2.100603e-03
+max_right           =  -3.999996e+00 at=  2.101000e-03
+Simulation only, Rscope changed to 20 ohm
+before_parent       =  -3.199990e+00
+before_left         =  3.902430e+00
+before_right        =  -3.999996e+00
+min_parent          =  3.199996e+00 at=  1.701262e-03
+max_parent          =  3.199996e+00 at=  1.912762e-03
+min_left            =  -3.902433e+00 at=  1.873762e-03
+max_left            =  -3.902426e+00 at=  1.701262e-03
+min_right           =  -3.999996e+00 at=  2.100762e-03
+max_right           =  -3.999996e+00 at=  2.101000e-03

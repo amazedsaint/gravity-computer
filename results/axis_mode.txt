@@ -1,0 +1,19 @@
+Complex Gaussian, one y factor only. Eight cells without resetting the field.
+w -0.0640030997 +0.0523165948i  phase/cell -0.7198774887 rad
+grid span steps/slab  max complex error  norm drift  outer 10% norm at pulse steps
+512 80 32 1.253502e-03 4.063e-14 3.014e-15
+512 80 64 3.147188e-04 5.640e-14 4.324e-15
+512 80 128 7.876351e-05 1.559e-13 7.619e-15
+1024 120 128 7.876351e-05 1.663e-13 5.150e-15
+1024 120 256 1.969611e-05 2.807e-13 9.263e-15
+Removing the initial quadratic phase, first-cell error 0.695446
+Moving x factor. w -0.0464259496 +0.1112410815i phase/cell -0.7198774887 rad
+64 3.147188e-04 7.527e-14 3.186e-15
+128 7.876351e-05 1.583e-13 4.514e-15
+256 1.969611e-05 2.682e-13 7.710e-15
+Fixed pumps, normalized sinc response only. RMS mismatch 24.98515087
+duration, matched amplitude, mean squared response, shape error vs 1
+0.005 0.99935011 0.99870149 0.00112520
+0.020 0.98969241 0.97969964 0.01774329
+0.050 0.93860852 0.88772479 0.10250725
+0.100 0.79098930 0.68448362 0.32016405

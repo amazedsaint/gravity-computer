@@ -1,3 +1,4 @@
+CPU verification record. The Lean and Gaussian sections use their final standalone reruns.
 2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 'Arms.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,6 +81,23 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Coherence.ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Coherence.cayleyDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Coherence.realEndpoints' does not depend on any axioms
+'Conversion.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.headings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.nextScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.zeroSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.cancelPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.targeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.pointSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.staggered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conversion.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Front.leftTerm' does not depend on any axioms
 'Front.rightTerm' does not depend on any axioms
 'Front.connections' does not depend on any axioms
@@ -251,6 +269,11 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Polar.twoStageError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.threeStageError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.pulseMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.smoothDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.smoothMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.restoreBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.common' depends on axioms: [propext, Quot.sound]
 'Pump.affine' depends on axioms: [propext, Quot.sound]
@@ -279,6 +302,16 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Relay.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relay.row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relay.reusable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.secondScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.repeating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robustness.signPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robustness.symmetricPair' depends on axioms: [propext, Quot.sound]
 'Robustness.nominalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -397,8 +430,330 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 397 theorem reports across 28 Lean files.
+Verified 429 theorem reports across 31 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
+Rectangular pulses of width 1/4, centered at u = 0, 1
+Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
+Even nonnegative unit-mass smoothing kernels of support radius <= 1/500
+Branch 0
+  a = -0.27983713649282537981821882060556316 +/- 1e-24
+  b = 0.35441929063966633218727483462579583 +/- 1e-24
+  ||R F(center)||_inf < 1e-29
+  radius 1e-24: ||I - R DF||_inf <= 0.000001
+  radius 1/200: ||I - R DF||_inf <= 0.028076
+  lower bounds on A_x, A_y throughout broad box and flight: 6912/10000 9999/10000
+  smoothed position error <= 0.0006144
+  smoothed Jacobian entry error <= 0.0036864
+  smoothed contraction factor <= 0.046329
+  smoothed fixed-point map stays within 0.001662 of center
+Branch 1
+  a = 0.1813638940409703102361214689310479853 +/- 1e-24
+  b = -0.56953386768525971021905938811561379338 +/- 1e-24
+  ||R F(center)||_inf < 1e-29
+  radius 1e-24: ||I - R DF||_inf <= 0.000001
+  radius 1/200: ||I - R DF||_inf <= 0.027940
+  lower bounds on A_x, A_y throughout broad box and flight: 6895/10000 8260/10000
+  smoothed position error <= 0.0006144
+  smoothed Jacobian entry error <= 0.0036864
+  smoothed contraction factor <= 0.046258
+  smoothed fixed-point map stays within 0.001667 of center
+Each broad box has one rectangular root and one root per allowed smoothing.
+Compact cos^8 pulses of width 1/4, centered at u = 0, 1
+Branch 0
+  a = -0.27113115722670835166 +/- 1e-17
+  b = 0.33687653123508309166 +/- 1e-17
+  ||R F(center)||_inf <= 0.00000000000000000043
+  ||I - R DF||_inf <= 0.058676
+  A_x, A_y >= 7071/10000 throughout box and flight
+Branch 1
+  a = 0.16989182966128684429 +/- 1e-17
+  b = -0.54572939272552468426 +/- 1e-17
+  ||R F(center)||_inf <= 0.00000000000000000046
+  ||I - R DF||_inf <= 0.050029
+  A_x, A_y >= 7071/10000 throughout box and flight
+rectangle 0 -0.2798371364928254 0.3544192906396663
+A at exit: 0.707106781187 1.118033988750
+sigma at exit: -0.023154341547 -0.147564896191
+I at exit: 3.585713160988 1.726451870905
+Null-screen amplitude ratio: 1.124682650381
+200 off-axis tests: max |Ric| <= 1e-14, max |delta Ric| <= 2e-9
+Without the shear correction: max |delta Ric| = 0.08480335 at u = 1
+At the crossing, H and J are helicity coefficients divided by the scalar field.
+leg  scale       Re H            Im H            |J/H - xi|
+X+      1    0.99854303896   0.13195732026   1.44062957e-03
+X+     10    0.99998543039   0.01319573203   1.45093203e-05
+X+    100    0.99999985430   0.00131957320   1.45103616e-07
+X-      1    0.99854303896   0.13195732026   1.44062957e-03
+X-     10    0.99998543039   0.01319573203   1.45093203e-05
+X-    100    0.99999985430   0.00131957320   1.45103616e-07
+Y-      1    0.99048790876  -0.33781073986   5.67930602e-04
+Y-     10    0.99990487909  -0.03378107399   5.94062453e-06
+Y-    100    0.99999904879  -0.00337810740   5.94342012e-08
+Y+      1    0.99048790876  -0.33781073986   5.67930602e-04
+Y+     10    0.99990487909  -0.03378107399   5.94062453e-06
+Y+    100    0.99999904879  -0.00337810740   5.94342012e-08
+16-cycle cos^4 pulse at 1024 cycles per unit, crossing only
+leg    phase(H) rad      |J/H - xi|
+X+     2.04296302e-05     3.49161e-11
+X-     2.04296302e-05     3.49161e-11
+Y-    -5.22998532e-05     1.43016e-11
+Y+    -5.22998532e-05     1.43016e-11
+smooth 0 -0.2711311572267596 0.3368765312351881
+A at exit: 0.707106781187 1.118033988750
+sigma at exit: -0.032346474149 -0.137911677709
+I at exit: 3.557084571673 1.739052945285
+Null-screen amplitude ratio: 1.124682650381
+200 off-axis tests: max |Ric| <= 1e-14, max |delta Ric| <= 2e-9
+Without the shear correction: max |delta Ric| = 0.09807306 at u = 1
+At the crossing, H and J are helicity coefficients divided by the scalar field.
+leg  scale       Re H            Im H            |J/H - xi|
+X+      1    0.99895100103   0.11196880694   1.03932264e-03
+X+     10    0.99998951001   0.01119688069   1.04467935e-05
+X+    100    0.99999989510   0.00111968807   1.04473333e-07
+X-      1    0.99895100103   0.11196880694   1.03932264e-03
+X-     10    0.99998951001   0.01119688069   1.04467935e-05
+X-    100    0.99999989510   0.00111968807   1.04473333e-07
+Y-      1    0.99315137899  -0.28664014577   4.13976677e-04
+Y-     10    0.99993151379  -0.02866401458   4.27776579e-06
+Y-    100    0.99999931514  -0.00286640146   4.27921530e-08
+Y+      1    0.99315137899  -0.28664014577   4.13976677e-04
+Y+     10    0.99993151379  -0.02866401458   4.27776579e-06
+Y+    100    0.99999931514  -0.00286640146   4.27921530e-08
+16-cycle cos^4 pulse at 1024 cycles per unit, crossing only
+leg    phase(H) rad      |J/H - xi|
+X+     1.73350088e-05     2.51393e-11
+X-     1.73350088e-05     2.51393e-11
+Y-    -4.43776226e-05     1.02970e-11
+Y+    -4.43776226e-05     1.02970e-11
+smooth 1 0.16989182966135052 -0.5457293927256585
+A at exit: 0.707106781186 1.118033988750
+sigma at exit: -0.654996092251 0.257170773727
+I at exit: 2.313102877886 2.530592074956
+Null-screen amplitude ratio: 1.124682650381
+200 off-axis tests: max |Ric| <= 1e-14, max |delta Ric| <= 2e-9
+Without the shear correction: max |delta Ric| = 0.03543458 at u = 1
+At the crossing, H and J are helicity coefficients divided by the scalar field.
+leg  scale       Re H            Im H            |J/H - xi|
+X+      1    0.92167830636  -0.96749906476   5.83750467e-02
+X+     10    0.99921678306  -0.09674990648   7.77010061e-04
+X+    100    0.99999216783  -0.00967499065   7.80002075e-06
+X-      1    0.92167830636  -0.96749906476   5.83750467e-02
+X-     10    0.99921678306  -0.09674990648   7.77010061e-04
+X-    100    0.99999216783  -0.00967499065   7.80002075e-06
+Y-      1    0.48865956085   2.47679760579   1.26558102e-02
+Y-     10    0.99488659561   0.24767976058   3.11631534e-04
+Y-    100    0.99994886596   0.02476797606   3.19419669e-06
+Y+      1    0.48865956085   2.47679760579   1.26558102e-02
+Y+     10    0.99488659561   0.24767976058   3.11631534e-04
+Y+    100    0.99994886596   0.02476797606   3.19419669e-06
+16-cycle cos^4 pulse at 1024 cycles per unit, crossing only
+leg    phase(H) rad      |J/H - xi|
+X+    -1.49788188e-04     1.87698e-09
+X-    -1.49788188e-04     1.87698e-09
+Y-     3.83457751e-04     7.68811e-10
+Y+     3.83457751e-04     7.68811e-10
+C^7 pulses, width .25, start -.25, reception u=v=2, input .75
+target scale 0.7071067812 1.118033989 gain 1.12468265038 ray-normal flux ratios 2.248730781 0.8784104612
+Clock: 1024 cycles per phase unit, 4097 samples, fixed G and no refit
+branch 0 controls -0.2711311572267596 0.3368765312351881
+offsets 3.557084572 5.499368279 v launches 0.2214577142 -6.695264726
+B 2.515238622 1.944320301 C -0.02287241122 -0.1541899431 rates -0.03234647415 -0.1379116777 future zero 9.251017583
+DOP853 max |X| |v-2| |k-target| |sum-target| 1.97e-13 2.58e-13 4.93e-14 2.93e-14
+RK4 per pulse: max scale error, max ratio error, max determinant defect
+16 6.433e-07 1.163e-06 1.225e-08
+32 4.292e-08 7.743e-08 3.973e-10
+64 2.729e-09 4.920e-09 1.253e-11
+128 1.714e-10 3.088e-10 3.939e-13
+256 1.068e-11 1.925e-11 1.432e-14
+512 6.226e-13 1.129e-12 3.997e-15
+1024 8.882e-16 8.882e-16 1.554e-15
+control: ratios, gain, 16-cycle errors
+flat 1 1 1.000000000 1 1
+first 2.242547472 0.5160268827 1.186519359 1 1
+second 0.8527101273 2.052302783 1.060092348 1 1
+both 1.333333333 0.8333333333 1.124682650 0.0003535145158 0.00378144197
+cycles: X error, Y error, worst change with 8193 samples
+4 3.557008475e-05 0.0003288470662 1.704e-16
+8 0.0001007262772 0.001027759014 4.293e-17
+16 0.0003535145158 0.00378144197 3.605e-17
+32 0.001361489667 0.01478041809 4.684e-17
+64 0.005392400001 0.05870380617 1.171e-16
+128 0.02151246955 0.230151879 1.214e-16
+16 cycles, unit reference 0.1246832267 0.1247471173
+offset 0.001 worst over signs 0.0003586251237 0.00383280903
+offset 0.005 worst over signs 0.0004644372118 0.004952297783
+offset 0.01 worst over signs 0.0006981897235 0.0077102938
+area ppm 1 1 errors 0.005404178195 0.003046228549
+area ppm 1 -1 errors 0.008530760178 0.004094110551
+area ppm 5 5 errors 0.02616980928 0.008071710223
+area ppm 5 -5 errors 0.04181410115 0.02301566364
+area ppm 10 10 errors 0.05212956635 0.01748940279
+area ppm 10 -10 errors 0.08340524182 0.04798525478
+branch 1 controls 0.16989182966135052 -0.5457293927256585
+offsets 2.313102878 8.002434786 v launches 0.8434485611 -10.65296037
+B 1.635610731 2.829287951 C -0.4631521785 0.2875256659 rates -0.6549960923 0.2571707737 future zero 3.526726666
+DOP853 max |X| |v-2| |k-target| |sum-target| 1.52e-13 2.93e-13 5.47e-14 5.11e-15
+RK4 per pulse: max scale error, max ratio error, max determinant defect
+16 9.489e-07 1.789e-06 2.159e-08
+32 6.323e-08 1.192e-07 7.003e-10
+64 4.019e-09 7.578e-09 2.209e-11
+128 2.523e-10 4.757e-10 6.929e-13
+256 1.573e-11 2.967e-11 2.354e-14
+512 9.263e-13 1.747e-12 1.443e-15
+1024 6.661e-16 6.661e-16 1.776e-15
+control: ratios, gain, 16-cycle errors
+flat 1 1 1.000000000 1 1
+first 0.8521282975 2.073538958 1.062232404 1 1
+second 2.251437967 0.513480133 1.186017952 1 1
+both 1.333333333 0.8333333333 1.124682650 0.007018169454 0.007110253628
+cycles: X error, Y error, worst change with 8193 samples
+4 0.0006124279758 0.0006605843359 7.260e-16
+8 0.001909410811 0.001972034375 2.537e-16
+16 0.007018169454 0.007110253628 1.475e-17
+32 0.02741852642 0.02761630362 5.551e-17
+64 0.1085774388 0.1091891502 8.327e-17
+128 0.4077929694 0.4097174686 5.551e-17
+16 cycles, unit reference 0.1249045506 0.1249117868
+offset 0.001 worst over signs 0.007023319629 0.007207260873
+offset 0.005 worst over signs 0.007072143293 0.009313724315
+offset 0.01 worst over signs 0.007179330113 0.01447949141
+area ppm 1 1 errors 0.007523330112 0.005963195742
+area ppm 1 -1 errors 0.005623018784 0.006612437213
+area ppm 5 5 errors 0.009936717799 0.01002489944
+area ppm 5 -5 errors 0.01742549108 0.0342302796
+area ppm 10 10 errors 0.01342046013 0.02151134592
+area ppm 10 -10 errors 0.03760772202 0.07196792264
+All transport checks passed.
+Train sign -1 outward bounds in units of 10^-12
+axis_x -747877538268 -747877538267
+gate_x -41541022536608 -41541022536607
+drift 151337981228 151337981229
+Train sign 1 outward bounds in units of 10^-12
+axis_x 427877538267 427877538268
+gate_x 7203690806460 7203690806461
+drift 1053142597291 1053142597292
+alternating_drift 12611375124017 12611375124018
+y_trace 261333269060 261333269061
+y_scale_1 1343558271550 1343558271551
+y_scale_2 -648883524722 -648883524721
+Outward bounds in units of 10^-12
+x0 -7327914568623 -7327914568622
+x1 -6747977436219 -6747977436218
+x2 -2818742601435 -2818742601434
+V -1627401799715 -1627401799714
+gap 2268544789571 2268544789572
+receiver_x -1181835531291 -1181835531290
+X 161278562983 161278562984
+Y 1737790362913 1737790362914
+gain_squared 3568009239903 3568009239904
+Recurring high slot with conditional K emission
+momentum 0.25212246173
+axis_x -0.74787753827
+axis_z -0.66383671769
+incident -3.14626436994
+outgoing 3.72361463913
+launch_x -42.01717183477
+gate_x -41.54102253661
+period 1.20133798123
+delta_v -142.69089936985
+gain 1.00289982662
+16 edges, max absolute discrepancy 5.6659e-09
+momentum 1.42787753827
+axis_x 0.42787753827
+axis_z 0.90383671769
+incident 0.31783724520
+outgoing -0.89518751439
+launch_x 7.53841874838
+gate_x 7.20369080646
+period 2.10314259729
+delta_v -4.36912765430
+gain 1.00289982662
+16 edges, max absolute discrepancy 1.6485e-10
+Alternating False period, gain, y trace, spectral radius, y scales after 1,2
+2.1031425973 1.0028998266 2.3409372132 1.7787421956 1.0889888450 1.5492545121
+Alternating True period, gain, y trace, spectral radius, y scales after 1,2
+14.6613751240 1.1692279671 0.2613332691 1.0000000000 1.3435582716 -0.6488835247
+Matched y curvature -0.0640030997 +0.0523165948i
+Nominal route, mirror all x and slopes for the other sign
+launch_x -7.32791456862
+exit_x -6.74797743622
+exit_v -3.89594658929
+entry_x -2.81874260143
+entry_v -1.62740179971
+receiver_x -1.18183553129
+receiver_u 6.00823596551
+receiver_v -0.57740179971
+minimum_scale 0.16127856298
+gain 1.88891747832
+slope 1.41421356237
+frequency 1.00000000000
+next_focus 0.83568391842
+RK4 steps, max error in position/time/slope/frequency, absolute gain error
+16 3.4687e-05 2.1164e-06
+32 2.1789e-06 1.3659e-07
+64 1.3635e-07 9.8065e-09
+128 8.5247e-09 6.1493e-10
+256 5.3282e-10 1.5442e-09
+Clock inverse replay, worst x or u residual 5.3898e-10
+Cycles, second pulse ppm, relative complex strain error, launch span
+8 0 0.00174976 0.07540714
+8 1 0.00147555 0.07540710
+8 10 0.01371155 0.07540682
+8 -10 0.01577203 0.07540745
+16 0 0.00693746 0.15083063
+16 1 0.00617586 0.15083057
+16 10 0.01186424 0.15083000
+16 -10 0.01957730 0.15083127
+32 0 0.02768120 0.30179223
+32 1 0.02683146 0.30179210
+32 10 0.02225224 0.30179096
+32 -10 0.03826551 0.30179350
+64 0 0.11020856 0.60463442
+64 1 0.10934264 0.60463417
+64 10 0.10215580 0.60463187
+64 -10 0.11950055 0.60463698
+Off-center launch scale, final frequency and cosine along -z
+0.95 0.951250 0.051248
+1.0 1.000000 0.000000
+1.05 1.051250 -0.048751
+Complex Gaussian, one y factor only. Eight cells without resetting the field.
+w -0.0640030997 +0.0523165948i  phase/cell -0.7198774887 rad
+grid span steps/slab  max complex error  norm drift  outer 10% norm at pulse steps
+512 80 32 1.253502e-03 4.063e-14 3.014e-15
+512 80 64 3.147188e-04 5.640e-14 4.324e-15
+512 80 128 7.876351e-05 1.559e-13 7.619e-15
+1024 120 128 7.876351e-05 1.663e-13 5.150e-15
+1024 120 256 1.969611e-05 2.807e-13 9.263e-15
+Removing the initial quadratic phase, first-cell error 0.695446
+Moving x factor. w -0.0464259496 +0.1112410815i phase/cell -0.7198774887 rad
+64 3.147188e-04 7.527e-14 3.186e-15
+128 7.876351e-05 1.583e-13 4.514e-15
+256 1.969611e-05 2.682e-13 7.710e-15
+Fixed pumps, normalized sinc response only. RMS mismatch 24.98515087
+duration, matched amplitude, mean squared response, shape error vs 1
+0.005 0.99935011 0.99870149 0.00112520
+0.020 0.98969241 0.97969964 0.01774329
+0.050 0.93860852 0.88772479 0.10250725
+0.100 0.79098930 0.68448362 0.32016405
+Electronic analog, model only. RC = 100.0 us
+F, C, S in volts from DC nodal equations
+-6.000 -1.538462 -3.692308
+-4.400 -0.380090 -3.981900
+-4.000 +0.000000 -4.000000
+-3.600 +0.419890 -3.977901
++0.000 +4.000000 +0.000000
++3.600 +0.419890 +3.977901
++4.000 +0.000000 +4.000000
++4.400 -0.380090 +3.981900
++6.000 -1.538462 +3.692308
+All 256 transitions, three gates, errors in V across all C and S
+steps/RC  t/RC=1      4           8           16        sampled peak |differential input| V
+       8 5.19623e+00 4.31231e-01 1.22207e-02 8.78454e-06 8.535973
+      16 5.19622e+00 4.31223e-01 1.22216e-02 8.78443e-06 8.535971
+      32 5.19622e+00 4.31223e-01 1.22217e-02 8.78443e-06 8.536074
+pin error 0.050 V, input radius 0.1, output bound 0.065139
+pin error 0.200 V, input radius 0.1, output bound 0.189179
+f=1 and +0.2 V at both W_C and W_S yields 4.500000 V
 Hierarchy floor at S = 1000 before choosing a transverse rate 733999999999999999999999999267
 Local trial only, S, Lambda, D, P, L/P 1000 100 1000000 2000 20000000
 Terminal, entrance, total drop 244 488999999/500000 366999999/500000
@@ -466,6 +821,7 @@ Input halfwidth 210000000000000000000 / 100000000000000000000000000
 110 1 1 1 1
 111 1 1 1 1
 Row units 1e-9. Squared complex differential upper bound in 1e-9 7930280
+Sum of complex block norms in 1e-9 82603994
 Input halfwidth 21000000000000000000 / 100000000000000000000000000
 000 1 1 1 1
 001 6290945 6372805 106158 108222
@@ -476,6 +832,7 @@ Input halfwidth 21000000000000000000 / 100000000000000000000000000
 110 1 1 1 1
 111 1 1 1 1
 Row units 1e-9. Squared complex differential upper bound in 1e-9 80189
+Sum of complex block norms in 1e-9 8330570
 K(0) 0.250394983565 +0.043447651184i
 Spacing Power GainError Pass/4096 within .04 WorstMaximum
 64 65536 0.0005 4096 0.016490081
@@ -1287,6 +1644,11 @@ test_mask (test_relay.ResonanceTest.test_mask) ... ok
 test_nonperiodic_observation (test_relay.ResonanceTest.test_nonperiodic_observation) ... ok
 test_signed_complex_polynomial (test_relay.ResonanceTest.test_signed_complex_polynomial) ... ok
 test_tilted_polarization (test_relay.ResonanceTest.test_tilted_polarization) ... ok
+test_exclusions (test_reversal.Reversal.test_exclusions) ... ok
+test_fixed_clock (test_reversal.Reversal.test_fixed_clock) ... ok
+test_identical_gate (test_reversal.Reversal.test_identical_gate) ... ok
+test_order_and_certificate (test_reversal.Reversal.test_order_and_certificate) ... ok
+test_transverse_stability (test_reversal.Reversal.test_transverse_stability) ... ok
 test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
 test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
 test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
@@ -1308,9 +1670,18 @@ test_rectangle_against_enumerated_lattice (test_timing.TimingTests.test_rectangl
 test_sharp_flat_ball_time (test_timing.TimingTests.test_sharp_flat_ball_time) ... ok
 test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_requires_a_common_point) ... ok
 test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
+test_clock_is_frozen (test_transport.TransportTests.test_clock_is_frozen) ... ok
+test_control_area (test_transport.TransportTests.test_control_area) ... ok
+test_exact_clock (test_transport.TransportTests.test_exact_clock) ... ok
+test_flat (test_transport.TransportTests.test_flat) ... ok
+test_invalid_geometry (test_transport.TransportTests.test_invalid_geometry) ... ok
+test_profile_symmetry_and_order (test_transport.TransportTests.test_profile_symmetry_and_order) ... ok
+test_quartic_convergence (test_transport.TransportTests.test_quartic_convergence) ... ok
+test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ... ok
+test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 112 tests in 0.858s
+Ran 126 tests in 0.814s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

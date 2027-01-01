@@ -1,0 +1,44 @@
+# Research plan and evidence ledger
+
+The target is one finite gravitational interaction network that computes NAND, delivers two restored outputs to independent child gates and keeps the input history accessible in other degrees of freedom. A constructive machine, a general impossibility proof or a classification of physical feasibility would resolve the question. The current results establish none of these.
+
+## What depends on what?
+
+~~~text
+Localized parent emission ──> amplitude and wavefront at a flat exit
+                                      │
+Vacuum geometry ──> carrier match ────┼──> finite packet propagation
+                                      │            │
+Pumps and history ──> action ledger ──┘            v
+                                         all eight terminal fields
+                                                   │
+Causal access and collapse checks ────────────────> two live children
+                                                   │
+Error bounds and resource scaling ────────────────> circuits and hardware
+~~~
+
+| Stage | Evidence now | Missing test |
+|---|---|---|
+| Local source | [Exact mixed residual and polarization](Resonance.md) | Retarded finite packet, self terms and remainder in a common tensor norm |
+| Single terminal | [Tilted recurring high carrier](Reversal.md), analytic and interval results | Supply the other momenta, maintain phase and derive net gain |
+| Aperture | Alternating trace certified, inherited parallel rays cross | Propagate diffracting fields through the crossing, retain both helicities |
+| Two destinations | Reversed central rays, explicit failure of causal determination | Finite initial data and controlled interaction of overlapping backgrounds |
+| NAND and history | [Scheduled spectral circuit](RelayTest.md), [reversible model](Pump.md) | Measure the radiation record and account for each supplied path |
+| Collapse | [Localized tests](PairVerdict.md), limited readout | Evolve the actual finite source, check constraints and accessible exits |
+| Experiment | [Voltage analog](Tabletop.md), simulated | Measure calibrated transfer, loading, power and all word transitions |
+
+## Research cycles
+
+1. The aligned carrier fails. Tilting gives a high-slot recurrence. The common-momentum sum still blocks a whole quartet. Test a different symmetry by reversing the second wave.
+2. Reversal gives two high-slot arrivals, but a past-inextendible timelike curve misses the parent side. A fixed clock also rejects long packets. Preserve a continuous background and perturb the tilted row instead.
+3. One pulse magnifies transverse errors. Alternating signs bounds the ray sequence but forces a parallel-ray focus. A complex Gaussian mode gives a direct wave test of the focus.
+4. The exact scalar solution and a Fourier evolution agree through eight cells for each separated transverse factor. The norm stays constant.
+5. Exact componentwise matching by a fixed nonzero sum of plane pumps excludes a nonzero square-integrable incident spectrum, even with temporal bandwidth. A finite-window source trades fidelity for buildup. Next, replace this prescribed source by the actual retarded tensor interaction with finite pump spectra. Compare the complex outgoing field with the predicted mode before any normalization. Measure leakage to other modes, phase mismatch and the action supplied by the other three fields.
+
+The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
+
+## Source and verification scope
+
+The [literature map](Sources.md) distinguishes the scheduled vacuum construction, Newtonian scattering and localized readout. The [connections guide](Connections.md) covers critical dynamics and optical switching. At this checkpoint the latest history entry in the pinned OpenAI collection was December 31, 2026. The 20 pinned files and referenced ranges were verified. The terminal and alignment rules of Vacuum I and the return and interior geometry in Vacuum IV were checked directly. This does not independently verify the manuscripts. The wider literature review, full formal analysis of propagation, physical resource audit and end-to-end numerical relativity remain open.
+
+The [new proof file](../formal/Reversal.lean) covers finite algebra. The [interval bounds](../results/reversal_certificate.txt) use exact fractions. The [clock records](../results/reversal.txt) and [switching estimates](../results/tabletop.txt) are floating-point tests. The separated Gaussian solution is analytic. A finite-energy realization remains hypothetical. Future claims should include a separate derivation, controls that can fail, causal checks and an accounting of all pumps.

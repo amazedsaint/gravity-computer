@@ -25,6 +25,12 @@ The [December 31, 2026 entry](https://github.com/openai/math/blob/a2bbc6fd79ca59
 
 The [separate comparison with critical collapse and optical switching](Connections.md) gives related experiments. To check the exact source bytes and line ranges run `python3 tools/check_sources.py --fetch` from the repository root. [Pinned hashes](../results/sources.json) identify each file. The offline command omits `--fetch` and checks local references only.
 
+## What time dependence changes
+
+The [plane-wave experiment](Conversion.md) isolates one requirement of a scheduled four-arm construction. A carrier is the rapid oscillation that carries a slower signal. An evolving background can shift its frequency while concentrating the signal. A narrow packet can still fail the comparison if its phase drifts over the observation interval.
+
+The [stationary obstruction](Carrier.md) assumes elastic transport. The two-pulse experiment leaves that setting and preserves a different quantity, momentum along a common null direction. Neither restriction applies automatically to the manuscripts' more general arrangements. The [detector calculation](SpinTransport.md) uses the exact linearized plane-wave modes of Adamo, Casali, Mason and Nekovar. It tests delivery to one crossing. The nonlinear gates, scale hierarchy, long-time returns and independent supply of energy each require additional arguments.
+
 ## A signed return for the SDK
 
 Paper V models cubic mixing with two signals and a conjugated third input. Its illustrative return cancels first-order phase and amplitude errors around +1. At −1 its value is −(2m+1) for degree parameter m = 3ⁿ. A signed gate needs two stable states. The [complex SDK experiment](Coherent.md) constructs a different return from three paths and computes a sharp error budget for the entire NAND operation.

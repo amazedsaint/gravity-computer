@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Two colors, one clock · Gravity Computer</title>
+<style>
+:root {
+  --paper:#f4f4ee; --card:#fffef8; --ink:#142e33; --muted:#4d656b; --faint:#d3ded8;
+  --scope:#102d35; --accent:#086c60; --blue:#68c7ff; --red:#ff987c; --gold:#f7ce80;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+main {max-width:1310px;margin:auto;padding:22px 38px 42px}
+header,.row,.heading,.legend,.heading strong,.tabs,.buttons,.labels {
+  display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+header {border-bottom:1px solid #bdd0c8;padding-bottom:15px;font-size:13px;font-weight:700;letter-spacing:.09em}
+.brand {display:flex;align-items:center;gap:12px}
+.tag,.subhead {font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.tag {color:var(--accent)}
+h1,h2,h3,p,figure {margin:0}
+h1 {font:normal clamp(39px,4.7vw,68px)/1.06 Georgia,serif;letter-spacing:-.047em;margin:21px 0 9px}
+h2 {font-size:18px;line-height:1.3}
+h3 {font-size:16px}
+.lede {max-width:790px;font-size:17px;color:var(--muted);margin-bottom:22px}
+#experiment {display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+aside,details {background:var(--card);border:1px solid var(--faint);border-radius:15px}
+section {padding:19px 20px}
+aside section+section {border-top:1px solid var(--faint)}
+button,summary,input {cursor:pointer}
+button {font:inherit;font-size:13px;font-weight:600;line-height:1.3;color:inherit;border:1px solid var(--faint);border-radius:7px;background:transparent;padding:9px}
+button:hover {background:#e9f2ee}
+button:focus-visible,summary:focus-visible,input:focus-visible {outline:3px solid #e19944;outline-offset:3px}
+.reset {font-size:12px;padding:5px 10px}
+.tabs {gap:4px;padding:4px;border-radius:10px;background:#e8efea;margin:11px 0}
+.tabs button {flex:1;border:0;color:#38565a}
+.tabs button[aria-pressed="true"] {color:white;background:var(--accent)}
+.small {font-size:13px;color:var(--muted);line-height:1.44}
+#profile {font:14px/1.5 var(--mono);margin-top:4px}
+#count {font:600 23px/1 var(--mono);color:var(--accent)}
+input {width:100%;margin:13px 0 8px;accent-color:var(--accent)}
+.buttons {gap:7px}
+.buttons button {flex:1;padding:6px;font-size:13px}
+.buttons button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:#e0f1e9}
+.explain {margin-top:10px}
+.scores {display:grid;gap:8px;margin:13px 0}
+.score {padding:12px;text-align:left;font-weight:400;background:var(--card)}
+.score[aria-pressed=true] {background:#edf6f0;border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.score .row:first-child {font-size:14px;font-weight:600;margin-bottom:6px}
+.score .row:nth-child(2) {font:22px/1.2 var(--mono);letter-spacing:-.055em}
+.badge {display:inline-block;border-radius:20px;font:700 11px/1.4 var(--mono);letter-spacing:.055em;padding:4px 9px}
+.pass {background:#c9f1da;color:#16543b}
+.fail {background:#ffe0cf;color:#822e18}
+#scope {background:var(--scope);border-radius:15px;padding:20px 23px 17px;color:#edf5f2}
+#scope .tabs {margin:0;padding:3px;border:1px solid #527078;background:none;flex:none}
+#scope button {color:#c3d9d7;padding:6px 10px;font-size:12px;white-space:nowrap}
+#scope button:hover {background:#32545d}
+#scope button[aria-pressed=true] {color:var(--scope);background:#eef6f3}
+.legend {justify-content:flex-start;gap:16px;flex-wrap:wrap;color:#b8cece;font-size:12px;margin:10px 0 14px}
+.swatch {display:inline-block;width:18px;margin:0 6px 3px 0;border-top:2px solid}
+.target {border-top:1px dashed #fff}
+.actual {height:3px;border:0;background:linear-gradient(90deg,var(--blue) 50%, var(--red) 50%)}
+.phase {border-color:var(--gold)}
+.arm {border-top:1px solid #395760;padding:12px 0 10px}
+.heading strong {font:600 16px/1.3 var(--mono);gap:8px;flex:none}
+.heading h3 {display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.freq {font:13px/1.3 var(--mono);color:#d0e3e4}
+#high h3 {color:var(--blue)} #low h3 {color:var(--red)}
+.plots {display:grid;grid-template-columns:minmax(0,1fr) minmax(152px,27%);gap:22px;margin-top:12px}
+.caption,.labels {color:#b1c9c9;font:12px/1.4 var(--mono)}
+.caption {display:flex;justify-content:space-between;gap:6px;margin-bottom:4px}
+.labels {font-size:11px;margin-top:4px}
+canvas {width:100%;height:105px;display:block}
+#probe {accent-color:var(--gold);margin:7px 0 2px}
+.probe {border-top:1px solid #395760;padding-top:11px}
+.probe .row {color:#d9e9e6;font-size:13px}
+#time {font:600 13px var(--mono);color:var(--gold)}
+.clock {font:12px/1.6 var(--mono);display:flex;flex-wrap:wrap;gap:3px 21px;color:#c0d7d7}
+.note {font-size:13px;margin-top:8px;color:var(--muted);padding:0 3px}
+.guide {display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #bdcec5;padding-top:18px;margin-top:24px}
+.guide p,details p {font-size:14px;color:var(--muted);margin-top:6px}
+.guide span {color:var(--accent);font-family:var(--mono);font-size:13px;margin-right:6px}
+details {padding:15px 20px;margin-top:20px}
+summary {font-weight:600}
+details p {max-width:100ch;margin-top:12px}
+code {font:13px/1.6 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+@media (max-width:1010px){
+  main {padding:18px} #experiment {grid-template-columns:274px minmax(0,1fr);gap:12px}
+  section,#scope {padding:16px}
+  .heading h3 {gap:2px 9px} .plots {gap:14px} .heading strong {font-size:14px}
+  .clock {font-size:11px} .legend {gap:7px 12px} .guide {gap:15px}
+}
+@media (max-width:800px){
+  main {padding:15px} .lede {font-size:15px;margin-bottom:15px}
+  #experiment,.guide {grid-template-columns:1fr} aside {display:grid;grid-template-columns:1fr 1fr}
+  aside section+section {border-top:0} aside section:last-of-type {grid-column:1/-1;border-top:1px solid var(--faint)}
+  .scores {grid-template-columns:1fr 1fr;margin:9px 0}
+  .score .row:nth-child(2) {font-size:19px}
+  .guide {margin-top:18px}
+}
+@media (max-width:555px){
+  main {padding:12px} header {font-size:11px;letter-spacing:.03em} .brand {gap:6px} .brand svg {width:29px}
+  .tag {font-size:10px} section {padding:12px}
+  .lede {font-size:14px} h2 {font-size:16px} .tabs button {padding:7px;font-size:12px}
+  aside {display:block} aside section+section {border-top:1px solid var(--faint)}
+  #scope {padding:14px} .heading h3 {display:grid;gap:2px} .freq {font-size:12px}
+  .score {padding:8px} .score .row:first-child {display:grid;gap:2px;font-size:13px}
+  .score .row:nth-child(2) {font-size:17px;gap:3px}
+  .badge {font-size:10px;padding:3px 6px}
+  .plots {grid-template-columns:minmax(0,1fr);gap:9px} .arm {padding:14px 0}
+  .drift canvas {height:54px} canvas {height:99px}
+  #scope>.row {flex-wrap:wrap}
+  .legend {font-size:11px} .legend .swatch {width:12px}
+  .scores {gap:6px} .probe .row {flex-wrap:wrap;gap:3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand"><svg width="38" height="25" viewBox="0 0 38 25" aria-hidden="true"><path fill="none" stroke="#086c60" stroke-width="2" d="M0 12h4C7 12 7 5 10 5S13 20 16 20 19 1 22 1 25 23 28 23 31 12 34 12H38"/></svg>GRAVITY COMPUTER</span>
+  <span class="tag">Wave transport</span>
+</header>
+<h1>Two colors, one clock</h1>
+<p class="lede">Four beams start at the same frequency. A passing gravitational wave shifts two higher and two lower. Lengthen the signal to see how phase drifts even when timing is perfect at the center.</p>
+<noscript>Enable JavaScript to run this offline experiment.</noscript>
+<div id="experiment">
+  <aside>
+    <section>
+      <div class="row"><h2>Pump profile</h2><button class="reset" id="reset">Reset</button></div>
+      <div class="tabs" role="group" aria-label="Pulse solution"><button data-branch="0" aria-pressed="true">Branch 0</button><button data-branch="1" aria-pressed="false">Branch 1</button></div>
+      <p class="small">Signed areas of the two pulses</p>
+      <p id="profile"></p>
+    </section>
+    <section>
+      <div class="row"><h2><label for="cycles">Carrier cycles</label></h2><output id="count" for="cycles">16</output></div>
+      <input id="cycles" type="range" min="3" max="128" step="1" value="16">
+      <div class="buttons" role="group" aria-label="Cycle presets">
+        <button data-n="4">4</button><button data-n="8">8</button><button data-n="16">16</button><button data-n="32">32</button><button data-n="64">64</button><button data-n="128">128</button>
+      </div>
+      <p class="small explain">Set the slider to 40 cycles and switch branches. Both produce the same center frequencies.</p>
+    </section>
+    <section>
+      <h2>Largest error across arms</h2>
+      <div class="scores" aria-live="polite" role="group" aria-label="Target amplitude for detector plots">
+        <button class="score" data-gain="0" aria-pressed="true"><span class="row"><span>Calibrated</span><span class="small">×1.12468</span></span><span class="row"><span id="calibrated"></span><span class="badge" id="calPass"></span></span></button>
+        <button class="score" data-gain="1" aria-pressed="false"><span class="row"><span>Unity</span><span class="small">×1.00000</span></span><span class="row"><span id="unity"></span><span class="badge" id="onePass"></span></span></button>
+      </div>
+      <p class="small">Select a target to compare both pairs. Each complex waveform must stay below <strong>4% relative error</strong>. The measured signal stays fixed.</p>
+    </section>
+  </aside>
+  <div>
+    <div id="scope">
+      <div class="row">
+        <h2>Detector traces</h2>
+        <div class="tabs" role="group" aria-label="Trace to display"><button data-mode="0" aria-pressed="true">Signal</button><button data-mode="1" aria-pressed="false">Difference</button></div>
+      </div>
+      <div class="legend"><span id="intended"><i class="swatch target"></i>Intended</span><span><i class="swatch actual"></i><span id="resultLabel">Received</span></span><span><i class="swatch phase"></i>Carrier phase drift</span></div>
+      <div id="arms"></div>
+      <div class="probe">
+        <div class="row"><label for="probe">Probe time · reference periods</label><output id="time" for="probe"></output></div>
+        <input type="range" min="0" max="4096" step="1" value="2560" id="probe">
+        <div class="clock" id="clock"></div>
+      </div>
+    </div>
+    <p class="note">Each trace represents two opposite rays at the same detector. The plots show the real part of the tidal signal. The score includes both real and imaginary parts, with no adjustment to the arrival time or phase.</p>
+  </div>
+</div>
+<div class="guide">
+  <div><h3><span>01</span>Watch the phase</h3><p>The target oscillates at a fixed frequency. Focusing changes slightly as the packet passes, so the measured frequency varies in time. This is a chirp. The gold curve tracks the accumulated phase difference in radians over the intended pulse.</p></div>
+  <div><h3><span>02</span>Check the gain</h3><p>The calibrated target includes the field gain predicted by the beam’s shrinking area. Unity asks for the original amplitude. A larger local field can make that second match worse even when the carrier frequency is right.</p></div>
+  <div><h3><span>03</span>What this tests</h3><p>This is linear wave transport in a prescribed vacuum plane wave. The four arms are prepared separately. A passing score says nothing about finite total energy, pump depletion, logic restoration or the ability to supply another gate.</p></div>
+</div>
+<details>
+  <summary>Clock equations and reproducibility</summary>
+  <p>All quantities use dimensionless units. A reference frequency of 1,024 sets the time unit for the horizontal axes. The incoming frequency is 768. The targets are 1,024 and 640. The two compact pump pulses have cos⁸ profiles of width 1/4 centered at u = 0 and 1. Two choices of their signed areas produce the same central frequencies. There is zero pump error and zero detector offset.</p>
+  <p>The constants in this file come from <code>gravity_computer.transport.propagate(*CONTROLS[branch], steps=1024)</code>. The four numbers below give the two transverse scale factors A and their derivatives C at u = 2. They are numerical endpoint values.</p>
+  <p><code id="endpoint"></code></p>
+  <p>At proper time t from the central crossing set <code>s = t/√2</code> and <code>aⱼ = Aⱼ + Cⱼ s</code>. Use <code>(ℓ,p²) = (1,1)</code> for x and <code>(1/4,10)</code> for y. The actual phase coordinate is <code>z = ℓ s [1 + p²/(2 Aⱼ aⱼ)]/√2</code>. Its target is <code>z₀ = t</code> or <code>5t/8</code>. The gold curve is <code>2π × 1024 × (z − z₀)</code>, on an independent scale for each pair.</p>
+  <p>For N cycles, set <code>φ = 2π × 1024 × z</code>. The compact signal is <code>cos⁴(φ/(2N)) exp(iφ)</code> on <code>|φ| &lt; πN</code> and zero outside. Take its negative second derivative with respect to φ, then divide by <code>√(aₓ aᵧ)</code> for the received complex tidal signal. For the intended trace evaluate that derivative at z₀ and multiply by the selected amplitude, either <code>(8/5)^(1/4)</code> or 1.</p>
+  <p>Use 4,097 equally spaced detector times from <code>−N/1024</code> to <code>N/1024</code> including both ends and the silent margins. Each arm’s error is the Euclidean norm of the complex difference divided by the norm of its own target. The joint score takes the larger arm error. The 4% tolerance is an experimental benchmark. No data leave this page.</p>
+  <p>For an independent check, compare the calibrated errors with <code>gravity_computer.transport.score(profile, profile, cycles=N)</code>. For unity, divide the intended field from <code>received</code> by the calibrated gain before computing both norms. A comparison of the JavaScript and Python results for both branches, both pairs, both targets and all 126 cycle counts gave the same 1,008 pass or fail decisions. Run <code>python tools/conversion_lab.py</code> from the project root with Python, NumPy and Node.js to repeat the check. The largest absolute error discrepancy was below 10⁻¹⁴ in the test runtimes.</p>
+</details>
+</main>
+<script>
+"use strict";
+// Values are numerical Jacobi endpoints for the two smooth profiles.
+const profiles = [
+  {areas:[-.2711311572267596,.3368765312351881],
+   A:[.707106781186548,1.1180339887498958],
+   C:[-.02287241121806342,-.15418994312431175]},
+  {areas:[.16989182966135052,-.5457293927256585],
+   A:[.7071067811865471,1.1180339887498942],
+   C:[-.46315217848113416,.2875256659400371]}
+];
+const intervals=4096, frequency=1024, gains=[Math.pow(8/5,.25),1];
+const pairs=[
+  {name:"high",title:"X pair · blueshift",rate:1,p2:1,light:1,color:"#68c7ff"},
+  {name:"low",title:"Y pair · redshift",rate:5/8,p2:10,light:.25,color:"#ff987c"}
+];
+const clock=(i,n)=>n*(2*i/intervals-1);
+function tidal(z,n){
+  const phi=2*Math.PI*frequency*z, theta=phi/(2*n);
+  if(Math.abs(theta)>=Math.PI/2) return [0,0];
+  const c=Math.cos(theta),a=c**4-(12*c*c-16*c**4)/(4*n*n);
+  const b=4*c**3*Math.sin(theta)/n, x=Math.cos(phi),y=Math.sin(phi);
+  return [a*x-b*y,a*y+b*x];
+}
+function simulate(branch,n){
+  const {A,C}=profiles[branch];
+  return pairs.map(({light,p2,rate},j)=>{
+    const wanted=[[],[]],actual=[],drift=[],diff=[[],[]];
+    const den=[0,0],num=[0,0];
+    for(let i=0;i<=intervals;i++){
+      const t=clock(i,n)/frequency,s=t/Math.SQRT2;
+      const a=[A[0]+s*C[0],A[1]+s*C[1]];
+      const z=light/Math.SQRT2*(s+p2/2*s/(A[j]*a[j]));
+      const z0=t*rate, g=1/Math.sqrt(a[0]*a[1]);
+      const [x,y]=tidal(z,n), [u,v]=tidal(z0,n);
+      drift.push(2*Math.PI*frequency*(z-z0));
+      actual.push(x*g);
+      for(let k=0;k<2;k++){
+        const re=u*gains[k], im=v*gains[k];
+        wanted[k].push(re);
+        diff[k].push(x*g-re);
+        den[k]+=re*re+im*im;
+        num[k]+=(x*g-re)**2+(y*g-im)**2;
+      }
+    }
+    return {wanted,actual,drift,diff,errors:num.map((x,i)=>Math.sqrt(x/den[i]))};
+  });
+}
+// Interface and graph rendering
+const $=id=>document.getElementById(id), group=name=>document.querySelectorAll("[data-"+name+"]");
+const fmt=(v,d=3)=>v.toFixed(d).replace("-","−");
+const pct=v=>fmt(v*100,4)+"%";
+let branch=0, target=0, difference=0, n=16, data;
+$("arms").innerHTML=pairs.map(({name,title,rate})=>`
+  <div class="arm" id="${name}">
+    <div class="heading">
+      <h3>${title}<span class="freq">0.75 → ${rate===1?"1.00":"0.625"}</span></h3>
+      <strong><span id="${name}Error"></span><span class="badge" id="${name}Pass"></span></strong>
+    </div>
+    <div class="plots">
+      <figure>
+        <figcaption class="caption"><span id="${name}Label"></span><span id="${name}Scale"></span></figcaption>
+        <canvas id="${name}Wave" role="img" aria-label="${title} real tidal trace"></canvas>
+        <div class="labels" id="${name}Axis"></div>
+      </figure>
+      <figure class="drift">
+        <figcaption class="caption"><span>Drift</span><span id="${name}Max"></span></figcaption>
+        <canvas id="${name}Phase" role="img" aria-label="${title} phase drift in radians"></canvas>
+        <div class="labels" id="${name}Bounds"></div>
+      </figure>
+    </div>
+  </div>`).join("");
+function verdict(id,v){
+  const pass=v<.04;
+  $(id).className="badge "+(pass?"pass":"fail");
+  $(id).textContent=pass?"PASS":"FAIL";
+}
+function chart(id,lines,ymax,halfWidth,probe){
+  const el=$(id),dpr=window.devicePixelRatio||1;
+  const w=el.clientWidth,h=el.clientHeight;
+  if(w<1||h<1) return;
+  el.width=Math.round(w*dpr); el.height=Math.round(h*dpr);
+  const c=el.getContext("2d");
+  c.scale(dpr,dpr);
+  const x=i=>w*(.5+(i/intervals-.5)/halfWidth);
+  const y=v=>h/2-.46*h*v/ymax;
+  c.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    c.strokeStyle=i===2?"#638086":"#284953";
+    c.beginPath();c.moveTo(w*i/4,0);c.lineTo(w*i/4,h);c.stroke();
+    c.beginPath();c.moveTo(0,h*i/4);c.lineTo(w,h*i/4);c.stroke();
+  }
+  const lo=Math.floor(intervals*(1-halfWidth)/2),hi=intervals-lo;
+  for(const [series,color,dash] of lines){
+    c.beginPath();c.strokeStyle=color;c.lineWidth=dash?1:1.8;
+    c.setLineDash(dash?[4,4]:[]);
+    c.lineJoin="round";
+    for(let i=lo;i<=hi;i++) c.lineTo(x(i),y(series[i]));
+    c.stroke();
+  }
+  c.setLineDash([]);
+  if(x(probe)>=0&&x(probe)<=w){
+    c.strokeStyle="#f7ce80bb";c.lineWidth=1;
+    c.beginPath();c.moveTo(x(probe),0);c.lineTo(x(probe),h);c.stroke();
+    c.fillStyle="#f7ce80";
+    c.beginPath();c.arc(x(probe),y(lines[0][0][probe]),3,0,Math.PI*2);c.fill();
+  }
+}
+function range(id,half){
+  const value=Number(half.toFixed(2));
+  $(id).innerHTML="<span>−"+value+"</span><span>0</span><span>+"+value+"</span>";
+}
+function draw(){
+  const probe=Number($("probe").value);
+  $("time").textContent=fmt(clock(probe,n),2);
+  let readout="";
+  data.forEach(({actual,wanted,diff,drift},j)=>{
+    const {name,color,rate}=pairs[j];
+    const lines=difference?[[diff[target],color,false]]:[[actual,color,false],[wanted[target],"#fff",true]];
+    const limit=difference?Math.max(...diff[target].map(Math.abs)):1.3;
+    $(name+"Label").textContent=difference?"Real difference":"Real tidal signal";
+    $(name+"Scale").textContent="±"+(difference?limit.toPrecision(3):"1.3");
+    range(name+"Axis",n);
+    chart(name+"Wave",lines,limit,1,probe);
+    const support=1/(2*rate),edge=Math.ceil(intervals*(1-support)/2);
+    const max=Math.max(...drift.slice(edge,intervals+1-edge).map(Math.abs));
+    $(name+"Max").textContent="±"+max.toPrecision(3)+" rad";
+    range(name+"Bounds",n*support);
+    chart(name+"Phase",[[drift,"#f7ce80",false]],max,support,probe);
+    const inside=Math.abs(clock(probe,n))<=n*support;
+    readout+="<span>"+(j===0?"X":"Y")+" · "+fmt((difference?diff[target]:actual)[probe],4)+(difference?" difference · ":" received · ")+
+             (inside?fmt(drift[probe],4)+" rad":"outside target")+"</span>";
+  });
+  $("clock").innerHTML=readout;
+}
+function update(recompute=true){
+  n=Number($("cycles").value);
+  if(recompute) data=simulate(branch,n);
+  for(const [kind,state] of [["branch",branch],["gain",target],["mode",difference],["n",n]]){
+    group(kind).forEach(el=>el.setAttribute("aria-pressed",Number(el.dataset[kind])===state));
+  }
+  $("profile").textContent=profiles[branch].areas.map(v=>(v>0?"+":"")+fmt(v,6)).join("   /   ");
+  $("endpoint").textContent="A = ("+profiles[branch].A.join(", ")+"), C = ("+profiles[branch].C.join(", ")+")";
+  $("count").textContent=n;
+  $("intended").hidden=Boolean(difference);
+  $("resultLabel").textContent=difference?"Received − intended":"Received";
+  const joint=gains.map((_,k)=>Math.max(...data.map(arm=>arm.errors[k])));
+  $("calibrated").textContent=pct(joint[0]);verdict("calPass",joint[0]);
+  $("unity").textContent=pct(joint[1]);verdict("onePass",joint[1]);
+  pairs.forEach(({name},j)=>{
+    const err=data[j].errors[target];
+    $(name+"Error").textContent=pct(err);verdict(name+"Pass",err);
+  });
+  draw();
+}
+group("branch").forEach(el=>el.onclick=()=>{branch=Number(el.dataset.branch);update()});
+group("gain").forEach(el=>el.onclick=()=>{target=Number(el.dataset.gain);update(false)});
+group("mode").forEach(el=>el.onclick=()=>{difference=Number(el.dataset.mode);update(false)});
+group("n").forEach(el=>el.onclick=()=>{$("cycles").value=el.dataset.n;update()});
+$("cycles").oninput=()=>update();
+$("probe").oninput=draw;
+$("reset").onclick=()=>{
+  branch=target=difference=0;$("cycles").value=16;$("probe").value=2560;update();
+};
+window.addEventListener("resize",draw);
+update();
+</script>
+</body>
+</html>

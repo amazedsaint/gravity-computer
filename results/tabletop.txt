@@ -1,0 +1,19 @@
+Electronic analog, model only. RC = 100.0 us
+F, C, S in volts from DC nodal equations
+-6.000 -1.538462 -3.692308
+-4.400 -0.380090 -3.981900
+-4.000 +0.000000 -4.000000
+-3.600 +0.419890 -3.977901
++0.000 +4.000000 +0.000000
++3.600 +0.419890 +3.977901
++4.000 +0.000000 +4.000000
++4.400 -0.380090 +3.981900
++6.000 -1.538462 +3.692308
+All 256 transitions, three gates, errors in V across all C and S
+steps/RC  t/RC=1      4           8           16        sampled peak |differential input| V
+       8 5.19623e+00 4.31231e-01 1.22207e-02 8.78454e-06 8.535973
+      16 5.19622e+00 4.31223e-01 1.22216e-02 8.78443e-06 8.535971
+      32 5.19622e+00 4.31223e-01 1.22217e-02 8.78443e-06 8.536074
+pin error 0.050 V, input radius 0.1, output bound 0.065139
+pin error 0.200 V, input radius 0.1, output bound 0.189179
+f=1 and +0.2 V at both W_C and W_S yields 4.500000 V

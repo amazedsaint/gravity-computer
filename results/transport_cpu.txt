@@ -1,0 +1,14 @@
+branch ppm side passed square_ppm max_error
+0 1 129 16641 1.000000 0.00852924
+0 1 257 66049 1.000000 0.00853067
+changed decisions on shared points 0
+0 10 129 9774 4.687500 0.08340372
+0 10 257 38943 4.765625 0.08340515
+changed decisions on shared points 0
+1 1 129 16641 1.000000 0.01315152
+1 1 257 66049 1.000000 0.01315031
+changed decisions on shared points 0
+1 10 129 12228 4.531250 0.08043976
+1 10 257 48681 4.609375 0.08043842
+changed decisions on shared points 1
+Matched all eight grid summaries across 330760 evaluations.

@@ -66,6 +66,16 @@ jobs:
           docker run --rm --network none gravity-replay python3 experiments/localized/single_source.py --cross-check
           docker run --rm --network none gravity-replay python3 experiments/localized/null_geometry.py
           docker run --rm --network none gravity-replay python3 experiments/localized/scalar_gate.py
+      - name: Check time-dependent conversion and focusing
+        run: |
+          docker run --rm --network none gravity-replay python3 experiments/transport/certificate.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/spin.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/scan.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/reversal_certificate.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/reversal.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/mode.py
+          docker run --rm --network none gravity-replay python3 experiments/tabletop.py
+          docker run --rm --network none gravity-replay python3 experiments/transport/cpu_grid.py
       - name: Test both helicities and the branched four-wave circuit
         run: |
           docker run --rm --network none gravity-replay python3 tools/check_sources.py

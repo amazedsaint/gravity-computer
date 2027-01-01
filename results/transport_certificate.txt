@@ -1,0 +1,39 @@
+Rectangular pulses of width 1/4, centered at u = 0, 1
+Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
+Even nonnegative unit-mass smoothing kernels of support radius <= 1/500
+Branch 0
+  a = -0.27983713649282537981821882060556316 +/- 1e-24
+  b = 0.35441929063966633218727483462579583 +/- 1e-24
+  ||R F(center)||_inf < 1e-29
+  radius 1e-24: ||I - R DF||_inf <= 0.000001
+  radius 1/200: ||I - R DF||_inf <= 0.028076
+  lower bounds on A_x, A_y throughout broad box and flight: 6912/10000 9999/10000
+  smoothed position error <= 0.0006144
+  smoothed Jacobian entry error <= 0.0036864
+  smoothed contraction factor <= 0.046329
+  smoothed fixed-point map stays within 0.001662 of center
+Branch 1
+  a = 0.1813638940409703102361214689310479853 +/- 1e-24
+  b = -0.56953386768525971021905938811561379338 +/- 1e-24
+  ||R F(center)||_inf < 1e-29
+  radius 1e-24: ||I - R DF||_inf <= 0.000001
+  radius 1/200: ||I - R DF||_inf <= 0.027940
+  lower bounds on A_x, A_y throughout broad box and flight: 6895/10000 8260/10000
+  smoothed position error <= 0.0006144
+  smoothed Jacobian entry error <= 0.0036864
+  smoothed contraction factor <= 0.046258
+  smoothed fixed-point map stays within 0.001667 of center
+Each broad box has one rectangular root and one root per allowed smoothing.
+Compact cos^8 pulses of width 1/4, centered at u = 0, 1
+Branch 0
+  a = -0.27113115722670835166 +/- 1e-17
+  b = 0.33687653123508309166 +/- 1e-17
+  ||R F(center)||_inf <= 0.00000000000000000043
+  ||I - R DF||_inf <= 0.058676
+  A_x, A_y >= 7071/10000 throughout box and flight
+Branch 1
+  a = 0.16989182966128684429 +/- 1e-17
+  b = -0.54572939272552468426 +/- 1e-17
+  ||R F(center)||_inf <= 0.00000000000000000046
+  ||I - R DF||_inf <= 0.050029
+  A_x, A_y >= 7071/10000 throughout box and flight

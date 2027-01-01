@@ -9,6 +9,13 @@ export SOLVER_DIR="$work"
 python3 tools/math_pages.py
 python3 tools/check_proofs.py
 python3 tools/check_sources.py
+python3 experiments/transport/certificate.py
+python3 experiments/transport/spin.py
+python3 experiments/transport/scan.py
+python3 experiments/transport/reversal_certificate.py
+python3 experiments/transport/reversal.py
+python3 experiments/transport/mode.py
+python3 experiments/tabletop.py
 python3 -m examples.bridge
 python3 experiments/resonance/quartic.py
 python3 experiments/resonance/check_riemann.py
@@ -63,6 +70,8 @@ for name in dark child complex; do
 done
 if [[ "${RUN_CUDA:-0}" = 1 ]]; then
   "${NVCC:-nvcc}" -arch="${ARCH:-native}" -O3 experiments/modal/tree.cu -o "$work/tree"
+  "${NVCC:-nvcc}" -arch="${ARCH:-native}" -O3 experiments/transport/sweep.cu -o "$work/sweep"
+  python3 experiments/transport/grid.py "$work/sweep"
   "$work/tree"
   "${NVCC:-nvcc}" -arch="${ARCH:-native}" -O3 experiments/relay/fork.cu -o "$work/fork"
   python3 experiments/relay/fork.py --gpu "$work/fork"

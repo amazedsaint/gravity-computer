@@ -1,0 +1,55 @@
+Loaded three-gate test of a voltage restoration model
+* Run ngspice -b examples/tabletop.cir
+* Multiplier model with a 1 MHz pole and 10 megohm differential inputs.
+* Internal pole is isolated from external load. No offsets or supply limits.
+.subckt product xp xm yp ym z w
+Rx xp xm 10meg
+Ry yp ym 10meg
+Bideal internal 0 V=(V(xp,xm)*V(yp,ym)/10+V(z))
+Rlag internal pole 1k
+Clag pole 0 159.155p
+Efollow w 0 pole 0 1
+.ends product
+* Closed-loop gain stages with 4 MHz pole and 10 ohm source resistance.
+.subckt stage in out params: g=2.5
+Eamp src 0 in 0 {g}
+Rp src pole 1k
+Cp pole 0 39.789p
+Ebuf drv 0 pole 0 1
+Ro drv out 10
+.ends stage
+.subckt gate x y c s
+Vp p 0 4
+Vm m 0 -4
+Vr bias 0 1.6
+Vk off 0 -3.2
+Xn p x p y off wn product
+Xf wn f stage g=1.25
+Xc f 0 0 s bias wc product
+Xs f 0 c m 0 ws product
+Rc wc nc 10k
+Cc nc 0 10n
+Rs ws ns 10k
+Cs ns 0 10n
+Xbc nc c stage
+Xbs ns s stage
+.ends gate
+Va a 0 PULSE(4 -4 100u 1u 1u 3m 6m)
+Vb b 0 -4
+Vd d 0 4
+Xparent a b cp sp gate
+Xleft sp b cl sl gate
+Xright sp d cr sr gate
+Cwire sp 0 100p
+Rscope sp 0 1meg
+.tran 0.5u 2.101m 0 0.5u
+.meas tran before_parent find v(sp) at=99u
+.meas tran before_left find v(sl) at=99u
+.meas tran before_right find v(sr) at=99u
+.meas tran min_parent min v(sp) from=1.701m to=2.101m
+.meas tran max_parent max v(sp) from=1.701m to=2.101m
+.meas tran min_left min v(sl) from=1.701m to=2.101m
+.meas tran max_left max v(sl) from=1.701m to=2.101m
+.meas tran min_right min v(sr) from=1.701m to=2.101m
+.meas tran max_right max v(sr) from=1.701m to=2.101m
+.end

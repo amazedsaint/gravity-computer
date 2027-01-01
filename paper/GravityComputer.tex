@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.11.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-A four-wave calculation in vacuum Einstein gravity gives a local elliptic polarization that reproduces itself at resonance. Seven such interactions, with prescribed gain and routing, implement a spectral NAND. We prove a whole-line error invariant in this normalized model. In a finite quadrature both children pass all 4,096 input patterns. A frequency obstruction prevents a stationary elastic network of these crossings from closing on finitely many carriers. The localized vacuum evolutions fail to restore two reusable fields. A separate optical model gives exact field restoration with vanishing first data derivatives. Autonomous delivery by a finite-energy vacuum spacetime remains open.
+A resonant vacuum interaction preserves a specific polarization. With prescribed routing and gain, seven interactions implement spectral NAND. Both children pass 4,096 sampled patterns. Can gravity deliver the required frequencies? We certify two vacuum plane-wave settings that shift four equal-frequency probes by $4/3$ and $5/6$, increasing the local field by $12.47\%$. Both pass a calibrated 32-cycle test and fail at 64 cycles. Conserved null momentum prevents direct reuse by an aligned gate. Tilting the gates permits one recurring carrier. Alternating pulses bound transverse ray errors but still allow a caustic. With a fixed nonzero pump shift, exact matching excludes a nonzero square-integrable incident spectrum. A separate optical model achieves exact restoration. Delivery of two reusable outputs by a finite-energy vacuum spacetime remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 develop the optical computer. Sections 68--75 compare the manuscripts and verify the models. Sections 76--82 derive the resonant symbol and test the relay.
+Sections 2--32 develop the modes, vacuum interaction and receiver. Sections 33--58 examine coherent returns, collapse, causal access and limits on restoration. Sections 59--67 develop the optical computer. Sections 68--75 compare the manuscripts and verify the models. Sections 76--82 test the resonant relay. Sections 83--90 derive and test frequency conversion.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -2532,6 +2532,578 @@ The extra disturbances add complex errors of modulus $10^{-6}$ on the external c
 A second implementation with the same quadrature matrix agrees to $4.44\cdot10^{-16}$ over 2,027,520 complex values. A phase $\pi/3$ on one arm of an occupied datum on 11 gives nearly unit error. The same phase on all four copies cancels. Removing the reference on 00 also gives order-one error. A live sequence of 256 inversions with alternating gains has peak sampled error below $.000257$. These are finite tests of a prescribed network. A closed vacuum experiment still needs a causal delivery of four incoming modes to a second crossing with measured gain and clock, finite energy, and an independent channel for history.
 
 \newpage
+\section{Can a gravitational wave change the pitch?}\label{sec:converter}
+
+Four input beams carry the same frequency. Can a passing gravitational wave deliver two of them one third higher and the other two one sixth lower at one crossing? These are the ratios required by Section 76. We require the right directions, increased local field amplitude and no caustic of any incident bundle up to reception. We allow independent positions and launch times. This last assumption proves essential.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\fill[sea!7] (2.85,-1.48) rectangle (3.28,1.48);
+\fill[clay!9] (4.65,-1.48) rectangle (5.08,1.48);
+\foreach \j in {1,-1}{
+\draw[thick,sea,->] (1,1.20*\j) -- (3.065,1.20*\j) -- (4.865,.64*\j) -- (6.7,0);
+\draw[thick,clay,->] (1,.45*\j) -- (3.065,.45*\j) -- (4.865,.38*\j) -- (6.7,0);
+}
+\node[sea,anchor=east] at (.9,1.2) {$X_\pm$};
+\node[clay,anchor=east] at (.9,.45) {$Y_\pm$};
+\node at (1.5,-1.82) {all $3/4$};
+\node at (3.065,1.76) {pulse $a$};
+\node at (4.865,1.76) {pulse $b$};
+\fill[ink] (6.7,0) circle (2.6pt);
+\node[align=left,anchor=west,text=ink] at (7,0) {one event\\$X_\pm$ at $1$\\$Y_\pm$ at $5/8$};
+\node at (6.7,-1.82) {clock at $u=v=2$};
+\end{tikzpicture}
+
+\parbox{.95\linewidth}{\small\textbf{Reading the experiment.} The two colors denote distinct transverse planes. Each line represents one prepared beam. This diagram shows the order of encounters. Actual positions and times follow from the ray equations.}
+\end{center}
+
+\para{Spacetime and clocks}
+Set $u=(T-z)/\sqrt2$, $v=(T+z)/\sqrt2$ and $X=(x,y)^t$. Use
+\[
+ ds^2=-2\,du\,dv+dX^t dX+X^t H(u) X\,du^2 .
+\]
+Here $H$ is real, symmetric and trace free. The only possible Ricci component is $R_{uu}=-\mathrm{tr}\,H=0$. The background is an exact vacuum solution. It extends indefinitely in the transverse directions. The probes obey the linearized field equations. The launch and reception clocks are at rest in the flat regions containing $u_0=-1/4$ and $u_1=2$.
+
+The Killing field $\partial_v$ conserves $\ell=\sqrt2\,|k_v|=\omega(1-n_z)$, where $\omega=|k_T|$ and $n$ is the future spatial unit direction. For rays with increasing $u$, the null condition and the geodesic equations give
+\[
+ s=X',\quad X''=HX,\quad 2v'=(X^ts)',\quad
+ \omega=\ell(2+|s|^2)/4\quad\text{in the flat regions}.
+\]
+For the outgoing signed covectors $(1,\pm1,0,0)$ and $(-5/8,0,\pm1/2,3/8)$ the two pairs have $\ell=1,1/4$ and slopes $\pm\sqrt2\,e_x,\ \pm2\sqrt2\,e_y$. Frequency $3/4$ at launch therefore requires squared slopes $1,10$. The two conjugations reverse covectors without reversing the ray directions.
+
+\newpage
+\section{A sharp focusing law and the price of delivery}
+
+\para{Matching at any transverse point}
+Write the transfer of $(X,s)$ in blocks $A,B,C,D$ starting at the identity, with $C=A'$, $D=B'$. Assume $\det A>0$ throughout. The conserved Wronskian $X^t Y'-X'^t Y$ gives
+\[
+ X_0=D^t X_1-B^t s_1,\qquad s_0=A^t s_1-C^t X_1 .
+\]
+Let $p,q$ be the rows of $A$ at reception and $b=-C^t X_1/\sqrt2$. The possible incident slopes divided by $\sqrt2$ are $b\pm p$ and $b\pm2q$. Equal norms within each pair force $b$ perpendicular to both rows. They span the plane. The necessary and sufficient conditions are thus
+\[
+ C^t X_1=0,\qquad |p|^2=1/2,\qquad |q|^2=5/4.
+\]
+For sufficiency, fix the four launch positions by the inverse transfer and choose $2(v_1-v_0)=X_1^t s_1-X_0^t s_0$ on each ray.
+
+\para{Local gain}
+A parallel incident bundle changes its transverse area by $\det A$. Its transported field obeys $G^2\det A=1$ by conservation of wave action across constant-$u$ cuts. The diagonal calculation below also gives this factor exactly for a null curvature component. The Gram determinant yields
+\[
+ (\det A)^2+(p\cdot q)^2=5/8,\qquad
+ G\ge (8/5)^{1/4}=1.12468265038\ldots .
+\]
+Equality requires orthogonal rows. A diagonal solution starting at the identity must have $A=\mathrm{diag}(1/\sqrt2,\sqrt5/2)$ at reception. The area is $79.057\%$ of its initial value. In the high-frequency approximation the local flux density normal to a ray changes by $G^2(\omega_1/\omega_0)^2$, or $2.249$ on X and $0.878$ on Y. Focusing gives an amplitude gain even on the arm with reduced flux density.
+
+\para{Separate sources}
+Put $J=\int_{u_0}^{u_1} A^{-1} A^{-t}du$. Differentiating $A^{-1} B$ using the Wronskian gives $B=AJ$ at reception. The matrix $J$ is positive definite, hence $B$ is invertible. Rays from the same transverse point reaching the same final point must have identical initial slopes. At any admissible meeting point $X_0=A^{-1}X_1-Js_0$ and $s_0=A^t s_1$, so
+\[
+ 2(v_1-v_0)=s_0^t J s_0.
+\]
+
+\para{A separate barrier to reuse}
+With a common axis the outgoing sum $(3/4,0,0,3/4)$ has $\ell=3/2$. An arbitrary sequence of profiles preserving $\partial_v$ cannot deliver it to any slot at this scale. Even allowing a scale change from $a$ to $b$ requires $3a/2=b$ or $3a/2=b/4$. Both require $b>a$, so a finite set of scales cannot close. A change of propagation axis requires a new calculation.
+
+\newpage
+\section{How early must the low-frequency pair leave?}
+
+The four beams can arrive at the same event only if their initial times account for the optical delays. A bound obtained directly from vacuum focusing shows how much separation is inevitable near the minimum gain.
+
+\para{Focusing after reception}
+Write $r=\sqrt{\det A}$, $W=A'A^{-1}$ and $S=W-\frac12(\mathrm{tr}\,W)I$. The Wronskian makes $W$ symmetric. The eigenvalues of $S$ are $\pm\sigma$ with $\sigma=\norm{S}_{\mathrm{op}}$. Since $W'=H-W^2$ and $\mathrm{tr}\,H=0$,
+\[
+ r''=-\sigma^2 r,\qquad r(u_0)=1,\qquad r'(u_0)=0.
+\]
+Let $L=u_1-u_0=9/4$ and $r_1=1/G$. Concavity bounds the final slope by $(r_1-1)/L$. In the continuing flat region a caustic must occur by $u_1+Lr_1/(1-r_1)<20.05$. This is a loss of regularity of the bundle description. The surrounding spacetime can be flat there. This calculation supplies no trapped-surface or event-horizon criterion.
+
+\para{Timing theorem}
+Suppose $G\le9/8$, which includes the diagonal solutions. Thus $r\ge r_1\ge8/9$. Integrating the focusing equation twice gives
+\[
+ \int_{u_0}^{u_1}(u_1-u)\sigma^2\,du\le (1-r_1)/r_1\le 1/8 .
+\]
+At elapsed time $\tau<L$ put $z=\log(L/(L-\tau))$. Weighted Cauchy--Schwarz gives $I=\int_{u_0}^{u_0+\tau}\sigma\,du\le\sqrt{z/8}$. Since $(A/r)'=S(A/r)$, every singular value of $A/r$ and of its inverse transpose lies between $e^{-I}$ and $e^I$. For any unit vector $w$,
+\[
+ e^{-2I}\le |A^{-t}w|^2\le (81/64)e^{2I}.
+\]
+Use $2I\le z/2+1/4$ and $d\tau=L e^{-z}dz$ to integrate these two bounds. With $e^{1/4}\le 4/3$ we obtain
+\[
+ L/2\le (2/3)e^{-1/4}L\le w^t J w
+ \le (81/32)e^{1/4}L \le 27L/8 .
+\]
+The X delay is at most $27L/16$ and the Y delay is at least $5L/2$. Hence Y must lead X by at least $13L/16=117/64$ in $v$, or $117/(64\sqrt2)$ in time $T$ at fixed $u_0$. This result allows different transverse starting points. It applies to all trace-free symmetric profiles meeting the assumptions, including profiles whose principal axes rotate during the flight.
+
+\para{Measured leads}
+The two pulse designs below require leads of $6.91672$ and $11.49641$ in $v$. No synchronized launch on the specified null surface could realize either crossing.
+
+\newpage
+\section{Two certified settings of the gravitational pulses}
+
+Take $H=\mathrm{diag}(h,-h)$. Use two pulses centered at $c=0,1$ with signed areas $a,b$ and common width $w=1/4$. For area $m$ set
+\[
+ h_c(u)=\frac{128m}{35w}\cos^8\!\left(\pi\frac{u-c}{w}\right)
+ \quad (|u-c|<w/2)
+\]
+and zero elsewhere. The extension is $C^7$. Let $F(a,b)=(A_x-1/\sqrt2,A_y-\sqrt5/2)$ at reception. The two closed squares of radius $10^{-17}$ in the maximum norm around the following centers each contain a unique root.
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule
+Setting & $a$ & $b$ & $\norm{I-RDF}_\infty$ at most \\
+\midrule
+0 & $-0.27113115722670835166$ & $0.33687653123508309166$ & .058676\\
+1 & $0.16989182966128684429$ & $-0.54572939272552468426$ & .050029\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $R$ is a fixed rational approximate inverse for each square. The interval calculation gives $\norm{RF(\mathrm{center})}_\infty<5\cdot10^{-19}$. Thus $c\mapsto c-RF(c)$ maps the square strictly inside itself and is a contraction. Both scale factors exceed $0.7070$ throughout each flight.
+
+\para{Checking the enclosure}
+Use 64 steps per pulse, each of length $1/256$, and normalized step time $t\in[0,1]$. For position $q$ and slope $p$ use the Taylor coefficients
+\[
+ q_{j+1}=\frac{p_j}{256(j+1)},\qquad
+ p_{j+1}=\frac{\sum_{m=0}^{j}(\pm h)_{j-m}q_m}{256(j+1)} .
+\]
+Differentiate the recurrence in each control and keep degree 40. The finite cosine series for $\cos^8$ gives the forcing coefficients. Integer intervals round outward at $10^{-45}$. The entrance norm of the state augmented by one sensitivity is at most $\exp(9/4+0.8+1)<64$. On the complex disk $|t|\le4$, the imaginary part of the cosine argument is at most $\pi/16$. The integrated generator bound along a radius is below $4(1.8)(15)(6)/256<3$. Thus the solution norm is bounded by $64\cdot24$ there. Cauchy's estimate bounds the real-step tail by $64\cdot24/(3\cdot4^{40})$. Including negative terms over the full step gives the intermediate lower bounds. A control square of radius $\rho$ adds at most $48\rho$ to position uncertainty and $96\rho$ to each derivative uncertainty by one and two insertions of unit-area pulses in the propagator.
+
+\para{Independent family}
+Constant slabs of the same width also have two certified solutions, near $(-.279837,.354419)$ and $(.181364,-.569534)$. Convolving each slab with an even nonnegative smooth unit-mass kernel of radius at most $.002$ preserves a unique retuned solution within $.005$ of each slab center. The separate edge estimate and rational matrices accompany the certificate.
+
+\newpage
+\section{Which gravitational amplitude is amplified?}
+
+\para{A finite-frequency solution}
+A scalar focusing factor alone need not describe a tensor detector. Use the linearized plane-wave modes of Adamo, Casali, Mason and Nekovar [40]. In this section $p$ is the negative initial slope, $\kappa$ is conjugate to $v$ and $\epsilon$ is a constant symmetric trace-free two-tensor. Set $\sigma_i=A_i'/A_i$, $q_i=p_i/A_i$, $I_i=B_i/A_i$ and
+\begin{align*}
+ S&=v-2+\sum_i\left(q_i x_i-\tfrac12\sigma_i x_i^2
+                  +\tfrac12 p_i^2[I_i(u)-I_i(2)]\right),\\
+ m_i&=dx_i+(\partial_i S)\,du,\qquad
+ f=(A_xA_y)^{-1/2}\exp(i\kappa S),\\
+ \gamma&=f\left(\sum_{ij}\epsilon_{ij}m_i\otimes m_j+
+      \frac{i}{\kappa}\sum_i\epsilon_{ii}\sigma_i\,du\otimes du\right).
+\end{align*}
+Here $\gamma$ is a metric perturbation. Use its real part for a real wave. The Wronskian gives $I_i'=A_i^{-2}$. The equations $q_i'=-\sigma_i q_i$ and $\sigma_i'=H_{ii}-\sigma_i^2$ imply $2S_u=|\nabla_X S|^2-X^t H X$. Thus $dS$ is null. Since $\Box S=-\sum_i\sigma_i$ and the amplitude has half this logarithmic derivative in $u$, $\Box f=0$ exactly.
+
+The perturbation has zero trace and $\gamma_{v\mu}=0$. Its divergence condition is $\partial_v\gamma_{u\mu}=\sum_j\partial_j\gamma_{j\mu}$. For $\mu=u$ the derivative of the shear term produces $-f\sum_j\epsilon_{jj}\sigma_j$, precisely the contribution from differentiating $\partial_j S$. In this gauge the transverse linearized Einstein equations reduce to scalar wave equations. The components with a $v$ index vanish since $\partial_v$ is parallel. The contracted Bianchi identity then forces $\partial_v\delta G_{ui}=0$ and subsequently $\partial_v\delta G_{uu}=0$. Their nonzero Fourier momentum implies that both components vanish.
+
+\para{A null screen}
+The transverse tidal component is
+\[
+ \delta R_{vivj}=-\tfrac12\partial_v^2\gamma_{ij}
+                 =\tfrac12\kappa^2 f\epsilon_{ij}.
+\]
+At a fixed phase its amplitude ratio is exactly $G$. For a compact waveform in place of the exponential use its negative primitive in place of $(i/\kappa)e^{i\kappa S}$. The pulse below has zero integral so that this component also ends with the pulse.
+
+\para{Independent check}
+An implementation differentiates the metric directly and varies the Riemann tensor. On three backgrounds, 600 off-axis samples, including oblique directions, give maximum absolute linearized Ricci component below $2\cdot10^{-9}$. Dropping the shear term gives a residual above $0.098$ on setting 0. The numerical check tests the implementation of the analytic solution.
+
+\newpage
+\section{What a stationary observer would measure}
+
+The null-screen component is particularly simple to propagate. A freely falling detector at rest in the final flat region measures the electric part of the curvature. This gives a second test of the calculation.
+
+Put $d=1+|q|^2/2$ at the crossing. With $T_0=\partial_T$ and $\omega=\kappa d/\sqrt2$, take the orthonormal transverse spatial vectors
+\[
+ L_i=(q_i/d,-q_i/d,e_i-q_i q/d)
+ \quad\text{in }(u,v,x,y)\text{ coordinates}.
+\]
+Use the trace-free part of $2\delta R(T_0,L_i,T_0,L_j)/(\omega^2 f)$. Let $r=|q|^2$ and $\delta$ be the difference between the deformation rates along and perpendicular to $q$. For either axis the tensor has diagonal entries $\pm F\epsilon_{xx}$ and off-diagonal entries $P\epsilon_{xy}$, where
+\[
+ c=\frac{\delta^2}{\kappa^2 d^2(r+2)^2},\qquad
+ F=1+\frac{3ir\delta}{2\kappa d^2}-\frac{3(r^2+4)c}{4},\qquad
+ P=F+6c.
+\]
+
+\para{Derivation}
+Freeze the projection vectors at the event. In the curvature formula set $U=\sqrt2 T_0$ and $V_i=L_i-q_iU/d$. This replacement leaves the antisymmetric pairs unchanged. Write $M=I-qq^t/d$ and $\Sigma=\mathrm{diag}(\sigma_i)$. The $UU$, $VU$ and $VV$ blocks of the Hessian of $S$ are $-q^t\Sigma q,-M\Sigma q,-M\Sigma M^t$. Substitute the metric above in
+\[
+ 2\delta R_{UiUj}=\partial_U\partial_i\gamma_{Uj}
+ +\partial_U\partial_j\gamma_{Ui}-\partial_i\partial_j\gamma_{UU}
+ -\partial_U^2\gamma_{ij},
+\]
+where $i,j$ denote the frozen $V$ vectors. Use $\sigma_i'=-\sigma_i^2$ in the flat region. The diagonal difference and the mixed entry give $F,P$. The term of order $1/\kappa$ is common to both.
+
+\para{Polarization error}
+For the helicity ratio $\xi\simeq .00406587817$ from Section 77 the two amplitudes in the transported frame are $H_\pm=((1+\xi)F\pm(1-\xi)P)/2$. The X frame has a known overall sign from a quarter turn. For an $N$-cycle cosine-fourth burst at its center, the five harmonics have weights $(1,4,6,4,1)/16$ and frequency factors $1+j/N$ for $j=-2,\ldots,2$. Summing their curvatures adds $1/N^2$ to $F$ and $P$.
+\begin{center}\small
+\begin{tabular}{ccrr}
+\toprule
+Setting & Axis & $\arg H_+$, rad & $|H_-/H_+-\xi|$\\
+\midrule
+0 & X & $+1.73\cdot10^{-5}$ & $2.51\cdot10^{-11}$\\
+0 & Y & $-4.44\cdot10^{-5}$ & $1.03\cdot10^{-11}$\\
+1 & X & $-1.50\cdot10^{-4}$ & $1.88\cdot10^{-9}$\\
+1 & Y & $+3.83\cdot10^{-4}$ & $7.69\cdot10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are center values at $N=16$ and angular scale $2\pi\cdot1024$. They differ even with identical focusing gains. They do not bound an entire packet.
+
+\newpage
+\section{A finite signal at a fixed clock}
+
+Set $f_0=1024$, $\Omega=2\pi f_0$ and
+\[
+ F(\zeta)=e^{i\Omega\zeta}\cos^4(\Omega\zeta/(2N))
+ \quad (|\Omega\zeta|\le\pi N)
+\]
+with zero extension. The five harmonic indices $N-2$ through $N+2$ are positive integers for $N\ge3$, so the integral vanishes. Put $s=t/\sqrt2$ for elapsed proper time $t$ on the clock at $X=z=0$. Let $A_i,C_i$ denote the actual transfer at $u=2$, $a_i=A_i+s C_i$ and $\Delta I_i$ the actual minus planned value of $B_i/A_i$. In the final flat region the phase and normalized null-screen trace are
+\[
+ \zeta_i=\frac{\ell_i}{\sqrt2}
+ \left[s+\frac{p_i^2}{2}\left(\Delta I_i+\frac{s}{A_i a_i}\right)\right],
+ \qquad Y_i=-\frac{F''(\zeta_i)}{\Omega^2\sqrt{a_x a_y}} .
+\]
+The phase term follows by integrating $I_i'=1/a_i^2$. The clock records a null-frame component along a timelike path. The previous section gives the distinct projection appropriate to a stationary tidal detector.
+
+\para{Test}
+Compare with $Y_i^*=-G F''(\nu_i t)/\Omega^2$, with $\nu_x=1$, $\nu_y=5/8$. Sample 4,097 equally spaced times in $[-N/f_0,N/f_0]$ and require $\norm{Y_i-Y_i^*}_2/\norm{Y_i^*}_2<0.04$ on both axes. The tolerance is a diagnostic chosen for this temporal measurement. The circuit's spectral error estimates have different hypotheses. We fix the arrival time, phase and gain before any perturbation.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+& \multicolumn{2}{c}{Setting 0, error (\%)} & \multicolumn{2}{c}{Setting 1, error (\%)}\\
+Cycles & X & Y & X & Y\\
+\midrule
+8 & .010 & .103 & .191 & .197\\
+16 & .035 & .378 & .702 & .711\\
+32 & .136 & 1.478 & 2.742 & 2.762\\
+64 & .539 & \textbf{5.870} & \textbf{10.858} & \textbf{10.919}\\
+128 & 2.151 & \textbf{23.015} & \textbf{40.779} & \textbf{40.972}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The central pitch can be exactly right while the phase drifts out of tolerance near the edges. Doubling the number of intervals changes the nominal relative errors by less than $10^{-9}$. A unit-amplitude target instead gives worst errors of $12.475\%$ and $12.491\%$ at 16 cycles. Removing either or both pulses misses the entire 16-cycle observation window in both designs.
+
+\para{Independent flight check}
+The numerical controls were calibrated at 1,024 fourth-order Runge--Kutta steps per pulse and differ from the certified centers by less than $1.4\cdot10^{-13}$. The narrow interval boxes concern the exact solutions. A separate adaptive integration of the ray equations including $v$ places all four centers within $3\cdot10^{-13}$ of the intended event in each coordinate. Both outgoing frequency-ratio errors are below $5\cdot10^{-10}$ already at 128 steps per pulse.
+
+\newpage
+\section{How much tuning does conversion require?}
+
+Freeze the nominal launch settings and independently perturb $a,b$ by multiplicative factors $1+\epsilon_a,1+\epsilon_b$. For a 16-cycle burst one part per million (ppm) is $10^{-6}$ in either relative error. Test a uniform square including both endpoints. Every point gets its own double-precision integration of the two Jacobi matrices and both complex clock traces.
+
+\begin{center}
+\begin{tabular}{ccrr}
+\toprule
+Setting & Range per control & Passes out of 66,049 & Worst error\\
+\midrule
+0 & $\pm1$ ppm & 66,049 & $0.853\%$\\
+1 & $\pm1$ ppm & 66,049 & $1.315\%$\\
+0 & $\pm10$ ppm & 38,943 & $8.341\%$\\
+1 & $\pm10$ ppm & 48,681 & $8.044\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fine calculation uses 257 points per control, 256 steps per pulse and 513 clock samples. A nested check uses 129 points per control, 128 steps and 257 samples. On common nodes the largest error change is below $1.5\cdot10^{-6}$. One decision changes at the threshold, on setting 1 at ten ppm. A separate CPU replay at ten points per grid agrees within $4\cdot10^{-12}$. The counts characterize sampled sensitivity. They imply neither a probability law nor a bound over the intervening continuum.
+
+\para{What this establishes}
+A changing vacuum background can supply the carrier shifts and concentrate four prepared linearized probes. The stationary frequency obstruction no longer applies. The conserved null momentum still prevents direct reuse by aligned copies. Independent aiming, staggered launch, calibrated receiving amplitude and finite observation time are part of the result.
+
+The construction does not measure a nonlinear interaction of the four incident probes, pump depletion or the radiation of input history. No conclusion about collapse of a finite device follows from a plane wave of infinite transverse extent. The Newtonian point-mass results [35--39] have separate equations and hypotheses. This test only requires a finite flight between two prescribed events.
+
+\para{A practical interpretation}
+The following tests transport the output carrier through tilted and reversed geometries. Require that the outgoing wave itself supplies the correct momentum, polarization, phase and amplitude to a second crossing. Such a test would still need a finite transverse aperture, a calculation of the energy supplied by the background, an independent search for trapped surfaces and an account of radiation carrying the input history.
+
+The distinction matters even for short computations. A 16-cycle packet passes here because the receiver expects the focusing gain, the clock includes the optical delays and four beams are prepared separately. The small error quantifies agreement with that specific target. A cascade also needs a physical mechanism that supplies those conditions at its next stage.
+
+\para{Relation to the vacuum manuscripts}
+The scheduled bridges and rescaled spectra in [1] permit resources beyond transport through an aligned plane wave. Our conserved momentum is tied to the specific symmetry of this test. The result neither rules out those constructions nor turns the probe calculation into an implementation of their nonlinear amplification law.
+
+\newpage
+\section{One recurring carrier in a tilted row}
+
+A plane-wave background selects an axis. The gate need not share it. Fix the
+gate axes $X,Y,Z$ and let the background axis $z$ have components $(m,b,k)$
+in that frame. The high, low and outgoing positive null momenta are
+\[
+ 1\pm m,\qquad (5\pm4b-3k)/8,\qquad 3(1+k)/4.
+\]
+Four identical values would force $m=b=0$, $k=-1$ and zero outgoing
+momentum across the next pulse. More generally, four values within
+$\epsilon$ of a common value give an outgoing signed sum at most
+$4\epsilon$. A single momentum cannot supply a complete quartet with
+an advancing output in this geometry.
+
+\para{One terminal}
+Allow independent inputs on the other three legs. Identical orientation
+and scale permit the first high slot to receive the parent carrier exactly
+when the momenta match, as far as this invariant is concerned. Thus
+\[
+ \ell=1+m=3(1+k)/4,\qquad 25\ell^2-42\ell+9=-9b^2.
+\]
+Conversely, the nonpositive range of the quadratic gives real unit axes
+by solving for $m,k$ and choosing either sign of $b$. Take the endpoints
+$\ell=(21\pm6\sqrt6)/25$. In the background frame put $X=(k,0,m)$,
+$Y=y$, $Z=(-m,0,k)$. The slopes at emission and reception are
+$p=\sqrt2 m/(1+k)$ and $r=-\sqrt2 k/\ell$. The respective frequencies
+$\ell(2+s^2)/4$ are $3/4$ and $1$.
+
+\para{An exact background}
+Add $h(u)(y^2-x^2)du^2$ to flat space. In each unit pulse use
+$h(t)=(112/5)t^3(1-t)^3$ for $0<t<1$ relative to its start, extended by
+zero. Any finite train of these disjoint pulses gives a $C^2$ vacuum
+metric by transverse trace cancellation. Let $M_-$ with rows $(a,b_1)$,
+$(c,d)$ transfer $x''=-hx$, and $M_+$ with capital entries transfer
+$y''=hy$. Choose $\delta=1/20$. A cell starts at a gate, drifts by $L$,
+crosses the pulse and coasts by $\delta$ to the next gate. Solving for
+the required slope, then the common transverse gate location, gives
+\[
+ x_0=(r-dp)/c,\quad x_g=(a+\delta c)x_0+(b_1+\delta d)p,
+ \quad L=(x_0-x_g)/p.
+\]
+The displacement is $(\Delta u,\Delta v)=(L+1+\delta,x_g(r-p)/2)$ since
+$2v'=(xx')'$ on the meridian. Both drifts are strictly positive.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\ell$ & $x_0$ & $x_g$ & $\Delta u$ & $\Delta v$\\
+\midrule
+0.252122 & $-42.0172$ & $-41.5410$ & 1.20134 & $-142.691$\\
+1.427878 & 7.53842 & 7.20369 & 2.10314 & $-4.36913$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The centers advance in $u$. Coordinate $T$ decreases between endpoints
+and is not a global time function. The gates are separated longitudinally.
+Independent integration of 16 cells, retaining position and resetting the
+direction to that of a newly emitted $K$, gives maximum coordinate, slope
+or frequency discrepancy below $6\cdot10^{-9}$. The reset is conditional
+on a new interaction.
+
+\newpage
+\section{Transverse stability and the cost of changing axes}
+
+The central ray preserves eikonal phase. Parallel transport preserves
+$Y$ and takes $X$ to $-Z$ modulo null gauge. In the receiving screen
+$(Y,Z)$ both helicities acquire a minus sign. The elliptic line survives.
+The secular factor $1/(2i\omega_K)$ and the other three phases must still
+be included. A freshly parallel launch gives geometric field gain
+$[(a+\delta c)(A+\delta C)]^{-1/2}\simeq1.002900$. The wavefront exits
+with nonzero curvature. No finite interaction producing a new parallel
+front has been derived.
+
+\para{A perturbation that still matches}
+Give the high input and output the same extra $y$ slope $e$. In $(u,v,x,y)$
+the covector is $\ell((s^2+e^2)/2,1,-s,-e)/\sqrt2$. Subtracting the
+two covectors eliminates $e$ exactly. With fixed other plane waves and
+instantaneous mixing, the momentum rule therefore permits propagation
+of the $y$ position and slope by $F=D(\delta)M_+D(L)$, where $D$ is flat
+drift. The extra delay telescopes to $(y_n e_n-y_0 e_0)/2$. At the upper
+endpoint $\det F=1$ and $\mathrm{tr}\,F\simeq2.340937$. The larger
+eigenvalue is about $1.778742$.
+
+Replace the single pulse by two adjacent unit pulses with coefficients
+$56,-56$ in place of $112/5$. Apply the same aiming equations to the
+product in flight order. The required drift is $12.611375$ to six decimals.
+Now $0.261333269060<\mathrm{tr}\,F<0.261333269061$. The powers are
+bounded, yet an inherited parallel $y$ bundle has scale $1.343558$ after
+one cell and $(\mathrm{tr}\,F)F_{11}-1\simeq-0.648884$ after two.
+A zero intervenes. The regular amplitude law fails at this caustic.
+
+\para{Independent enclosures}
+Iterate the integral equation for each column, starting at $1$ or $t$.
+Since $|h|\le1$, the $j$th correction is bounded by $1/(2j)!$ on the unit
+interval and its derivative by $1/(2j-1)!$. Integrate the polynomials
+exactly through order ten. Twice the first omitted derivative bound
+covers both tails. Rational intervals enclose the drifts and trace above.
+The finite algebra, including the fixed-axis polynomial and second scale,
+is checked separately in Lean.
+
+\para{Reversing the second axis}
+Keep the original $K$ directed along $-z$. Use the first pulse on $u<1$
+and replace its wave term on $u>1$ by $h(v-V)(x^2-y^2)dv^2$. Delete
+$u=1,v\ge V$. This gives an exact metric only on the cut domain.
+Launch at $u=v=0$ with zero slope. For one sign set
+\[
+ p=2/\sqrt3,\; x_0=p/c,\; x_1=ax_0,\; v_1=x_1p/2,
+ \; q=2/p,\; r=\sqrt2,\; x_2=(r-Dq)/C,\; V=x_2/q .
+\]
+The frequency goes from $3/4$ to $5/4$ to $1$ as the conserved momentum
+changes from $3/2$ to $1$ on changing null coordinate. Reflection gives
+the other high arm at a distinct receiver.
+
+\newpage
+\section{A causal failure and an accessible laboratory test}
+
+Put $g=V-v_1$, $x_3=Ax_2+Bq$, $x_f=x_3+\delta r$, $v_f=V+1+\delta$,
+$u_f=1+gq^2/2+(x_3r-x_2q+\delta r^2)/2$. Then
+$(u_f,v_f,x_f)\simeq(6.00824,-0.57740,\mp1.18184)$. At the change
+of cut the $x$ displacement flips sign. In a reflected screen the new
+rate is $w=(q/p)(c,C)$ and the second entry displacement is
+$M=(a,A)+gw$. The final scales are
+\[
+ (A+\delta C)M_x+(B+\delta D)w_x,\qquad
+ (a+\delta c)M_y+(b_1+\delta d)w_y .
+\]
+The inverse square root of their product is between $1.88891$ and
+$1.88892$. Before any first zero the focusing solution with increasing
+or constant initial tangent stays above $0.92$ times that tangent by
+the integral bound $\int_0^1(1-t)h(t)dt=0.08$. The defocusing scale
+lies above its tangent, checked positive through the coast. The gain
+concentrates wave action from two different launch patches.
+
+\para{Clock test}
+At receiver time offset $t$ put $u=u_f+t/\sqrt2$, $j=\delta+t/\sqrt2$.
+Eliminating the drift delay gives the inverse slope
+$s=2(u-1+a/c)/x_f$, then $q=(A+jC)s-Cx_f$ and
+$v_0=V-[Dx_f-(B+jD)s]/q$. Use the compact cosine packet in strain with
+phase argument $1.5v_0/\sqrt2$, recomputing the gain for each launch.
+Against the fixed central gain and linear clock the relative sampled errors
+are $0.694\%$, $2.768\%$ and $11.021\%$ at 16, 32 and 64 cycles.
+At 600 Hz incident frequency the unit length is about 384,000 km and the
+launch centers are 5.62 million km apart.
+
+\para{Why this fails}
+At fixed $x=x_f,y=0$ put $u=1+(u_f-1)s$, $v=V+(1+\delta)s$ for
+$0<s\le1$. The squared tangent norm is at most
+$-2(u_f-1)(1+\delta)+0.35x_f^2(1+\delta)^2<0$.
+The curve ends to the past at the deleted edge. Neither receiver lies in
+the domain of dependence of data on the parent side alone.
+
+\para{A distinct electronic analog}
+Two analog multipliers and buffered RC stages can test the signed
+restoration law. With $P=4$ V, $\tau=100$ microseconds, let
+$\tau\dot C=P-C-fS$ and $\tau\dot S=f(C+P)-S$. At fixed $f$ the
+squared deviation from equilibrium decays as $e^{-2t/\tau}$ and
+$S/P=2f/(1+f^2)$. A third multiplier gives
+$Pf=-P+(P-X)(P-Y)/(2P)$. In simulation two children share the parent's
+buffered $S$. All 256 ordered transitions between ideal input words have
+maximum sampled error below 9 microvolts at 1.6 ms. A common 200 mV
+positive multiplier error before the two feedback gains yields 4.5 V
+at $f=1$, outside the proposed 10\% band. Bench calibration remains
+necessary. A separate behavioral SPICE test of one transition includes
+finite poles, 100 pF wiring and a 1 megohm scope. The parent reaches
+3.99998 V. A simulated overload fails. This dissipative circuit tests a
+transfer law only.
+
+\newpage
+\section{Diffraction through the transverse focus}
+
+The sign change in the real ray scale raises a sharper question. Can a
+finite-width field in that direction return without being replaced at
+each crossing? Isolate the $y$ factor. The test preserves the field
+between cells and leaves the nonlinear crossing out of the equation.
+
+\para{Exact reduction}
+Write a massless scalar as $e^{-i\kappa v}$ times separate transverse
+factors, with $\kappa>0$. This convention conjugates the positive time
+covector convention above. In the metric with profile $H=h(u)(y^2-x^2)$
+the scalar operator is
+$-2\partial_u\partial_v-H\partial_v^2+\partial_x^2+\partial_y^2$.
+Setting $Y=\sqrt\kappa\, y$, the $y$ factor therefore obeys
+\[
+ i\partial_u\psi=-\tfrac12(\partial_Y^2+hY^2)\psi .
+\]
+This is a scalar test at fixed null momentum. Neither a finite longitudinal
+wave packet nor tensor transport through a nonlinear vertex is implicit.
+
+\para{A matched mode}
+Take $\psi=N\exp(iwY^2/2)$ with $\Im w>0$. Substitution yields
+$w'=h-w^2$, $N'/N=-w/2$. Hence $w=q'/q$ for $q''=h q$, and one cell
+takes $w$ to $(\gamma+\eta w)/(\alpha+\beta w)$ when the rows of $F$
+are $(\alpha,\beta),(\gamma,\eta)$. For the alternating train $\beta>0$
+and the upper half-plane fixed point is
+\[
+ w=\frac{\eta-\alpha+i\sqrt{4-(\mathrm{tr}\,F)^2}}{2\beta}
+   \simeq -0.0640031+0.0523166i .
+\]
+With $q(0)=1$, conservation of $\Im(\bar q q')$ excludes any zero
+of $q$. Also $|\alpha+\beta w|=1$. Integrating the complex amplitude
+continuously gives a phase of about $-0.71987749$ radians per flight.
+The transverse norm is conserved. Any real phase compensation would have
+to come from a physical path or one of the other inputs.
+
+\para{An independent field evolution}
+Use a periodic grid, half free diffraction steps in Fourier space and
+midpoint multiplication by $\exp(i hY^2\Delta u/2)$ in position space.
+The flat intervals use exact Fourier phases. Compare the normalized
+initial field times the predicted accumulated phase with the actual field
+after each of eight cells, without fitting or resetting it.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Nodes & Span & Steps per pulse & Maximum complex norm error\\
+\midrule
+512 & 80 & 32 & $1.254\cdot10^{-3}$\\
+512 & 80 & 64 & $3.148\cdot10^{-4}$\\
+512 & 80 & 128 & $7.877\cdot10^{-5}$\\
+1024 & 120 & 128 & $7.877\cdot10^{-5}$\\
+1024 & 120 & 256 & $1.970\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Removing the initial quadratic phase gives a first-cell error of 0.6954.
+This evidence concerns one transverse shape. We next check the second direction and the local
+phase-matching requirement.
+
+\newpage
+\section{Finite transverse bandwidth at a fixed crossing}
+
+The orthogonal transverse coordinate can also carry a Gaussian through
+the alternating train. Its difficulty appears at the interaction.
+Write $x=x_c+\xi$, where $x_c''=-h x_c$. Multiplying the centered field by
+\[
+ \exp\{i\kappa(x_c'\xi+x_c x_c'/2)\}
+\]
+cancels the linear and constant terms in the translated scalar equation.
+With $\sqrt\kappa\,\xi$ as coordinate, the remaining equation has the
+opposite quadratic potential to that for $Y$. The two pulse matrices swap
+order. The fixed curvature is $-0.04642595+0.11124108i$, and the predicted
+phase of the centered envelope is again $-0.71987749$ radians per cell.
+An independent split-step evolution with 1,024 nodes and 256 steps per
+pulse has maximum complex norm error below $0.000020$ over eight cells.
+This compares free envelopes in successive ray frames with prescribed
+carrier changes, including the corresponding phase kick.
+
+\para{An exact limitation}
+Hold three incident plane waves fixed. Keep the first high leg and $K$
+at common $|k_v|=\kappa$. The flat momentum equation forces any
+transverse slope change $(j,e)$ of the high leg to be added unchanged
+to $K$. The remaining longitudinal mismatch in magnitude is
+\[
+ \frac{\kappa}{2}\left|(p+j)^2+e^2-(r+j)^2-e^2-p^2+r^2\right|
+ =\kappa |(p-r)j| .
+\]
+Since $p\ne r$, exact phase matching component by component requires
+$j=0$. This line has measure zero. No nonzero square-integrable
+transverse spectrum can be supported there. The fixed-momentum hypothesis can be relaxed.
+
+\para{Allowing temporal bandwidth}
+More generally let $k=(U,V,-P,-Q)$, $V>0$, and let any fixed nonzero
+pump sum add $(a,b,-c,-d)$. If both covectors are null, substitute
+$2UV=P^2+Q^2$ into the second equation to obtain
+\[
+ b(P^2+Q^2)+2aV^2-2V(cP+dQ)+(2ab-c^2-d^2)V=0 .
+\]
+The coefficients of $P^2,V^2,VP,VQ$ cannot all vanish. The zero set
+of this nonzero polynomial has measure zero by slicing into univariate
+polynomials and induction. An $L^2(dV\,dP\,dQ)$ input cannot match
+componentwise, even with correlated frequencies and angles. This does
+not bound radiation integrated from a source or pumps with finite spectra.
+
+\para{What finite time buys}
+Assume a constant effective forcing coefficient over a flat interval of
+length $T$ in $u$ centered on the event. Integrating the relative phase
+$\exp(i\Delta u)$ gives $T\,\mathrm{sinc}(\Delta T/2)$ for signed
+mismatch $\Delta$, where $\mathrm{sinc}(z)=\sin(z)/z$. The Gaussian
+intensity in scaled Fourier momentum has variance $|w|^2/(2\Im w)$.
+At $\kappa=2\pi\cdot1024\ell/\sqrt2$ the RMS mismatch is about
+$24.98515$. Let $R=\mathrm{sinc}(\Delta T/2)$. Gaussian spectral
+quadrature agrees with direct integration of the Gaussian characteristic
+function to within $10^{-11}$ in the first two moments.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$T$ & $\langle R\rangle$ & $\langle R^2\rangle$ & $\langle (R-1)^2\rangle^{1/2}$\\
+\midrule
+0.005 & 0.99935 & 0.99870 & 0.00113\\
+0.020 & 0.98969 & 0.97970 & 0.01774\\
+0.050 & 0.93861 & 0.88772 & 0.10251\\
+0.100 & 0.79099 & 0.68448 & 0.32016\\
+\bottomrule
+\end{tabular}
+\end{center}
+Shortening the overlap improves normalized fidelity and also cuts the
+central buildup in proportion to $T$. The calculation specifies a window.
+The tensor coupling, time dependence, phase of the pumps, actual gain and
+history radiation of a physical crossing are still required.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -2599,7 +3171,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 397 standard-library reports across 28 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 419 standard-library reports across 30 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -2646,10 +3218,52 @@ tmpdir=$(mktemp -d)
 nvcc -O3 -arch=native experiments/relay/fork.cu -o "$tmpdir/fork"
 python3 experiments/relay/fork.py --gpu "$tmpdir/fork" --refine
 \end{verbatim}
+For the tilted train, opposite axes, diffracting mode and voltage analog, run
+\begin{verbatim}
+python3 experiments/transport/reversal_certificate.py
+python3 experiments/transport/reversal.py
+python3 experiments/transport/mode.py
+python3 experiments/tabletop.py
+\end{verbatim}
 \para{Reading the verification record}
 The standard-library Lean files \code{Arms}, \code{Helicity}, \code{Carrier}, \code{Bridge} and \code{Relay} check identities, implications, scalar comparisons and induction. In particular the helicity proof takes the table of tensor coefficients as input. The conditional induction uses the error estimate supplied to it. The proofs do not formalize the Einstein recurrence, contour arguments, interval program, quadrature or existence of a suitable geometry. The Mathlib package concerns the classical optical model.
 
-For the full protocol see the \href{\repo/blob/v0.11.0/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/v0.11.0/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/v0.11.0/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/v0.11.0/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
+For the full protocol see the \href{\repo/blob/main/docs/RelayTest.md}{spectral experiment}, the \href{\repo/blob/main/docs/Relay.md}{whole-line bound}, the \href{\repo/blob/main/docs/Resonance.md}{mixed Ricci calculation} and the \href{\repo/blob/main/docs/Bridge.md}{bridge arithmetic}. The manuscript sources are [1, Cc2--Cc5, Co2, Cp2, Vi1, Vj1] and [25, Convention 2.2 and Section 6]. The normalized two-component comparison uses the same scalar gain for both helicities. The source construction uses polarization controls. No physical equivalence between these two transports is assumed.
+
+\newpage
+\section*{Reproducing the gravitational converter}
+The pulse certificate uses the Python standard library. The trajectory and polarization checks use NumPy and SciPy. From the root of the source archive run
+\begin{verbatim}
+python3 -m pip install '.[transport]'
+python3 experiments/transport/certificate.py
+python3 experiments/transport/scan.py
+python3 experiments/transport/spin.py
+python3 -m unittest discover -s tests -p test_transport.py
+\end{verbatim}
+The rational preconditioners for both families, in order, are
+\[
+ R_0=\begin{pmatrix}.77265068123&.46192775180\\-1.04730675545&-1.42829170512\end{pmatrix},
+ \quad R_1=\begin{pmatrix}-.53205096360&-.70061060328\\1.57536165538&.909271149586\end{pmatrix}
+\]
+The first check encloses two calibrations of the compact profile in Section 86. It also treats pulses of constant height $m/w$ in the same intervals. For the latter, the transfer inside one pulse is the exponential of the constant generator. The two area pairs are approximately $(-.279837,.354419)$ and $(.181364,-.569534)$. The certificate bounds each coordinate within $10^{-24}$ of its full printed center. These rectangular profiles serve as piecewise controls.
+
+Convolving each rectangle with an even nonnegative smooth kernel of unit integral and support radius at most $0.002$ also admits a retuned solution in each box of radius $0.005$. In the propagator difference formula, integrate the coefficient difference by parts using its primitive. Even smoothing gives a primitive supported in the edge strips. Its integral in absolute value is of second order in the smoothing radius. The boundary term has zero position row. The resulting maximum position error is $0.0006144$ and the maximum entrywise derivative error is $0.0036864$. With these preconditioners the smoothed contraction factors stay below $0.047$. The \href{\repo/blob/main/docs/TransportProof.md}{interval proof} gives the complete bounds and rational checks.
+
+\para{Checking every grid on a CPU}
+Run \code{python3 experiments/transport/cpu\_grid.py}. Integrate each pulse alone over the full interval. Multiply the second transfer by a free drift of $-9/4$ and then by the first transfer to remove one extra free flight. Evaluate the curvature by the five harmonics of Section 89. This replay shares the fourth-order integrator. Across 330,760 trials it reproduces all eight pass counts, centered radii and worst errors at the displayed precision, including one changed verdict under refinement.
+
+\para{Optional CUDA sweep}
+With a compatible device, run
+\begin{verbatim}
+tmpdir=$(mktemp -d)
+nvcc -O3 -arch=native experiments/transport/sweep.cu \
+  -o "$tmpdir/sweep"
+python3 experiments/transport/grid.py "$tmpdir/sweep"
+\end{verbatim}
+The files \code{transport.txt}, \code{transport\_gpu.txt}, \code{transport\_certificate.txt} and \code{spin.txt} under \code{results/} contain the measurement records. Open \code{examples/conversion\_lab.html} locally to vary the number of cycles and the target amplitude.
+
+\para{Proof scope}
+The Lean files \code{Conversion.lean} and \code{Pulse.lean} check 22 algebraic statements, including the row test, gain identity, timing inequalities, scale obstruction and smoothing cancellations. The differential equations, analytic estimates and their relation to the metric use the arguments in the text. The interval checker uses integer and rational arithmetic. The clock sweep and full tensor derivative checks use floating point.
 
 \newpage
 \section*{References}
@@ -2732,5 +3346,6 @@ For the full protocol see the \href{\repo/blob/v0.11.0/docs/RelayTest.md}{spectr
 
 [39] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex}{Newtonian explosions and superlinear escape in the semiclassical limit}. Manuscript, December 2026, lines 174--183.
 
+[40] T. Adamo, E. Casali, L. Mason and S. Nekovar. Scattering on plane waves and the double copy. \emph{Classical and Quantum Gravity} 35 (2018), 015004. \arx{1706.08925}, equations (3.2), (3.4) and (3.27).
 }
 \end{document}

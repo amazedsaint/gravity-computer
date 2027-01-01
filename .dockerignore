@@ -1,5 +1,6 @@
 **
 !README.md
+!Research.md
 !results/
 !results/nonlinear.txt
 !results/receiver.csv
@@ -13,6 +14,7 @@
 !results/resonance.txt
 !results/sources.json
 !results/strong_pump.txt
+!results/transport_gpu.txt
 !results/directional.txt
 !results/self_certificate.txt
 !LICENSE
