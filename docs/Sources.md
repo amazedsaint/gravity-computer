@@ -4,6 +4,8 @@ The most useful design clue is [Vacuum V, lines 844–895](https://github.com/op
 
 The [31 December 2026 release](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md) of OpenAI's mathematics collection includes the following two families. These are [research manuscripts](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/README.md) with [vacuum](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/390.md) and [Newtonian](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/391.md) formalization records. The conclusions below describe claims in the manuscripts. We have not independently checked their proofs. The proposed gate and the SDK fall outside those formalizations.
 
+The [experimental comparison](Connections.md) relates the focusing and interaction formulas to other vacuum calculations and to direct tests of switching in a physical transistor.
+
 ## A signed return for the SDK
 
 Paper V models cubic mixing with two signals and a conjugated third input. Its illustrative return cancels first-order phase and amplitude errors around +1. At −1 its value is −(2m+1) for degree parameter m = 3ⁿ. A signed gate needs two stable states. The [complex SDK experiment](Coherent.md) constructs a different return from three paths and computes a sharp error budget for the entire NAND operation.

@@ -2,7 +2,7 @@
 
 ## Experiment goal
 
-Determine whether **one finite pump setting** can amplify the part of a vacuum collision that depends on both input signs, deliver two reusable NAND waveforms and leave the input record in separate radiation, while the spacetime stays regular. Compare at fixed launch scale, receiver frame and clock. The [uniform-grid pilot](Pilot.md) tests the solver, early focusing and child projections. The [adaptive study](Adaptive.md) tests whether the focus occurs too early. Neither study supplies a dispersal endpoint.
+Determine whether **one finite pump setting** can amplify the part of a vacuum collision that depends on both input signs, deliver two reusable NAND waveforms and leave the input record in separate radiation, while the spacetime stays regular. Compare at fixed launch scale, receiver frame and clock. The [uniform-grid pilot](Pilot.md) tests the solver, early focusing and child projections. The [adaptive study](Adaptive.md) tests whether the focus occurs too early. The [displaced-pump experiment](Delayed.md) tests sign and timing choices on a shared initial metric. A dispersal endpoint remains open.
 
 | Decision | Evidence required |
 |---|---|
