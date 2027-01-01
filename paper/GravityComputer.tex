@@ -1,0 +1,282 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.55in,textheight=9in,top=0.96in,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathptmx,booktabs,microtype,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{153845}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{clay}{HTML}{AE4625}
+\hypersetup{linkcolor=ink,urlcolor=sea,pdftitle={Can a gravitational NAND gate drive two copies of itself?},pdfauthor={Gravity Computer Project}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\N}{\mathrm{NAND}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\repo}{https://github.com/amazedsaint/gravity-computer}
+\newcommand{\sourceurl}{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-9pt}{4pt}{\normalfont\large\bfseries}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{plain}\raggedbottom
+\begin{document}
+\hrule height 3pt
+\vspace{11pt}
+\begin{center}
+{\fontsize{18.5}{21}\selectfont\bfseries Can a gravitational NAND gate\\[2pt]drive two copies of itself?}
+\end{center}
+\vspace{5pt}
+\hrule height 1pt
+\begin{center}\textbf{Gravity Computer Project}\\
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research preprint, 1 January 2027\end{center}
+\begin{abstract}
+A nonlinear gravitational wave can carry the sign of a Boolean answer while lacking enough polarization variation to drive the next gate. We separate these tests. In a two-polarization plane vacuum model with a fixed incident speed, either quiet output slot of width $1/k$ has at most $160/(33k)$ of the required polarization path length for $k\ge32$. This bound survives any increasing change of clock. A second test removes the proposed connection between gates. A tuned receiver still passes all 16 input rows. We also construct a reversible mode model with two restored outputs and a separate record of the inputs. A 17-level simulation and a 32-bit adder expose the distinction between finite supplied energy and readable output. A localized vacuum realization of the mode interaction remains open.
+\end{abstract}
+
+\section{What must travel between two gates?}
+OpenAI's vacuum-collapse manuscript [1] uses a fixed program to regenerate narrow spectral peaks. It reports a family of spacetimes in which signals from arbitrarily high curvature reach distant observers. Its construction uses several copies of spectral data internally. Our question concerns the interface between independently composable gates. Does a particular outgoing wave suffice as the next input, without access to the rest of the field?
+
+Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for independent $c,d$. Call a port \emph{restored} if its full signal belongs to the same allowed input set after a prescribed change of scale. A receiver may use its own operand. It may not inspect an upstream record or obtain a decoded replacement for the signal.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\tikzset{gate/.style={draw=ink,rounded corners=2pt,minimum height=.60cm,minimum width=1.44cm,fill=ink!4}}
+\node[gate] (g) at (0,0) {NAND};
+\node[gate] (l) at (3.15,.64) {NAND};
+\node[gate] (r) at (3.15,-.64) {NAND};
+\draw[->] (-1.85,.17) node[left] {$a$} -- (-.73,.17);
+\draw[->] (-1.85,-.17) node[left] {$b$} -- (-.73,-.17);
+\draw[->,thick,sea] (.73,.16) -- (2.42,.49) node[pos=.55,above] {$y_L$};
+\draw[->,thick,sea] (.73,-.16) -- (2.42,-.49) node[pos=.55,below] {$y_R$};
+\draw[->] (1.98,.83) node[left] {$c$} -- (2.42,.83);
+\draw[->] (1.98,-.83) node[left] {$d$} -- (2.42,-.83);
+\draw[->] (l.east) -- +(1.0,0) node[right] {$1-yc$};
+\draw[->] (r.east) -- +(1.0,0) node[right] {$1-yd$};
+\draw[->,clay,thick] (g.south) -- (0,-1.0) node[below] {history $G$};
+\end{tikzpicture}
+
+\parbox{.95\linewidth}{\small\textbf{Figure 1.} Both branches take actual waves. Each child also emits a second port and its own record, omitted here. The energy accounting includes those ports.}
+\end{center}
+
+The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
+
+We first specify two algebraic gates. We then test the stricter requirement using vacuum evolution, without introducing any signal-processing function inside the collision. Finally we count how much energy reaches the answer in a circuit and ask which radiation patterns could carry the record.
+
+\newpage
+\section{Two ways to restore a bit}
+\para{Spectral construction}
+The scalar map $\phi(z)=(4|z|^4-|z|^{16})/3$ in [1, Vi1.1] fixes $0,1$ and its first derivatives vanish there. This matters because noise near either ideal value then enters to second order. The source rule preserves zero. A bare NAND cannot do that. Instead encode bit $i$ by unit vector $e_i$ on two rails, so logical zero has a pulse. Let $X_i=|a_i|^4,\ Y_j=|b_j|^4$ and $m_{ij}=X_i^2Y_j^2$. A degree-four rule followed by restoration gives
+\[
+ s=(\phi(m_{11}),\,\phi(m_{00}+m_{01}+m_{10})),\qquad
+ G_{ij}=\phi(m_{ij}).
+\]
+Exactly one $m_{ij}$ is active on an ideal input. The pair $(s,s)$ is the desired output and $G$ records the input. For component errors at most $\epsilon\le2^{-16}$, the active argument differs from one by at most $17\epsilon$ and each inactive argument is at most $6\epsilon^8$. Indeed the active product is bounded by $(1\pm\epsilon)^{16}$, with at most two small terms added. For $t\ge0$,
+\[
+ 3(1-\phi(t))=(t^4-1)^2(t^8+2t^4+3).
+\]
+On $|t-1|\le0.001$ the factors give $|1-\phi(t)|\le75|1-t|^2$. The output error is thus at most $21675\epsilon^2<\epsilon/3$ for $\epsilon>0$. Inactive terms obey the same bound. This design restores amplitudes. At equal weights two signal copies and the record carry three units, exceeding the two supplied.
+
+\para{Conservative construction}
+Change the rule to impose an explicit budget. Let $h=(a_0,a_1,b_0,b_1)$ be real, $E=\norm h^2$, $B=(a_1^2 b_1^2,\norm a^2\norm b^2-a_1^2 b_1^2)$. For nonzero operands, positive amplitude sum and $E>2/k$, emit
+\begin{equation}
+ o_L=o_R=B/\norm B,\qquad G=\sqrt{1-2/(kE)}\,h .
+ \label{eq:gate}
+\end{equation}
+A unit pulse at level $j$ carries $k^{-j}$ in root units. This is an assigned mode norm, as for a fixed news amplitude over a duration shortened by $k^j$. Each output costs $1/k$ in local units. Exactly
+\[
+ \norm G^2+2/k=E,\qquad h=G\sqrt{1+2/(k\norm G^2)} .
+\]
+The history therefore retains signed analog errors as well as both input bits.
+
+\para{An explicit flow}
+Use a symmetric output mode $s$ initially zero, with two equal branches $s/\sqrt2$ in energy coordinates. Write $H=\norm h^2$. The differential equations
+\[
+ \dot s=\sqrt{2/k}\,B/\norm B,\qquad
+ \dot h=-h(s\cdot\dot s)/H
+\]
+preserve $H+\norm s^2$. The direction of $h$ is fixed and $B$ is homogeneous. Integrating to time one gives (\ref{eq:gate}) in local output coordinates. A complex extension uses canonical real and imaginary parts, modulus squares in $B$, $m=\sum h_i$ and
+\[
+ \mathcal H=\frac{\sqrt{2/k}}{H|m|\norm B}
+ \sum_{ij}\operatorname{Re}(\bar h_i m)\,B_j\,\operatorname{Im}(\bar h_i s_j).
+\]
+On the real section with $m>0$, Hamilton's equations reduce to the flow above. Common phase symmetry conserves squared norm. We supply this interaction explicitly. Deriving it from vacuum dynamics would require additional physics.
+
+\para{Tolerance}
+For active amplitudes in $[0.9,1.1]$ and inactive magnitudes at most $0.05$, the unwanted to wanted power ratio on each input is at most $r=1/324$. Of the four pair products, the three with an inactive rail give a wrong-to-right weight ratio $z\le 2r+r^2<1/160$. The restored vector has distance $\sqrt{2-2/\sqrt{1+z^2}}\le z$ from the correct unit vector. This lies inside the input tolerance, so the argument iterates for every finite tree with admissible fresh operands.
+\newpage
+\section{A quantitative obstruction in vacuum}
+For a physical test we use the local interaction of two plane gravitational waves, retaining both polarizations [3]. In null coordinates $u,v$ and transverse coordinates $z,\xi$ write
+\[
+ ds^2=-2e^{-M}du\,dv+A[e^\varphi dz^2+e^{-\varphi}(d\xi+Wdz)^2],
+ \quad A=R(u)^2+S(v)^2-1,\quad U=-\log A .
+\]
+The polarization state $F=(\varphi,W)$ has metric $d\varphi^2+e^{-2\varphi}dW^2$. Define $P=\sqrt A(\varphi_u,e^{-\varphi}W_u)$ and $Q$ analogously along $v$. With $J(x,y)=(-y,x)$ the transport system is
+\begin{equation}
+ P_v=\tfrac12 U_uQ+Q_2 JP/\sqrt A,\qquad
+ Q_u=\tfrac12 U_vP+P_2 JQ/\sqrt A .
+ \label{eq:vac}
+\end{equation}
+Also $2M_{uv}=P\cdot Q/A-U_uU_v$. Set $M=0$ on both incident edges, and launch unit-duration words with constant speed $B_*=1.28$ followed by silence of width $w=1/k$. Directions may vary. The constraint $R''=-|F'|^2 R/4$ with initial radius one and zero slope gives, for $\alpha=B_*/2$,
+\[
+ R(t)=S(t)=
+ \begin{cases}
+ \cos(\alpha t),&0\le t\le1,\\
+ \cos\alpha-\alpha\sin\alpha\,(t-1),&1\le t\le 1+w .
+ \end{cases}
+\]
+\para{Proposition 1}
+Assume a bounded piecewise smooth regular solution on the square $[0,1+w]^2$, $0<w\le1/32$. For $L\le 1+w$ the polarization length in either outgoing quiet slot satisfies
+\begin{equation}
+ \frac{\ell(L)}{B_*}
+ =\frac1{B_*}\int_1^{1+w}\frac{|Q(L,v)|}{\sqrt{A(L,v)}}\,dv
+ \ \le\ \frac{160w}{33}\ \le\ \frac{5}{33}.
+ \label{eq:short}
+\end{equation}
+Length is unchanged by increasing reparametrization, including affine time $d\lambda=e^{-M}dv$. A frame rotation cannot change it either. An exact template would require ratio one.
+
+\para{Proof}
+Put $c=11/30,\ D=1-c(u+v)$. The loss $1-R^2$ is convex on the word and lies below its chord since $2\alpha<\pi/2$. Its endpoint is $\sin^2\alpha<0.357$ by the alternating series. On the quiet slot the loss rate is bounded by $\alpha$ and $0.357+\alpha/32<c(33/32)$. Hence $A\ge D\ge39/160>6/25$ and $0\le U_u,U_v\le\alpha/D$.
+
+The rotations in (\ref{eq:vac}) drop out when differentiating norms. With $h=\alpha/2$,
+\[
+ \partial_v|P|\le h|Q|/D,\qquad\partial_u|Q|\le h|P|/D.
+\]
+The common upper solution $B_*/D$ dominates on the incoming edges and has both derivatives $cB_*/D^2$. Integrating the inequalities from these edges and iterating bounds the positive excess by a constant times $[h(u+v)/\min D]^n/n!$ for every $n$. Thus both norms are bounded by $B_*/D$. On the quiet interval $Q(0,v)=0$, so another integration gives
+\[
+ |Q(L,v)|\le\frac{hB_*}{c}
+ \left(\frac1{D(L,v)}-\frac1{D(0,v)}\right).
+\]
+Use $1/D(0,v)\ge30/19>3/2$ and $\sqrt A>12/25$. The coefficient is at most $(48/55)(25/6-3/2)(25/12)=160/33$. Symmetry gives the second port. \hfill$\square$
+
+\para{Repeating the whole input}
+On each original axis, another complete copy of duration $\tau$ ends at $R_{\rm start}\cos\alpha+(\tau/\alpha)R'_{\rm start}\sin\alpha\le\cos^2\alpha$ as long as the radius stays positive. A regular full rectangle would require $0<A\le2\cos^4\alpha-1<0$. Focusing prevents that rectangle. A smaller causal strip can remain regular and can still be tested.
+
+\para{An independent check}
+Incident waves aligned along the same positive first polarization saturate the norm comparison with the actual coefficients $U_u/2,U_v/2$. Their scalar system has nonnegative kernels. Independent Abel quadrature [4] estimates the maximum after both slots cross at $5.18\%$ of the input length for $k=32$. Inequality (\ref{eq:short}) requires no numerical quadrature.
+
+\newpage
+\section{Does the proposed wire carry the answer?}
+Each input bit selects eight consecutive directions for $(\varphi',e^{-\varphi}W')$ at the same speed. We fix the angles before evolving the fields. The first observable is the signed affine slope $X=e^M\varphi_v$ on $u=1$ in the quiet slot, with the other side obtained by transposition. Positive means true. This is an internal reading in a fixed frame. No observer at infinity has been constructed.
+
+\para{Independent solvers}
+One method advances (\ref{eq:vac}) with midpoint cells. The other evolves the complex Ernst potential $\mathcal E=e^\varphi+iW$ by a four-corner scheme in physical null coordinates, using $\mathcal E_{uv}=(U_u\mathcal E_v+U_v\mathcal E_u)/2+\mathcal E_u\mathcal E_v/\operatorname{Re}\mathcal E$. Both integrate $M$. At $k=32$, the parent achieved maximum sampled relative error $0.000639$ or less against $X=\pm0.03$ at 192 cells per input segment and 96 slot samples. The second polarization still depends on the input pair.
+
+\para{Identical words}
+Append an operand on one axis at $1+w$ with speed $kB_*$, duration $w$ and the original eight directions. At the crossing with the other slot end, sample the following quiet interval of width $w^2$ in child units. Repeat on the transposed strip. A row passes only if both affine-mean signs are correct. Erasure zeroes both components of the proposed connecting segment at the receiver entrance, leaving the prefix in place. The sign-flip control reverses only its first component.
+
+\begin{center}
+{\small\textbf{Table 1.} Identical next word. $A_{\min}$ is evaluated at the far corner of a causal strip.}\\[4pt]
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $A_{\min}$ & Max.\ first $\ell/B_*$ & Intact & Erased & Flipped\\
+\midrule
+32 & $-0.000019$ & 0.003412 & \multicolumn{3}{c}{focus before end of strip}\\
+33 & 0.001691 & 0.003308 & 2/16 & 2/16 & 2/16\\
+40 & 0.011298 & 0.002728 & 5/16 & 5/16 & 5/16\\
+64 & 0.028405 & 0.001703 & 7/16 & 7/16 & 7/16\\
+128 & 0.042782 & 0.000851 & 7/16 & 7/16 & 7/16\\
+256 & 0.050011 & 0.000425 & 7/16 & 7/16 & 7/16\\
+1024 & 0.055450 & 0.000106 & 7/16 & 7/16 & 7/16\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=64$, doubling the per-segment resolution from 16 to 128 reduced the largest two-solver discrepancy from $5.92\times10^{-4}$ to $9.40\times10^{-6}$. The score stayed at 7/16. Equal scores do not imply identical waveforms. The deletions test dependence of the decision and may violate the unedited constraints.
+
+\para{A false positive}
+A receiver tuned to a different operand with rescaled speed $0.72$ at $k=32$ passed 16/16. It still passed 16/16 with the connecting segment erased. The prefix alone can support the score. When we manually replaced every prefix with the same reference, isolated $X$, and changed the companion angles and detector convention, the scores were 16/16 intact, 7/16 erased and 4/16 flipped. This positive control relies on external editing of the incoming data.
+
+\para{Why history survives the full cut}
+Compare two solutions with the same $A$ and common opposing input. Write $p=P-\bar P$, $q=Q-\bar Q$, $e=|p|^2$, $f=|q|^2$. Subtraction of (\ref{eq:vac}) gives
+\[
+ e_v-f_u=(U_u-U_v)p\cdot q+
+ 2(q_2\,p\cdot J\bar P-p_2\,q\cdot J\bar Q)/\sqrt A\ge-K(e+f),
+\]
+where $K$ bounds $|U_u-U_v|/2+(|\bar P|+|\bar Q|)/\sqrt A$. Multiplication by $e^{K(v-u)}$ gives a nonnegative weighted divergence. On $[0,L]\times[0,T]$, $q(0,v)=0$, hence
+\[
+ \int_0^L e(u,T)\,du\ \ge\ e^{-K(L+T)}
+ \left[\int_0^L e(u,0)\,du+\int_0^T f(L,v)\,dv\right].
+\]
+Distinct inputs cannot produce an identical full trace in this fixed frame. Discarding a prefix evades this argument, which is why the shorter-slot bound is needed.
+\newpage
+\section{The cost of a reusable circuit}
+We now return to the engineered gate (\ref{eq:gate}). At each node in a binary tree, one child port is paired with a separately supplied operand. The root takes two original operands. A level-$j$ pulse costs $k^{-j}$ times its squared norm. Ideal sources through level $d$ cost
+\begin{equation}
+ E_d=2+\sum_{j=1}^d(2/k)^j,\qquad
+ \lim_{d\to\infty}E_d=2+\frac{2}{k-2}\quad(k>2).
+\end{equation}
+At $k=2$ the cost grows linearly in depth. At $k=8$ the ideal limit is $7/3$. The worst-case launch norm squared in the tolerance box is bounded by $1.1^2+0.05^2$ times the ideal. Records and unused ports remain in the accounting. There is no charge here for an external clock, transport apparatus or measurement.
+
+\para{Forward and backward tests}
+A direct integration using fourth-order Runge--Kutta with 64 steps per gate gave zero failed nodes in each 17-level tree of 131,071 gates at $k=4,8,16,64$. Each node used its parent's actual coefficients and a noisy independent operand. The maximum port distance was $0.003077$ or less. The maximum absolute local energy discrepancy was $1.22\times10^{-10}$ and maximum reverse error $4.62\times10^{-13}$ or less. A separate grid of 86,436 inputs at each tested scale gave maximum port distance $0.006183$ or less. These cover a real section with empty output modes. Perturbing those initially empty modes in a complex direction can break restoration.
+
+\para{Why an adder needs more than a fork}
+If all primary variables enter at level zero and every path advances one level at each NAND, the outputs are monotone in those variables at even levels and antitone at odd levels. NAND reverses the order in both arguments, proving the claim by induction. XOR is neither, as its values along $00\le10\le11$ are $0,1,0$. In the real-amplitude model the output one-rail fraction is $(1-t)^2/[(1-t)^2+t^2]$, decreasing in the product $t$ of the input one-rail fractions. The same restriction applies with ideal launches. Our compiler therefore pays for delayed input copies.
+
+For $t=\N(a,b)$ the sum bit is $\N(\N(a,t),\N(b,t))$ and carry is $\N(t,t)$. The two ports of $t$ feed the sum logic. Recomputing $t$ one level later aligns the carry. For ideal inputs of unit energy the half adder costs $2+4/k$. At $k=8$, history takes $2.4609375$ of the supplied $2.5$ units. All remaining ports together take $0.0390625$.
+
+\begin{center}
+\small\textbf{Table 2.} Ripple addition of $2^n-1$ and 1 at $k=8$, including all launches.\\[4pt]
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bits & NANDs & Launches & Input energy & One answer port\\
+\midrule
+2 & 23 & 18 & 2.817383 & $3.81\times10^{-6}$\\
+4 & 97 & 78 & 2.902452 & $9.31\times10^{-10}$\\
+8 & 413 & 342 & 2.902494 & $5.55\times10^{-17}$\\
+16 & 1717 & 1446 & 2.902494 & $1.97\times10^{-31}$\\
+32 & 7013 & 5958 & 2.902494 & $2.49\times10^{-60}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $n\ge2$ the included scheduling rule places all named outputs at depth $2n+2$. Counting launches at each level gives, with $z=1/k$,
+\[
+ E_n^{\rm add}=2(1+2z)\left[z^{2n-1}+(1+z)\sum_{r=0}^{n-2}(r+1)z^{2r}\right]
+ \ \longrightarrow\ \frac{2(1+2z)}{(1-z)(1-z^2)} .
+\]
+The gate count is $7n^2-5n+5$ for this schedule. Each named answer costs $k^{-(2n+2)}$. A receiver requiring energy $\delta>0$ in one port needs $2n+2\le\log_k(1/\delta)$. The software can inspect normalized coefficients even beyond this limit. Bounded energy alone gives no guaranteed physical readout at arbitrary depth.
+
+\newpage
+\section{Can radiation carry the record away?}
+In geometric units let $N_{AB}$ be Bondi news and write $F(\omega)=\frac18\int N_{AB}N^{AB}\,du$. The total radiated energy is the sky average of $F$. The local vacuum mass equation [5] reads
+\[
+ \partial_u m=\tfrac14 D_A D_B N^{AB}-\tfrac18 N_{AB}N^{AB}.
+\]
+Each packet has zero net shear change, so the change of mass aspect equals minus its fluence.
+
+\para{Spatially separated targets}
+Use smooth cap amplitudes on $|\omega_i|>0.8$ about the three Cartesian axes. The pairs are disjoint since $2(0.8)^2>1$. Let $f_L,f_R,f_H$ denote the squared profiles normalized to unit sky mean. Each profile is antipodally symmetric. For unit-norm operands prescribe the same angular fluence per incoming packet,
+\[
+ f_{\rm in}=\frac{f_L+f_R}{2k}+(1-1/k)f_H .
+\]
+Send the two signal coefficients of (\ref{eq:gate}) into distinct cap pairs, each of duration $1/k$, with the four history coefficients in orthogonal modes of duration one in the third pair. The target obeys
+\[
+ F_{\rm out}=\frac{f_L+f_R}{k}+(2-2/k)f_H=2 f_{\rm in}.
+\]
+This is angle-by-angle balance with incoming angles antipodally identified. Both sides have total energy two and zero spatial momentum. A signal requires a new angular distribution to re-enter an identical gate.
+
+\para{Pulse construction}
+On $|t|<1/2$, differentiate $e^{1-1/(1-4t^2)}\sin(2\pi jt)$ for positive integers $j$, continuing by zero outside. Orthonormalize the resulting even functions. All have zero integral. Their primitives are odd. Thus products of two news modes have zero first time moment about the packet center. Place the two nonoverlapping incoming packets at opposite times and the outgoing packets at time zero. Equal incoming fluences cancel the moment offsets. The angular experiment used 115,200 directions and 96 input and scale combinations. The largest integrated energy error was below $10^{-11}$. A separate time-slot construction checks integrated mass and angular constraints for prescribed tensor harmonics. Neither calculation specifies an interior solution.
+
+\section{Scope and a decisive next experiment}
+Lean checks 46 statements, including finite-tree composition, minimum history ambiguity and the obstruction to synchronous XOR. It checks the rotation and difference-flux identities and rational arithmetic in Proposition 1. The continuum comparison and the numerical integrations are outside Lean.
+
+The next test needs localized vacuum data of finite total energy. Hold the proposed signal fixed and vary the history. Require both children to stay within tolerance and fail appropriately when the signal is removed. A positive result must also supply a physical mechanism for routing these waves.
+
+\section*{References}
+{\footnotesize\setlength{\parskip}{2.5pt}
+[1] OpenAI. \href{\sourceurl}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}. Manuscript, 30 December 2026. Theorems A and B, Co2.2, Cp2.1, Vi1.1--2.
+
+[2] C. H. Bennett. \href{https://doi.org/10.1147/rd.176.0525}{Logical reversibility of computation}. IBM J. Res. Dev. 17, 525--532 (1973).
+
+[3] J. Lenells and J. Mauersberger. The hyperbolic Ernst equation in a triangular domain. \arx{1808.08365}.
+
+[4] J. B. Griffiths and M. Santano-Roco. The characteristic initial value problem for colliding plane waves: The linear case. \arx{gr-qc/0206075}. Used for independent aligned quadrature.
+
+[5] \'{E}. \'{E}. Flanagan and D. A. Nichols. Conserved charges of the extended Bondi-Metzner-Sachs algebra. \arx{1510.03386}, Eqs.\ (2.11a,b).
+}
+\end{document}
