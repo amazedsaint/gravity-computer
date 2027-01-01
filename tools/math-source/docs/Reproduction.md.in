@@ -8,6 +8,19 @@ python3 -m examples.add 5 3
 
 Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks the circuit under its specified interaction rule. Whether gravity supplies that interaction is a separate question.
 
+## Reproduce the gravity converter
+
+Start with the [experiment guide](Conversion.md). You can check the existence of both pulse settings with standard Python alone. Install the transport dependencies to evolve the rays, compare waveforms and check the tensor equations independently.
+
+~~~sh
+python3 experiments/transport/certificate.py
+python3 -m pip install '.[transport]'
+python3 experiments/transport/scan.py
+python3 experiments/transport/spin.py
+~~~
+
+The [strength sweep](Conversion.md#repeat-the-strength-sweep) uses a CUDA compiler and a compatible device. The [archived grid](../results/transport_gpu.txt) reports both resolutions and differences from individual CPU replays. The entire CPU procedure below includes all three Python checks.
+
 ## CPU experiments in Docker
 
 Build once on Linux x86-64 or ARM64, then run the tests offline. Rebuild after changing the source. The image contains a copy of the code.
@@ -19,7 +32,7 @@ docker run --rm --network none gravity-replay
 
 The [Dockerfile](../Dockerfile) checks the SHA-256 digest of the Lean 4.34.1 archive for each architecture and checks the version against [lean-toolchain](../lean-toolchain). It installs NumPy 2.4.1 and SciPy 1.17.1 on Python 3.12. Allow several GB of disk space for the toolchain. The base image and Debian packages receive updates, so builds can differ in Python patch level and system libraries.
 
-The default command runs [tools/check.sh](../tools/check.sh) as a non-root user. It compiles the numerical kernels in a temporary directory and removes them on exit. No external datasets or GPU are needed. The CPU suite checks the nonlinear update on a Kasner solution and audits the saved collision rows. To run the original 48 evolutions from scratch use the separate [collision procedure](Collision.md#reproduce-or-challenge-this-result). For the optional CUDA experiment, follow the [native build instructions](../README.md#reproduce-the-research-checks) on a compatible host.
+The default command runs [tools/check.sh](../tools/check.sh) as a non-root user. It compiles the numerical kernels in a temporary directory and removes them on exit. No external datasets or GPU are needed. The CPU suite checks the nonlinear update on a Kasner solution and audits the saved collision rows. To run the original 48 evolutions from scratch use the separate [collision procedure](Collision.md#reproduce-or-challenge-this-result). For the optional CUDA experiment, follow the [native build instructions](../Research.md#reproduce-the-research-checks) on a compatible host.
 
 A successful run ends with `All requested tests passed.` Compare against the [recorded run](../results/verification.txt). Expect differences in timings and the last few floating-point digits. The tests check numerical tolerances. Two results are useful for interpreting the log.
 

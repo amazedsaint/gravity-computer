@@ -18,7 +18,7 @@ def main():
     commit, files = data["commit"], data["sha256"]
     if not re.fullmatch("[a-f0-9]{40}", commit) or data["repository"] != "openai/math":
         raise SystemExit("Unexpected repository or revision")
-    pages = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+    pages = [ROOT / "README.md", ROOT / "Research.md", *sorted((ROOT / "docs").glob("*.md"))]
     links = re.compile(r"https://github.com/openai/math/blob/([0-9a-z]+)/([^#)\s]+)(?:#L(\d+)(?:-L(\d+))?)?")
     anchors = {}
     for path in pages:
