@@ -74,7 +74,7 @@ if __name__=="__main__":
     for D in (1,1.25,1.5):
         for t in np.arange(1,65)/32:
             errors.append(abs(prediction(t,D)-quadrature(t,D)))
-    print("96 Kirchhoff checks, maximum error",max(errors))
+    print(len(errors),"Kirchhoff checks, maximum error",max(errors))
     assert max(errors)<1e-12
     for j in range(6,15):
         print(j/8, scaled(Q(j,8),Q(5,4)), prediction(j/8,1.25))
