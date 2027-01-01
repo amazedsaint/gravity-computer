@@ -1,0 +1,141 @@
+import Std
+
+/- Finite travel budgets. Slab lengths, speeds and positions are integers
+   after clearing denominators, with one length unit equal to one time unit
+   times one speed unit. The speed bounds themselves are hypotheses. -/
+namespace Causal
+
+structure Slab where
+  dt : Nat
+  plus : Nat
+  minus : Nat
+
+def duration : List Slab → Nat
+  | [] => 0
+  | s :: ss => s.dt + duration ss
+
+def travel (speed : Slab → Nat) (δ : Nat) : List Slab → Nat
+  | [] => 0
+  | s :: ss => s.dt*(speed s + δ) + travel speed δ ss
+
+-- A chain of signed projected positions, with each forward increment
+-- bounded by the distance allowed in that slab. Reflection handles -x.
+def Bounded (speed : Slab → Nat) (δ : Nat) : List Slab → Int → Int → Prop
+  | [], x, y => x = y
+  | s :: ss, x, y =>
+    ∃ z : Int, z - x ≤ (s.dt*(speed s + δ) : Nat) ∧ Bounded speed δ ss z y
+
+theorem totalTravel (speed : Slab → Nat) (δ : Nat) (ss : List Slab) (x y : Int)
+    (h : Bounded speed δ ss x y) : y - x ≤ (travel speed δ ss : Int) := by
+  induction ss generalizing x with
+  | nil =>
+    simp only [Bounded] at h
+    simp [travel, h]
+  | cons s ss ih =>
+    obtain ⟨z, h1, h2⟩ := h
+    have hh := ih z h2
+    rw [travel]
+    omega
+
+theorem appendTravel (speed : Slab → Nat) (δ : Nat) (ss ts : List Slab) :
+    travel speed δ (ss ++ ts) = travel speed δ ss + travel speed δ ts := by
+  induction ss with
+  | nil => simp [travel]
+  | cons s ss ih => simp [travel, ih, Nat.add_assoc]
+
+theorem addError (speed : Slab → Nat) (δ e : Nat) (ss : List Slab) :
+    travel speed (δ+e) ss = travel speed δ ss + e*duration ss := by
+  induction ss with
+  | nil => simp [travel, duration]
+  | cons s ss ih =>
+    rw [travel, travel, duration, ih]
+    grind
+
+def reach (δ : Nat) (ss : List Slab) : Nat :=
+  travel Slab.plus δ ss + travel Slab.minus δ ss
+
+theorem bothDirections (δ e : Nat) (ss : List Slab) :
+    reach (δ+e) ss = reach δ ss + 2*e*duration ss := by
+  unfold reach
+  rw [addError, addError]
+  grind
+
+-- Strict inequality is required. Equality admits projected contact.
+theorem errorAllowance (δ e : Nat) (ss : List Slab) (width : Int) :
+    (reach (δ+e) ss : Int) < width ↔
+    ((2*e*duration ss : Nat) : Int) < width - (reach δ ss : Int) := by
+  rw [bothDirections]
+  omega
+
+-- h is the initial half gap. x is reached from the left and y from the
+-- right. In the application these positions are clipped to [-h,h].
+theorem separation (δ : Nat) (ss : List Slab) (h x y : Int)
+    (hl : Bounded Slab.plus δ ss (-h) x)
+    (hr : Bounded Slab.minus δ ss (-h) (-y)) :
+    2*h - (reach δ ss : Int) ≤ y - x := by
+  have l := totalTravel _ _ _ _ _ hl
+  have r := totalTravel _ _ _ _ _ hr
+  unfold reach
+  omega
+
+theorem noOverlap (δ : Nat) (ss : List Slab) (h x : Int)
+    (gap : (reach δ ss : Int) < 2*h)
+    (hl : Bounded Slab.plus δ ss (-h) x)
+    (hr : Bounded Slab.minus δ ss (-h) (-x)) : False := by
+  have s := separation δ ss h x x hl hr
+  omega
+
+theorem leftEntry (δ : Nat) (ss : List Slab) (h r x : Int)
+    (path : Bounded Slab.plus δ ss (-h) x) (inside : -r ≤ x) :
+    h-r ≤ (travel Slab.plus δ ss : Int) := by
+  have hh := totalTravel _ _ _ _ _ path
+  omega
+
+theorem rightEntry (δ : Nat) (ss : List Slab) (h r x : Int)
+    (path : Bounded Slab.minus δ ss (-h) (-x)) (inside : x ≤ r) :
+    h-r ≤ (travel Slab.minus δ ss : Int) := by
+  have hh := totalTravel _ _ _ _ _ path
+  omega
+
+-- An exact characterization for the projected intervals alone.
+-- p and m are cumulative distances in the positive and negative directions.
+theorem localOverlap (h r p m : Int) (hr : 0 ≤ r) :
+    (∃ x : Int, -r ≤ x ∧ x ≤ r ∧ x+h ≤ p ∧ h-x ≤ m) ↔
+    2*h ≤ p+m ∧ h-r ≤ p ∧ h-r ≤ m := by
+  constructor
+  · rintro ⟨x,h1,h2,h3,h4⟩
+    omega
+  · intro bounds
+    exact ⟨max (-r) (h-m), by omega⟩
+
+-- A first crossing inside the current slab has local time (target-b)/v.
+-- The denominator is positive and the time is in (0,dt].
+theorem firstCrossing (b target v dt : Int) (hv : 0 ≤ v)
+    (before : b < target) (after : target ≤ b + dt*v) :
+    0 < v ∧ 0 < target-b ∧ target-b ≤ dt*v := by
+  have hn : v ≠ 0 := by
+    intro eq
+    subst v
+    simp only [Int.mul_zero, Int.add_zero] at after
+    omega
+  omega
+
+-- At local time n/d the accumulated budget reaches target precisely when
+-- that rational time is no earlier than (target-b)/v, for v,d positive.
+theorem crossingTest (b target v n d : Int) :
+    target*d ≤ b*d + v*n ↔ (target-b)*d ≤ n*v := by
+  grind
+
+#print axioms totalTravel
+#print axioms appendTravel
+#print axioms addError
+#print axioms bothDirections
+#print axioms errorAllowance
+#print axioms separation
+#print axioms noOverlap
+#print axioms leftEntry
+#print axioms rightEntry
+#print axioms localOverlap
+#print axioms firstCrossing
+#print axioms crossingTest
+end Causal
