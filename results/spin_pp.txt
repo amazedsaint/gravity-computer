@@ -1,0 +1,4 @@
+Exact metric inverse, trace, divergence and fixed null dust conservation passed.
+All 16 Ricci components agree off shell. Scalar curvature is zero.
+Background Ric_uu = -Laplacian(H)/2. Each transverse residual is -Box(h)/2.
+Gradient, Hessian and mode-potential terms present. Nonzero v frequency only.

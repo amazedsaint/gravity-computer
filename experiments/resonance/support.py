@@ -181,7 +181,7 @@ def overlaps(x, y):
     return box(x).lo <= box(y).hi and box(y).lo <= box(x).hi
 
 
-def enclosed_residual(legs, tensors):
+def enclosed_residual(legs, tensors, *, omit=None):
     # Use the same exact first-kind connection and residual as the
     # rational checker, with enclosures replacing equality predicates.
     h = {1 << i: tensor for i, tensor in enumerate(tensors)}
@@ -196,7 +196,7 @@ def enclosed_residual(legs, tensors):
             if s == size-1:
                 return e
             den = symbol.square(k)
-            h[s] = symbol.matrix(lambda i, j: e[i][j]/den)
+            h[s] = symbol.ZERO if s == omit else symbol.matrix(lambda i, j: e[i][j]/den)
         lower[s] = symbol.first_kind(k, h[s])
         gamma[s], _, _, _ = symbol.residual(s, k, inv, lower, gamma, compatible=overlaps)
         inv[s] = symbol.inverse_coefficient(s, h, inv)

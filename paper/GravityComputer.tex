@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one gravitational signal drive two more interactions? Seven finite-energy packets yield two distinct fifth-order radiation terms at a recurring central frequency in retarded vacuum perturbation theory. Two phase conjugations preserve the sign of the input phase dependence. We prove that the optimal response at fixed energy scales as the fourth power of narrow spectral radius and bound the pump budget of a free-link test. A separate optical model restores signals exactly. A finite gravitational system delivering two independently reusable answers remains open.
+Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. We derive the minimum phase span for exact passive discrimination in a repeated phase model. Amplification, control generation and autonomous reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--115 address finite packets, energy bounds, phase transfer and monotone restoration.
+Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--121 address finite packets, energy, restoration and a three-path readout.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -4268,6 +4268,358 @@ that conclusion. Radiated history and pump backreaction must be
 included wherever they can return.
 
 \newpage
+\section{The finite-delay retarded response}
+
+At one pulse width of separation, a reversed delay need not give
+zero. A direct test must retain the principal value and the regular
+terms as well as the on-shell contribution. We use the fifth-order
+source of Sections 108--110 with the same cutoff, circular screens
+and weighted test. Set $\varepsilon=10^{-4}$ and place each receiver at
+\[
+ \tau=d/\varepsilon,\qquad
+ X_\sigma=(\tau,-\tau n_R+\sigma e_R/(4\varepsilon)),\qquad d=\pm1 .
+\]
+The transverse separation is half an inverse width. This is a
+finite-overlap experiment. It does not measure the large diffraction
+distance example of Section 110.
+
+\para{Integration}
+The unprojected parent tensor enters the composition $F$ at off-shell
+momenta as well as on the cone. Set its metric field to zero only
+when evaluating the regular symbol $B$. With $P$ the signed first
+triple, $\rho=|P_{\rm space}|$ and $l=(P_0+\rho)/\varepsilon$,
+\[
+ \varepsilon G_{\rm ret}=\frac1{2\rho}
+ \left[\frac1{l-i0}+\frac{\varepsilon}{\rho-P_0+i0}\right].
+\]
+The nonsingular term goes with $B$. The pole integral has a half
+jump at zero and a principal value. Evaluate the latter by
+subtracting the density at zero and pairing opposite quadrature
+nodes. At each $l$ solve the scaled four conservation equations and
+the normal frequency condition by Newton correction on the five
+normal axes. Include the Jacobian and the full angular phase.
+
+Let $Q$ denote the five tangent rows of Section 110 and
+$g=Q^T(QQ^T)^{-1}e_5$. In the tangent Gaussian the normal displacement
+is $lg$, so $l$ has standard deviation $1/\norm{g}$. Subtract the
+tangent integrand, including its constant regular symbol. Integrate
+this control analytically by Gaussian transformation and the error
+function. Use Gauss--Hermite quadrature along the normal and
+scrambled Sobol samples in the thirteen tangential directions.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\sigma$ & $d$ & Half jump & Principal value & Regular & Total \\
+\midrule
+$-$ & 1 & $-2515.36$ & $-2149.80$ & $3.03$ & $-4662.13+2.97i$\\
+$+$ & 1 & $-2528.32$ & $-2242.38$ & $-2.48$ & $-4773.19+2.55i$\\
+$-$ & $-1$ & $-2515.36$ & $2272.28$ & $2.20$ & $-240.88+1.66i$\\
+$+$ & $-1$ & $-2528.32$ & $2211.69$ & $-2.69$ & $-319.32+2.04i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are divided by $\varepsilon^4$. The three component columns
+show real parts. The principal value reinforces the half jump for
+positive delay and largely cancels it for negative delay.
+
+Three scrambles of 16 antithetic pairs give standard deviations below
+$0.38$ in the totals. Increasing 12 normal nodes to 24 changes the
+first run's components by less than $10^{-9}$. These checks do not
+certify sampling error, tails, global chart coverage or the
+higher-order remainder.
+
+\newpage
+\section{A near-forward channel with a finite lower bound}
+
+The fixed-angle estimates lose powers of bandwidth. Let the angle
+between two leaves close as their supports shrink. An intermediate
+inverse now grows. We obtain two selected cubic terms whose
+amplitudes stay bounded away from zero at fixed incident norms.
+
+\para{The boxes}
+Use positive halves with spatial momentum $(\delta X,z+\delta q)$
+and frequency its length. Here $X$ is two dimensional, $z=\pm1$,
+and $0<\delta\le10^{-4}$. Center each scaled cube at $q=0$ with
+half-width one per coordinate. The transverse centers are
+\[
+\begin{array}{c|rrrr}
+ &S&D&H_\sigma&R_\sigma\\ \hline
+ z&1&1&-1&-1\\
+ X&(6,0)&(-6,0)&(-6,12\sigma)&(6,12\sigma).
+\end{array}
+\]
+There are four inputs $S,D,H_-,H_+$ and two output tests. Use
+constant plus coefficients in the projected $x$ seed screens.
+For the two shared signed counts $a,b$ and local counts $c,d$,
+time and longitudinal conservation require $a+b=0,c+d=1$.
+Transverse $x$ requires $12a-6=6$. The remaining component fixes the
+local sign. Through degree three the center gaps exceed every box
+error. Only $S-D+H_\sigma$ contributes at each target.
+
+\para{Resolve the small inverse}
+Put $t=(S-D)^2$. Opposite transverse signs give $t>0$ and spatial
+differences give $t\le204\delta^2$. In the harmonic recursion first
+form the quadratic residual on $S,-D$. Insert it with $H_\sigma$
+in another quadratic residual to get $F$. For $B$ omit the
+$S-D$ metric field but keep the connection and inverse metric
+products. The projected cubic symbol is $F/t+B$. Directed integer
+enclosures on the full boxes give
+\[
+                 7<F+tB<9 .
+\]
+At the coincident central directions the 16 contractions of $F$
+are exactly eight when both polarization pairs match and zero
+otherwise. This checks the numerator without dividing by a null
+square.
+
+\para{Lower bound}
+Eliminate the spatial output. The scaled time equation has linear
+part $2(q_S-q_D)$. Rationalizing the four square roots bounds its
+error by $536\delta/[2(1-3\delta)]<.03$ on the search interval.
+For $|q_S|,|q_H|\le.98$, bracket $q_D$ by $q_S\pm.015$.
+Both $q_D,q_R$ stay inside. The derivative is negative with absolute
+value at most two. The integrand keeps its sign throughout the
+remaining support. The measures, deltas and four unit unweighted
+spectra supply $\delta^2/64$. The transverse overlap contributes
+$(16/3)^2$ by integrating $(2-|x|)^2$ twice on $[-2,2]$.
+For inputs normalized to $N=1$ and a unit unweighted output test,
+the weighted pairing has modulus at least
+\[
+ \frac{\pi\,7\,(1.96)^2(16/3)^2}{204\cdot2\cdot64(1+2\delta)^3}
+ >0.09.
+\]
+This controls a perturbative coefficient. Multiplying the input
+fields by a common small factor multiplies this response by its cube.
+
+\newpage
+\section{How much does closing the angle buy?}
+
+Take spatial balls of radius $r\le.002$ about $+z$ for $S,D$ and
+$-z$ for $H$, at unit central frequency. Require opposite open
+hemispheres for the angular supports of $S,D$ with a common dividing
+great circle. Allow the output test the whole radius $3r$.
+The selected trilinear norm in $N$ is below 127. Its supremum
+tends to $4\pi^3$ as $r$ shrinks.
+
+\para{Upper bound}
+The polarization estimate of Section 109 is $s^3/(2tu)$, with
+$s\le4(1+r)^2$, $u\ge4-8r$ and
+$t=\omega_S\omega_D|n_S-n_D|^2$. Fix directions $n_S,n_D$.
+Use unit data $\omega^2 a$ in $d\omega\,d\Omega$ for those two
+inputs and $\omega a$ in spatial momentum for $H$. The output
+frequency weight cancels the outgoing inverse frequency. The
+remaining radial factors cost at most $(1-r)^{-3}$.
+
+Apply Cauchy--Schwarz on the conservation deltas to $(S,H)$ and
+$(D,R)$. Eliminate spatial $R$ then $\omega_D$, or spatial $H$
+then $\omega_S$. The time Jacobians are $1-n_D\cdot n_R$ and
+$1-n_S\cdot n_H$, at least $2-32r^2$ on support. The radial sums
+are nondecreasing with positive derivative at a supported root.
+
+Stereographic projection from the separating circle maps the two
+hemispheres to half-planes. The square roots of both area Jacobians
+cancel the chord factors, giving the kernel $|X-Y|^{-2}$.
+For normal coordinates $x>0,-y<0$ the tangential convolution costs
+$\pi/(x+y)$. The normal kernel $1/(x+y)$ costs $\pi$ by Schur's
+test with weight $x^{-1/2}$. Thus the bound is
+\[
+ \pi^3\frac{[4(1+r)^2]^3}{2(4-8r)(1-r)^3(2-32r^2)}<127.
+\]
+Approximation by gapped data extends this bound to contact across
+the boundary. Overlapping spectra need a separate zero-transfer
+prescription.
+
+\para{Sharp limit}
+For fixed smooth scaled profiles with a positive transverse gap,
+$t/\delta^2\to|X_S-X_D|^2$. The time delta gives the longitudinal
+matches $q_D=q_S,q_R=q_H$ with factor $1/2$ after spatial elimination.
+The projected kernel tends to $-4\pi i/|X_S-X_D|^2$ with transverse
+conservation, the $S,D$ polarization inner product and unchanged
+$H$ polarization. The box limit above is about $0.156011$ in modulus.
+
+Take equal longitudinal profiles. Use normalized normal profiles
+$x^{-1/2}$ on $[1,M]$ and their reflection. In logarithmic coordinates
+the normal kernel becomes convolution by $1/(2\cosh(x/2))$ of mass
+$\pi$. Long intervals approach the norm. For fixed $M$ use common
+tangential intervals much longer than $M$, approaching the
+tangential mass. Smooth the edges. Dilate both transverse profiles
+into a tiny neighborhood of the dividing line. The form is scale
+invariant and a fixed smooth $H$ and matching test now have overlap
+approaching one under the shifts. Take the packet limit at each
+fixed positive gap. Sharpness need not isolate a dark output band.
+
+\newpage
+\section{A phase interaction and a spin-two propagation check}
+
+The near-forward response has the form of a phase modulation.
+In unitary transverse position variables its limiting mixed term is
+\[
+ -16\pi^3 i\left[(-\Delta)^{-1}\int S(x,q)\overline{D(x,q)}\,dq\right]H(x,q_H).
+\]
+The product supplies the Fourier factor $(2\pi)^2$. Adding the
+conjugate beat gives a real phase generator before multiplication
+by $-i$. There is no large gain conclusion from a single sideband.
+
+\para{An independent model}
+Set $u=ct+z,v=ct-z$, write $x$ for transverse position and
+$\rho=|x|$. Now use $H$ for the metric profile. Parallel massless
+matter with only $T_{uu}\ge0$, independent of $v$, gives
+\[
+ ds^2=-du\,dv+|dx|^2+Hdu^2,\qquad
+ R_{uu}=-\Delta H/2=8\pi G T_{uu}/c^4 .
+\]
+For radial dust within $0.1$ m define $\lambda(u)=\int T_{uu}d^2x$.
+Integrating the radial Poisson equation gives $H=-8G\lambda(u)\log(\rho/b_0)/c^4$ up
+to a removable function of $u$. The coefficient agrees after axis
+reversal with the near-axis expression leading to Eq.~34 in [41].
+Their finite laser lifetime introduces emission and absorption.
+Here the transverse exterior is logarithmic and the source is
+prescribed. No isolated apparatus is implied.
+
+To check normalization in dimensionless units, the positive strain
+half has envelope $\delta^{3/2}(2\pi)^{3/2}\Psi$ in slow coordinates
+$\delta u,\delta x$, with TT squared norm two. Leading cycle
+averaging gives $8\pi G T_{uu}/c^4=\delta^3(2\pi)^3|\Psi|^2$.
+Solving the Poisson equation and integrating in $u$ gives the factor
+$16\pi^3$ on the mixed term. This agreement alone cannot justify
+using the dust model for finite-amplitude vacuum pulses.
+
+\para{Probe equations}
+Take $e^{ikv}$ with $k\ne0$. Set $h_{v\mu}=0$, $h_{xx}=-h_{yy}=A$,
+$h_{xy}=B$ and $2ik h_{u\nu}=\partial_i h_{i\nu}$, first for
+transverse $\nu$ then for $u$. Exact polynomial calculation with
+products of two perturbations set to zero checks inverse metric,
+trace, divergence, conservation of fixed dust and all sixteen Ricci
+components. The scalar curvature vanishes and the Ricci variation
+is the same completion applied to $-\Box A/2,-\Box B/2$, with
+$\Box=\Delta-4\partial_u\partial_v-4H\partial_v^2$. Thus
+\[
+                i\partial_u\psi=kH\psi+\Delta\psi/(4k).
+\]
+Test Maxwell transverse potentials obey the same equation in gauge
+$A_v=0$ by eliminating $2ikA_u=\partial_i A_i$. Transverse $L^2$
+at each $k$ and the null flux with weight $k^2$ are conserved. The
+probe may be deflected. Total null flux is not amplified.
+
+\newpage
+\section{A three-path NAND readout and a necessary phase span}
+
+Use two collinear dust controls with energies $aE_*, bE_*$ where
+$E=\int\lambda(u)\,du$ is the coordinate fluence integral.
+Their metric profiles add exactly within this family. For a test wave
+neglect the transverse Laplacian momentarily. Its relative phase is
+$8GEk\log(\rho/b_0)/c^4$. With monochromatic $k_0=2\pi/\lambda_0$
+and $b_0=1$ m, set
+\[
+ E_*=\frac{\lambda_0 c^4}{12G\log 4},\qquad n=a+b,\qquad
+ Z=\exp(2\pi i n/3).
+\]
+One probe has equal incident amplitudes on radii $1,2,4$ m and
+emerges with amplitudes $(1,Z,Z^2)/\sqrt3$. Mirror the triplet
+across the axis for another supplied probe.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,rounded corners=2pt] (u) at (0,0) {Fourier combiner};
+\foreach \j/\labelx in {0/1,1/2,2/4}{
+ \draw[->,thick,sea] (-3.4,.72-.72*\j) node[left] {\labelx\ m} -- (u.west);
+ \draw[->] (u.east) -- (3.4,.72-.72*\j) node[right] {port \j};
+}
+\draw[clay,thick] (4.65,.85)--(4.8,.85)--(4.8,-.12)--(4.65,-.12);
+\node[clay,right] at (4.8,.36) {true};
+\node[clay,right] at (4.8,-.72) {false};
+\end{tikzpicture}
+\end{center}
+
+For path fields $x,y,z$ form $c=(y+z)/\sqrt2,d=(y-z)/\sqrt2$,
+$A=(x+\sqrt2 c)/\sqrt3$ and $B=(\sqrt2 x-c)/\sqrt3$.
+The three outputs $A,(B\mp i d)/\sqrt2$ are a unitary Fourier
+transform. Each mixing step is lossless in this ideal model. The
+reverse preparation supplies equal paths from one input per set.
+These optical components are assumed. At port $j$ the power fraction is
+\[
+ p_j(n)=\frac{[1+2\cos(2\pi(n-j)/3)]^2}{9}.
+\]
+For integer inputs the count selects one port. The sum of ports zero
+and one gives NAND. The two true modes remain distinct. Neither probe
+distinguishes 01 from 10. Full history must include the controls
+or additional modes.
+
+\para{Necessity}
+For a single repeated unitary phase step $U$ on a unit probe $f$,
+any exact passive discrimination of count two from zero and one
+forces $U^2 f$ orthogonal to both $f$ and $Uf$. The first two
+spectral moments vanish and the three states are orthogonal.
+Center a containing phase arc at zero. The spectral average of
+\[
+             (1-\cos\theta)(2\cos\theta+1)=\cos\theta-\cos(2\theta)
+\]
+is zero. On an arc shorter than $4\pi/3$ the left side is positive
+away from zero, contradicting the first moment. At equality only
+the two endpoints and center remain, with equal weights. Hence the
+three paths minimize phase span. The energy floor $E_*$ applies to
+the exterior phase-only model on radii between 1 and 4 m. Arbitrary
+nonlinear readouts or diffracting paths need separate analysis.
+
+\newpage
+\section{Finite spots, diffraction and two test probes}
+
+Choose a smooth nonnegative radial source with both controls within
+a common $u$ interval of length $L=0.2$ mm. Use six translated copies
+of a normalized field $f$ proportional to $(1-|x|^2/W^2)_+^3$
+with $W=0.5$ mm. Radial integration gives
+$\norm{\nabla f}^2=8.4/W^2$ and $\norm{\Delta f}^2=134.4/W^4$.
+Use $\lambda_0=1064$ nm and $|k/k_0-1|\le\beta=10^{-4}$.
+False inputs lie in $[0,.05]$ and true inputs in $[.95,1.05]$.
+
+\para{Propagation error}
+Write $\chi=-k\int H\,du$ from entry to the current slice. The phase
+is harmonic on each spot. Nonnegative cumulative fluence gives
+\[
+ \norm{\nabla\chi}_\infty\le M=
+ \frac{(2\pi/3)\,2.1(1+\beta)}{(b_0-W)\log 2}
+\]
+there. Compare exact propagation with $e^{i\chi}f$. The omitted
+forcing is the transverse Laplacian of this field divided by $4k$.
+Smooth dust gives a real subquadratic potential with bounded spatial
+derivatives of positive order. Duhamel integration and unitarity
+bound the error by the integrated forcing norm. The approximating
+fields and their Laplacians have disjoint supports, so the same
+relative bound applies to the sum. Including the spatial phase and
+the frequency spread at each center gives
+\[
+ \eta\le WM+2\beta(2\pi/3)2.1+
+ \frac{L}{4k_0(1-\beta)}
+ \left(\frac{\sqrt{134.4}}{W^2}+\frac{2M\sqrt{8.4}}W+M^2\right)
+ <.0045.
+\]
+The terms are approximately $.003175,.000880,.000393$.
+Identify the six disks by translation at exit and keep any field
+outside as a loss channel. Apply the passive matrix pointwise.
+Allow a total norm error of $.006$, requiring independent control
+of any additional imperfections. Each probe has supplied norm one,
+so either triplet sees error at most $e=\sqrt2(.006)$.
+
+\para{The flux bands}
+After removing a common phase the count deviation of at most $.1$
+changes the ideal state by at most $d=.1(2\pi/3)\sqrt{2/3}$.
+Thus on each probe the true-port flux divided by its supplied flux
+is at most $(d+e)^2<.033$ for 11. Otherwise it is between
+$(\sqrt{1-d^2}-e)^2>.953$ and $(1+e)^2<1.018$.
+Periodic local calculations on 64, 128 and 192 points per axis with
+two to eight split steps check the propagation scale independently.
+
+At this wavelength $E_*=7.74\cdot10^{36}$ J, or $8.61\cdot10^{19}$
+kg equivalent. Delivery within $L/c$ needs mean power at least
+$1.16\cdot10^{49}$ W. The length $2GE_*/c^4$ is 128 nm, which
+does not decide collapse. Preparing two literal controls would need
+probe energies of order $E_*$ and an evolution including their
+gravity. The two supplied readouts are not two autonomous gates.
+Replay \code{retarded.py}, \code{forward.py}, \code{spin\_pp.py}
+and \code{paths.py} in \code{experiments/resonance}.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -4511,5 +4863,7 @@ The Lean files \code{Conversion.lean} and \code{Pulse.lean} check 22 algebraic s
 [39] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex}{Newtonian explosions and superlinear escape in the semiclassical limit}. Manuscript, December 2026, lines 174--183.
 
 [40] T. Adamo, E. Casali, L. Mason and S. Nekovar. Scattering on plane waves and the double copy. \emph{Classical and Quantum Gravity} 35 (2018), 015004. \arx{1706.08925}, equations (3.2), (3.4) and (3.27).
+
+[41] D. R\"atzel, M. Wilkens and R. Menzel. The gravitational field of a laser pulse. \arx{1511.01023}, Eqs.\ (29)--(34).
 }
 \end{document}

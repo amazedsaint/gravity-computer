@@ -6,6 +6,14 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can gravity change a phase enough to read NAND?
+
+**Yes in a prescribed null-matter spacetime with externally supplied probes and optical combiners.** Two independently supplied triplets of paths register NAND for control levels with 5% errors. At 1064 nm and radii from 1 to 4 m, one active control needs 7.74 × 10³⁶ J in this model. Two different ports represent true. We have no physical process that feeds those modes back as fresh control pulses.
+
+[Try all four words](examples/phase.html) · [Read the phase and energy calculation](docs/PhaseReadout.md) · [Check the tensor equations](experiments/resonance/spin_pp.py)
+
+In vacuum, bringing directions closer as the spectral width shrinks gives two selected cubic responses whose normalized amplitudes stay bounded away from zero. The [near-forward estimate](docs/Forward.md) identifies a phase interaction. It leaves net amplification and finite-amplitude evolution unresolved.
+
 ## Can we correct amplitude without introducing ringing?
 
 A two-multiplier electrical model reduces a 10% amplitude error to less than 0.56% in 500 µs with a held drive, explicit reset and a bounded feedback delay. Equal time constants allow overshoot. A separate contraction estimate controls internal perturbations. The vacuum calculation has no demonstrated equivalent.
