@@ -77,7 +77,9 @@ def expansions(u, h, radii=(.125,.25,.375,.5), rings=12):
     return np.array(result).T.tolist()
 
 
-def run(n, p, cfl=.24, side=3, rings=12):
+def run(n, p, cfl=.24, side=3, rings=12, checkpoints=3):
+    if side < 3 or checkpoints not in (1,2,3) or not 0 < cfl <= .32 or rings < 4 or p <= 0:
+        raise ValueError("invalid scan parameters")
     grid = source_grid(n)
     h = 1/n
     dm, peak, residual, defect = density(grid,p)
@@ -93,7 +95,7 @@ def run(n, p, cfl=.24, side=3, rings=12):
     steps = math.ceil(.25*n/cfl)
     result = dict(n=n,p=p,side=side,rings=rings,steps=steps,mass=dm.sum(),psi=peak,
                   residual=residual,initial_H=defect,samples=[],status="unresolved")
-    for j in range(4):
+    for j in range(checkpoints+1):
         try:
             if j and evolve(u,m,m,m,h,.25/steps,steps):
                 raise RuntimeError("kernel error")
@@ -115,6 +117,7 @@ if __name__ == "__main__":
     parser.add_argument("--side",type=int,default=3)
     parser.add_argument("--cfl",type=float,default=.24)
     parser.add_argument("--rings",type=int,default=12)
+    parser.add_argument("--checkpoints",type=int,default=3)
     a = parser.parse_args()
     for p in a.pump:
-        print(json.dumps(run(a.n,p,a.cfl,a.side,a.rings),allow_nan=False),flush=True)
+        print(json.dumps(run(a.n,p,a.cfl,a.side,a.rings,a.checkpoints),allow_nan=False),flush=True)
