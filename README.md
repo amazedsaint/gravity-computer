@@ -14,13 +14,46 @@ Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both value
 
 The runnable computer below uses an explicitly specified interaction between wave modes. Its successful arithmetic and the vacuum experiments test different claims. The arguments here stand independently of the manuscript's cosmic censorship claim.
 
-[Research paper](paper/GravityComputer.pdf) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
+[Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
+
+## A gate that corrects phase errors
+
+[OpenAI’s fifth vacuum paper](docs/Sources.md) shows how several precisely timed interactions can cancel first-order errors around one state. A signed bit has two states. We found a combination of three cubic interactions whose first derivatives vanish at **both +1 and −1**, for amplitude and phase errors alike.
+
+    S(z) = z + conjugate(z)/2 − |z|² z/2
+
+In the [complex gate model](docs/Coherent.md) every term in the NAND drive and the correction has its own gain and phase error. With 10% input errors, a 0.75% complex coefficient error budget keeps every output inside the input range. At 0.76% we give an explicit counterexample. This specifies how accurately a physical device would need to combine these paths. The model assumes that the paths and their power are available.
+
+## Can a pump close to collapse do the job?
+
+A small signal might determine the fate of a large pulse. There are two ways this could mislead us. A small error in the pump can imitate a bit, and an excessively strong pump can start with the outward light rays already converging.
+
+* **Test the output shape.** None of the [36 two-port comparisons](docs/Diagnostics.md) from the pump experiment came close to the required signed interaction in the direction of a fresh child pulse.
+* **Check the starting geometry.** In [55 isolated-pump constraint solves](docs/StrongPump.md) across five grids, the estimated outward expansion bound is negative at strength 30,000. Accounting for the angular distribution also rules out 10,000 under the same numerical criterion. This is a conservative reason to exclude that launch. The two future expansions have opposite signs on this sphere. We have not located the collapse threshold.
+* **Measure a usable range.** The [research protocol](docs/Critical.md) requires regular dispersal, both receivers, radiation carrying separate history, and two actual downstream gates at the same setting. If the entire response depends on just one additive control, a pump error as large as one bit’s contribution can make 01 and 11 identical regardless of gain.
+
+## Run the research SDK
+
+Use Python 3.10 or later from this checkout. These examples use the standard library. For use in other projects install the package with `python3 -m pip install .`.
+
+~~~bash
+python3 -m examples.pumped
+python3 -m examples.coherent
+python3 -m examples.screen
+~~~
+
+| API | What you can test |
+|---|---|
+| [gravity_computer.pumped](docs/PumpedSDK.md) | Reverse a real-amplitude tree and audit every supply and record |
+| [gravity_computer.coherent](docs/Coherent.md) | Perturb complex coefficients separately at two ports and compute worst-case error |
+| [gravity_computer.diagnostics](docs/Diagnostics.md) | Supply four measured waveforms per port and a fixed child template |
+| [gravity_computer.Circuit](examples/README.md) | Compile arithmetic on dual rails and account for the input pulses |
 
 ## What happens when we supply extra energy?
 
 Imagine a third wave carrying enough energy to power both outputs. Give it exactly the same shape on every input. Can the collision direct that energy into the correct answer?
 
-**The extra wave made the field stronger, but it failed to restore the answer.** We ran 75 more vacuum evolutions. In one test, the detector read about −0.00434. We erased both input waves. It still read −0.00434.
+**The extra wave made the field stronger, but it failed to restore the answer.** We ran 75 vacuum evolutions. In one test, the detector read about −0.00434. We erased both input waves. It still read −0.00434.
 
 So we asked a harder question. If we could measure any linear combination of the field across the whole receiver, how large an answer could we get while making 00, 01 and 10 look identical? We allowed an offset and a measurement vector of norm at most one. The [derivation](docs/Pump.md#what-counts-as-amplification) gives the exact optimum for these four fields.
 
@@ -34,7 +67,7 @@ Even the optimized measurement would need about **156,000 times more amplitude**
 
 We found differences between the three histories on two outer spheres. Those differences also persisted inside the receivers. We have no demonstration that gravity can isolate the record in escaping radiation.
 
-A separate [reversible mode model](examples/pumped.py) takes a fresh auxiliary at each gate and returns two restored amplitudes. It takes input errors up to 10% and pump errors up to 1% into output errors below 6.4% for real amplitudes. All 64 noisy depth-ten trees passed. The interaction that moves the power is built into this model. Deriving it from vacuum gravity remains the challenge.
+A separate [reversible mode model](examples/pumped.py) takes a fresh auxiliary at each gate and returns two restored amplitudes. For real input errors up to 10% and pump errors up to 1%, the [sharp worst-case error](docs/PumpedSDK.md#sharp-error-for-the-real-gate) is 3.74668% rounded up. A simpler estimate gives 6.4%. All 64 noisy depth-ten trees passed. The interaction that moves the power is built into this model. Deriving it from vacuum gravity remains the challenge.
 
 ~~~bash
 python3 -m examples.pumped
@@ -72,7 +105,7 @@ The last column uses a further change. Rotate both launch polarizations by the s
 
 Follow the [polarization choice](docs/NullGeometry.md) and [first-contact derivation](docs/FirstContact.md). The [single-wave proof](docs/SingleSource.md) and [interval calculation](docs/SelfCertificate.md) explain equalization. The [quadratic comparison](docs/QuadraticCheck.md) and [full collision tests](docs/Receiver.md) check the predictions at a later time. The [reuse bound](docs/WeakGate.md) states precisely which gates it excludes.
 
-To audit all 112 new evolutions and 1,152 recorded readings with the Python standard library, run
+To audit all 112 evolutions and 1,152 recorded readings with the Python standard library, run
 
 ~~~bash
 python3 tools/receiver_audit.py
@@ -289,7 +322,7 @@ bash tools/check.sh
 RUN_CUDA=1 bash tools/check.sh
 ```
 
-Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification05.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the earlier CUDA tree test. The [two-polarization sweep](docs/Receiver.md#reproduction) and [older nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) run separately. The [directed interval check](docs/SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. For just the formal checks run `python3 tools/check_proofs.py`.
+Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the CUDA tree test. The [two-polarization sweep](docs/Receiver.md#reproduction) and [nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) run separately. The [directed interval check](docs/SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. For just the formal checks run `python3 tools/check_proofs.py`.
 
 | Lean file | Checked statements | Scope |
 |---|---:|---|
@@ -304,8 +337,9 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [SelfCertificate.lean](formal/SelfCertificate.lean) | 5 | Degree and remainder bounds, recorded dyadic endpoints |
 | [WeakGate.lean](formal/WeakGate.lean) | 17 | Sign margins and algebra for the scalar reuse bounds |
 | [Pump.lean](formal/Pump.lean) | 16 | Common-field cancellation, history contrasts, reversible rotation and restoration bounds |
+| [Coherence.lean](formal/Coherence.lean) | 17 | Sharp rational error, complex cubic identities, path tolerances and scalar ambiguity |
 
-The 151 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 168 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagrams and bibliography.
 

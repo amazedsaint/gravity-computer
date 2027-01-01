@@ -1,0 +1,6 @@
+gain disk 0.0000  sharp error 0.0673450625  stays within input disk: True
+gain disk 0.0075  sharp error 0.0996322043  stays within input disk: True
+gain disk 0.0076  sharp error 0.1000757052  stays within input disk: False
+gain disk 0.0100  sharp error 0.1108232604  stays within input disk: False
+4 trees, depth 12, 16380 gates, sampled worst error 0.038245775
+Envelope calculation only. The required amplification is prescribed.

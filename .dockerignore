@@ -5,6 +5,8 @@
 !results/receiver.csv
 !results/perturb.csv
 !results/pump.json
+!results/strong_pump.txt
+!results/directional.txt
 !results/self_certificate.txt
 !LICENSE
 !lean-toolchain

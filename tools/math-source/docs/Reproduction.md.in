@@ -21,10 +21,14 @@ The [Dockerfile](../Dockerfile) checks the SHA-256 digest of the Lean 4.34.1 arc
 
 The default command runs [tools/check.sh](../tools/check.sh) as a non-root user. It compiles the numerical kernels in a temporary directory and removes them on exit. No external datasets or GPU are needed. The CPU suite checks the nonlinear update on a Kasner solution and audits the saved collision rows. To run the original 48 evolutions from scratch use the separate [collision procedure](Collision.md#reproduce-or-challenge-this-result). For the optional CUDA experiment, follow the [native build instructions](../README.md#reproduce-the-research-checks) on a compatible host.
 
-A successful run ends with `All requested tests passed.` Compare against the [recorded run](../results/verification05.txt). Expect differences in timings and the last few floating-point digits. The tests check numerical tolerances. Two results are useful for interpreting the log.
+A successful run ends with `All requested tests passed.` Compare against the [recorded run](../results/verification.txt). Expect differences in timings and the last few floating-point digits. The tests check numerical tolerances. Two results are useful for interpreting the log.
 
 - In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
 - In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
+
+## Strong fields and complex envelopes
+
+Run `python3 experiments/localized/strong_pump.py` to regenerate the [initial data table](../results/strong_pump.txt). Run `python3 experiments/localized/directional.py` for the angular refinement. The routine verification command `python3 experiments/localized/check_strong.py` checks this table and solves four small cases. Run `python3 -m examples.screen` to compare [two ports](Diagnostics.md) and `python3 -m examples.coherent` for the [complex tolerance experiment](Coherent.md). These commands and the [reversible tree](PumpedSDK.md) are included in the CPU suite.
 
 ## Auxiliary wave tests
 
