@@ -1717,7 +1717,12 @@ Set $\mu=\omega_z$, $Z=2(t\mu-D)$, $s=4(t^2+D^2-2tD\mu)$ and $L=(1-s)_+$. Sectio
  U_{xy}=4ZL^7(-1+3s+2Z^2)/\sqrt3,\qquad
  K_{xy}(0,t)/p=\partial_t\left(t\int_{-1}^1U_{xy}\,d\mu\right).
 \]
-Only $xy$ and $yx$ survive azimuthal averaging. For $|t-D|<1/2$ integrate over $\mu\ge (t^2+D^2-1/4)/(2tD)$. The moving endpoint contributes zero. The integrand is a polynomial of degree at most ten on this cap. Integrating the powers exactly at $t=D=5/4$ gives $-124/(1875\sqrt3)=-0.038182098$ to nine decimals. Cartesian quadrature with complex differentiation agrees within $4\cdot10^{-16}$ on 192 test pairs including the exterior.
+Only $xy$ and $yx$ survive azimuthal averaging. For $|t-D|<1/2$ integrate over $\mu\ge (t^2+D^2-1/4)/(2tD)$. The moving endpoint contributes zero. Use $t\,d\mu=-ds/(8D)$ and $Z=(t^2-D^2-s/4)/D$. At $t=D$ the lower bound $4(t-D)^2$ is stationary and $\partial_t Z=2$ at fixed $s$. Hence
+\[
+ \frac{\sqrt3 K_{xy}}p=\frac1D\int_0^1(1-s)^7\left(-1+3s+\frac{3s^2}{8D^2}\right)ds
+ =\frac{1-80D^2}{960D^3}.
+\]
+At $t=D=5/4$ this gives $-124/(1875\sqrt3)=-0.038182098$ to nine decimals. Cartesian quadrature with complex differentiation agrees within $4\cdot10^{-16}$ on 192 test pairs including the exterior.
 
 \para{What should the numerical grid return?}
 The fourth-order spatial stencil for a mode of wave vector $k$ gives
@@ -1736,11 +1741,12 @@ $n$ & Stencil at $5/4$ & Error at $5/4$ & Peak trace discrepancy\\
 16 & $-0.030595$ & 19.87\% & 0.009861\\
 24 & $-0.036944$ & 3.24\% & 0.001821\\
 32 & $-0.037804$ & 0.99\% & 0.000572\\
+40 & $-0.038028$ & 0.40\% & 0.000236\\
 48 & $-0.038108$ & 0.19\% & 0.000114\\
 \bottomrule
 \end{tabular}
 \end{center}
-The last column is the maximum absolute error at 15 times $j/8$. Only the linear reference goes to 48 here. At $p=0.001$, with the data erased and opposite pump signs, the full solver divided by $2p$ agrees with the discrete prediction within $6.3\cdot10^{-10}$ across $n=8,12,16$. The agreement exposes an error shared by well-implemented coarse grids.
+The last column is the maximum absolute error at 15 times $j/8$. Only the linear reference goes to 48 here. At $p=0.001$, with the data erased and opposite pump signs, the full solver divided by $2p$ agrees with the discrete prediction within $6.3\cdot10^{-10}$ across $n=8,12,16$. Moving $D$ from $5/4$ to $3/2$ at fixed $p$ weakens the exact central sample at $t=D$ by $16.46\%$. Multiplying the farther launch by $26784/22375$ matches this linear amplitude. At $n=12$ the corrected discrete ratio is still only $0.8890$. The nonlinear distance control holds $p$ fixed.
 
 \newpage
 \section{Where the usable signal went}

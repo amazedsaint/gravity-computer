@@ -14,7 +14,7 @@ from receiver import packet
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from gravity_computer.timing import walsh_contrast
+from gravity_computer.timing import flat_pump_xy, walsh_contrast
 
 
 def check():
@@ -59,6 +59,15 @@ def check():
         expected=np.maximum(expected,[q[0]-shift[0],q[0]+shift[0],q[2]-shift[2],q[2]+shift[2]])
     assert np.max(abs(caps(grid)-expected))<1e-14
 
+    # Compare the special-time distance law with the full cap integral.
+    for j in range(1,65):
+        distance=Fraction(1,2)+Fraction(j,17)
+        assert flat_pump_xy(distance)==scaled(distance,distance)
+    ratio=flat_pump_xy(1.25)/flat_pump_xy(1.5)
+    assert ratio==Fraction(26784,22375)
+    # Matching the continuum value still leaves a mismatch on this grid.
+    relative=float(ratio)*symbol(12,D=1.5)[11]/symbol(12,D=1.25)[9]
+    assert abs(relative-.8889990767)<1e-8
     for D,num,den in ((1,-79,960),(1.25,-124,1875),(1.5,-179,3240)):
         assert scaled(D,D)==Fraction(num,den)
         for j in range(1,65):

@@ -60,6 +60,8 @@ The [exact calibration](Connections.md#a-signed-calibration-at-the-origin) uses 
 | 40 | −0.038028 | 0.40% | — | 0.000236 |
 | 48 | −0.038108 | 0.19% | — | 0.000114 |
 
+**The distance control also changes the amplitude.** Moving D from 1.25 to 1.5 at fixed p weakens the exact central signal at t = D by 16.46%. The [amplitude-matched control](TimingSDK.md#match-the-central-amplitude-at-two-distances) cancels that difference analytically. At 12 cells per unit the two predictions still differ by 11.10% after that correction. This is a linear calibration. The nonlinear distance runs kept p fixed.
+
 The [Fourier calculation](../experiments/localized/dispersion.py) applies the fourth-order Laplacian symbol and exact Runge–Kutta polynomial to the discrete seed on a periodic box of side 5. It includes cubic interpolation from 64 neighboring cells. A direct real-space update agrees within 2 × 10⁻¹⁴ at n = 8. Enlarging the spectral box to side 6 changes the 16-cell linear trace by less than 10⁻¹⁰. At p = 0.001 the nonlinear code agrees with the discrete prediction within 6.3 × 10⁻¹⁰ at all 15 sampled times across the three shared grids. Halving this small amplitude at n = 12 decreases the peak discrepancy by about four. These checks distinguish discretization error from a change caused by the nonlinear equations.
 
 At t = 0 the pump-region relative Hamiltonian residuals are 0.217, 0.173 and 0.150 on the three nonlinear grids. The peak absolute central RMS H over seven checkpoints is 0.0336, 0.0229 and 0.0430. This does not converge monotonically. No local marginal surface passed the search in the 0000 branch at the three centers and times 0, 1.25 and 1.97. The local graph ansatz, sparse times and modest resolutions leave global regularity unresolved.

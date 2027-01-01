@@ -38,6 +38,23 @@ assert early.excluded
 assert timing_bounds(D, caps, radius=r, speed_error=Q(1, 5)).earliest == Q(5, 8)
 ~~~
 
+## Match the central amplitude at two distances
+
+The [flat-wave integral](Connections.md#a-signed-calibration-at-the-origin) for the positive seed at +D gives an exact coefficient `flat_pump_xy(D)` equal to √3 Kₓᵧ/p at the origin at t = D. It uses the half-unit packet with polarization (Tₓ − Tᵧ)/√3 and launch factor 2p. For signs c,d at −D,+D the pair coefficient has the extra factor d − c. Use opposite signs to avoid cancellation.
+
+~~~python
+from fractions import Fraction as Q
+from gravity_computer.timing import flat_pump_xy
+
+near = flat_pump_xy(Q(5, 4))
+far = flat_pump_xy(Q(3, 2))
+ratio = near / far
+assert ratio == Q(26784, 22375)
+assert far * ratio == near
+~~~
+
+Keep one comparison at fixed launch strength. In a second comparison multiply the farther launch strength by about 1.19705 to match the **linear continuum** central sample. Re-solve the constraints after changing strength. This matches neither the energy nor the full waveform. At 12 cells per unit the [discrete linear prediction](../results/dispersion.json) would require a factor of 1.34651. With the continuum factor the farther discrete signal reaches only 88.90% of the nearer one. Use this discrepancy to assess grid error before interpreting any change in nonlinear transfer.
+
 ## A conditional test for an evolving metric
 
 Call `timing_bounds(D, slabs, radius=0.375, speed_error=0, radius_error=0)`. Each slab contains duration and four nonnegative speed caps in the order **(dt, +x, −x, +z, −z)**. Use consecutive positive durations beginning at zero. The same coordinate time, frame and spatial axes must be used for all four inputs and for the target. For a spatial metric γ, lapse α and shift β, the pointwise maxima of ±dxⁱ/dt for future causal curves are ∓βⁱ + α√γⁱⁱ. This follows by maximizing the coordinate component over the velocity ellipsoid γ(v+β,v+β) ≤ α². Each cap must cover its sign over every relevant path during the whole slab.

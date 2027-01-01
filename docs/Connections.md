@@ -35,7 +35,14 @@ Writing the other two scaled coordinates as X,Y, the xy component of Tₓ is −
     J(t) = t ∫ from μ₀ to 1 F(μ,t) dμ
     hₓᵧ/p = −2J(t),     Kₓᵧ/p = J′(t).
 
-Here h is the linear metric perturbation and K = −∂ₜh/2 in the unit-lapse, zero-shift linear limit. The factor 1/2 from the spherical mean has been included. The moving lower endpoint contributes zero since L vanishes there. On this interval F is a polynomial of degree at most ten in μ. Integrate the monomials exactly or use six-point Gauss–Legendre quadrature on the clipped interval. The scaled first-order values at t = D are
+Here h is the linear metric perturbation and K = −∂ₜh/2 in the unit-lapse, zero-shift linear limit. The factor 1/2 from the spherical mean has been included. The moving lower endpoint contributes zero since L vanishes there. On this interval F is a polynomial of degree at most ten in μ. Integrate the monomials exactly or use six-point Gauss–Legendre quadrature on the clipped interval. A change of variable gives a distance law. Set s = 4(t² + D² − 2tDμ). Then t dμ = −ds/(8D), Z = (t² − D² − s/4)/D, and the integral over s runs from 4(t − D)² to 1. At t = D the lower limit is stationary, Z = −s/(4D) and its time derivative at fixed s is 2. Thus
+
+    √3 Kₓᵧ/p = (1/D) ∫₀¹ (1−s)⁷ [−1 + 3s + 3s²/(8D²)] ds
+             = (1 − 80D²)/(960D³).
+
+The first three moments of (1−s)⁷ are 1/8, 1/72 and 1/360. For D > 1/2 the magnitude strictly decreases, since its derivative is (3 − 80D²)/(960D⁴). Moving the pump outward therefore changes the reference amplitude as well as the arrival time. The [matched control](TimingSDK.md#match-the-central-amplitude-at-two-distances) corrects the reference amplitude in the continuum linearization.
+
+The scaled first-order values at t = D are
 
 | D | √3 hₓᵧ / p | √3 Kₓᵧ / p |
 |---:|---:|---:|

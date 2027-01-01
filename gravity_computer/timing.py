@@ -29,6 +29,17 @@ def flat_contact(D: Number) -> Fraction:
     return max(_HALF, _offset(D) - _HALF)
 
 
+def flat_pump_xy(D: Number) -> Fraction:
+    """Return sqrt(3) K_xy/p at the origin at t=D in the linear limit.
+
+    This is the single positive half-radius seed at +D with polarization
+    (Tx-Ty)/sqrt(3) and launch factor 2p. It measures one component at one
+    time. For the pair with signs c at -D and d at +D, multiply by d-c.
+    """
+    distance = _offset(D)
+    return (1 - 80*distance**2) / (960*distance**3)
+
+
 def flat_sphere_reachable(D: Number, radius: Number, t: Number) -> bool:
     """Is there a point on the sphere in all four causal futures at time t?"""
     d = _offset(D)
