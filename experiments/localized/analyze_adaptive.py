@@ -27,7 +27,10 @@ def analyze(path):
             states.append(state[:10])
             times.append(t)
         record["rays"] = {}
-        for j in sorted({1, cadence//16, cadence//4, len(states)-1}):
+        prefixes = {1, cadence//16, cadence//4, len(states)-1}
+        if path.name == "a32" and row == "00":
+            prefixes.update(range(1,len(states)))
+        for j in sorted(prefixes):
             if 0 < j < len(states):
                 try:
                     bundle = track(states[:j+1],h,times[:j+1])

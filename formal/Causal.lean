@@ -97,6 +97,47 @@ theorem rightEntry (δ : Nat) (ss : List Slab) (h r x : Int)
   have hh := totalTravel _ _ _ _ _ path
   omega
 
+-- A ball of coordinate radius at most r+dr lies in the enlarged
+-- projected interval. The speed allowance dv applies to each direction.
+def clearance (ss : List Slab) (h r : Int) (dr dv : Nat) : Int :=
+  h - r - dr - (max (travel Slab.plus 0 ss) (travel Slab.minus 0 ss) : Nat)
+    - (dv*duration ss : Nat)
+
+theorem targetClearance (ss : List Slab) (h r : Int) (dr dv : Nat) :
+    (∀ x, Bounded Slab.plus dv ss (-h) x →
+      clearance ss h r dr dv ≤ -(r+dr)-x) ∧
+    (∀ y, Bounded Slab.minus dv ss (-h) (-y) →
+      clearance ss h r dr dv ≤ y-(r+dr)) := by
+  have p := addError Slab.plus 0 dv ss
+  have m := addError Slab.minus 0 dv ss
+  simp only [Nat.zero_add] at p m
+  unfold clearance
+  constructor
+  · intro x hx
+    have hl := totalTravel _ _ _ _ _ hx
+    omega
+  · intro y hy
+    have hr := totalTravel _ _ _ _ _ hy
+    omega
+
+theorem strictExclusion (ss : List Slab) (h r x : Int) (dr dv : Nat)
+    (positive : 0 < clearance ss h r dr dv)
+    (inside : -(r+dr) ≤ x ∧ x ≤ r+dr) :
+    ¬ Bounded Slab.plus dv ss (-h) x ∧ ¬ Bounded Slab.minus dv ss (-h) (-x) := by
+  have bounds := targetClearance ss h r dr dv
+  constructor
+  · intro hl
+    have := bounds.1 x hl
+    omega
+  · intro hr
+    have := bounds.2 x hr
+    omega
+
+-- Time unit 1/16, speed unit 1/100, length unit 1/1600.
+-- Radius 0.425+0.010 and speed 0.83+0.20 leave one length unit.
+theorem sampleAllowance :
+    clearance [⟨1,83,83⟩] 800 680 16 20 = 1 := by decide
+
 -- An exact characterization for the projected intervals alone.
 -- p and m are cumulative distances in the positive and negative directions.
 theorem localOverlap (h r p m : Int) (hr : 0 ≤ r) :
@@ -135,6 +176,9 @@ theorem crossingTest (b target v n d : Int) :
 #print axioms noOverlap
 #print axioms leftEntry
 #print axioms rightEntry
+#print axioms targetClearance
+#print axioms strictExclusion
+#print axioms sampleAllowance
 #print axioms localOverlap
 #print axioms firstCrossing
 #print axioms crossingTest
