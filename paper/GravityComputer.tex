@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--113 derive finite-packet responses, two resonant routes, energy bounds and a tabletop phase test.
+Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--115 address finite packets, energy bounds, phase transfer and monotone restoration.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -4143,6 +4143,129 @@ pump phases electrically and has no gravitational input.
 In \code{experiments/resonance}, run the three scripts
 \code{cubic\_exact.py}, \code{cubic\_packets.py} and \code{mixer.py}.
 \code{formal/Cubic.lean} covers finite algebra only.
+
+\newpage
+\section{Selective amplitude restoration without ringing}
+
+A stable equilibrium can have an oscillatory approach. Conversely,
+one well behaved output can hide an unstable internal state. We
+separate these two tests. The example is an electronic model with an
+external supply, clock and reset. Its coupling is not derived from
+vacuum gravity.
+
+\para{What to damp}
+Hold a normalized signed amplitude $f$ during one readout. A scalar
+negative gradient flow for
+$V=(1+f^2)y^2/2-2fy$ gives
+\[
+ \tau\dot y=2f-(1+f^2)y,\qquad R(f)=\frac{2f}{1+f^2},\qquad
+ 1-sR(f)=\frac{(f-s)^2}{1+f^2}\quad(s=\pm1).
+\]
+The equilibrium error decays exponentially, without overshoot.
+The sign survives and the rail error is quadratic. A wrong sign
+cannot be corrected. The complex radial extension $2a/(1+|a|^2)$
+has zero radial derivative at unit modulus but transmits phase
+errors unchanged. Timing and polarization require separate control.
+
+\para{A two-state implementation}
+Use two analog multipliers with $W=XY/(10\,\mathrm V)+Z$, each
+feeding an RC section followed by gain 2.5. Set $P=4$ V and
+$F=Pf$. For feedback output $C$ use $(X,Y,Z)=(F,-S,1.6\,\mathrm V)$.
+For useful output $S$ use $(F,C+P,0)$. With $c=1+C/P$, $y=S/P$
+and time in units of the slow RC, allow delay $d$ on the $S$ return,
+\[
+ \delta c'=2-c-fy(t-d),\qquad y'=fc-y .
+\]
+The scalar equation is the fast-branch limit at zero delay. Choose
+$10$ k$\Omega$ with 1 nF on $C$ and 10 nF on $S$, giving
+$\delta=0.1$ and slow time $100\,\mu$s. Precharge the two capacitor
+nodes to $-1.6$ V and zero through isolated switches. Hold until the
+return history clears, then release. The ideal analysis assumes
+$c(0)=0$ and $y(t)=0$ for $t\le0$. The evaluation time excludes
+precharge and recording the preceding answer.
+
+\para{A delay margin for a held step}
+For fixed $0<|f|\le1.1$ and constant $0\le d\le0.05$, elimination
+gives
+\[
+ \delta y''+(1+\delta)y'+y+f^2 y(t-d)=2f .
+\]
+Let $s=\operatorname{sgn} f$ and $h=e^{\alpha t}s y'$ with
+$\alpha=4$, extended by zero before release. It starts at zero
+with $h'(0+)=2|f|/\delta$. The differentiated equation reads
+\[
+ \begin{aligned}
+ \delta h''+(1+\delta-2\delta\alpha)h'
+ &=\big[-(1-\alpha)(1-\delta\alpha)-f^2e^{\alpha d}\big]h\\
+ &\quad+f^2e^{\alpha d}\big[h(t)-h(t-d)\big].
+ \end{aligned}
+\]
+The bracket exceeds $0.32$. While $h$ increases the right side is
+nonnegative. An integrating factor for $h'$ rules out a first zero
+of $h'$ at finite time. Thus $sy$ increases. Since $c\le2$,
+$sy$ is bounded by $2|f|$. Successive limits in the two filters give
+$y\to R(f)$. Zero drive stays at zero.
+
+\newpage
+\section{A settling budget and the return of disturbances}
+
+\para{When to sample}
+The zero-delay positive decay rates are
+\[
+ \lambda_\pm=\frac{1+\delta\pm\sqrt{(1-\delta)^2-4\delta f^2}}{2\delta}.
+\]
+For $0.9\le |f|\le1.1$ the slower rate exceeds two and
+$\lambda_+/(\lambda_+-\lambda_-)<1.5$. The zero-delay step residual
+is at most $1.5e^{-2t}$ by solving with zero initial slope. The
+delayed signed step solves the same equation with extra forcing
+$f^2s[y(t)-y(t-d)]\ge0$. The undelayed impulse kernel is a positive
+multiple of $e^{-\lambda_-t}-e^{-\lambda_+t}$. Thus the delayed
+step is at least as advanced and still monotone. At $500\,\mu$s,
+\[
+ |y-s|\le0.01/1.81+1.5e^{-10}<0.0056.
+\]
+This leaves $0.0944$ for additive error before another ideal held
+and reset stage. It gives no asynchronous cascade theorem.
+
+\para{Stability of both states}
+Compare solutions with identical prescribed drives and delays, even
+varying within the stated bounds. Write $u,v$ for differences in
+$c,y$ and $W^2=\delta u^2+v^2$. Then
+\[
+ (W^2)'/2=-u^2-v^2+fu[v(t)-v(t-d)].
+\]
+Once the last $0.05$ time units are within the evolution, put $M$
+equal to the maximum of $W$ in that window. Since
+$|v'|\le\sqrt{1+k^2}W$ with $k=1.1/\sqrt\delta$,
+\[
+ D^+W\le-W+bM,\qquad b=0.05 k\sqrt{1+k^2}.
+\]
+At zero use the norm of the delayed forcing. Since
+$0.3+b e^{0.015}<1$, a first upward crossing of a decaying
+exponential envelope with rate $0.3$ is impossible. Start with the
+maximum over the first window. This controls sensitivity to stored
+errors, independently of the monotone step proof.
+
+\para{Controls that should fail}
+With equal RC, zero delay and $f=1$, the first peak is
+$1+e^{-\pi}$. Even with $\delta=0.1$, switching from the equilibrium
+at 1 to drive 1.1 without reset gives $y'(0+)=0.1$ while the target
+falls to $0.99548$. The ideal delayed simulation in
+\code{experiments/settling.py} tests 402 signed drives on three
+meshes. The finest sampled rail error is $0.005554$. Independent inverse Laplace sums agree within $3\cdot10^{-9}$ on six delayed trajectories.
+\code{formal/Settling.lean} checks finite identities. Measure both
+states, extra amplifier poles, reset errors, load and supply energy
+before inferring bench performance.
+
+\para{What gravity would have to supply}
+For useful error $e$ and returning disturbances $z$, sufficient local
+inequalities are $D^+e\le-\lambda e+a z$ and
+$D^+z\le-\mu z+b e$ with positive decay rates, nonnegative couplings
+and $ab<\lambda\mu$. Then $e+wz$ decays for $wb<\lambda$ and
+$a<w\mu$. Excluding blow-up requires a norm that controls continuation
+of the physical solution. A bound on signal amplitude cannot provide
+that conclusion. Radiated history and pump backreaction must be
+included wherever they can return.
 
 \newpage
 \section*{Reproducing the calculations}

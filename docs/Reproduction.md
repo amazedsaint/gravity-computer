@@ -8,6 +8,16 @@ python3 -m examples.add 5 3
 
 Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks the circuit under its specified interaction rule. Whether gravity supplies that interaction is a separate question.
 
+## Selective restoration
+
+The [settling test](Settling.md) checks two signs, unequal time constants, a delayed return and two failure controls. Compare [the numerical record](../results/settling.txt) with the analytic inequalities.
+
+~~~sh
+python3 experiments/settling.py
+python3 -m unittest discover -s tests -p test_settling.py
+lean formal/Settling.lean
+~~~
+
 ## Reproduce the gravity converter
 
 Start with the [experiment guide](Conversion.md). You can check the existence of both pulse settings with standard Python alone. Install the transport dependencies to evolve the rays, compare waveforms and check the tensor equations independently.
@@ -99,7 +109,7 @@ python3 experiments/relay/two_modes.py
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 451 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 456 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

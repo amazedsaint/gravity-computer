@@ -27,6 +27,7 @@ Error bounds and resource scaling ───────────────�
 | Pump energy | [Sharp radius exponent and two-output budget](EnergyBounds.md) for a single internal pole at any delay | Additional internal cones, nonlinear remainder and depletion |
 | NAND and history | [Scheduled spectral circuit](RelayTest.md), [reversible model](Pump.md) | Measure the radiation record and account for each supplied path |
 | Collapse | [Localized tests](PairVerdict.md), limited readout | Evolve the actual finite source, check constraints and accessible exits |
+| Selective restoration | [Monotone delayed electrical model](Settling.md) and contraction for a shared drive | Measure reset error, extra poles, loads and power. Bound the return of gravitational error modes independently. |
 | Experiment | [Voltage analog](Tabletop.md), simulated | Measure calibrated transfer, loading, power and all word transitions |
 
 ## Research cycles

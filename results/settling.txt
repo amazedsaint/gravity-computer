@@ -1,0 +1,7 @@
+Ideal RC model, upper drive 1.1, ratio .1, delay .05, time 5
+monotone and contraction margins 0.322102663 0.060982496
+60 steps/RC, max rail error 0.005553788, min directed increment 2.517e-08, zero delay analytic error 5.940e-12, mesh difference n/a
+120 steps/RC, max rail error 0.005553788, min directed increment 1.243e-08, zero delay analytic error 3.663e-13, mesh difference 6.428e-07
+240 steps/RC, max rail error 0.005553788, min directed increment 6.175e-09, zero delay analytic error 2.320e-14, mesh difference 3.756e-08
+Six delayed steps vs inverse Laplace sum, maximum difference 2.375e-09
+Equal RC peak 1.04321392, stale state 1 -> 1.1 peak 1.00613334, stale final target 0.99547511

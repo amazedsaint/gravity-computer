@@ -16,6 +16,7 @@ python3 experiments/transport/reversal_certificate.py
 python3 experiments/transport/reversal.py
 python3 experiments/transport/mode.py
 python3 experiments/tabletop.py
+python3 experiments/settling.py
 python3 -m examples.bridge
 python3 experiments/resonance/quartic.py
 python3 experiments/resonance/check_riemann.py

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a stable circuit ring?</title>
+<style>
+body{margin:0;background:#f4f5ef;color:#183840;font:16px/1.5 system-ui}
+main{max-width:860px;margin:auto;padding:4vw}h1{font:clamp(32px,5vw,54px) Georgia;margin:8px 0}
+header{letter-spacing:.14em;font-size:13px;font-weight:bold;color:#006c70}
+section{background:white;padding:20px;border-radius:10px;margin:16px 0}
+.controls{display:flex;gap:18px;flex-wrap:wrap}label{flex:1;min-width:190px}
+select,input{margin-top:6px;width:100%;font:inherit;accent-color:#006c70}
+svg{width:100%;margin-top:12px}text{font:15px system-ui;fill:#415a62}
+small{color:#4f636c}strong{color:#006c70}#metric{font-size:20px}
+a{color:inherit}.flag{color:#a84924}
+</style>
+<main>
+<header>GRAVITY COMPUTER / ELECTRONIC ANALOG</header>
+<h1>Does a stable circuit ring?</h1>
+<p>Hold one signed input near +1. Watch the output approach its steady level. Try equal time constants or keep the state from a preceding +1 input. The equations are symmetric under reversing both signal signs.</p>
+<section>
+<div class="controls">
+<label>Step preparation<select id="mode"><option value="reset">Fast feedback, reset</option><option value="equal">Equal RC, reset</option><option value="old">Fast feedback, no reset</option></select></label>
+<label>Drive <strong id="fval"></strong><input id="drive" type="range" min="90" max="110" value="110"></label>
+<label>Feedback delay <strong id="dval"></strong><input id="lag" type="range" min="0" max="35" value="5"></label>
+</div>
+<svg viewBox="0 0 680 270" role="img" aria-label="Normalized output versus elapsed microseconds">
+<path d="M52 20V232H662" fill="none" stroke="#789"/>
+<g id="axes"></g><path id="equilibrium" stroke="#a84924" stroke-width="2" stroke-dasharray="6 4"/>
+<path id="trace" fill="none" stroke="#006c70" stroke-width="2.5"/>
+<text x="585" y="267">Time (µs)</text>
+</svg>
+<div id="metric" aria-live="polite"></div>
+<p id="status"></p>
+<small>Teal shows the simulated output. The dashed line marks 2f/(1+f²). Without reset the vertical scale zooms in on the transition. A reading inside the band can still conceal overshoot.</small>
+</section>
+<p>The slow time constant is 100 µs. Fast feedback uses a 10 µs return branch. The display uses forward Euler steps of 0.02 µs for an ideal model. The proof assumes reset, a held drive and at most 5 µs constant delay. It gives no guarantee about gravitational dynamics.</p>
+<a href="../docs/Settling.md">Read the proof and bench procedure</a>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const f=el("drive").value/100, d=+el("lag").value, mode=el("mode").value;
+ const old=mode==="old", delta=mode==="equal"?1:.1, step=.0002;
+ const target=2*f/(1+f*f), y=[old?1:0], l=50*d;
+ let c=old?1:0;
+ el("dval").textContent=d+" µs";el("fval").textContent=f.toFixed(2);
+ for(let i=0;i<25000;i++){
+   y.push(y[i]+step*(f*c-y[i]));
+   c+=step*(2-c-f*y[Math.max(0,i-l)])/delta;
+ }
+ const bottom=old?Math.min(.982,Math.min(...y)-.002):0;
+ const top=old?Math.max(1.018,Math.max(...y)+.002):Math.max(1.15,Math.max(...y)+.05);
+ const X=i=>52+610*i/25000,Y=v=>232-210*(v-bottom)/(top-bottom);
+ let axes="",path="";
+ for(let i=0;i<=5;i++)axes+='<text x="'+X(i*5000)+'" y="249" text-anchor="middle">'+i*100+'</text>';
+ for(const t of old?[bottom,1,top]:[0,.5,1])axes+='<text x="47" y="'+(Y(t)+5)+'" text-anchor="end">'+t.toFixed(old?3:1)+'</text>';
+ el("axes").innerHTML=axes;
+ for(let i=0;i<=25000;i+=25)path+=(i?"L":"M")+X(i)+" "+Y(y[i]);
+ el("trace").setAttribute("d",path);el("equilibrium").setAttribute("d","M52 "+Y(target)+" H662");
+ el("metric").textContent="Peak "+Math.max(...y).toFixed(5)+"  ·  At 500 µs "+y.at(-1).toFixed(5)+"  ·  Target "+target.toFixed(5);
+ const certified=mode==="reset" && d<=5;
+ el("status").className=certified?"":"flag";
+ el("status").textContent=certified?"The analytic monotonicity guarantee applies.":"Outside the sufficient monotonicity conditions. Check the transient before using the output.";
+}
+document.addEventListener("input",draw);draw()
+</script>
+</html>

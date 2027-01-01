@@ -8,6 +8,12 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Can we correct amplitude without introducing ringing?
+
+A two-multiplier electrical model reduces a 10% amplitude error to less than 0.56% in 500 µs with a held drive, explicit reset and a bounded feedback delay. Equal time constants allow overshoot. A separate contraction estimate controls internal perturbations. The vacuum calculation has no demonstrated equivalent.
+
+[Try the switching controls](examples/settling.html) · [Read the stability proof](docs/Settling.md) · [Check the simulated responses](results/settling.txt)
+
 ## Repeating a frequency with two phase conjugations
 
 The [cubic vacuum calculation](docs/Cubic.md) carries a shared field to two spacelike separated receiver centers. [Explore the delay](examples/cubic.html) and compare the [uniform amplitude bound](docs/CubicBound.md) with the explicit compact spectra. [Three electronic mixers](docs/Mixer.md) can test a failure of phase-based readout. This bench experiment uses electrical supplies.
