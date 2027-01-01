@@ -7,6 +7,8 @@
 !results/pump.json
 !results/critical.json
 !results/adaptive.json
+!results/delayed.json
+!results/dispersion.json
 !results/strong_pump.txt
 !results/directional.txt
 !results/self_certificate.txt

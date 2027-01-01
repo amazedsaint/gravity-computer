@@ -28,6 +28,8 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Vacuum focusing and two-port tests
 
+For the [displaced pulses](Delayed.md#reproduce), run `python3 tools/delay_audit.py --full` to recompute the Fourier calibration through 48 cells per unit and audit the 128 measured evolutions. The default suite recomputes the smaller grids. The [equation checks](EquationsAudit.md) contract the Ricci tensor independently of the evolution kernel and test the spatial constraints. Use the [raw replay commands](Delayed.md#reproduce) to regenerate the sampled fields and repeat the half-turn check. The [timing SDK](TimingSDK.md) gives the assumptions behind the arrival estimates.
+
 For the [adaptive study](Adaptive.md#reproduce) run `python3 tools/adaptive_audit.py`. The default checks include the [horizon tests](Horizon.md), [null ray controls](Rays.md), mesh and ADM speed checks, and the [conditional travel SDK](CausalSDK.md). The archive holds diagnostics. Regenerate field crops with the separate evolution driver.
 
 The [uniform-grid protocol](Pilot.md) includes raw data collection commands. Run `python3 tools/critical_audit.py` for the numerical record and `python3 experiments/localized/check_focus.py` for the flat and Schwarzschild expansion tests. The [critical SDK](CriticalSDK.md) illustrates matched grid comparisons and the [operating interval proof](OperatingWindow.md).

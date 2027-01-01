@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.8.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.9.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational waves power a reusable NAND? A weak vacuum interaction gives equal scalar readings at two ports. A finite pump increases one signed projection but worsens the full sampled waveform. Even the best common background subtraction leaves over 100\% worst error in the tested stronger receiver case. A strong pump gives a marginal surface candidate before the sampled input rays reach it. The warning survives erasure of both inputs. The collapse threshold remains unresolved. A prescribed reversible model gives a sharp error below 3.747\% on real errors and a cubic design corrects phase and amplitude. Gravitational restoration and isolated radiation of history remain open.
+Can gravitational waves power a reusable NAND? Two ports recover the signed answer in a weak interaction. A strong central pump gives an early marginal surface candidate even with the data erased. Two displaced pumps raise a signed projection but worsen waveform fidelity. At the sampled ports even an affine correction would need gain above 300,000 for the tested delayed settings. We check the reduced equations independently and quantify numerical dispersion against an exact linear signal. A prescribed reversible mode model restores both outputs. Restoration by gravity and isolated radiation of history remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -1480,7 +1480,7 @@ python3 tools/check_proofs.py
 The first command checks null expansions on analytic slices. The second reads the saved numerical observations. With a compiled kernel in the directory specified by \code{SOLVER\_DIR}, the driver \code{experiments/localized/critical\_cases.sh} takes an empty output directory and repeats the scans. Use the audit's \code{--collect} option to read that directory.
 
 \para{Verification boundary}
-The 215 Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates, common subtraction and conditional travel bounds. The analytic arguments, geometric diagnostics, evolutions and numerical signs require independent review.
+The 240 Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates, common subtraction and conditional travel bounds. The analytic arguments, geometric diagnostics, evolutions and numerical signs require independent review.
 
 \newpage
 \section{Does the focus precede the inputs?}
@@ -1621,6 +1621,178 @@ python3 tools/adaptive_audit.py
 \end{verbatim}
 
 \newpage
+\section{Checking the equations without reusing the source formula}
+
+To interpret a small sign response, first test the equation being advanced. With $C_a=g_{ad}g^{bc}\Gamma^d_{bc}$ the reduced system used here sets
+\[
+ F_{ab}= R_{ab}-\tfrac12(\nabla_a C_b+\nabla_b C_a)=0.
+\]
+The two terms cancel every second derivative except the wave operator $-\tfrac12g^{cd}\partial_c\partial_d g_{ab}$. Vacuum requires $R_{ab}=0$. In the continuum the contracted Bianchi identity gives a homogeneous wave equation for $C$ on a reduced solution [12]. Its initial data, normal derivatives and boundary conditions matter.
+
+\para{An independent contraction}
+Prescribe arbitrary second-order spatial Taylor data for the metric and affine spatial data for its time derivative at one event. The finite differences are exact on these polynomials in real arithmetic. Supply the unknown second time derivatives from the actual compiled numerical update. Independently differentiate the Levi-Civita connection, including the inverse metric, by complex steps of size $10^{-24}$. Contract directly using
+\[
+ R_{ab}=\partial_c\Gamma^c_{ab}-\partial_b\Gamma^c_{ac}
+       +\Gamma^c_{cd}\Gamma^d_{ab}-\Gamma^c_{bd}\Gamma^d_{ac}.
+\]
+For 64 generic local data sets with nonzero shift and no imposed constraints, the largest absolute component of $F$ was $1.05\cdot10^{-14}$ while that of Ricci was $1.805$. Local agreement with the reduced system alone would therefore be a poor test of vacuum.
+
+\para{Enforcing and breaking the constraints}
+Use $\gamma=\psi^4 I$ and $K=\psi^{-2}P$ with $P$ trace free. Independently construct $P$ from the third derivatives of the compact potential in Section 7 and check its divergence and trace. In these conventions, with $n$ the future unit normal,
+\[
+ H=2G_{nn}=-8\psi^{-5}\Delta\psi-\psi^{-12}|P|^2,\qquad
+ M_i=-G_{ni}=\psi^{-6}\partial_j P_{ji}.
+\]
+Choose the Hessian trace to set $H=0$, with free trace-free part and gradient. Set unit lapse and zero shift initially, $\partial_t g_{00}=0$ and $\partial_t g_{0i}=-2\partial_i\log\psi$. Across 64 constrained cases the peak absolute component of $C$, $F$ and Ricci was below $3.4\cdot10^{-15}$.
+
+Increasing $\Delta\psi$ by $1/8$ and $\partial_xP_{xy}$ by $1/2$ deliberately gives $H=-\psi^{-5}$ and $M_y=\psi^{-6}/2$. All 64 defective cases reproduced both predictions within $10^{-11}$ despite passing the $C$ and $F$ checks. On the loaded $p=2500$ slice, direct exterior sums at three points agree with the FFT potential within $5\cdot10^{-16}$ at $n=12$. These tests verify the local algebra and the discretized potential evaluation. Convergence of the evolved constraints needs a separate calculation.
+
+\newpage
+\section{How robust is the early trapping warning?}
+
+We recompute $H$ and $M$ from stored spatial metrics and their time derivatives without substituting the reduced evolution equation. Reconstruct $K$ as in Section 44. Use fourth-order centered differences to compute the spatial connection, its derivatives and $D_i K_{jk}$. Form
+\[
+ H={}^{(3)}R+(\operatorname{tr} K)^2-|K|^2,\qquad
+ M_i=D^j K_{ji}-D_i\operatorname{tr}K.
+\]
+Take root mean squares with physical volume weights $\sqrt{\det\gamma}$ and physical tensor norms. The reference scales are the root mean squares of
+$\sqrt{|{}^{(3)}\!\operatorname{Ric}|^2+(\operatorname{tr}K)^4+|K|^4}$ and $|DK|$. A small denominator can inflate a relative error.
+
+\para{An analytic check}
+On $\gamma=\operatorname{diag}(1,e^{2ax},1)$, take $K_{yy}=x\gamma_{yy}$, all other entries zero, with unit lapse and constant shift $\beta^x=b$. The plane has Gaussian curvature $-a^2$ and the extrinsic terms in $H$ cancel. Thus $H=-2a^2$, $M=(-1-ax,0,0)$. At $a=0.7,b=0.3$ and resolutions $8,16,32$ the two RMS discrepancies decrease by about sixteen per doubling, as expected for the stencils.
+
+\para{Central R pump}
+For the 00 run at strength 2500, evaluate the ball $r<1/2$ at $t=1/16$. Repeat the angular validation of Section 44 at radial displacements $\pm1,\pm2,\pm4,\pm6$ percent. A pair passes if both inner maxima are negative and the outer outgoing minimum is positive.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & RMS $H$ & RMS $M$ & Relative $H$ & Relative $M$ & Pairs passing\\
+\midrule
+16 & .34260 & .13663 & .14657 & .04654 & 1/4\\
+24 & .12400 & .04294 & .05237 & .01436 & 3/4\\
+32 & .04944 & .01588 & .02083 & .00530 & 4/4\\
+40 & .02255 & .00708 & .00949 & .00236 & 4/4\\
+48 & .01153 & .00358 & .00485 & .00119 & 4/4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $n=48$ even the 1\% inner displacement has outgoing and ingoing maxima $-0.00462,-0.03985$ with outer outgoing minimum $+0.00467$. The result strengthens the warning for this launch. The residuals are different observables with different dimensions from the expansions. They give no rigorous error bars on those signs.
+
+Andersson, Mars and Simon [22] relate strict stability to the principal eigenvalue of a normal variation operator. Sampled radial offsets provide no such eigenvalue. An event horizon is a different, global question. OpenAI's manuscript [18] also illustrates why a failed search for a trapped surface need not imply dispersal.
+
+\newpage
+\section{Four sign interventions on a common initial metric}
+
+\para{Change the timing without leaking the signs}
+Moving a complete spherical shell into $1/2<r<5/2$ would intersect the data supports. The conformal source would acquire cross terms unless the seed tensors were pointwise orthogonal. The initial elliptic field could then encode the signs at a distance. Instead, use two half-radius pump balls at $z=\pm D$, $D>1/2$, and the unit data balls at $x=\pm 3/2$. Their center distances satisfy $\sqrt{9/4+D^2}>3/2$ and $2D>1$. Thus all four signs leave the full source, initial spatial metric and ADM energy unchanged.
+
+Use the phase-coded data of the two-port experiment and pump polarization $U=(T_{e_x}-T_{e_y})/\sqrt3$. Write
+\[
+ P=\varepsilon(aL+bR)+2p[cU(2(x+D e_z))+dU(2(x-D e_z))].
+\]
+Here $x$ denotes a spatial vector and $a,b,c,d=\pm1$ independently. The standard settings are $D=5/4$, $p=3$, $\varepsilon=0.01$. The launch specifies extrinsic curvature. It generically contains both ingoing and outgoing parts, as the initial-data distinction in [20] suggests. We have not prepared a purely ingoing shell.
+
+\para{Common access}
+In flat space at radius $r$, the larger of the two squared distances to the data centers is $9/4+r^2+3|x_1|$. The corresponding quantity for the pumps is $D^2+r^2+2D|x_3|$. Both are minimized on the $y$ axis. The first common access times for the closed supports are therefore
+\[
+ t_{\rm ball}=\max(1/2,D-1/2),\qquad
+ t_{\rm sphere}=\max(\sqrt{9/4+r^2}-1,\sqrt{D^2+r^2}-1/2).
+\]
+At $D=5/4$ these are $0.75$ and $0.805038$ for a centered target of radius $3/8$. Tangency gives no finite-amplitude arrival guarantee. In curved data apply the directional budgets of Section 46 to both axes and intersect the projected rectangle with the ball. Endpoint speeds from word 0000 suggest a contact budget near $0.747$ at $n=16$. Other words and complete time slabs require their own bounds.
+
+\para{Local dependence}
+For a fixed field component at one point take $W=2^{-4}\sum abcd\,X_{abcd}$. If flipping any one selected sign changes each of its eight pairs by at most $e$, pairing terms gives $|W|\le e/2$. An absent influence gives zero. The absent input can vary across the target. Take the contrast before any spatial norm. A zero four-sign component still permits a useful response even in one pump sign. A gate is evaluated separately at each fixed $(c,d)$.
+
+\newpage
+\section{A calibration with an exact amplitude}
+
+\para{Why phase matters}
+In the linearized problem the spatial perturbation has initial velocity $-2P$ and zero displacement. At the origin in unbounded flat space the solution is $-2t$ times the spherical mean of $P(t\omega)$. Thus the direct data contribution has support in $[1/2,5/2]$ and the pump contribution in $[D-1/2,D+1/2]$. At $D\ge3$ there is no simultaneous nonzero direct signal at the origin. Even with overlapping windows, identical pump signs cancel there because $U$ is odd about its own center. Opposite signs add.
+
+\para{A single positive seed at $+D$}
+Set $\mu=\omega_z$, $Z=2(t\mu-D)$, $s=4(t^2+D^2-2tD\mu)$ and $L=(1-s)_+$. Section 7 gives
+\[
+ U_{xy}=4ZL^7(-1+3s+2Z^2)/\sqrt3,\qquad
+ K_{xy}(0,t)/p=\partial_t\left(t\int_{-1}^1U_{xy}\,d\mu\right).
+\]
+Only $xy$ and $yx$ survive azimuthal averaging. For $|t-D|<1/2$ integrate over $\mu\ge (t^2+D^2-1/4)/(2tD)$. The moving endpoint contributes zero. The integrand is a polynomial of degree at most ten on this cap. Integrating the powers exactly at $t=D=5/4$ gives $-124/(1875\sqrt3)=-0.038182098$ to nine decimals. Cartesian quadrature with complex differentiation agrees within $4\cdot10^{-16}$ on 192 test pairs including the exterior.
+
+\para{What should the numerical grid return?}
+The fourth-order spatial stencil for a mode of wave vector $k$ gives
+\[
+ \omega_h^2=\frac4{h^2}\sum_i s_i(1+s_i/3),\qquad s_i=\sin^2(k_i h/2).
+\]
+Use the real part of the product of fourth-order Runge--Kutta polynomials evaluated at $i\omega_h\Delta t$. Weight each Fourier component by the discrete seed and the cubic interpolation to the origin. A separate real-space scalar update reproduces this result at $n=8$. A larger periodic box changes the $n=16$ trace by less than $10^{-10}$ at the sampled times.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Stencil at $5/4$ & Error at $5/4$ & Peak trace discrepancy\\
+\midrule
+8  & $-0.005496$ & 85.61\% & 0.032686\\
+12 & $-0.018414$ & 51.77\% & 0.024346\\
+16 & $-0.030595$ & 19.87\% & 0.009861\\
+24 & $-0.036944$ & 3.24\% & 0.001821\\
+32 & $-0.037804$ & 0.99\% & 0.000572\\
+48 & $-0.038108$ & 0.19\% & 0.000114\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the maximum absolute error at 15 times $j/8$. Only the linear reference goes to 48 here. At $p=0.001$, with the data erased and opposite pump signs, the full solver divided by $2p$ agrees with the discrete prediction within $6.3\cdot10^{-10}$ across $n=8,12,16$. The agreement exposes an error shared by well-implemented coarse grids.
+
+\newpage
+\section{Where the usable signal went}
+
+At $t=1.97$ project the full $K$ field in each ball of radius $1/2$ at $y=\pm1.5$ onto the scaled first-input template $T$. For each fixed pump phase pair define $M=(X_{00}-X_{01}-X_{10}+X_{11})/4$, $q=\langle M,T\rangle/(\varepsilon\|T\|^2)$ and $m=\|M\|/(\varepsilon\|T\|)$. Our signed target is $Y=(-1-a-b+ab)/2$. Thus the desired $q$ is $+1/2$, alongside three other coefficients of $-1/2$. Use the full relative error $E=\|X-\varepsilon YT\|/(\varepsilon\|T\|)$.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{delay.pdf}
+
+\parbox{.98\linewidth}{\small\textbf{Figure 6.} Left, the exact single-pump response, discrete prediction and normalized weak pair at $n=16$. Right, the ranges over four pump phases and both ports, with a matched data-only control at each grid. The target $q=0.5$ is far off scale. Bars are measured ranges.}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Off $10^8q$ & On $10^8q$ & On $\max 10^6m$ & On worst $E$ per phase\\
+\midrule
+8  & 1.348 & 1.522--1.823 & 1.332 & 33.87--34.29\\
+12 & 1.089 & 1.354--1.588 & 1.357 & 41.94--42.05\\
+16 & 1.006 & 1.322--1.471 & 1.381 & 41.75--41.80\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The projection rises on each matched grid. The total mixed norm falls slightly, from $1.393\cdot10^{-6}$ without pumps to at most $1.382\cdot10^{-6}$ with them at $n=16$. A larger component along the chosen direction can coexist with a smaller vector. Grid variations preclude a precise gain claim. At $n=12$, halving the data amplitude at fixed pump phases 00 nearly halves $q$, so the absolute mixed projection falls by about four.
+
+\para{A symmetry check}
+The proper rotation $\operatorname{diag}(1,-1,-1)$ swaps both the pumps and the ports. It preserves the data centers, each data polarization and the template. Consequently $q_-(c,d)=q_+(d,c)$ in the symmetric evolution. The full transformed fields agree to a maximum relative discrepancy of $1.6\cdot10^{-15}$ on the tested center and port arrays. Opposite phases redistribute the measured response between ports. They give no simultaneous improvement in fidelity.
+
+\newpage
+\section{An amplifier test with a numerical margin}
+
+\para{A conditional lower bound}
+Permit a fixed affine operation on the sampled tensor at one receiver, with any common offset and linear operator norm $G$. The offset cancels from the contrast. By Cauchy--Schwarz the output contrast in the child direction has magnitude at most $Gm$. Every row within $0.064$ relative error would put that signed contrast at least $0.5-0.064=0.436$.
+
+Across all 28 pumped settings the largest measured $m$ was $1.38122\cdot10^{-6}$. Even rounding the ceiling up to $1.45\cdot10^{-6}$ gives
+\[
+ 300000\,(1.45\cdot10^{-6})=0.435<0.436 .
+\]
+Thus every tested port would need gain above 300,000 in this class. The finite inequalities are checked in Lean. The ceiling is a condition on samples. It is neither a continuum error enclosure nor a bound on all possible gravitational interactions. A nonlinear stage, additional observables or a different time window can change the problem.
+
+\para{Limits of the measurement}
+The 124 signed trajectories comprise three grids with 16 phase words and four pump-off words per grid, plus four further 16-word controls. These reduce the Courant limit, enlarge the domain, increase $D$ or halve $\varepsilon$. Four weak controls bring the total to 128. We use uniform harmonic grids here so that all sign interventions share a discretization. The 0000 control includes searches around the origin and both pump centers. None of the local searches returned a candidate. This does not establish regular dispersal.
+
+Initial pump-region relative Hamiltonian residuals were $0.217,0.173,0.150$ at $n=8,12,16$. The peak central RMS Hamiltonian residual on seven slices was $0.0336,0.0229,0.0430$, without monotone improvement. In the central ball the peak RMS four-sign field component ranged from $1.44\cdot10^{-12}$ to $3.10\cdot10^{-12}$ across the standard grids. Its magnitude remains numerically uncertain. The shortfall in the sampled gate is much clearer than the existence or sign of a tiny new interaction.
+
+\para{Research connections and a decision}
+Critical-collapse studies [19,20] motivate independent gauges and tracking several centers. The short-pulse theorem [23] uses angular control of shear, which a single total energy cannot replace. OpenAI's high-frequency and projected-interaction manuscripts [24,25] motivate separate tests of focusing and mode transfer. The Brill and Teukolsky comparison [26] motivates calibration of the actual wave shape. Optical cascade experiments [27] measure whether the outgoing field switches another site. That remains the decisive physical test here.
+
+Before tuning stronger pumps, require the peak discrepancy across the linear trace to be below 1\% of its sampled peak, repeat with an independent slicing and verify the evolved constraints in the pump and receiver regions. Then measure the signed modes under refinement with direct child-launch controls. Our linear benchmark first clears this proposed trace criterion at $n=40$ among the grids tested. The corresponding nonlinear experiment remains open.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The runnable circuits use Python's standard library. The continuum calculations are separate. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -1640,6 +1812,8 @@ python3 experiments/localized/strong_pump.py
 python3 experiments/localized/directional.py
 \end{verbatim}
 The first two commands require only Python 3.10 or later. The two initial geometry calculations use NumPy and SciPy. The case list, solver, output table and numerical checks are included. The scan does not repeat the time evolutions in Section 29.
+
+For the four-sign and constraint studies, run \code{python3 tools/delay\_audit.py}. The \href{\repo/blob/main/docs/Delayed.md}{displaced-pump protocol} gives the independent equation checks, Fourier calculation, control cases and field replay commands. The \href{\repo/blob/main/docs/Connections.md}{research notes} give source locations and the distinctions between the external results and the hypotheses tested here.
 
 \para{Using the software}
 Install the package locally with \code{python3 -m pip install .} or import it from a source checkout. The following two tests exercise separate models.
@@ -1699,5 +1873,17 @@ For measured fields, \code{gravity\_computer.diagnostics.screen\_waveforms} take
 [20] T. W. Baumgarte, C. Gundlach and D. Hilditch. Critical collapse of vacuum spacetimes: Nakamura wave initial data. \arx{2606.27431}.
 
 [21] F. Pretorius. Notes on vacuum critical collapse. \arx{2612.21206}.
+
+[22] L. Andersson, M. Mars and W. Simon. Local existence of dynamical and trapping horizons. \arx{gr-qc/0506013}, Theorem 1 and Lemma 2.
+
+[23] D. Christodoulou. The formation of black holes in general relativity. \arx{0805.3880}, Theorem 17.1.
+
+[24] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/build/main.tex}{Vacuum gravitational collapse III. Vacuum waves and the focusing of light}. Manuscript, 30 December 2026.
+
+[25] OpenAI. \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/build/main.tex}{Vacuum gravitational collapse IV. Stabilization by focused gravitational waves}. Manuscript, 30 December 2026.
+
+[26] I. Su\'arez Fern\'andez, T. W. Baumgarte and D. Hilditch. Comparison of linear Brill and Teukolsky waves. \arx{2111.04752}.
+
+[27] D. Ballarini et al. \href{https://doi.org/10.1038/ncomms2734}{All-optical polariton transistor}. Nature Communications 4, 1778 (2013), Figs.\ 2--3.
 }
 \end{document}

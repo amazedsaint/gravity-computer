@@ -18,6 +18,14 @@ The runnable computer below uses an explicitly specified interaction between wav
 
 [Research paper](paper/GravityComputer.pdf) · [SDK](#run-the-research-sdk) · [Eleven OpenAI manuscripts](docs/Sources.md) · [Auxiliary wave experiment](docs/Pump.md) · [Scalar NAND](#two-receivers-can-read-nand) · [Worked circuits](examples/README.md) · [Validation](docs/Receiver.md) · [Reproduce](docs/Reproduction.md)
 
+## Can two delayed pulses restore the outputs?
+
+**None of 28 pump settings produced two reusable waves.** We moved the auxiliary energy into two separated pulses, reversed their signs independently and tested all four data words. The [128 evolutions and controls](docs/Delayed.md) show why it matters to measure the whole output. On the finest nonlinear grid, the projection of the two-bit interaction onto the intended waveform rose by 31–46%. The norm of the interaction itself fell by about 1%. The best projection there was 1.47 × 10⁻⁸ against a target of 0.5.
+
+![Central pulse calibration and the signed projection at both receivers](docs/delay.svg)
+
+A fixed linear correction with a common offset would need [gain above 300,000](docs/TimingSDK.md#what-would-a-downstream-linear-amplifier-have-to-do) on these sampled fields. The [independent equation checks](docs/EquationsAudit.md) and an exact flat-wave calculation separate two sources of error. The weak evolution agrees closely with the discrete prediction, yet that prediction misses the exact central amplitude by nearly 20% at this resolution. A finer test must establish convergence before the measured changes can be attributed to gravity. The [research connections](docs/Connections.md) explain why focusing, transfer into the right waveform and switching another gate need separate tests.
+
 ## Does the pump focus before the data arrive?
 
 **At strength 2,500 the pump appears to focus too early.** In the [adaptive study](docs/Adaptive.md) an [independent search](docs/Horizon.md) found a distorted marginal surface candidate by time 0.0625 on four grids. A slightly smaller surface had negative inward and outward expansions in every sampled direction. The same warning appeared with both inputs removed. At that time the fixed sphere alone still missed it.
@@ -68,6 +76,7 @@ python3 -m examples.screen
 |---|---|
 | [gravity_computer.pumped](docs/PumpedSDK.md) | Reverse a real-amplitude tree and audit every supply and record |
 | [gravity_computer.coherent](docs/Coherent.md) | Perturb complex coefficients separately at two ports and compute worst-case error |
+| [gravity_computer.timing](docs/TimingSDK.md) | Compute four-pulse arrival bounds and separate sign contributions with exact arithmetic |
 | [gravity_computer.causal](docs/CausalSDK.md) | Bound earliest possible entry and overlap with uncertain directional speeds |
 | [gravity_computer.critical](docs/CriticalSDK.md) | Compare matched pump runs and find a shared nominal interval under pump uncertainty |
 | [gravity_computer.diagnostics](docs/Diagnostics.md) | Supply four measured waveforms per port and a fixed child template |
@@ -407,10 +416,11 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [OperatingWindow.lean](formal/OperatingWindow.lean) | 16 | Common settings, endpoint uncertainty, optimal clearance and signed projection errors |
 | [Background.lean](formal/Background.lean) | 16 | Common subtraction, midpoint optimality and reconstruction from Gram matrices |
 | [Causal.lean](formal/Causal.lean) | 15 | Travel budgets, target clearance, overlap, uncertainty and crossing times |
+| [Timing.lean](formal/Timing.lean) | 25 | Four-support contact, contrasts, sign cancellation and the conditional amplifier bound |
 
-The 215 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 240 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
-To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses two external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py) and the [causal plot](tools/adaptive_plot.py).
+To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses three external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py) and the [delayed-pump plot](tools/delay_plot.py).
 
 Equations use ordinary text and local high-resolution images so readers can see them without a math renderer. Run `python3 tools/math_pages.py` to check all pages against their [editable sources](tools/math-source). See the [rebuild instructions](docs/Reproduction.md#equations-on-github).
 

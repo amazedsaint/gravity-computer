@@ -73,9 +73,11 @@ For example, at n = 32 the signed runs used side lengths 76, 76, 76, 76, 76, 72,
 
 At p = 10 no local candidate was detected by time 0.5. At 1,000 only n = 32 gave a candidate by the last valid slice, and all three runs stopped. At 1,500 and 2,000 detection times and solver survival depend on resolution. At 3,000 the n = 24 and 32 grids both gave early candidates. None establishes a dispersal endpoint or warrants fitting a critical exponent.
 
-## Next decisive experiment
+## A test of delayed focusing
 
-Delay focusing by launching a weaker incoming shell from farther out. Re-solve the joint constraints and calibrate the delay on pump-only and isolated input controls. Track multiple curvature centers with moving patches and a second slicing. Compare an enlarged outer domain, constraint residuals, and upper and lower arrival estimates for the same region. Reject early trapped samples. Seek a common region influenced by both inputs **before** focusing, then verify regular dispersal in all four words. Only a surviving setting should enter the perturbation, child-waveform and radiative-history tests.
+A concentric shell at the desired distance would intersect the data supports. The [displaced-pump experiment](Delayed.md) instead uses two weaker compact pulses with independent signs. The common metric survives every sign change. The pulses launch waves in both directions. Calibration against a flat wave shows substantial dispersion at the available nonlinear resolutions, and all tested settings fail the two-child test.
+
+Resolve each traveling pulse against the exact calibration and re-solve the joint constraints for any change of geometry. Track multiple curvature centers with moving patches and a second slicing. Compare an enlarged outer domain, constraint residuals, and upper and lower arrival estimates for the same region. Reject early trapped samples. Seek a common region influenced by both inputs **before** focusing, then verify regular dispersal in all four words. Only a surviving setting should enter the perturbation, child-waveform and radiative-history tests.
 
 ## Reproduce
 

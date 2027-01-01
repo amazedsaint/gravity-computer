@@ -25,6 +25,10 @@ python3 experiments/localized/check_strong.py
 python3 experiments/localized/check_focus.py
 python3 tools/critical_audit.py
 python3 tools/adaptive_audit.py
+python3 experiments/localized/check_equations.py
+python3 experiments/localized/adm_residual.py
+python3 experiments/localized/check_delayed.py
+python3 tools/delay_audit.py
 python3 experiments/localized/check_adaptive.py
 python3 experiments/localized/check_rays.py
 python3 experiments/localized/check_mots.py
