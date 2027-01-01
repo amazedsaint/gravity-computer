@@ -6,6 +6,14 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can one gate send its carrier to the next?
+
+**Yes for one input in a tilted plane-wave model.** Two gate orientations let the outgoing wave vector reach the first high-frequency slot of an identical crossing. Each crossing still needs three more inputs and a physical mechanism for emission. With alternating pulses, nearby rays stay bounded but an initially parallel bundle crosses during its second flight. A Gaussian field can diffract through the focus. With three fixed plane pumps, a finite-width beam still cannot match every momentum exactly at fixed null frequency. A separate two-direction experiment fails a causal check.
+
+[Change the angle](examples/axis_lab.html) · [Check both routes](docs/Reversal.md) · [Build a voltage analog](docs/Tabletop.md) · [See open dependencies](docs/Program.md)
+
+The proposed tabletop circuit tests the restoration law with two analog multipliers. Its predictions come from a circuit model. No laboratory measurements have been made.
+
 ## Can gravity change the pitch of a signal?
 
 Imagine four beams that start at the same frequency. To drive the interaction we study, two must arrive one third higher and two must arrive one sixth lower. A passing gravitational wave can bend the beams and change the frequencies that a stationary observer measures.

@@ -1,3 +1,4 @@
+CPU verification record. The Lean and Gaussian sections use their final standalone reruns.
 2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 'Arms.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -301,6 +302,16 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Relay.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relay.row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relay.reusable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.secondScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.repeating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversal.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robustness.signPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robustness.symmetricPair' depends on axioms: [propext, Quot.sound]
 'Robustness.nominalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -419,7 +430,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 419 theorem reports across 30 Lean files.
+Verified 429 theorem reports across 31 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -613,6 +624,136 @@ area ppm 5 -5 errors 0.01742549108 0.0342302796
 area ppm 10 10 errors 0.01342046013 0.02151134592
 area ppm 10 -10 errors 0.03760772202 0.07196792264
 All transport checks passed.
+Train sign -1 outward bounds in units of 10^-12
+axis_x -747877538268 -747877538267
+gate_x -41541022536608 -41541022536607
+drift 151337981228 151337981229
+Train sign 1 outward bounds in units of 10^-12
+axis_x 427877538267 427877538268
+gate_x 7203690806460 7203690806461
+drift 1053142597291 1053142597292
+alternating_drift 12611375124017 12611375124018
+y_trace 261333269060 261333269061
+y_scale_1 1343558271550 1343558271551
+y_scale_2 -648883524722 -648883524721
+Outward bounds in units of 10^-12
+x0 -7327914568623 -7327914568622
+x1 -6747977436219 -6747977436218
+x2 -2818742601435 -2818742601434
+V -1627401799715 -1627401799714
+gap 2268544789571 2268544789572
+receiver_x -1181835531291 -1181835531290
+X 161278562983 161278562984
+Y 1737790362913 1737790362914
+gain_squared 3568009239903 3568009239904
+Recurring high slot with conditional K emission
+momentum 0.25212246173
+axis_x -0.74787753827
+axis_z -0.66383671769
+incident -3.14626436994
+outgoing 3.72361463913
+launch_x -42.01717183477
+gate_x -41.54102253661
+period 1.20133798123
+delta_v -142.69089936985
+gain 1.00289982662
+16 edges, max absolute discrepancy 5.6659e-09
+momentum 1.42787753827
+axis_x 0.42787753827
+axis_z 0.90383671769
+incident 0.31783724520
+outgoing -0.89518751439
+launch_x 7.53841874838
+gate_x 7.20369080646
+period 2.10314259729
+delta_v -4.36912765430
+gain 1.00289982662
+16 edges, max absolute discrepancy 1.6485e-10
+Alternating False period, gain, y trace, spectral radius, y scales after 1,2
+2.1031425973 1.0028998266 2.3409372132 1.7787421956 1.0889888450 1.5492545121
+Alternating True period, gain, y trace, spectral radius, y scales after 1,2
+14.6613751240 1.1692279671 0.2613332691 1.0000000000 1.3435582716 -0.6488835247
+Matched y curvature -0.0640030997 +0.0523165948i
+Nominal route, mirror all x and slopes for the other sign
+launch_x -7.32791456862
+exit_x -6.74797743622
+exit_v -3.89594658929
+entry_x -2.81874260143
+entry_v -1.62740179971
+receiver_x -1.18183553129
+receiver_u 6.00823596551
+receiver_v -0.57740179971
+minimum_scale 0.16127856298
+gain 1.88891747832
+slope 1.41421356237
+frequency 1.00000000000
+next_focus 0.83568391842
+RK4 steps, max error in position/time/slope/frequency, absolute gain error
+16 3.4687e-05 2.1164e-06
+32 2.1789e-06 1.3659e-07
+64 1.3635e-07 9.8065e-09
+128 8.5247e-09 6.1493e-10
+256 5.3282e-10 1.5442e-09
+Clock inverse replay, worst x or u residual 5.3898e-10
+Cycles, second pulse ppm, relative complex strain error, launch span
+8 0 0.00174976 0.07540714
+8 1 0.00147555 0.07540710
+8 10 0.01371155 0.07540682
+8 -10 0.01577203 0.07540745
+16 0 0.00693746 0.15083063
+16 1 0.00617586 0.15083057
+16 10 0.01186424 0.15083000
+16 -10 0.01957730 0.15083127
+32 0 0.02768120 0.30179223
+32 1 0.02683146 0.30179210
+32 10 0.02225224 0.30179096
+32 -10 0.03826551 0.30179350
+64 0 0.11020856 0.60463442
+64 1 0.10934264 0.60463417
+64 10 0.10215580 0.60463187
+64 -10 0.11950055 0.60463698
+Off-center launch scale, final frequency and cosine along -z
+0.95 0.951250 0.051248
+1.0 1.000000 0.000000
+1.05 1.051250 -0.048751
+Complex Gaussian, one y factor only. Eight cells without resetting the field.
+w -0.0640030997 +0.0523165948i  phase/cell -0.7198774887 rad
+grid span steps/slab  max complex error  norm drift  outer 10% norm at pulse steps
+512 80 32 1.253502e-03 4.063e-14 3.014e-15
+512 80 64 3.147188e-04 5.640e-14 4.324e-15
+512 80 128 7.876351e-05 1.559e-13 7.619e-15
+1024 120 128 7.876351e-05 1.663e-13 5.150e-15
+1024 120 256 1.969611e-05 2.807e-13 9.263e-15
+Removing the initial quadratic phase, first-cell error 0.695446
+Moving x factor. w -0.0464259496 +0.1112410815i phase/cell -0.7198774887 rad
+64 3.147188e-04 7.527e-14 3.186e-15
+128 7.876351e-05 1.583e-13 4.514e-15
+256 1.969611e-05 2.682e-13 7.710e-15
+Fixed pumps, normalized sinc response only. RMS mismatch 24.98515087
+duration, matched amplitude, mean squared response, shape error vs 1
+0.005 0.99935011 0.99870149 0.00112520
+0.020 0.98969241 0.97969964 0.01774329
+0.050 0.93860852 0.88772479 0.10250725
+0.100 0.79098930 0.68448362 0.32016405
+Electronic analog, model only. RC = 100.0 us
+F, C, S in volts from DC nodal equations
+-6.000 -1.538462 -3.692308
+-4.400 -0.380090 -3.981900
+-4.000 +0.000000 -4.000000
+-3.600 +0.419890 -3.977901
++0.000 +4.000000 +0.000000
++3.600 +0.419890 +3.977901
++4.000 +0.000000 +4.000000
++4.400 -0.380090 +3.981900
++6.000 -1.538462 +3.692308
+All 256 transitions, three gates, errors in V across all C and S
+steps/RC  t/RC=1      4           8           16        sampled peak |differential input| V
+       8 5.19623e+00 4.31231e-01 1.22207e-02 8.78454e-06 8.535973
+      16 5.19622e+00 4.31223e-01 1.22216e-02 8.78443e-06 8.535971
+      32 5.19622e+00 4.31223e-01 1.22217e-02 8.78443e-06 8.536074
+pin error 0.050 V, input radius 0.1, output bound 0.065139
+pin error 0.200 V, input radius 0.1, output bound 0.189179
+f=1 and +0.2 V at both W_C and W_S yields 4.500000 V
 Hierarchy floor at S = 1000 before choosing a transverse rate 733999999999999999999999999267
 Local trial only, S, Lambda, D, P, L/P 1000 100 1000000 2000 20000000
 Terminal, entrance, total drop 244 488999999/500000 366999999/500000
@@ -1503,6 +1644,11 @@ test_mask (test_relay.ResonanceTest.test_mask) ... ok
 test_nonperiodic_observation (test_relay.ResonanceTest.test_nonperiodic_observation) ... ok
 test_signed_complex_polynomial (test_relay.ResonanceTest.test_signed_complex_polynomial) ... ok
 test_tilted_polarization (test_relay.ResonanceTest.test_tilted_polarization) ... ok
+test_exclusions (test_reversal.Reversal.test_exclusions) ... ok
+test_fixed_clock (test_reversal.Reversal.test_fixed_clock) ... ok
+test_identical_gate (test_reversal.Reversal.test_identical_gate) ... ok
+test_order_and_certificate (test_reversal.Reversal.test_order_and_certificate) ... ok
+test_transverse_stability (test_reversal.Reversal.test_transverse_stability) ... ok
 test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
 test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
 test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
@@ -1535,7 +1681,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 121 tests in 0.933s
+Ran 126 tests in 0.814s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

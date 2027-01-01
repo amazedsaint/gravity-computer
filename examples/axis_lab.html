@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>One gravity wire · Angle lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ee;color:#153845;font:17px/1.55 system-ui;margin:auto;max-width:850px;padding:3vw}
+h1{font:normal clamp(36px,6vw,62px)/1.05 Georgia;margin:.3em 0}h2{font:normal 28px Georgia}
+small{letter-spacing:.14em;font-weight:700;color:#047066}section{background:white;border:1px solid #d3d9d3;border-radius:14px;padding:4%;margin-top:18px}
+button,select{font:inherit;background:white;border:1px solid #59817c;color:inherit;padding:.4em .8em;border-radius:7px;cursor:pointer;margin:5px 0}
+button:hover{background:#e8f5f0}input{width:100%;accent-color:#006c70}output{font:600 18px monospace}
+svg{display:block;width:100%;margin:14px 0}p{max-width:70ch}strong{color:#a53f1f}.good{color:#007068}a{color:#006c70}
+</style>
+<main>
+<small>GRAVITY COMPUTER &nbsp; / &nbsp; CARRIER LAB</small>
+<h1>Can one wire repeat?</h1>
+<p>A parent emits along −Z. Its child needs a high tone along −X. Tilt the background in their plane and watch the conserved momentum of each ray. They must agree.</p>
+<section>
+<label for="angle">Angle from Z toward X &nbsp; <output id="deg"></output></label>
+<input type="range" id="angle" min="-180" max="180" step="any" value="0">
+<button id="zero">Aligned</button> <button id="positive">Upper root</button> <button id="negative">Lower root</button>
+<svg viewBox="0 0 580 160" role="img" aria-label="Null momentum, parent in teal and child in rust">
+<g font-family="monospace" font-size="18" fill="#153845"><text x="0" y="42">Parent</text><text x="0" y="98">Child</text>
+<rect id="parent" x="85" y="20" height="30" fill="#006c70"/><rect id="child" x="85" y="76" height="30" fill="#ae4625"/>
+<text id="pv" x="475" y="42"/><text id="cv" x="475" y="98"/>
+<path d="M85 118h370" stroke="#9eafa9"/><text x="80" y="143">0</text><text x="265" y="143">1</text><text x="450" y="143">2</text></g>
+</svg>
+<output id="gap"></output>
+<p>Matching one slot still leaves three inputs, a phase correction and the energy supply to arrange.</p>
+</section>
+<section>
+<h2>Follow the width for eight flights</h2>
+<p>This separate test fixes the upper root. Follow two initially parallel rays displaced sideways from the center. A sign change means the rays crossed.</p>
+<label>Background <select id="kind"><option>Single pulse</option><option>Alternating pair</option></select></label>
+<svg viewBox="0 0 540 194" aria-label="Signed transverse scale at successive gates" role="img">
+<path d="M30 90h480" stroke="#9eafa9" stroke-dasharray="5 4"/><g id="plot"></g></svg>
+<output id="note"></output>
+<p>The graph rescales vertically to fit each run. It uses the transfer matrices from the ray calculation and assumes a new local emission at each gate. A caustic invalidates the regular ray amplitude.</p>
+</section>
+<p><a href="../docs/Reversal.md">Derivation and limitations</a></p>
+</main>
+<script>
+const get=id=>document.getElementById(id), angle=get('angle')
+function draw(){
+ const t=+angle.value*Math.PI/180, a=.75*(1+Math.cos(t)), b=1+Math.sin(t)
+ get('deg').value=(+angle.value).toFixed(4)+'°'
+ for(const [id,val] of [['parent',a],['child',b]]) {
+   get(id).setAttribute('width',185*val)
+   get(id[0]+'v').textContent=val.toFixed(6)
+ }
+ get('gap').value='Absolute mismatch  '+Math.abs(a-b).toFixed(7)
+ get('gap').className=Math.abs(a-b)<1e-7?'good':''
+}
+function root(sign){
+ const l=(21+sign*6*Math.sqrt(6))/25
+ angle.value=sign?Math.atan2(l-1,4*l/3-1)*180/Math.PI:0
+ draw()
+}
+function beam(){
+ const alt=get('kind').selectedIndex
+ const [tr,start]=alt?[.261333269061,1.34355827155]:[2.3409372132,1.088988845]
+ const y=[1,start]
+ for(let i=2;i<=8;i++)y.push(tr*y[i-1]-y[i-2])
+ const scale=74/Math.max(...y.map(Math.abs))
+ get('plot').innerHTML=y.map((v,i)=>{
+   const x=30+i*60,h=90-scale*v
+   return '<path d="M'+x+' 90V'+h+'" stroke="'+(v<0?'#ae4625':'#006c70')+'" stroke-width="17"/><text x="'+x+'" y="188" fill="#153845" text-anchor="middle">'+i+'</text>'
+ }).join('')
+ get('note').value='Scale at flight 2 = '+y[2].toFixed(4)+'  ·  flight 8 = '+y[8].toFixed(4)
+}
+angle.oninput=draw
+get('zero').onclick=()=>root(0)
+get('positive').onclick=()=>root(1)
+get('negative').onclick=()=>root(-1)
+get('kind').onchange=beam
+draw();beam()
+</script>
+</html>

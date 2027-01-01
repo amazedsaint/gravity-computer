@@ -8,6 +8,10 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## New tests of reuse
+
+A [tilted gate](docs/Reversal.md) can send the carrier to one high slot at the next crossing. [Change the angle](examples/axis_lab.html) to check the conserved momentum and follow transverse errors. A [two-multiplier tabletop test](docs/Tabletop.md) separately implements the signed feedback law as a voltage. The [research plan](docs/Program.md) tracks what is missing for two independently powered child gates.
+
 ## What the converter actually delivers
 
 Four sources emit the same frequency in different directions. A pair of gravitational pulses redirects the four waves. At their meeting point a stationary observer would register a frequency increase of one third on the X arms and a decrease of one sixth on the Y arms. The signal is concentrated into 79.06% of its initial transverse area.

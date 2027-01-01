@@ -21,6 +21,19 @@ python3 experiments/transport/spin.py
 
 The default CPU procedure includes these three checks. For the full [strength sweep](Conversion.md#repeat-the-strength-sweep) on a CPU, also run `python3 experiments/transport/cpu_grid.py`. It recomputes 330,760 trials and checks the [archived grid summaries](../results/transport_gpu.txt) at both resolutions. The optional CUDA version computes both pulses together in each trial.
 
+## Check tilted carriers and diffraction
+
+After installing the transport dependencies run the [carrier and aperture experiments](Reversal.md) and the [voltage simulation](Tabletop.md). The first command uses rational arithmetic. The others require NumPy and SciPy.
+
+~~~sh
+python3 experiments/transport/reversal_certificate.py
+python3 experiments/transport/reversal.py
+python3 experiments/transport/mode.py
+python3 experiments/tabletop.py
+python3 -m unittest discover -s tests -p test_reversal.py
+lean formal/Reversal.lean
+~~~
+
 ## CPU experiments in Docker
 
 Build once on Linux x86-64 or ARM64, then run the tests offline. Rebuild after changing the source. The image contains a copy of the code.
@@ -61,7 +74,7 @@ python3 experiments/relay/two_modes.py
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 339 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 429 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

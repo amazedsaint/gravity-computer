@@ -101,7 +101,7 @@ The on-axis target is −G F″(νᵢ t)/Ω² with G = (8/5)¹ᐟ⁴, νₓ = 1 
 
 Because the metric is independent of v, the quantity ℓ = √2 |kᵥ| is conserved. The output has ℓ = 3/2. The required inputs have ℓ = 1 or 1/4. No sequence of profiles with this same symmetry and axis can make the required direct connection. A separate point-source argument also rules out launching all four rays at the same point on the initial surface.
 
-A useful follow-up would send the actual output through regions with different propagation axes and require a full accounting of beam splitting, phases and energy. Localized backgrounds, backreaction, trapped surfaces and the fate of the input history remain open questions. These tests do not implement a self-powered NAND gate.
+The [axis experiment](Reversal.md) follows the output carrier through a tilted row and a separate reversed background. It identifies a recurring high slot, a transverse focus and a causal failure. Beam splitting and the energy supply remain unresolved. Localized backgrounds, backreaction, trapped surfaces and the fate of the input history remain open questions. These tests do not implement a self-powered NAND gate.
 
 ## Run the experiment
 
