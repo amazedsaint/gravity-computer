@@ -7,10 +7,13 @@ import numpy as np
 from receiver import factory
 
 
-def permutation(xyz):
-    keys={tuple(x):i for i,x in enumerate(xyz)}
+def permutation(xyz,n):
+    # Reconstruct exact half-cell indices after subtracting the port center.
+    integer=np.rint(2*n*xyz).astype(int)
+    assert np.max(abs(integer/(2*n)-xyz))<1e-14
+    keys={tuple(x):i for i,x in enumerate(integer)}
     assert len(keys)==len(xyz)
-    return [keys[x,-y,-z] for x,y,z in xyz]
+    return [keys[x,-y,-z] for x,y,z in integer]
 
 
 def check(path):
@@ -30,8 +33,8 @@ def check(path):
                 coords=x["coords"]
                 ports=x["ports"]
                 if perm is None:
-                    perm=permutation(coords)
-                    sub=permutation(x["xyz"])
+                    perm=permutation(coords,record["config"]["n"])
+                    sub=permutation(x["xyz"],record["config"]["n"])
                     v=coords/.5
                     template=factory(.00285,1,eps,-.00019665,0.,'none')(
                         v[:,0]-1.5,v[:,1],v[:,2])[0]/.5
