@@ -5,6 +5,7 @@
 !results/receiver.csv
 !results/perturb.csv
 !results/pump.json
+!results/critical.json
 !results/strong_pump.txt
 !results/directional.txt
 !results/self_certificate.txt

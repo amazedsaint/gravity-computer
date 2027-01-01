@@ -1,3 +1,327 @@
+Final verification of the SDK, theorem reports, DGX1 archive and documentation
+test_clean_forks (test_coherent.CoherentTests.test_clean_forks) ... ok
+test_reject_invalid_measurements (test_coherent.CoherentTests.test_reject_invalid_measurements) ... ok
+test_sharp_and_transition (test_coherent.CoherentTests.test_sharp_and_transition) ... ok
+test_two_components_contract (test_coherent.CoherentTests.test_two_components_contract) ... ok
+test_explicit_vectors_with_nonunit_child (test_critical.BackgroundTests.test_explicit_vectors_with_nonunit_child) ... ok
+test_midpoint_attainment_both_ports (test_critical.BackgroundTests.test_midpoint_attainment_both_ports) ... ok
+test_matched_signed_changes (test_critical.ResolutionTests.test_matched_signed_changes) ... ok
+test_mismatches_rejected (test_critical.ResolutionTests.test_mismatches_rejected) ... ok
+test_synthetic_clean_gain_on_one_port (test_critical.ResolutionTests.test_synthetic_clean_gain_on_one_port) ... ok
+test_common_setting_covers_every_row_and_group (test_critical.ThresholdTests.test_common_setting_covers_every_row_and_group) ... ok
+test_exact_one_percent_boundary (test_critical.ThresholdTests.test_exact_one_percent_boundary) ... ok
+test_incomplete_or_invalid_intervals (test_critical.ThresholdTests.test_incomplete_or_invalid_intervals) ... ok
+test_midpoint_and_unresolved (test_critical.ThresholdTests.test_midpoint_and_unresolved) ... ok
+test_no_collapse_inference (test_critical.ThresholdTests.test_no_collapse_inference) ... ok
+test_common_offset_cancels_but_is_not_removed (test_diagnostics.DiagnosticTests.test_common_offset_cancels_but_is_not_removed) ... ok
+test_exact_copy_at_zero_tolerance (test_diagnostics.DiagnosticTests.test_exact_copy_at_zero_tolerance) ... ok
+test_exact_nonunit_template (test_diagnostics.DiagnosticTests.test_exact_nonunit_template) ... ok
+test_malformed_inputs (test_diagnostics.DiagnosticTests.test_malformed_inputs) ... ok
+test_orthogonal_history_fails_on_one_port (test_diagnostics.DiagnosticTests.test_orthogonal_history_fails_on_one_port) ... ok
+test_pump_archive (test_diagnostics.DiagnosticTests.test_pump_archive) ... ok
+test_sharp_bound_and_sign (test_diagnostics.DiagnosticTests.test_sharp_bound_and_sign) ... ok
+test_gate_domain (test_gravity_computer.GateTests.test_gate_domain) ... ok
+test_restoration_at_noise_extremes (test_gravity_computer.GateTests.test_restoration_at_noise_extremes) ... ok
+test_truth_table_and_history_collision (test_gravity_computer.GateTests.test_truth_table_and_history_collision) ... ok
+test_both_noisy_ports_flow_without_a_read (test_gravity_computer.NetworkTests.test_both_noisy_ports_flow_without_a_read) ... ok
+test_fork_all_rows (test_gravity_computer.NetworkTests.test_fork_all_rows) ... ok
+test_inconsistent_traces (test_gravity_computer.NetworkTests.test_inconsistent_traces) ... ok
+test_reuse_and_mixed_clock_are_rejected (test_gravity_computer.NetworkTests.test_reuse_and_mixed_clock_are_rejected) ... ok
+test_tree_compression_law (test_gravity_computer.NetworkTests.test_tree_compression_law) ... ok
+test_valid_same_output_substitution_needs_reference (test_gravity_computer.NetworkTests.test_valid_same_output_substitution_needs_reference) ... ok
+test_aligned_adder_schedule (test_gravity_computer.ProgramTests.test_aligned_adder_schedule) ... ok
+test_half_adder_and_xor (test_gravity_computer.ProgramTests.test_half_adder_and_xor) ... ok
+test_third_use_pays_for_recomputation (test_gravity_computer.ProgramTests.test_third_use_pays_for_recomputation) ... ok
+test_three_bit_adder_every_pair_noisy (test_gravity_computer.ProgramTests.test_three_bit_adder_every_pair_noisy) ... ok
+test_exact_noise_corners (test_pumped.RotationTests.test_exact_noise_corners) ... ok
+test_nonfinite_amplitudes (test_pumped.RotationTests.test_nonfinite_amplitudes) ... ok
+test_sharp_bound_is_attained (test_pumped.RotationTests.test_sharp_bound_is_attained) ... ok
+test_signed_nand_and_history (test_pumped.RotationTests.test_signed_nand_and_history) ... ok
+test_clean_fork_energy (test_pumped.TreeTests.test_clean_fork_energy) ... ok
+test_corruption_and_missing_ports (test_pumped.TreeTests.test_corruption_and_missing_ports) ... ok
+test_noisy_levels (test_pumped.TreeTests.test_noisy_levels) ... ok
+test_partial_tree_uses_actual_ports_and_preserves_the_spare (test_pumped.TreeTests.test_partial_tree_uses_actual_ports_and_preserves_the_spare) ... ok
+test_valid_alternative_history_needs_trusted_inputs (test_pumped.TreeTests.test_valid_alternative_history_needs_trusted_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.388s
+
+OK
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Background.diameterAttainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.fieldContrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.gramQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.templateScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.midpointProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.nonnegative' depends on axioms: [propext]
+'Background.definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.coordinatePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.pairIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.displacementPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.pairLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.uniqueCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.endpointErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.ballIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.insideBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Background.midpointOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.sharpBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.driveInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.sharpReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.attained' does not depend on any axioms
+'Coherence.controlRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.onePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.bothNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.cubicReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.cubicImag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.quadraticNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.cubicNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.insideBox' does not depend on any axioms
+'Coherence.outsideEstimate' does not depend on any axioms
+'Coherence.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.cayleyDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherence.realEndpoints' does not depend on any axioms
+'Front.leftTerm' does not depend on any axioms
+'Front.rightTerm' does not depend on any axioms
+'Front.connections' does not depend on any axioms
+'Front.velocities' does not depend on any axioms
+'Front.moment' does not depend on any axioms
+'Front.contactGeometry' does not depend on any axioms
+'Front.signWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.recover' depends on axioms: [propext]
+'History.collision' does not depend on any axioms
+'History.productRule' does not depend on any axioms
+'History.rails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.mixedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.railMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.ratioClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.cascade' does not depend on any axioms
+'History.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.radialBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.historyBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.recoverScaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.radialRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.geometricStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.leakageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.trine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.restorationNumbers' does not depend on any axioms
+'History.fixedNoise' depends on axioms: [propext, Quot.sound]
+'Interface.fork' does not depend on any axioms
+'Interface.halfAdder' does not depend on any axioms
+'Interface.flip' does not depend on any axioms
+'Interface.layers' depends on axioms: [propext]
+'Interface.noXor' depends on axioms: [propext]
+'Interface.treeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.restoreFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.differenceFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.angularBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.trigBounds' does not depend on any axioms
+'Interface.barrierNumbers' does not depend on any axioms
+'Interface.shortfall' depends on axioms: [propext, Quot.sound]
+'Localized.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.crossDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.vanishMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.probeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.walsh' depends on axioms: [propext, Quot.sound]
+'Localized.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.weakLimit' depends on axioms: [propext, Quot.sound]
+'Localized.oddProbe' depends on axioms: [propext, Quot.sound]
+'Localized.closedPorts' depends on axioms: [propext, Quot.sound]
+'Localized.maxima' does not depend on any axioms
+'Localized.uniqueFixed' depends on axioms: [propext, Quot.sound]
+'Localized.cutoffIntegral' does not depend on any axioms
+'Localized.dark' depends on axioms: [propext, Quot.sound]
+'Localized.collarCost' does not depend on any axioms
+'NullGeometry.firstContact' does not depend on any axioms
+'NullGeometry.twoPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.nullBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.sharpArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.rotatedMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.rotatedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.equalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullGeometry.roundedGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.mixedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.attained' depends on axioms: [propext, Quot.sound]
+'OperatingWindow.measuredBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.signedIncrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.directionalImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.scoreImprovement' depends on axioms: [propext, Quot.sound]
+'OperatingWindow.erodedFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.endpointTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.intersectFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.commonFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.balancedSlacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.optimalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.onePercent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.restoreBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.common' depends on axioms: [propext, Quot.sound]
+'Pump.affine' depends on axioms: [propext, Quot.sound]
+'Pump.required' depends on axioms: [propext, Quot.sound]
+'Pump.linearBlind' depends on axioms: [propext, Quot.sound]
+'Pump.approximateBlind' depends on axioms: [propext, Quot.sound]
+'Pump.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.historyLeak' depends on axioms: [propext, Quot.sound]
+'Pump.drive' does not depend on any axioms
+'Pump.unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.rotationEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.exactError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pump.cascade' depends on axioms: [propext]
+'Scaling.symCurl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.traceCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.widthGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.harmonicGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.squareOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.crossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.uniformTotal' depends on axioms: [propext]
+'Scaling.portCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.onePort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.duration' depends on axioms: [propext]
+'Scaling.eventFloor' depends on axioms: [propext, Quot.sound]
+'Scaling.eventCapacity' depends on axioms: [propext, Quot.sound]
+'Scaling.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.normalization' does not depend on any axioms
+'SelfCertificate.geometry' does not depend on any axioms
+'SelfCertificate.size' does not depend on any axioms
+'SelfCertificate.degree' does not depend on any axioms
+'SelfCertificate.tail' does not depend on any axioms
+'SelfCertificate.endpoints' does not depend on any axioms
+'Sign.enclosure' does not depend on any axioms
+'Sign.radial1' does not depend on any axioms
+'Sign.transverse1' does not depend on any axioms
+'Sign.lower1' does not depend on any axioms
+'Sign.upper1' does not depend on any axioms
+'Sign.radial2' does not depend on any axioms
+'Sign.transverse2' does not depend on any axioms
+'Sign.lower2' does not depend on any axioms
+'Sign.upper2' does not depend on any axioms
+'Sign.axisGap' depends on axioms: [propext, Quot.sound]
+'Sign.lowerEnclosure' does not depend on any axioms
+'Sign.smallRadial' does not depend on any axioms
+'Sign.smallTransverse' does not depend on any axioms
+'Sign.largeRadial' does not depend on any axioms
+'Sign.largeTransverse' does not depend on any axioms
+'Transport.areaDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.areaRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.exactCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.differentialFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.centeredFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.fourErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.templateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.tagBound' depends on axioms: [propext, Quot.sound]
+'Transport.rowFlux' depends on axioms: [propext, Quot.sound]
+'Transport.gridFlux' depends on axioms: [propext, Quot.sound]
+'Transport.noContraction' depends on axioms: [propext, Quot.sound]
+'WeakGate.secant' depends on axioms: [propext, Quot.sound]
+'WeakGate.lipWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.marginFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.equalTargets' depends on axioms: [propext, Quot.sound]
+'WeakGate.oppositeTargets' depends on axioms: [propext, Quot.sound]
+'WeakGate.detuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.zeroMeanFloor' depends on axioms: [propext, Quot.sound]
+'WeakGate.halfAchieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.singletonLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.goldenCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
+'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
+'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
+Verified 200 theorem reports across 14 Lean files.
+Fixed t=.25, r=.375. n p rings steps box_side max_out max_in relative_C
+16 3000 12 17 3 -0.0807713 -0.0105907 0.000574818
+24 3000 12 25 3 -0.0770485 -0.0577140 0.000159969
+32 3000 12 34 3 -0.0746197 -0.0701851 5.82788e-05
+16 1500 24 17 3 0.0770602 -0.2664508 0.00144605
+16 2000 24 17 3 0.0028639 -0.1398439 0.000983951
+16 2500 24 17 3 -0.0420093 -0.0615037 0.000731523
+16 3000 24 17 3 -0.0716838 -0.0088287 0.000574818
+24 1500 24 25 3 0.0807513 -0.3154265 0.000386516
+24 2000 24 25 3 0.0035010 -0.1913625 0.000268317
+24 2500 24 25 3 -0.0440182 -0.1119131 0.000202027
+24 3000 24 25 3 -0.0757329 -0.0571793 0.000159969
+32 1500 24 34 3 0.0787561 -0.3253357 0.00013953
+32 2000 24 34 3 0.0032229 -0.2004183 9.73615e-05
+32 2500 24 34 3 -0.0431403 -0.1210507 7.35028e-05
+32 3000 24 34 3 -0.0741237 -0.0663845 5.82788e-05
+32 3000 48 34 3 -0.0719282 -0.0657296 5.82788e-05
+32 3000 48 67 3 -0.0719282 -0.0657296 5.82789e-05
+32 3000 24 34 4 -0.0741237 -0.0663845 5.82788e-05
+Short scans with unresolved early stops: 13 of 21
+Loaded p=2500, worst over four sign rows. n ADM initial_H max_out max_in relative_C
+16 0.79842757 0.010560035 -0.04200925 -0.061503699 0.00073152331
+24 0.79857364 0.0052910448 -0.044018216 -0.11191307 0.00020202717
+32 0.79859457 0.0023025695 -0.0431403 -0.12105066 7.3502773e-05
+Width p n q_left q_right max_error best_over_eps_max max_port_C
+1.0 0 8 -1.205504e-08 -1.205504e-08 1.021578 6.370554e-06 0.007090708
+1.0 0 12 -1.654004e-09 -1.654004e-09 1.021446 6.36286e-06 0.001511918
+1.0 0 16 1.226433e-10 1.226433e-10 1.021633 6.393342e-06 0.0004957636
+1.0 1 8 -1.242906e-08 -1.242906e-08 7.920521 6.370602e-06 0.1448696
+1.0 1 12 -2.056126e-09 -2.056126e-09 7.178875 6.361203e-06 0.02749646
+1.0 1 16 -2.880117e-10 -2.880117e-10 7.267682 6.391643e-06 0.009748772
+left min delta -4.10655e-10, spread 2.43187e-08, above spread False
+right min delta -4.10655e-10, spread 2.43187e-08, above spread False
+1.0 10 8 -1.8811e-08 -1.8811e-08 81.91473 6.260789e-06 0.1295066
+1.0 10 12 -1.64112e-08 -1.64112e-08 88.55099 6.158991e-06 0.04324407
+1.0 10 16 -1.611749e-08 -1.611749e-08 90.17935 6.211176e-06 0.01868066
+left min delta -1.62401e-08, spread 1.48712e-08, above spread False
+right min delta -1.62401e-08, spread 1.48712e-08, above spread False
+0.5 0 8 1.345609e-08 1.345609e-08 1.007247 2.677537e-06 0.007090708
+0.5 0 12 1.089338e-08 1.089338e-08 1.007021 2.735302e-06 0.001511918
+0.5 0 16 1.005764e-08 1.005764e-08 1.006996 2.77977e-06 0.0004957636
+0.5 1 8 1.393237e-08 1.393237e-08 1.909566 2.673921e-06 0.1448696
+0.5 1 12 1.145636e-08 1.145636e-08 2.307784 2.731572e-06 0.02749646
+0.5 1 16 1.060501e-08 1.060501e-08 2.034653 2.776287e-06 0.009748772
+left min delta 4.76278e-10, spread 6.7258e-09, above spread False
+right min delta 4.76278e-10, spread 6.7258e-09, above spread False
+0.5 10 8 4.246631e-08 4.246631e-08 25.54296 2.399305e-06 0.1295066
+0.5 10 12 4.536533e-08 4.536533e-08 36.28341 2.457143e-06 0.04324407
+0.5 10 16 4.497186e-08 4.497186e-08 36.34222 2.502127e-06 0.01868066
+left min delta 2.90102e-08, spread 6.29746e-09, above spread True
+right min delta 2.90102e-08, spread 6.29746e-09, above spread True
+p=10 common subtraction: n width lower upper worst_middle
+8 1.0 1.022610144 1.022610144 1.022439846
+8 0.5 1.007303129 1.007303129 1.007264372
+12 1.0 1.021399643 1.021399643 1.021226399
+12 0.5 1.007119753 1.007119753 1.00707629
+16 1.0 1.021393785 1.021393785 1.021220487
+16 0.5 1.007070442 1.007070442 1.007026474
+Erased p=10, n and unit-width field norms relative to the live 00 row
+8 1.00001241 1.00001241
+12 1.00001542 1.00001542
+16 1.00001665 1.00001665
+Matched controls at half width. key n off on delta delta_per_eps on_error
+half 8 6.727728e-09 2.1232965e-08 1.4505237e-08 2.9010474e-06 51.049429
+half 12 5.4463352e-09 2.2682414e-08 1.7236079e-08 3.4472158e-06 72.540532
+slow 8 1.3490112e-08 4.2907771e-08 2.9417659e-08 2.9417659e-06 25.81925
+slow 12 1.0887874e-08 4.5494112e-08 3.4606237e-08 3.4606237e-06 36.432509
+wide 8 1.3456088e-08 4.2466314e-08 2.9010226e-08 2.9010226e-06 25.54296
+wide 12 1.0893383e-08 4.5365327e-08 3.4471944e-08 3.4471944e-06 36.283413
+PG maximum absolute expansion errors at n=32,64,128: 0.059781955903496 0.015597863589618122 0.0035524548981662463
+2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
+Math markup passed for 4 pages, 0 inline and 0 display formulas.
+Full CPU suite transcript before the common subtraction proof and sensitivity controls. The affected checks were rerun above.
 2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 'Coherence.sharpBox' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -85,6 +409,22 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'NullGeometry.unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.equalized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NullGeometry.roundedGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.mixedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.attained' depends on axioms: [propext, Quot.sound]
+'OperatingWindow.measuredBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.signedIncrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.directionalImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.scoreImprovement' depends on axioms: [propext, Quot.sound]
+'OperatingWindow.erodedFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.endpointTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.intersectFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.commonFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.balancedSlacks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.optimalMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatingWindow.onePercent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.restoreBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pump.common' depends on axioms: [propext, Quot.sound]
 'Pump.affine' depends on axioms: [propext, Quot.sound]
@@ -168,7 +508,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 168 theorem reports across 12 Lean files.
+Verified 184 theorem reports across 13 Lean files.
 Recorded dyadic endpoints match SelfCertificate.endpoints.
 width 1: normalized gaps U-Z=0.040177234978458 V-Z=0.081776420478716
 width y A_linear B_linear row10_limit
@@ -425,7 +765,64 @@ weak8          0.5  +6.966e-09 +6.966e-09    3.39369
 wider8         1.0  -1.243e-08 -1.243e-08    7.92052
 wider8         0.5  +1.393e-08 +1.393e-08    1.90957
 36 two-port checks at 6.4% tolerance, 0 passed direction, 0 passed all sampled tensor errors.
+Checked five second-moment bounds and replayed the coarsest grid.
 Checked 55 isolated-pump constraint solves and replayed flat space and three pumps.
+PG maximum absolute expansion errors at n=32,64,128: 0.059781955903496 0.015597863589618122 0.0035524548981662463
+Fixed t=.25, r=.375. n p rings steps box_side max_out max_in relative_C
+16 3000 12 17 3 -0.0807713 -0.0105907 0.000574818
+24 3000 12 25 3 -0.0770485 -0.0577140 0.000159969
+32 3000 12 34 3 -0.0746197 -0.0701851 5.82788e-05
+16 1500 24 17 3 0.0770602 -0.2664508 0.00144605
+16 2000 24 17 3 0.0028639 -0.1398439 0.000983951
+16 2500 24 17 3 -0.0420093 -0.0615037 0.000731523
+16 3000 24 17 3 -0.0716838 -0.0088287 0.000574818
+24 1500 24 25 3 0.0807513 -0.3154265 0.000386516
+24 2000 24 25 3 0.0035010 -0.1913625 0.000268317
+24 2500 24 25 3 -0.0440182 -0.1119131 0.000202027
+24 3000 24 25 3 -0.0757329 -0.0571793 0.000159969
+32 1500 24 34 3 0.0787561 -0.3253357 0.00013953
+32 2000 24 34 3 0.0032229 -0.2004183 9.73615e-05
+32 2500 24 34 3 -0.0431403 -0.1210507 7.35028e-05
+32 3000 24 34 3 -0.0741237 -0.0663845 5.82788e-05
+32 3000 48 34 3 -0.0719282 -0.0657296 5.82788e-05
+32 3000 48 67 3 -0.0719282 -0.0657296 5.82789e-05
+32 3000 24 34 4 -0.0741237 -0.0663845 5.82788e-05
+Short scans with unresolved early stops: 13 of 21
+Loaded p=2500, worst over four sign rows. n ADM initial_H max_out max_in relative_C
+16 0.79842757 0.010560035 -0.04200925 -0.061503699 0.00073152331
+24 0.79857364 0.0052910448 -0.044018216 -0.11191307 0.00020202717
+32 0.79859457 0.0023025695 -0.0431403 -0.12105066 7.3502773e-05
+Width p n q_left q_right max_error best_over_eps_max max_port_C
+1.0 0 8 -1.205504e-08 -1.205504e-08 1.021578 6.370554e-06 0.007090708
+1.0 0 12 -1.654004e-09 -1.654004e-09 1.021446 6.36286e-06 0.001511918
+1.0 0 16 1.226433e-10 1.226433e-10 1.021633 6.393342e-06 0.0004957636
+1.0 1 8 -1.242906e-08 -1.242906e-08 7.920521 6.370602e-06 0.1448696
+1.0 1 12 -2.056126e-09 -2.056126e-09 7.178875 6.361203e-06 0.02749646
+1.0 1 16 -2.880117e-10 -2.880117e-10 7.267682 6.391643e-06 0.009748772
+left min delta -4.10655e-10, spread 2.43187e-08, above spread False
+right min delta -4.10655e-10, spread 2.43187e-08, above spread False
+1.0 10 8 -1.8811e-08 -1.8811e-08 81.91473 6.260789e-06 0.1295066
+1.0 10 12 -1.64112e-08 -1.64112e-08 88.55099 6.158991e-06 0.04324407
+1.0 10 16 -1.611749e-08 -1.611749e-08 90.17935 6.211176e-06 0.01868066
+left min delta -1.62401e-08, spread 1.48712e-08, above spread False
+right min delta -1.62401e-08, spread 1.48712e-08, above spread False
+0.5 0 8 1.345609e-08 1.345609e-08 1.007247 2.677537e-06 0.007090708
+0.5 0 12 1.089338e-08 1.089338e-08 1.007021 2.735302e-06 0.001511918
+0.5 0 16 1.005764e-08 1.005764e-08 1.006996 2.77977e-06 0.0004957636
+0.5 1 8 1.393237e-08 1.393237e-08 1.909566 2.673921e-06 0.1448696
+0.5 1 12 1.145636e-08 1.145636e-08 2.307784 2.731572e-06 0.02749646
+0.5 1 16 1.060501e-08 1.060501e-08 2.034653 2.776287e-06 0.009748772
+left min delta 4.76278e-10, spread 6.7258e-09, above spread False
+right min delta 4.76278e-10, spread 6.7258e-09, above spread False
+0.5 10 8 4.246631e-08 4.246631e-08 25.54296 2.399305e-06 0.1295066
+0.5 10 12 4.536533e-08 4.536533e-08 36.28341 2.457143e-06 0.04324407
+0.5 10 16 4.497186e-08 4.497186e-08 36.34222 2.502127e-06 0.01868066
+left min delta 2.90102e-08, spread 6.29746e-09, above spread True
+right min delta 2.90102e-08, spread 6.29746e-09, above spread True
+Erased p=10, n and unit-width field norms relative to the live 00 row
+8 1.00001241 1.00001241
+12 1.00001542 1.00001542
+16 1.00001665 1.00001665
 Exact azimuthal average: 148 monomials
 Rotated frame agrees on all 148 coefficients.
 gjJ: 386394624000 u^16 v^6 (1-u-v)^1
@@ -439,6 +836,14 @@ test_clean_forks (test_coherent.CoherentTests.test_clean_forks) ... ok
 test_reject_invalid_measurements (test_coherent.CoherentTests.test_reject_invalid_measurements) ... ok
 test_sharp_and_transition (test_coherent.CoherentTests.test_sharp_and_transition) ... ok
 test_two_components_contract (test_coherent.CoherentTests.test_two_components_contract) ... ok
+test_matched_signed_changes (test_critical.ResolutionTests.test_matched_signed_changes) ... ok
+test_mismatches_rejected (test_critical.ResolutionTests.test_mismatches_rejected) ... ok
+test_synthetic_clean_gain_on_one_port (test_critical.ResolutionTests.test_synthetic_clean_gain_on_one_port) ... ok
+test_common_setting_covers_every_row_and_group (test_critical.ThresholdTests.test_common_setting_covers_every_row_and_group) ... ok
+test_exact_one_percent_boundary (test_critical.ThresholdTests.test_exact_one_percent_boundary) ... ok
+test_incomplete_or_invalid_intervals (test_critical.ThresholdTests.test_incomplete_or_invalid_intervals) ... ok
+test_midpoint_and_unresolved (test_critical.ThresholdTests.test_midpoint_and_unresolved) ... ok
+test_no_collapse_inference (test_critical.ThresholdTests.test_no_collapse_inference) ... ok
 test_common_offset_cancels_but_is_not_removed (test_diagnostics.DiagnosticTests.test_common_offset_cancels_but_is_not_removed) ... ok
 test_exact_copy_at_zero_tolerance (test_diagnostics.DiagnosticTests.test_exact_copy_at_zero_tolerance) ... ok
 test_exact_nonunit_template (test_diagnostics.DiagnosticTests.test_exact_nonunit_template) ... ok
@@ -470,7 +875,7 @@ test_partial_tree_uses_actual_ports_and_preserves_the_spare (test_pumped.TreeTes
 test_valid_alternative_history_needs_trusted_inputs (test_pumped.TreeTests.test_valid_alternative_history_needs_trusted_inputs) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.316s
+Ran 41 tests in 0.305s
 
 OK
  a b c d | left right | supplied   history   terminals   residual
@@ -777,11 +1182,4 @@ k=64 refinement. m, two-formulation max absolute discrepancy, correct pairs
 64 3.7318656624346636e-05 7
 128 9.401924115109983e-06 7
 identical receiver audit complete
-All requested tests passed.
-Angular refinement and geometry audit
-Checked five second-moment bounds and replayed the coarsest grid.
-Checked 55 isolated-pump constraint solves and replayed flat space and three pumps.
-Post-refinement source and page checks
-2023 expressions on 20 pages, 1730 as text, 293 placed images, 291 unique PNGs.
-Math markup passed for 6 pages, 0 inline and 0 display formulas.
 All requested tests passed.

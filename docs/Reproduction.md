@@ -26,6 +26,10 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 - In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
 - In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
 
+## Vacuum focusing and two-port tests
+
+The [DGX1 protocol](Pilot.md) includes raw data collection commands. Run `python3 tools/critical_audit.py` for the numerical record and `python3 experiments/localized/check_focus.py` for the flat and Schwarzschild expansion tests. The [critical SDK](CriticalSDK.md) illustrates matched grid comparisons and the [operating interval proof](OperatingWindow.md).
+
 ## Strong fields and complex envelopes
 
 Run `python3 experiments/localized/strong_pump.py` to regenerate the [initial data table](../results/strong_pump.txt). Run `python3 experiments/localized/directional.py` for the angular refinement. The routine verification command `python3 experiments/localized/check_strong.py` checks this table and solves four small cases. Run `python3 -m examples.screen` to compare [two ports](Diagnostics.md) and `python3 -m examples.coherent` for the [complex tolerance experiment](Coherent.md). These commands and the [reversible tree](PumpedSDK.md) are included in the CPU suite.

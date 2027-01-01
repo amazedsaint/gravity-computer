@@ -1,6 +1,18 @@
 # Can a subcritical pulse restore two gravitational signals?
 
-**Proposed vacuum experiment.** The first deliverable is a resolved interval of pump amplitudes in which all four input pairs disperse and the useful mixed response at both receivers rises above numerical uncertainty. A curvature peak by itself would establish neither gain nor usable output. No collapse threshold or successful gravitational transistor is reported here.
+## Experiment goal
+
+Determine whether **one finite pump setting** can amplify the part of a vacuum collision that depends on both input signs, deliver two reusable NAND waveforms and leave the input record in separate radiation, while the spacetime stays regular. Compare at fixed launch scale, receiver frame and clock. The [DGX1 pilot](Pilot.md) tests the solver, early focusing and child projections. It supplies no dispersal endpoint yet.
+
+| Decision | Evidence required |
+|---|---|
+| Locate an operating range | For every input row, resolve dispersal and trapping on a locally monotone branch. Intersect dispersing ranges across perturbations, resolutions and controls, allowing ±1% pump jitter. |
+| Detect useful amplification | Both child projections move toward the target q = 0.5 and the worst full error decreases against pump-off by more than justified numerical uncertainties. Verify with erased inputs and held-out settings. |
+| Claim restoration | Maximum relative error ≤ 0.064 for both complete incoming child states under ±10% launch and ±1% pump errors. Evolve all 16 forks directly without decoding or replacement. |
+| Claim a gravitational computer | Satisfy the above in one finite-energy, regular solution with causal isolation of history, independently distinguishable outgoing records and a closed energy balance. |
+| Stop or refine | Keep failed checks, solver exits, conflicting grids, missed surfaces and unresolved endpoints separate. Retire a failing geometry or repair the solver. No bisection across missing evidence. |
+
+A negative or unresolved experiment is useful if the data specify the tested range, controls, failed criterion and next decisive test. The [SDK](CriticalSDK.md) and [finite bounds](OperatingWindow.md) make the interval and uncertainty calculations reproducible.
 
 ## What transfers from the literature
 

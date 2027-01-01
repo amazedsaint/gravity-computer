@@ -34,9 +34,9 @@
 \begin{center}\textbf{Anoop Madhusudanan}\\[2pt]
 \href{https://x.com/amazedsaint}{X \ @amazedsaint}\quad $\cdot$\quad
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
-\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.6.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
+\href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Preprint v0.7.0, 1 January 2027\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational radiation supply both power and logic for a reusable gate? We construct a weak vacuum interaction giving scalar NAND readings at two receivers. In 75 auxiliary-wave evolutions even an optimized affine measurement reaches only about six millionths of launch amplitude in the finest pumped test. A bounded mixed derivative imposes a quadratic small-signal limit. We derive an initial outer-expansion test for stronger pumps and evaluate it in 55 constraint solves. A prescribed reversible rotation achieves sharp worst-case error below 3.747\%. A separate cubic design corrects phase and amplitude at both signs, with a sharp path tolerance. Gravitational realization and separation of history remain open.
+Can gravitational waves power a reusable NAND? A weak vacuum interaction gives equal scalar readings at two ports. A finite pump increases one signed projection but worsens the full sampled waveform. Even the best common background subtraction leaves over 100\% worst error in the tested stronger receiver case. In a separate high-amplitude experiment both future light expansions are negative at every sampled direction on one sphere. We have no resolved collapse threshold. A prescribed reversible model gives a sharp error below 3.747\% on real errors and a cubic design corrects phase and amplitude. Gravitational restoration and isolated radiation of history remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -1340,8 +1340,147 @@ With row order $00,01,10,11$ and signs $Y=(-1,-1,-1,1)$, Cauchy--Schwarz gives $
 \para{Experiment that could change the answer}
 Use adaptive vacuum evolution, repeated horizon searches and multiple curvature centers [19--21]. Rule out a focus before both inputs arrive. Establish dispersal and trapping brackets separately for each row. An unresolved run moves neither endpoint. Test a common setting at three resolutions with a farther boundary and a reduced time step. The four signs, three magnitudes per input and three pump levels cost 108 runs per resolution and launch scale before controls. Require convergence of $M$ itself. Check the full incoming child data, direct-launch controls, Bondi news and mass balance, and all 16 forks in a shared evolution with no resets. The history must be distinguishable in radiation while its influence on the children stays below tolerance.
 
+\para{How the question is tested}
+Sections 38--42 separate the required operating margin, a short-time warning of trapping and the measured child response. This avoids attributing the effect of one auxiliary strength to a geometry tested at a different strength.
+
+\newpage
+\section{A shared operating window}
+At what nominal pump setting can a device tolerate the errors in its power supply? Let each case $i$ require a contiguous usable interval $[L_i,U_i)$. Include every required input, output and perturbation. Erode the endpoints by certified absolute errors $h_i$, and put
+\[
+ L=\max_i(L_i+h_i),\qquad U=\min_i(U_i-h_i).
+\]
+Assume $0\le L<U$ and let $0\le\rho<1$ bound relative pump uncertainty. A nominal setting $p$ is robust precisely when
+\[
+ \frac{L}{1-\rho}\le p<\frac{U}{1+\rho}.
+\]
+Hence a shared setting exists exactly when $U-L>\rho(U+L)$. At one percent uncertainty, a width of exactly two percent of the midpoint fails because the upper endpoint is excluded. The smaller absolute clearance is maximized at $p=(L+U)/2$. Indeed the lower clearance increases with $p$ and the upper clearance decreases. They coincide there at $[(1-\rho)U-(1+\rho)L]/2$.
+
+\para{When is an improvement resolved?}
+Let $\hat q_{\rm on}$ and $\hat q_{\rm off}$ denote measured mixed coefficients in child units. A uniform error bound $\delta$ on each normalized projection also bounds the error on its four-row contrast. Alternating errors attain this bound. The largest true waveform error $E$ satisfies
+\[
+ E\ge |\hat q-1/2|-\delta .
+\]
+To certify closer alignment by more than $b$ require
+\[
+ |\hat q_{\rm off}-1/2|-|\hat q_{\rm on}-1/2|>
+ b+\delta_{\rm off}+\delta_{\rm on}.
+\]
+A signed increase alone could overshoot. A full waveform improvement requires an independent comparison of the full norm errors.
+
+\para{What we can test with three grids}
+For each port compute the range of $q$ across grids for the pumped cases, then add the corresponding range without the pump. Compare that sum with the smallest paired increase over the grids. This is a numerical screen. It provides no bound on a systematic error shared by the grids. We do not substitute it for the certified uncertainties in the inequalities above.
+
+\para{Decision rule}
+A physical operating interval also requires regular dispersal, causal delivery, separation of the record and direct reuse. A failed solve supplies neither endpoint. The scan below produces no resolved dispersal interval, so the software returns no physical operating window.
+
+\newpage
+\section{Which way does the light move?}
+On a coordinate sphere with radius function $r$ let $s^i=D^i r/\norm{Dr}_\gamma$ and $P^{ij}=\gamma^{ij}-s^is^j$. With the extrinsic-curvature convention of Section 7 and null normals equal to the unit future normal plus or minus $s$, the future expansions are
+\[
+ H=\frac{P^{ij}D_iD_jr}{\norm{Dr}_\gamma},\qquad
+ \theta_+=H-P^{ij}K_{ij},\qquad \theta_-=-H-P^{ij}K_{ij}.
+\]
+Strict negativity of both expansions everywhere on a closed sphere suffices for future trapping. We obtain finite angular samples. The diagnostic interpolates the metric and its derivatives trilinearly after fourth-order spatial differences. We sample $N$ Gauss--Legendre nodes in polar cosine and $2N$ equally spaced azimuths.
+
+\para{Independent test}
+Flat space gives $\theta_\pm=\pm2/r$. In ingoing Painlev\'e--Gullstrand coordinates the Schwarzschild slice has Euclidean spatial metric, unit lapse and radial shift $\sqrt{2M/r}$. Thus $P^{ij}K_{ij}=2\sqrt{2M/r}/r$. For $2M=3/8$ and radii $1/4,3/8,1/2$, maximum absolute expansion errors at $N=24$ were $0.05978,0.01560,0.00355$ on grids of 32, 64 and 128 cells per unit. This checks the operator on known slices, including the sign inside a horizon. It gives no error bound for evolving data.
+
+\para{Short isolated runs}
+We launched the central R pump on a cube of side 3 at 16, 24 and 32 cells per unit. Each run used the damped constraint solve, a uniform harmonic evolution and checkpoints every 0.25 to 0.75. The radii were $1/8,1/4,3/8,1/2$. We tested $p=1,10,30,100,300,1000,3000$. At each returned state we required finite fields, positive spatial Cholesky pivots squared and $-g_{00}>10^{-8}$. The last restriction protects an unpivoted inverse. It is not a horizon criterion.
+
+Thirteen of 21 trajectories stopped early. At $p=30$ the coarsest grid failed at the last checkpoint while the two finer grids reached it. The 100 to 1000 cases stopped at 0.25 or 0.5. At 3000 every grid reached 0.5 and failed at 0.75. We preserve earlier samples for diagnosis. None of these stops classifies a spacetime.
+
+\para{Resolution controls}
+At $p=3000$, radius 3/8 and time 1/4, the largest sampled outgoing and ingoing values on the 32 grid at $N=24$ were $-0.07412$ and $-0.06638$. Enlarging the cube to side 4 changed both by less than $10^{-11}$. At $N=48$ the values were $-0.07193$ and $-0.06573$. Moving from 34 to 67 steps at this angular resolution changed both by less than $10^{-7}$. Spatial and angular uncertainties dominate those two checks.
+
+\newpage
+\section{Two effects at different pump settings}
+\begin{center}
+\includegraphics[width=\linewidth]{critical.pdf}
+
+\parbox{.98\linewidth}{\small\textbf{Figure 4.} The left panel uses the maxima of the two future expansions on a coordinate sphere with 1,152 samples. The right panel uses the signed mixed projection on a translated child waveform. These experiments use different strengths, times and observables.}
+\end{center}
+
+\para{Do the two data waves prevent the warning sign?}
+We tested $p=2500$ in the presence of both data seeds at $\varepsilon=0.01$. The compact source box measures $5\times2\times2$. Disjointness gives one conformal factor for the four words. We evolved each sign pair separately on a $6\times3\times3$ box. At time 1/4 we took the maximum over all words and all sampled directions on the sphere of radius 3/8 with $N=24$. The last column measures the harmonic residual relative to the metric derivatives in the central unit ball.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Grid & ADM mass & Initial defect & $\max\theta_+$ & $\max\theta_-$ & Relative $C$\\
+\midrule
+16 & 0.798428 & 0.01056 & $-0.04201$ & $-0.06150$ & 0.000732\\
+24 & 0.798574 & 0.00529 & $-0.04402$ & $-0.11191$ & 0.000202\\
+32 & 0.798595 & 0.00230 & $-0.04314$ & $-0.12105$ & 0.0000735\\
+\bottomrule
+\end{tabular}
+\end{center}
+The isolated pump already produces both negative signs. Even in flat space the earliest simultaneous access from both data supports to any point of this sphere is $\sqrt{1.5^2+(3/8)^2}-1\simeq0.546$. We would need actual characteristic tracking to decide the corresponding causal question here.
+
+The isolated outgoing maximum at $p=2000$ on the finest grid was $+0.00322$. Its change of sign by 2500 concerns one surface at one time. A positive maximum cannot establish dispersal. We conservatively exclude the latter setting from a regular-gate search without claiming a continuum trapped surface or a collapse threshold.
+
+\newpage
+\section{A larger projection and a worse waveform}
+For a receiver experiment at $t=1.97$ we reproduced the $p=1$ cases and ran $p=10$ with both data pulses and with neither. We paired them with the pump-off records. Both ports agree to the displayed precision. The half-width projection at $p=10$ rises by at least $2.90\cdot10^{-8}$ across the three grids, above the combined range $6.30\cdot10^{-9}$. At unit width the change reverses sign. Here $E$ is the largest sampled relative child error and $B_*$ the optimized affine amplitude of Section 27.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Width & $p$ & $q$ at 16 cells per unit & $E$ & $10^6 B_*/\varepsilon$\\
+\midrule
+1 & 0 & $1.23\cdot10^{-10}$ & 1.022 & 6.393\\
+1 & 1 & $-2.88\cdot10^{-10}$ & 7.268 & 6.392\\
+1 & 10 & $-1.61\cdot10^{-8}$ & 90.179 & 6.211\\
+1/2 & 0 & $1.006\cdot10^{-8}$ & 1.007 & 2.780\\
+1/2 & 1 & $1.061\cdot10^{-8}$ & 2.035 & 2.776\\
+1/2 & 10 & $4.497\cdot10^{-8}$ & 36.342 & 2.502\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $p=10$ the unit-width field norm with both inputs erased is 1.00001665 times the live 00 norm. Does subtracting the right background restore the answer?
+
+\para{Proposition 9. Best common subtraction}
+Write $e_i=X_i-Y_i\varepsilon A$. An observer may subtract any one vector $c$ from all four fields. Put $m=(e_{00}+e_{11})/2$ and $D=\norm{e_{11}-e_{00}}/2$. The smallest possible $\max_i\norm{e_i-c}$ is at least $D$. It equals $D$ precisely when $e_{01}$ and $e_{10}$ lie in the closed ball of center $m$ and radius $D$.
+
+\emph{Proof.} The mean squared error on the two endpoints is $D^2+\norm{c-m}^2$ by the parallelogram identity. Thus only $c=m$ can attain the bound, which it does exactly under the stated test. \hfill$\square$
+
+Since $Y_{00}+Y_{11}=0$, the midpoint is also $(X_{00}+X_{11})/2$. The coefficients of $2(X_i-m)$ in the archived basis $(u,v,M)$ are $(-1,-1,-4),(1,-1,-4),(-1,1,-4),(1,1,4)$. The Gram matrix and child projections therefore determine all four distances. Both middle points pass the ball test numerically at $p=10$ for both widths, ports and all three grids. At the finest resolution the optimal worst relative errors are 1.021394 and 1.007070 for unit and half width. Even ideal common subtraction cannot restore these samples.
+
+\newpage
+\section{Robustness controls and reproducibility}
+\para{Control runs}
+At half width put $\Delta q=q_{10}-q_0$. We varied one setting at a time and repeated both the pumped and unpumped experiments. The table reports $10^8\Delta q$ at both receivers to the precision shown.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Configuration & 8 cells per unit & 12 cells per unit\\
+\midrule
+Nominal & 2.90102 & 3.44719\\
+Half launch amplitude & 1.45052 & 1.72361\\
+Half maximum time step & 2.94177 & 3.46062\\
+Boundary one unit farther & 2.90102 & 3.44719\\
+\bottomrule
+\end{tabular}
+\end{center}
+The increase survives both numerical controls. Halving $\varepsilon$ halves the normalized increment to good accuracy. Since $q$ already divides by $\varepsilon$, the absolute projected increment falls by about four. This is consistent with a quadratic interaction at these two launch strengths. It does not establish asymptotic scaling. The larger projection is still far below reuse and the error in the whole tensor increases.
+
+\para{What the scan covers}
+We recorded 123 evolution attempts on DGX1 using one NVIDIA GB10 with CUDA 13. These comprise 21 isolated profiles, 12 refined profiles, three angular, step and box controls, 12 loaded rows at early time, 24 four-row receiver evolutions at two pump strengths, three erasures and 48 sensitivity evolutions. This count includes the 13 short profiles that stopped early. It excludes an aborted kernel job rerun from initial data. The matched zero-pump baseline is from the 75-run archive of Section 29. The 55 initial constraint calculations of Section 36 contain no evolutions.
+
+At every intensity we keep the four input signs separate. In the early high-intensity test the sphere diagnostic gives no usable dispersal endpoint. In the receiver study the half-width increase coexists with a loss of waveform fidelity. Neither test qualifies a common interval for the 108-run perturbation screen. We do not claim a near-critical gain exponent, a gravitational cascade or an isolated history channel.
+
+\para{Priority for the next experiment}
+Track several curvature maxima with adaptive resolution, an independent slicing and a general surface finder. Resolve the intermediate strengths that left the current solver's domain. Verify causal overlap of the two data fronts with the focus before tuning a delayed pump. Only use the same setting for every word once the dispersal range and timing margin are measured.
+
+\para{How to check the evidence}
+Run the following commands from the source checkout.
+\begin{verbatim}
+python3 experiments/localized/check_focus.py
+python3 tools/critical_audit.py
+python3 tools/check_proofs.py
+\end{verbatim}
+The first command checks null expansions on analytic slices. The second reads the saved numerical observations. With a compiled kernel in the directory specified by \code{SOLVER\_DIR}, the driver \code{experiments/localized/critical\_cases.sh} takes an empty output directory and repeats the scans. Use the audit's \code{--collect} option to read that directory.
+
 \para{Verification boundary}
-The 168 Lean statements include the rational real bound, cubic identities, tolerance arithmetic and scalar ambiguity. The real and complex analytic arguments, constraint comparison, gravitational evolution and physical separation of history are outside Lean. Gravitational restoration remains open.
+The 200 Lean statements include the real rotation, complex cubic identities, operating intervals, mixed-error estimates and common subtraction for finite rational data. The analytic arguments, geometric diagnostics, evolutions and numerical signs require independent review.
 
 \newpage
 \section*{Reproducing the calculations}
