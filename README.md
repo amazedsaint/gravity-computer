@@ -31,7 +31,7 @@ The SDK includes a reversible reference model and a gate derived from classical 
 
 The [seven-interaction circuit](docs/Arms.md) assumes the needed gains, carrier changes and matched frames. It applies the principal lens convolution and passes the resulting fields directly to two children with independent operands. The finite simulation uses smaller parameters than the sufficient analytic bound. The physical test still needs finite packets, causal delivery, energy accounting and a separately measurable history signal.
 
-[Run the spectral experiment](docs/RelayTest.md#reproduce) · [Two-component SDK](gravity_computer/vertex.py) · [Raw scores](results/two_modes.txt) · [GPU comparison](results/relay_gpu.txt) · [Paper, sections 76–82](paper/GravityComputer.pdf)
+[Interactive relay lab](examples/relay_lab.html) · [Run the spectral experiment](docs/RelayTest.md#reproduce) · [Two-component SDK](gravity_computer/vertex.py) · [Raw scores](results/two_modes.txt) · [GPU comparison](results/relay_gpu.txt) · [Paper, sections 76–82](paper/GravityComputer.pdf)
 
 ## What do the December 31 manuscripts imply?
 

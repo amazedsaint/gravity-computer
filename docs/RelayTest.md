@@ -6,6 +6,10 @@
 
 [Whole-line bound](Relay.md) · [Einstein calculation](Resonance.md) · [Four terminal slots](Arms.md) · [Frequency restrictions](Carrier.md) · [Gain and timing](Bridge.md) · [Source statements](Sources.md)
 
+## Try a fork
+
+Download [the offline relay lab](../examples/relay_lab.html) and open the file in a browser. Set the twelve bits, then compare unity gains, the 4% stress test, and a phase change on one arm. The lab recomputes the aligned scalar model locally. It shares the quadrature matrices with the CPU script. Verify these by running `python3 tools/relay_lab.py` or regenerate them with `--write`.
+
 ## What enters each gate?
 
 Give each of three adjacent sites its own four bits a,b,c,d. Supply two surrounding guard sites. Let r be one on the three data sites and zero on the guards. Prepare each input as a sum of translated normal-mask profiles. The reference is a fresh track with pattern r at each NAND. The same seven-interaction circuit is used three times.
