@@ -1,0 +1,30 @@
+name: Verify
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Build the CPU image
+        run: docker build --tag gravity-replay .
+      - name: Check Markdown math
+        run: docker run --rm --network none gravity-replay python3 tools/check_math.py
+      - name: Run Python unit tests
+        run: docker run --rm --network none gravity-replay python3 -m unittest discover -s tests -v
+      - name: Check Lean proofs and axiom reports
+        run: docker run --rm --network none gravity-replay python3 tools/check_proofs.py
+      - name: Check exact signs and collision records
+        run: |
+          docker run --rm --network none gravity-replay python3 tools/sign_certificate.py
+          docker run --rm --network none gravity-replay python3 tools/collision_summary.py
