@@ -25,6 +25,10 @@ The [December 31, 2026 entry](https://github.com/openai/math/blob/a2bbc6fd79ca59
 
 The [separate comparison with critical collapse and optical switching](Connections.md) gives related experiments. To check the exact source bytes and line ranges run `python3 tools/check_sources.py --fetch` from the repository root. [Pinned hashes](../results/sources.json) identify each file. The offline command omits `--fetch` and checks local references only.
 
+## A physical source for a phase measurement
+
+[Rätzel, Wilkens and Menzel, equations 29–34](https://arxiv.org/abs/1511.01023) derive a logarithmic near-axis potential in linearized gravity and a distinct counterpropagating response. The coefficient of the logarithm agrees with the exterior Poisson solution in the [phase calculation](PhaseReadout.md) after reversing the longitudinal axis. Their source has emission and absorption events. A parallel pulse independent of the second null coordinate omits that causal structure. The agreement of the local coefficient cannot establish a full finite apparatus.
+
 ## What time dependence changes
 
 The [plane-wave experiment](Conversion.md) isolates one requirement of a scheduled four-arm construction. A carrier is the rapid oscillation that carries a slower signal. An evolving background can shift its frequency while concentrating the signal. A narrow packet can still fail the comparison if its phase drifts over the observation interval.

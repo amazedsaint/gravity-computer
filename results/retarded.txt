@@ -1,0 +1,20 @@
+Numerical estimates, epsilon=0.0001, displacement side*0.25/epsilon, delay d/epsilon
+Weighted pairing / epsilon^4. Regular includes the nonsingular half-wave.
+side -1 normal std 1.5588030, GH 12 to 24, max change in first run components 5.60833e-11
+d=+1 tangent -4662.46118 +2.12947i
+  half-jump -2515.35751 +0.35048i  PV -2149.79877 +0.49453i  regular 3.02555 +2.12946i
+  3 x 8 antithetic pairs: -4662.11007 +2.96318i  rms across scrambles 0.575243
+  3 x 16 antithetic pairs: -4662.13074 +2.97446i  rms across scrambles 0.334441
+d=-1 tangent -240.86630 +1.54631i
+  half-jump -2515.35753 -0.32261i  PV 2272.28153 +0.43365i  regular 2.19684 +1.54635i
+  3 x 8 antithetic pairs: -240.87792 +1.65889i  rms across scrambles 0.0235375
+  3 x 16 antithetic pairs: -240.87916 +1.65740i  rms across scrambles 0.0112816
+side +1 normal std 1.5588030, GH 12 to 24, max change in first run components 3.35843e-11
+d=+1 tangent -4773.33534 +1.75901i
+  half-jump -2528.32468 +0.33144i  PV -2242.38322 +0.45828i  regular -2.48299 +1.75901i
+  3 x 8 antithetic pairs: -4773.04062 +2.57878i  rms across scrambles 0.530013
+  3 x 16 antithetic pairs: -4773.19089 +2.54873i  rms across scrambles 0.365983
+d=-1 tangent -319.34764 +1.90551i
+  half-jump -2528.32469 -0.33795i  PV 2211.69437 +0.47165i  regular -2.68997 +1.90547i
+  3 x 8 antithetic pairs: -319.31042 +2.03947i  rms across scrambles 0.0294498
+  3 x 16 antithetic pairs: -319.32029 +2.03917i  rms across scrambles 0.0153804

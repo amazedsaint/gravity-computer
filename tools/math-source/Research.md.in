@@ -14,6 +14,10 @@ A two-multiplier electrical model reduces a 10% amplitude error to less than 0.5
 
 [Try the switching controls](examples/settling.html) · [Read the stability proof](docs/Settling.md) · [Check the simulated responses](results/settling.txt)
 
+## Near-forward transfer and reading the count
+
+The [vacuum calculation](docs/Forward.md) bounds two outgoing terms as the angles close and evaluates the finite-delay retarded integral in a fixed-angle geometry. The [phase model](docs/PhaseReadout.md) uses prescribed parallel null matter to create a measurable relative phase. [Change the input levels](examples/phase.html) to see how three paths separate counts. The probes need external preparation and readout. [Check the numerical controls](results/paths.txt).
+
 ## Repeating a frequency with two phase conjugations
 
 The [cubic vacuum calculation](docs/Cubic.md) carries a shared field to two spacelike separated receiver centers. [Explore the delay](examples/cubic.html) and compare the [uniform amplitude bound](docs/CubicBound.md) with the explicit compact spectra. [Three electronic mixers](docs/Mixer.md) can test a failure of phase-based readout. This bench experiment uses electrical supplies.

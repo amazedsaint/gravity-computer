@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three paths • Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#153845;font:16px/1.54 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 5%}h1{font:clamp(32px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.032em;margin:13px 0}
+header{color:#006c70;letter-spacing:.14em;font-size:12px;font-weight:700}p{max-width:76ch}
+.grid{display:grid;grid-template-columns:1fr 1.42fr;gap:16px;margin:26px 0 18px}
+section{min-width:0;background:white;border:1px solid #cfdbd8;border-radius:14px;padding:20px}
+label{display:block;font-size:14px;font-weight:650}output{float:right;color:#006c70}
+input{width:100%;accent-color:#006c70;margin:12px 0 18px}
+nav{display:flex;gap:7px;margin:12px 0 21px}button{flex:1;font:inherit;font-weight:600;background:#e6f2ee;color:#006c70;border:none;border-radius:6px;padding:7px;cursor:pointer}
+button[aria-pressed=true]{background:#006c70;color:white}small{color:#46616b}
+h2{font-size:17px;margin:0 0 10px}svg{width:100%;display:block}text{font:15px system-ui;fill:#345864}
+.row{display:grid;grid-template-columns:68px auto 72px;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.track{background:#e9eeee;border-radius:4px;height:12px}i{display:block;height:100%;background:#006c70;border-radius:4px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.read{border-top:1px solid #cedbd9;margin-top:14px;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+b{font-size:27px;letter-spacing:-.025em}a{color:#006c70}#scope{color:#983f20;font-size:15px}#scope.ok{color:#006c70}
+@media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:20px 4%}section{padding:15px}}
+</style>
+<main>
+<header>GRAVITY COMPUTER &nbsp; / &nbsp; PHASE LAB</header>
+<h1>Which path carries the answer?</h1>
+<p>Each active control changes the relative phase of three probe paths. Interference steers the light to a port that records the number of active controls. The first two ports together give the NAND reading.</p>
+<div class="grid">
+<section>
+<h2>Choose a word</h2>
+<nav aria-label="Input words"><button>00</button><button>01</button><button>10</button><button>11</button></nav>
+<label for="a">Control A <output id="aVal"></output></label>
+<input type="range" id="a" min="0" max="1.05" value="1" step=".01">
+<label for="b">Control B <output id="bVal"></output></label>
+<input type="range" id="b" min="0" max="1.05" value="1" step=".01">
+<label for="step">Phase per step <output id="sVal"></output></label>
+<input type="range" id="step" min="0" max="180" value="120" step="1">
+<small>One full control at this setting requires <strong id="energy"></strong> at 1064 nm in the ideal geometry. The three impact radii are 1, 2 and 4 m.</small>
+<p id="scope"></p>
+</section>
+<section aria-live="polite">
+<h2>Relative phases at the combiner</h2>
+<svg viewBox="0 0 420 165" role="img" aria-label="Three circular dials with phase angles">
+<defs><g id="dial"><circle r="47" fill="#f6faf8" stroke="#adcac3"/><path d="M-47 0H47M0 -47V47" stroke="#d9e5df"/><circle r="3" fill="#153845"/></g></defs>
+<g id="dials"></g>
+</svg>
+<small>Predicted flux distribution for each supplied probe</small>
+<div id="bars"></div>
+<div class="read"><strong>True ports 0 + 1</strong><b id="nand"></b></div>
+<p id="record"></p>
+</section>
+</div>
+<small>The display uses ideal central rays. The error bounds apply to the specified finite spots, frequency spread and pulse duration. The controls are prescribed null matter. Both probes and both optical combiners are supplied externally. No pump replenishment or downstream gate is simulated.</small>
+<p><a href="https://github.com/amazedsaint/gravity-computer/blob/main/docs/PhaseReadout.md">See the propagation proof and bench test</a></p>
+</main>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v,buttons=document.querySelectorAll('button');
+for(let j=0;j<3;j++){
+ el('dials').innerHTML+='<g transform="translate('+(70+140*j)+' 60)"><use href="#dial"/><g id="hand'+j+'"><path d="M0 0H40" stroke="#006c70" stroke-width="3"/><circle cx="40" r="5" fill="#006c70"/></g><text y="70" text-anchor="middle">'+(2**j)+' m</text><text id="angle'+j+'" y="91" text-anchor="middle"></text></g>';
+ el('bars').innerHTML+='<div class="row"><span>Port '+j+'</span><div class="track"><i id="fill'+j+'" style="background:'+(j===2?'#ae4625':'#006c70')+'"></i></div><span id="val'+j+'"></span></div>';
+}
+function draw(){
+ const a=+el('a').value,b=+el('b').value,h=+el('step').value,theta=h*(a+b),pct=x=>(100*x).toFixed(2)+'%';
+ put('aVal',a.toFixed(2));put('bVal',b.toFixed(2));put('sVal',h+'°');
+ buttons.forEach((w,i)=>w.setAttribute('aria-pressed',a===Math.floor(i/2)&&b===i%2));
+ put('energy',(h/120*7.74073167389692e36).toExponential(3)+' J');
+ let p=[];
+ for(let j=0;j<3;j++){
+  const angle=j*theta;
+  el('hand'+j).setAttribute('transform','rotate('+(-angle)+')');
+  put('angle'+j,((angle%360)+0).toFixed(1)+'°');
+  p[j]=((1+2*Math.cos((theta-j*120)*Math.PI/180))/3)**2;
+  el('fill'+j).style.width=100*p[j]+'%';put('val'+j,pct(p[j]));
+ }
+ put('nand',pct(p[0]+p[1]));
+ const ok=h===120&&[a,b].every(x=>x<=.05||x>=.95);
+ el('scope').className=ok?'ok':'';
+ put('scope',ok?(a+b>1.8?'Finite-spot bound below 3.3% on the true ports.':'Finite-spot bound between 95.3% and 101.8% of one probe on the true ports.'):'Outside the proven bands. Reset to an input word for the nominal phase.');
+ put('record',p[2]>.99?'Port 2 carries the false result.':p[1]>.99?'Port 1 records one active control. It cannot tell which input was active.':p[0]>.99?'Port 0 records no net phase step.':'The signal is spread between ports. The readout sums flux without merging the fields.');
+}
+buttons.forEach((w,i)=>w.onclick=()=>{el('a').value=Math.floor(i/2);el('b').value=i%2;el('step').value=120;draw()});
+document.addEventListener('input',draw);draw();
+</script>
+</html>

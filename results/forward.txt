@@ -1,0 +1,6 @@
+16 forward contractions exact, diagonal 8 and off-diagonal zero
+t times plus amplitude in 1e-6 7978923 8021120
+For 0 < delta <= 1/10000, weighted pairing modulus for unit inputs > 0.09
+Angular separation by a great circle, cap .002, cubic norm < 127
+Propagation and profile error < .0045; allowing .006 combined error per norm
+Two readouts, false < .033 and true between .953 and 1.018
