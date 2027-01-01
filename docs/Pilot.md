@@ -1,4 +1,4 @@
-# Vacuum amplification on DGX1
+# Can vacuum focusing amplify a reusable signal?
 
 Can a small input direct enough of a strong auxiliary wave into two reusable NAND outputs? We found a measurable change in one projection and a warning sign for trapping at much higher pump strength. **We found no reusable gate and no resolved collapse threshold.** The experiments use different strengths and times. Combining their positive observations into a claim about one spacetime would be invalid.
 
@@ -88,7 +88,7 @@ Flat space gives θ± = ±2/r. On a Painlevé–Gullstrand Schwarzschild slice w
 
 The isolated sweep runs 7 strengths on 3 grids, checking every 0.25 through 0.75. The spatial Cholesky pivots squared and −g₀₀ must exceed 10⁻⁸ over the returned grid. The latter is an extra domain restriction for the unpivoted kernel. The reported harmonic ratio uses a unit central ball. Checks are at returned states only. Thirteen of 21 profiles stopped early due to nonfinite fields or metric checks. Even p = 30 failed on the coarsest resolution and survived the finer ones. A separate kernel error on the 24-cell loaded job caused a restart from initial data. The archive retains the completed retry, with no physical inference from the failed launch.
 
-The kernel uses a uniform grid and frozen outer layers. It lacks adaptive resolution, a general horizon finder, and a complete convergence study of constraints throughout the evolution. All physical classifications remain unresolved. The priority is to track the foci through the numerically inaccessible range with an independently validated adaptive formulation, then delay the pump so that both data signals can reach the interaction region. See the [acceptance tests](Critical.md).
+The runs on this page use a uniform grid and frozen outer layers. The [adaptive study](Adaptive.md) tests the same launch using nested grids, a deformed surface search and null paths. A complete convergence study of the evolving constraints remains open, as does the physical classification of each run. See the [acceptance tests](Critical.md).
 
 ## Reproduce
 
@@ -106,4 +106,4 @@ bash experiments/localized/critical_cases.sh "$SOLVER_DIR/raw"
 python3 tools/critical_audit.py --collect "$SOLVER_DIR/raw" --save "$SOLVER_DIR/report.json"
 ~~~
 
-A CPU alternative is `g++ -x c++ -std=c++17 -O3 -ffp-contract=off -fopenmp -fPIC -shared experiments/localized/harmonic.cu -o "$SOLVER_DIR/harmonic.so"`. The plot is included. Rebuilding it with `python3 tools/critical_plot.py` additionally requires Matplotlib. Verification checks the saved numerical results and regenerates the independent expansion checks. It does not repeat the DGX1 sweep.
+A CPU alternative is `g++ -x c++ -std=c++17 -O3 -ffp-contract=off -fopenmp -fPIC -shared experiments/localized/harmonic.cu -o "$SOLVER_DIR/harmonic.so"`. The plot is included. Rebuilding it with `python3 tools/critical_plot.py` additionally requires Matplotlib. Verification checks the saved numerical results and regenerates the independent expansion checks. It does not repeat the evolution sweep.

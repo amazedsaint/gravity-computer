@@ -18,4 +18,7 @@ python3 experiments/localized/adaptive.py 40 2500 "$1/a40" --intervals 8
 python3 experiments/localized/adaptive.py 32 2500 "$1/erased" --intervals 4 --eps 0
 python3 experiments/localized/adaptive.py 32 2500 "$1/dense" --intervals 16 --cadence 64
 python3 experiments/localized/adaptive.py 48 2500 "$1/a48" --intervals 1
+for n in 24 40 48; do
+    python3 experiments/localized/adaptive.py "$n" 2500 "$1/fine$n" --intervals 4 --cadence 64
+done
 python3 experiments/localized/analyze_adaptive.py "$1"/* > "$1/summary.json"
