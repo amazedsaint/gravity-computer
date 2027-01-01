@@ -12,11 +12,11 @@ Put in 0 and you get 0. Put in 1 and you get 1. The slope vanishes at both value
 
 **Can one collision of gravitational waves send two clean answers into two more copies of the same gate, while the information about the inputs escapes in other radiation?**
 
-**We can prepare localized 3D waves with finite total mass. Can they drive both children?** The symmetric design fails exactly. Tilting one wave gives a measurable two-input interaction in the calculation, but its leading contribution is far too small for restoration. The general question remains open.
+**This layout fails.** For input 10 each child needs a negative pulse. Both received a positive one in the tilted collision. A separate weak-signal calculation explains why rotating the right packet or shrinking the receiver cannot repair it under the assumptions below. Whether a different gravity-only gate can work remains open.
 
 The runnable computer below uses an explicitly specified interaction between wave modes. Its successful arithmetic and the vacuum experiments test different claims. The arguments here stand independently of the manuscript's cosmic censorship claim.
 
-[Research paper](paper/GravityComputer.pdf) · [3D results](#a-localized-collision-in-three-dimensions) · [Worked circuits](examples/README.md) · [Test output](results/check.txt)
+[Research paper](paper/GravityComputer.pdf) · [3D results](#a-localized-collision-in-three-dimensions) · [Worked circuits](examples/README.md) · [Nonlinear run](results/nonlinear.txt) · [Reproduce](docs/Reproduction.md)
 
 ## Try it
 
@@ -173,6 +173,38 @@ Here $`N`$ is the squared norm of the unit template, $`I`$ is the integral of it
 
 Run the [two geometries](experiments/localized/constraints.py) with `python3 experiments/localized/constraints.py`. The [interaction instructions](docs/Interaction.md#how-to-reproduce-the-integration) build the numerical kernel. The full suite runs both automatically.
 
+### What happens when the waves collide?
+
+For input **10**, the answer should be **1**. In this experiment that means a negative wave. On our finest mesh, both receivers got the wrong sign at both sizes.
+
+| Width | Required | Lower port | Upper port |
+|---|---:|---:|---:|
+| 1 | −1 | +0.01539 | +0.02662 |
+| 1/2 | −1 | +0.00557 | +0.00959 |
+
+We ran 48 row evolutions of the nonlinear harmonic equations, measuring 192 signed projections. We checked the update against an exact curved spacetime, enlarged the box and used an adaptive fine grid. At unit amplitude and width the two mixed responses on the finest grid were about −0.000020 and −0.0000074. The target is +0.5. The large deficit is much clearer than the precise value of a tiny mixed term. See the [all-row results and controls](docs/Collision.md) and [equations](docs/Harmonic.md).
+
+**Can we fix the sign by turning one packet or making the receiver smaller?** Keep the left axis and both detectors along $`z`$, the readout at harmonic time $`9/4`$ and the centers fixed. Let $`e`$ be any fixed unit axis for the right packet. At either port, for every $`0\lt\lambda\le1`$, the first variation obeys
+
+```math
+\lim_{\varepsilon\to0^+}\frac{p_{10}}{\varepsilon}
+\ge \frac{\lambda^4}{25}\big(1-(e\cdot z)^2\big).
+```
+
+A fixed nonparallel tilt makes the right side positive. The [local energy estimate](docs/Harmonic.md#why-these-seeds-meet-the-regularity-condition) bounds the projection error for this launch family by $`O(\varepsilon^2\lambda^4)`$ uniformly over widths. One sufficiently weak launch regime therefore fails at **every smaller width**, even if the width depends on the amplitude. Parallel axes fail by reflection. There is no numerical cutoff for that regime here. Changing the clock or both axes gives a different question.
+
+The [interval calculation](experiments/localized/all_widths.py) splits the range of widths into two pieces and checks four polynomials. On each piece their values are weighted averages of positive numbers. The [Lean file](formal/Sign.lean) checks the signs of all 106 exported coefficients using integer arithmetic. Run `python3 tools/sign_certificate.py` to compare those inputs with a fresh exact calculation. The derivation of the polynomials is a [written proof](docs/Harmonic.md).
+
+### Can an accelerating chain have finite cost?
+
+For an observer who tests the magnetic part $`H`$ of the Weyl curvature, halving the width doubles a lower bound on the integral of $`|H|^2`$ in space. If each reading must persist for a fixed fraction of the width, halving the time cancels that factor. The [curvature estimate](docs/Scaling.md) gives a cost per restored output that survives compression.
+
+```math
+n\alpha_0\tau_0 b_0 a_0^2\le r\int_{\mathcal U}|H|^2\,dV_4 .
+```
+
+Here $`n`$ counts individual pulses of amplitude at least $`a_0`$. Their duration is at least $`\tau_0\lambda`$, the lapse stays above $`\alpha_0`$ and the detector has a uniform positive calibration $`b_0`$. At most $`r`$ pulse regions overlap. With a finite right side only finitely many can pass this test. Finite total mass alone does not bound that integral. A singular limit could still have divergent curvature cost. This geometric detector and the coordinate projections in the collision have different assumptions.
+
 ## A separate plane-wave experiment
 
 Two plane gravitational waves meet. Each word has eight equal intervals with a prescribed direction in [polarization space](experiments/vacuum/angles.txt). A slot immediately after it is initially quiet. We solve the two-polarization vacuum equations and measure what appears in that slot on the opposite side. The solvers receive the angles, never the desired answer.
@@ -234,7 +266,7 @@ bash tools/check.sh
 RUN_CUDA=1 bash tools/check.sh
 ```
 
-Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [recorded run](results/check.txt) includes the optional replay. Success includes reproducing the expected negative controls. For just the formal checks run `for f in formal/*.lean; do lean "$f" || exit 1; done`.
+Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults. The [offline verification log](results/verification.txt) covers the CPU suite. The [parallel circuit run](results/check.txt) records the earlier CUDA tree test. The [nonlinear collision suite](docs/Collision.md#reproduce-or-challenge-this-result) runs separately. Use [Docker](docs/Reproduction.md) to build the CPU environment. Success includes reproducing the expected negative controls. For just the formal checks run `python3 tools/check_proofs.py`.
 
 | Lean file | Checked statements | Scope |
 |---|---:|---|
@@ -242,12 +274,18 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Transport.lean](formal/Transport.lean) | 13 | Area invariants and aligned transport identities, including telescoping a discrete flux |
 | [Interface.lean](formal/Interface.lean) | 14 | Fork and adder, synchronous XOR obstruction, budget recurrence, flux identities and constants for the slot bound |
 | [Localized.lean](formal/Localized.lean) | 18 | Phase symmetry, mixed response, derivative scaling, angular budget and finite arithmetic for the initial data |
+| [Scaling.lean](formal/Scaling.lean) | 17 | Width and overlap inequalities, pulse counts and finite curvature accounting |
+| [Sign.lean](formal/Sign.lean) | 15 | Rational enclosures and positivity of the exported first-variation gaps and Bernstein coefficients |
 
-The 64 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
+The 96 statements use the Lean standard library, with an axiom report for every theorem. There are no admitted proofs or custom axioms. The differential equations and continuum comparison are written mathematics. Lean does not certify the solvers, compiler or a physical computer.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagrams and bibliography.
 
 To check the equations run `python3 tools/check_math.py`. After pushing, run `python3 tools/github_math.py` in a clean checkout with the GitHub CLI signed in. It compares every formula with the text GitHub passes to its math renderer. For an optional local typesetting check, make the Node package `mathjax-full@3.2.2` available and run `python3 tools/check_math.py --json | node tools/render_math.cjs`.
+
+## License
+
+The code and formal proofs use the [MIT license](LICENSE). The paper, including its TeX source and original figures, uses [CC BY 4.0](paper/LICENSE.md).
 
 [source]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L134-L156
 [restore]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L17896-L17901

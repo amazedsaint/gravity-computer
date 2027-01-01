@@ -1,0 +1,41 @@
+# Reproducing the results
+
+Start at the repository root. For a quick sanity check, run the adder with Python 3.10 or newer. It uses only the standard library.
+
+```bash
+python3 -m examples.add 5 3
+```
+
+Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks the circuit under its specified interaction rule. Whether gravity supplies that interaction is a separate question.
+
+## CPU experiments in Docker
+
+Build once on Linux x86-64 or ARM64, then run the tests offline. Rebuild after changing the source. The image contains a copy of the code.
+
+```bash
+docker build --tag gravity-replay .
+docker run --rm --network none gravity-replay
+```
+
+The [Dockerfile](../Dockerfile) checks the SHA-256 digest of the Lean 4.34.1 archive for each architecture and checks the version against [lean-toolchain](../lean-toolchain). It installs NumPy 2.4.1 and SciPy 1.17.1 on Python 3.12. Allow several GB of disk space for the toolchain. The base image and Debian packages receive updates, so builds can differ in Python patch level and system libraries.
+
+The default command runs [tools/check.sh](../tools/check.sh) as a non-root user. It compiles the numerical kernels in a temporary directory and removes them on exit. No external datasets or GPU are needed. The CPU suite checks the nonlinear update on a Kasner solution and audits the saved collision rows. To run all 48 evolutions from scratch use the separate [collision procedure](Collision.md#reproduce-or-challenge-this-result). For the optional CUDA experiment, follow the [native build instructions](../README.md#reproduce-the-research-checks) on a compatible host.
+
+A successful run ends with `All requested tests passed.` Compare against the [recorded run](../results/verification.txt). Expect differences in timings and the last few floating-point digits. The tests check numerical tolerances. Two results are useful for interpreting the log.
+
+- In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
+- In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
+
+## Quick checks
+
+The [verification workflow](../.github/workflows/verify.yml) builds the same image. It skips the expensive wave integrations. Run the checks separately with these commands.
+
+```bash
+docker run --rm --network none gravity-replay python3 -m unittest discover -s tests -v
+docker run --rm --network none gravity-replay python3 tools/check_math.py
+docker run --rm --network none gravity-replay python3 tools/check_proofs.py
+```
+
+The math check catches broken delimiters and grouping. It does not test the final rendering on GitHub.
+
+For every file matching `formal/*.lean`, the [proof checker](../tools/check_proofs.py) runs Lean and checks for a dependency report for each named theorem. Keep each declaration on a line beginning with `theorem` or `lemma`, inside a namespace matching the file name. Include one `#print axioms` command per theorem. The only allowed dependencies in those reports are `propext`, `Classical.choice` and `Quot.sound`. The audit checks this repository's source conventions. Lean verifies each statement under its stated assumptions. The continuum arguments and the numerical solvers require separate review.

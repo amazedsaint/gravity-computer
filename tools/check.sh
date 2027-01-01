@@ -6,13 +6,11 @@ export PYTHONPATH="$PWD/experiments/modal:$PWD"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 export SOLVER_DIR="$work"
-if grep -En '\b(sorry|admit|axiom|native_decide)\b' formal/*.lean; then exit 1; fi
-lean --version
-for name in Transport History Interface Localized; do
-  lean -j 2 "formal/$name.lean" | tee "$work/$name.log"
-  test "$(grep -c "^'$name\." "$work/$name.log")" = "$(grep -c '^#print axioms' "formal/$name.lean")"
-  if grep -Eq 'sorryAx|error:|declaration uses' "$work/$name.log"; then exit 1; fi
-done
+python3 tools/check_proofs.py
+python3 experiments/localized/linear_sign.py
+python3 experiments/localized/all_widths.py
+python3 tools/sign_certificate.py
+python3 tools/collision_summary.py
 python3 -c 'import platform,numpy,scipy; print("Python",platform.python_version(),"numpy",numpy.__version__,"scipy",scipy.__version__)'
 python3 -m unittest discover -s tests -v
 for name in cascade xor half_adder add scaling spectral; do
@@ -33,6 +31,9 @@ python3 -u experiments/radiation/collar.py
 python3 -u experiments/localized/constraints.py
 g++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/interaction.cpp -o "$work/interaction.so"
 python3 -u experiments/localized/interaction.py
+python3 -u experiments/localized/scaling.py
+g++ -x c++ -std=c++17 -O3 -ffp-contract=off -fPIC -shared experiments/localized/harmonic.cu -o "$work/harmonic.so"
+python3 -u experiments/localized/kasner.py
 python3 -u experiments/vacuum/aligned.py
 python3 -u experiments/vacuum/experiment.py
 python3 -u experiments/vacuum/identical.py

@@ -1,0 +1,425 @@
+Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'History.recover' depends on axioms: [propext]
+'History.collision' does not depend on any axioms
+'History.productRule' does not depend on any axioms
+'History.rails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.mixedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.railMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.ratioClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.cascade' does not depend on any axioms
+'History.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.radialBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.historyBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.recoverScaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.radialRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.geometricStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.leakageError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.trine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.restorationNumbers' does not depend on any axioms
+'History.fixedNoise' depends on axioms: [propext, Quot.sound]
+'Interface.fork' does not depend on any axioms
+'Interface.halfAdder' does not depend on any axioms
+'Interface.flip' does not depend on any axioms
+'Interface.layers' depends on axioms: [propext]
+'Interface.noXor' depends on axioms: [propext]
+'Interface.treeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.restoreFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.differenceFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.angularBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.trigBounds' does not depend on any axioms
+'Interface.barrierNumbers' does not depend on any axioms
+'Interface.shortfall' depends on axioms: [propext, Quot.sound]
+'Localized.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.crossDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.vanishMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.probeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.walsh' depends on axioms: [propext, Quot.sound]
+'Localized.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Localized.weakLimit' depends on axioms: [propext, Quot.sound]
+'Localized.oddProbe' depends on axioms: [propext, Quot.sound]
+'Localized.closedPorts' depends on axioms: [propext, Quot.sound]
+'Localized.maxima' does not depend on any axioms
+'Localized.uniqueFixed' depends on axioms: [propext, Quot.sound]
+'Localized.cutoffIntegral' does not depend on any axioms
+'Localized.dark' depends on axioms: [propext, Quot.sound]
+'Localized.collarCost' does not depend on any axioms
+'Scaling.symCurl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.traceCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.widthGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.harmonicGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.squareOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.crossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.uniformTotal' depends on axioms: [propext]
+'Scaling.portCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.onePort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.duration' depends on axioms: [propext]
+'Scaling.eventFloor' depends on axioms: [propext, Quot.sound]
+'Scaling.eventCapacity' depends on axioms: [propext, Quot.sound]
+'Scaling.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scaling.normalization' does not depend on any axioms
+'Sign.enclosure' does not depend on any axioms
+'Sign.radial1' does not depend on any axioms
+'Sign.transverse1' does not depend on any axioms
+'Sign.lower1' does not depend on any axioms
+'Sign.upper1' does not depend on any axioms
+'Sign.radial2' does not depend on any axioms
+'Sign.transverse2' does not depend on any axioms
+'Sign.lower2' does not depend on any axioms
+'Sign.upper2' does not depend on any axioms
+'Sign.axisGap' depends on axioms: [propext, Quot.sound]
+'Sign.lowerEnclosure' does not depend on any axioms
+'Sign.smallRadial' does not depend on any axioms
+'Sign.smallTransverse' does not depend on any axioms
+'Sign.largeRadial' does not depend on any axioms
+'Sign.largeTransverse' does not depend on any axioms
+'Transport.areaDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.areaRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.exactCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.differentialFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.centeredFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.fourErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.templateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.tagBound' depends on axioms: [propext, Quot.sound]
+'Transport.rowFlux' depends on axioms: [propext, Quot.sound]
+'Transport.gridFlux' depends on axioms: [propext, Quot.sound]
+'Transport.noContraction' depends on axioms: [propext, Quot.sound]
+Verified 96 theorem reports across 6 Lean files.
+width 1: normalized gaps U-Z=0.040177234978458 V-Z=0.081776420478716
+width y A_linear B_linear row10_limit
+1 -1.5 -0.040651218485725 -0.02481652079698 0.015834697688744
+1 1.5 -0.040651218485725 -0.012931039225478 0.027720179260246
+width 1/2: normalized gaps U-Z=0.014765341484939 V-Z=0.029917337936824
+width y A_linear B_linear row10_limit
+1/2 -1.5 -0.014894226473921 -0.0090797474988754 0.0058144789750456
+1/2 1.5 -0.014894226473921 -0.0047506056554798 0.010143620818441
+All four tilted row-10 limits exceed 29/5000.
+Both normalized eigenvalue gaps exceed 147/10000 at both widths.
+small U-Z: 10 positive coefficients, minimum approx 0.0290721828361
+small V-Z: 10 positive coefficients, minimum approx 0.100356652062
+large U-Z: 43 positive coefficients, minimum approx 0.000177234978458
+large V-Z: 43 positive coefficients, minimum approx 0.00422315292229
+Both normalized gaps exceed width^4 / 25 throughout 0 < width <= 1.
+Eight sign gaps and 106 Bernstein coefficients match the Lean input.
+grid n eps max_C_rel  M/eps * 1e6 [k1-,k1+,k2-,k2+]  min_p10/eps  min_defect max_defect max_delta_p/eps
+grid 6 1.0 0.0208479 -8.98339 25.6344 7.94338 27.5396 0.003967572 0.9754866 1.066264 -
+grid 8 1.0 0.00762177 -17.9795 0.988858 -12.7654 -40.9648 0.005442521 0.9688804 1.066232 -
+grid 12 1.0 0.00177837 -19.7376 -6.24277 -20.222 -67.6105 0.005574325 0.9664606 1.064595 -
+grid 16 1.0 0.000599968 -19.9838 -7.43838 -21.5769 -72.243 0.005570822 0.9664202 1.064633 -
+sym 8 1.0 0.00765592 -8.67362e-13 -8.67362e-13 0 0 0.02146355 0.9693473 1.085643 -
+large 8 1.0 0.00762182 -17.9795 0.988858 -12.7654 -40.9648 0.005442521 0.9688804 1.066232 1e-11
+nested 8 1.0 0.00762195 -17.9795 0.988858 -12.7654 -40.9648 0.005442521 0.9688804 1.066232 9e-11
+grid 12 0.1 0.00151226 -2.1065 -1.03698 -2.18889 -7.28003 0.005814973 0.9660424 1.065564 -
+nested 12 1.0 0.00177837 -19.7376 -6.24277 -20.222 -67.6105 0.005574325 0.9664606 1.064595 0
+grid 12 3.0 0.00295633 -25.2715 82.1563 -21.0726 -78.6364 0.004589386 0.9720479 1.060684 -
+adaptive 8 1.0 0.00765394 -17.9746 1.00299 -12.7606 -40.9497 0.005442432 0.9688831 1.066233 1.5178e-06
+adaptive 12 1.0 0.00177839 -19.7376 -6.24279 -20.222 -67.6106 0.005574325 0.9664606 1.064595 2.66e-09
+Verified 48 row evolutions and 192 signed projections.
+Python 3.12.16 numpy 2.4.1 scipy 1.17.1
+test_gate_domain (test_gravity_computer.GateTests.test_gate_domain) ... ok
+test_restoration_at_noise_extremes (test_gravity_computer.GateTests.test_restoration_at_noise_extremes) ... ok
+test_truth_table_and_history_collision (test_gravity_computer.GateTests.test_truth_table_and_history_collision) ... ok
+test_both_noisy_ports_flow_without_a_read (test_gravity_computer.NetworkTests.test_both_noisy_ports_flow_without_a_read) ... ok
+test_fork_all_rows (test_gravity_computer.NetworkTests.test_fork_all_rows) ... ok
+test_inconsistent_traces (test_gravity_computer.NetworkTests.test_inconsistent_traces) ... ok
+test_reuse_and_mixed_clock_are_rejected (test_gravity_computer.NetworkTests.test_reuse_and_mixed_clock_are_rejected) ... ok
+test_tree_compression_law (test_gravity_computer.NetworkTests.test_tree_compression_law) ... ok
+test_valid_same_output_substitution_needs_reference (test_gravity_computer.NetworkTests.test_valid_same_output_substitution_needs_reference) ... ok
+test_aligned_adder_schedule (test_gravity_computer.ProgramTests.test_aligned_adder_schedule) ... ok
+test_half_adder_and_xor (test_gravity_computer.ProgramTests.test_half_adder_and_xor) ... ok
+test_third_use_pays_for_recomputation (test_gravity_computer.ProgramTests.test_third_use_pays_for_recomputation) ... ok
+test_three_bit_adder_every_pair_noisy (test_gravity_computer.ProgramTests.test_three_bit_adder_every_pair_noisy) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.108s
+
+OK
+ a b c d | left right | supplied   history   terminals   residual
+ 0 0 0 0 |   1     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 0 0 1 |   1     0   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 0 1 0 |   0     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 0 1 1 |   0     0   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 1 0 0 |   1     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 1 0 1 |   1     0   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 1 1 0 |   0     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 0 1 1 1 |   0     0   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 0 0 0 |   1     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 0 0 1 |   1     0   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 0 1 0 |   0     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 0 1 1 |   0     0   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 1 0 0 |   1     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 1 0 1 |   1     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 1 1 0 |   1     1   | 1.828125  1.765625   0.062500   -2.2e-16
+ 1 1 1 1 |   1     1   | 1.828125  1.765625   0.062500   -2.4e-16
+a b | xor | final rail amplitudes
+0 0 |  0  | (1, 8.810015999e-06)
+0 1 |  1  | (2.579990704e-06, 1)
+1 0 |  1  | (6.262758466e-06, 1)
+1 1 |  0  | (1, 5.650421584e-10)
+a b | sum carry | supplied   history   terminals
+0 0 |  0    0   | 2.500000  2.460938   0.039062
+0 1 |  1    0   | 2.500000  2.460938   0.039062
+1 0 |  1    0   | 2.500000  2.460938   0.039062
+1 1 |  0    1   | 2.500000  2.460938   0.039062
+101 + 011 = 1000 (decimal 8)
+53 NAND gates, 42 paid pulses
+Input energy 2.50977402, residual -4.4e-16
+Aligned ripple adder at k = 8
+bits  gates  launches   total supplied   one answer port
+   2     23        18   2.817382812500        3.8147e-06
+   3     53        42   2.900466918945        5.9605e-08
+   4     97        78   2.902451753616        9.3132e-10
+   8    413       342   2.902494331061        5.5511e-17
+  16   1717      1446   2.902494331066        1.9722e-31
+  32   7013      5958   2.902494331066        2.4892e-60
+00 -> 1 1   history 1000
+01 -> 1 1   history 0100
+10 -> 1 1   history 0010
+11 -> 0 0   history 0001
+65,472 gates at depth 10, worst absolute rail error 1.91043e-06
+Analytic upper bound 5.0466e-06
+Single path with restoration: error stayed below 0.5 through level 10
+Single path without restoration: error reached 0.5 at level 5
+g++ (Debian 12.2.0-14+deb12u1) 12.2.0
+calibration 0.9995871146711428
+grid 4 86436 max port error 0.006182276882689461 balance 9.992007221626409e-16 inverse 2.220446049250313e-16
+grid 8 86436 max port error 0.006182276882689461 balance 1.3322676295501878e-15 inverse 2.220446049250313e-16
+grid 16 86436 max port error 0.006182276882689461 balance 9.992007221626409e-16 inverse 2.220446049250313e-16
+grid 64 86436 max port error 0.006182276882689461 balance 1.3461454173580023e-15 inverse 2.220446049250313e-16
+grid 4096 86436 max port error 0.006182276882689461 balance 1.3325928902019335e-15 inverse 2.220446049250313e-16
+tree 4 17 131071 worst 0.003073756232761411 bill 3.2096647784854913 balance 3.3881317890172014e-21 reverse label failures 0
+tree 8 17 131071 worst 0.003073756232761411 bill 2.5138792618824306 balance 0.0 reverse label failures 0
+tree 16 17 131071 worst 0.003073756232761411 bill 2.310423331769296 balance 1.9721522630525295e-31 reverse label failures 0
+tree 64 17 131071 worst 0.003073756232761411 bill 2.1912631477785887 balance 4.44089209875912e-16 reverse label failures 0
+saturating
+Hamiltonian vs central differences 2.0382841248167693e-11
+12 ODE comparisons and time reversals 4.2743586448068527e-13 1.054485693208207e-09
+empty port quadrature contamination, k=8, input 11
+0 6.549205622e-13 1 1.22e-12 0 3.71e-13
+1e-07 0.0002422480062 1 4.88e-13 9.85e-17 1.25e-13
+1e-06 0.002422478301 0.9999999994 1.17e-12 3.61e-16 2.94e-13
+1e-05 0.02422302027 0.9999999393 1.16e-12 2.26e-16 3.84e-13
+0.0001 0.2404866522 0.9999939312 1.09e-12 6.92e-14 2.78e-13
+0.001 1.541051369 0.9993933187 3.85e-13 1.89e-13 1.78e-12
+0.01 1.932849777 0.9412400975 5.24e-14 1.53e-12 1.95e-12
+complex cascade, k=8. Control input is logical 1 at every step.
+initial blank error 1e-09 first template failure 0 first label error 0 worst 2.422480078140707e-06 (0 means none)
+initial blank error 1e-06 first template failure 0 first label error 0 worst 0.0024224783006277376 (0 means none)
+initial blank error 1e-05 first template failure 1 first label error 0 worst 0.02422302027188059 (0 means none)
+initial blank error 0.001 first template failure 1 first label error 0 worst 1.5410513692716308 (0 means none)
+initial blank error 0.01 first template failure 1 first label error 0 worst 1.9328497766777086 (0 means none)
+normalized
+Hamiltonian vs central differences 4.243996647168569e-12
+12 ODE comparisons and time reversals 9.587886040662852e-13 7.136513602290506e-13
+empty port quadrature contamination, k=8, input 11
+0 3.330669074e-16 1 3.65e-12 0 7.94e-13
+1e-07 2e-07 1 3.47e-12 1.32e-23 7.61e-13
+1e-06 2e-06 1 3.65e-12 1.06e-22 7.1e-13
+1e-05 2e-05 1 3.65e-12 0 7.1e-13
+0.0001 0.0002 1.00000002 3.47e-12 1.36e-20 7.62e-13
+0.001 0.002 1.000002 3.43e-12 1.08e-19 7.52e-13
+0.01 0.02 1.00019998 1.44e-12 1.73e-18 1.56e-13
+complex cascade, k=8. Control input is logical 1 at every step.
+initial blank error 1e-09 first template failure 0 first label error 0 worst 2.0000000000000493e-09 (0 means none)
+initial blank error 1e-06 first template failure 0 first label error 0 worst 2e-06 (0 means none)
+initial blank error 1e-05 first template failure 0 first label error 0 worst 2e-05 (0 means none)
+initial blank error 0.001 first template failure 0 first label error 0 worst 0.002000000000000001 (0 means none)
+initial blank error 0.01 first template failure 1 first label error 0 worst 0.019999999999999997 (0 means none)
+Prescribed Bondi data. Disjoint dual rails and four later history slots.
+288 directions, 512 samples per shortest slot. No bulk evolution.
+time Gram error, odd first product moment, h-H cross term
+7.216449660063518e-16 8.264652156496692e-18 1.8966823368144926e-18
+k cases energy angular momentum_xyz mass angular_J memory first shear hH energy_balance local_fluence_balance matched_trace
+4 16 8.882e-16 1.776e-15 9.078e-17 3.109e-15 1.764e-14 7.100e-16 2.299e-15 1.169e-17 8.178e-18 1.332e-15 1.554e-15 2.220e-16
+8 16 8.882e-16 1.776e-15 8.574e-17 3.553e-15 1.723e-14 8.785e-16 2.541e-15 1.423e-17 6.947e-18 8.882e-16 1.110e-15 4.441e-16
+16 16 8.882e-16 1.776e-15 8.023e-17 7.105e-15 3.605e-14 2.889e-15 7.543e-15 2.117e-17 8.412e-18 8.882e-16 1.332e-15 4.441e-16
+64 16 1.110e-15 1.776e-15 9.772e-17 1.976e-14 9.376e-14 8.014e-15 1.946e-14 1.697e-17 8.953e-18 8.882e-16 1.332e-15 4.441e-16
+Overlap control at k=8. First slot delayed 1/4 of its duration.
+Matched coefficients vs [1,1] [-0.20889376  0.95810263] single-ray energy offset -0.010474341300511836
+Boundary tests passed.
+Disjoint angular data, 115200 sky points. Aperture Gram error 4.890421401171352e-12
+k cases max |energy-2| ray fluence mismatch momentum time moment read error
+4 16 7.431e-12 2.842e-14 8.599e-17 1.050e-14 2.554e-15
+8 16 8.556e-12 3.197e-14 6.227e-17 8.315e-15 2.554e-15
+16 16 9.086e-12 3.553e-14 6.541e-17 1.313e-14 2.109e-15
+32 16 9.565e-12 3.553e-14 1.224e-16 1.017e-14 2.331e-15
+64 16 9.599e-12 3.553e-14 6.341e-17 1.132e-14 1.998e-15
+128 16 9.762e-12 3.553e-14 7.204e-17 1.092e-14 2.887e-15
+Disjoint angular data passed. No bulk propagation or automatic refocusing.
+Bondi angular constraint. Initially dark target and collar.
+Mean square trace-free Hessian, cubic and optimized 34884/175 183.533334303
+Lower coefficient in T*E_collar >= coefficient*E_history^2 175/17442 0.0108972029936
+k T allocation_to_dark_cap minimum_collar_energy_if_kept cap_upper_with_budget_2
+4 1 1.5 0.0245187067 1.4762515233
+4 0.25 1.5 0.0980748269 1.4129750078
+8 1 1.75 0.0333726842 1.7178425393
+8 0.125 1.75 0.2669814733 1.5425612590
+32 1 1.9375 0.0409070784 1.8982341845
+32 0.03125 1.9375 1.3090265096 1.3251533861
+64 1 1.96875 0.0422373034 1.9282332881
+64 0.015625 1.96875 2.7031874176 1.1097871362
+Boundary inequalities checked. No assertion of attainability.
+Two compact TT seeds. Four bit rows per geometry, identical densities.
+tilt cells/radius ADM max_psi_minus_1 rel_M0_err fixed_pt local_PDE div mirror_defect
+0 8 0.000622073735 0.000612352113 4.04754572e-08 4.27826177e-16 0.0178160297 0.120869927 0
+0 12 0.000622075447 0.000619117106 5.34937872e-10 4.73254248e-16 0.0047504815 0.02509424 8.93441578e-16
+0 16 0.000622075727 0.000621476462 3.48632234e-12 4.76290014e-16 0.00240169818 0.00836021029 0
+0 24 0.000622075829 0.000623151126 2.22044605e-16 4.8431311e-16 0.000552320739 0.00171715355 7.56473723e-16
+1 8 0.000622073808 0.000623102702 4.1763361e-08 4.55581753e-16 0.0171465644 0.120088861 1.10656667
+1 12 0.000622075479 0.000621659701 4.65216088e-10 4.8431311e-16 0.00458129429 0.02509424 1.10656667
+1 16 0.000622075756 0.000623267019 3.006706e-12 4.84963632e-16 0.0023569275 0.00836021029 1.10656667
+1 24 0.000622075858 0.000624222369 2.22044605e-16 4.86264674e-16 0.000548187031 0.00171715355 1.10656667
+ADM masses after exact all-coordinate dilation (derived, no evolved cascade)
+1 0.0006220758295 0.000622075858
+4 0.0001555189574 0.0001555189645
+16 3.887973934e-05 3.887974112e-05
+64 9.719934835e-06 9.719935281e-06
+t=0 TT, trace, div, spatial gradients, dt S=C, wave residual [2.03830008e-17 1.11022302e-16 4.16333634e-17 4.17832435e-13
+ 3.73728826e-14 1.81452076e-07]
+Template norm squared, norm squared divided by integral of scalar seed 0.015688456615528527 76.49774303780977
+Coefficient of epsilon^2 A B in each signed K projection at T=2.25
+A=(-1)^a, B=(-1)^b. Columns k, n, low y, high y, k^4 times each
+reflection control 1 7.922044437875281e-20
+1 24 -2.165036157e-05 -1.247768989e-05 -2.165036157e-05 -1.247768989e-05
+1 32 -2.141299176e-05 -1.212320406e-05 -2.141299176e-05 -1.212320406e-05
+1 40 -2.140914105e-05 -1.211763974e-05 -2.140914105e-05 -1.211763974e-05
+1 52 -2.140904047e-05 -1.211749698e-05 -2.140904047e-05 -1.211749698e-05
+prolate 1 36 -2.1409038971169002e-05 -1.2117495022522793e-05 max relative difference 1.6147725478976582e-07
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 1 0.01 0.005 -2.1409040474767273e-09 -1.211749697922294e-09 0.5000001211749698
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 1 0.1 0.05 -2.1409040474767277e-07 -1.2117496979222943e-07 0.5000012117496979
+reflection control 2 5.037326180349987e-20
+2 24 -2.394132288e-05 -7.972071860e-05 -3.830611662e-04 -1.275531498e-03
+2 32 -2.391034872e-05 -7.962378963e-05 -3.825655795e-04 -1.273980634e-03
+2 40 -2.391021267e-05 -7.962345150e-05 -3.825634027e-04 -1.273975224e-03
+2 52 -2.391022036e-05 -7.962345160e-05 -3.825635258e-04 -1.273975226e-03
+prolate 2 36 -2.3913355152095907e-05 -7.963396141316039e-05 max relative difference 0.00013199390574802905
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 2 0.01 0.005 -2.3910220361047948e-09 -7.962345160279419e-09 0.5000002391022036
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 2 0.1 0.05 -2.3910220361047953e-07 -7.962345160279421e-07 0.5000023910220361
+reflection control 4 2.0938763539218884e-19
+4 24 -3.643519296e-06 -1.369661749e-05 -9.327409398e-04 -3.506334076e-03
+4 32 -3.643880364e-06 -1.368128880e-05 -9.328333732e-04 -3.502409934e-03
+4 40 -3.644024193e-06 -1.367993245e-05 -9.328701935e-04 -3.502062708e-03
+4 52 -3.643995441e-06 -1.367948258e-05 -9.328628329e-04 -3.501947539e-03
+prolate 4 52 -3.6134458807015804e-06 -1.3597919990121262e-05 max relative difference 0.008383534179276841
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 4 0.01 0.005 -3.6439954410305895e-10 -1.367948257586312e-09 0.5000000364399544
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 4 0.1 0.05 -3.64399544103059e-08 -1.3679482575863122e-07 0.5000003643995441
+reflection control 8 1.6127134421629582e-19
+8 24 -2.856182581e-07 -1.093299234e-06 -1.169892385e-03 -4.478153662e-03
+8 32 -2.862200345e-07 -1.093204050e-06 -1.172357261e-03 -4.477763787e-03
+8 40 -2.863179207e-07 -1.093097420e-06 -1.172758203e-03 -4.477327033e-03
+8 52 -2.863162192e-07 -1.092703287e-06 -1.172751234e-03 -4.475712663e-03
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 8 0.01 0.005 -2.86316219173804e-11 -1.0927032868171446e-10 0.5000000028631623
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 8 0.1 0.05 -2.8631621917380404e-09 -1.0927032868171448e-08 0.500000028631622
+reflection control 16 3.5660044046050366e-19
+16 24 -1.886779603e-08 -7.251040991e-08 -1.236519881e-03 -4.752042224e-03
+16 32 -1.893935232e-08 -7.260563268e-08 -1.241209394e-03 -4.758282743e-03
+16 40 -1.895229781e-08 -7.261774832e-08 -1.242057789e-03 -4.759076754e-03
+16 52 -1.895342221e-08 -7.257293011e-08 -1.242131478e-03 -4.756139548e-03
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 16 0.01 0.005 -1.895342220851022e-12 -7.257293011152596e-12 0.5000000001895343
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 16 0.1 0.05 -1.8953422208510224e-10 -7.257293011152596e-10 0.5000000018953422
+reflection control 32 3.1405746950273295e-19
+32 24 -1.191287440e-09 -4.584078083e-09 -1.249155419e-03 -4.806754260e-03
+32 32 -1.199762708e-09 -4.603414349e-09 -1.258042381e-03 -4.827029805e-03
+32 40 -1.201735664e-09 -4.608625223e-09 -1.260111175e-03 -4.832493802e-03
+32 52 -1.201795559e-09 -4.605212016e-09 -1.260173980e-03 -4.828914794e-03
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 32 0.01 0.005 -1.2017955593032006e-13 -4.605212015592357e-13 0.5000000000120179
+quadratic model k epsilon required_mixed actual_low actual_high optimistic_floor 32 0.1 0.05 -1.2017955593032007e-11 -4.605212015592357e-11 0.5000000001201795
+Localized response checks passed. Higher-order remainder uncontrolled.
+N       = pi * 137438953472/27521968357125 = 0.0156884566155
+J       = pi * 137438953472/1502699472299025 = 0.000287334370248
+J*      = pi * 986981689324470272/14367494486686070805075 = 0.000215813162642
+F       = pi * 4294967296/123030611594265375 = 1.09672198892e-07
+N^2/J*  = pi * 2601444511318016/7166084527561875 = 1.14046644776
+N^2/F   = pi * 705591795915948032/987732864372375 = 2244.21205615
+launch  = pi * 2860318489208212627354812416/14446782697666693825437781875 = 0.622003925765
+Binary layer at k=4, normalized lower bounds relative to depth zero
+depth   ports      X         Y     Y integrated over one width
+    0       1       1         1          1
+    1       2     1/2         8          2
+    2       4     1/4        64          4
+    4      16    1/16      4096         16
+    8     256   1/256  16777216        256
+Affine Kasner one step, dt/h=0.32. Center errors and local orders
+h max_g max_V order_g order_V
+0.08 2.9603915e-09 6.7348443e-09 - -
+0.04 9.4080535e-11 2.132472e-10 4.9757479 4.9810459
+0.02 2.9618946e-12 6.7146289e-12 4.989304 4.9890753
+0.01 9.2800767e-14 2.344791e-13 4.9962398 4.8397764
+compression   at u=1          at u=1+w        latter / word   bound / word
+      32      0.061770636275  0.066324728771  0.0518161944    0.1515151515
+      64      0.030350793916  0.031414472905  0.0245425570    0.0757575758
+     128      0.015045828745  0.015303177774  0.0119556076    0.0378787879
+     256      0.007491010405  0.007554320714  0.0059018131    0.0189393939
+     512      0.003737589040  0.003753290893  0.0029322585    0.0094696970
+    1024      0.001866822886  0.001870732795  0.0014615100    0.0047348485
+two polarizations, fixed 32 times compression and 8 intervals
+full corner area 0.04931444251286776 incident shear integral per axis 18.2272
+m pointwise projection error / .03, parent and child max solver differences
+16 0.0005879410137039631 1.0713808935629288e-05 0.0006352017714037483
+32 0.0005993089362427151 2.680784385228341e-06 0.00015896302492035552
+64 0.0006292955251517851 6.708821520887143e-07 3.976378061620878e-05
+128 0.0006367260429454014 1.6798466906386977e-07 9.948582834207187e-06
+192 0.0006380964552391566 7.481798519615168e-08 4.425735138147147e-06
+first measured windows. ab, mean affine X and Y, duration times k, min and max X
+00 0.029999818193119424 0.010032761155887958 1.2119276078351224 0.029983504784596923 0.03000810831916926
+01 0.029999734676575806 -0.036001373524501196 1.2119377422776996 0.0299827667976957 0.030008273672440033
+10 0.030000147642057842 -0.08162430196450647 1.2119029220720474 0.029998390303551083 0.03000097938560004
+11 -0.029999761884523128 -0.11132946750190251 1.211925132129156 -0.03000946527136739 -0.029980857106342823
+First components after the two blank slots have crossed
+[ 0.031552056  0.031435293  0.031433958 -0.032071835]
+control, c=0 means, c=1 means, correct complete pairs, smallest signed pointwise margin
+intact [1.680636305 2.068749782 2.390327916 1.689250252] [-2.383836624 -1.778156769 -0.134718899  0.121797532] 16 0.10393426224902735
+erase X [1.665235536 2.052376889 2.371122135 1.708353501] [-2.392673657 -1.78671356  -0.139935174  0.128285958] 16 0.11021017274106758
+erase Y [1.684179924 2.04521929  2.390351152 1.697503977] [-2.37782491  -1.824127483 -0.158085081  0.057127726] 16 0.038073895422555376
+erase both [1.668771572 2.028903616 2.371155042 1.716593254] [-2.386663099 -1.832669491 -0.163281062  0.063550108] 16 0.044525544220975675
+common prefix [1.680636305 1.71232978  1.697485916 1.692208421] [-2.383836624 -2.330191973 -2.355501968 -2.329808245] 13 -2.3641000692457257
+common prefix, only X [1.684179924 1.684237447 1.684237691 1.653446762] [-2.37782491  -2.378021734 -2.378021594 -2.396151132] 13 -2.4315596107734345
+reverse X [1.649833632 2.03600587  2.351929686 1.727470801] [-2.401527895 -1.795288048 -0.145176628  0.13474915 ] 16 0.11544077226935957
+intervened input, fixed-prefix receiver, inverted output convention
+5 32 [5.101447874 5.101886188 5.101885658 5.149265952] [-0.000776494 -0.000771008 -0.000771042  0.00224565 ] 16
+5 64 [5.101511327 5.101949562 5.101949196 5.149328567] [-0.000716464 -0.000710985 -0.000711009  0.002304994] 16
+5 128 [5.101527195 5.101965412 5.101965086 5.149344226] [-0.000701285 -0.000695808 -0.000695829  0.002320001] 16
+8 32 [5.124624891 5.124977091 5.124977091 5.125668658] [0.000705056 0.000705105 0.000705105 0.0007052  ] 7
+8 64 [5.124688475 5.125040749 5.125040749 5.125731862] [0.000764763 0.000764816 0.000764816 0.000764919] 7
+8 128 [5.124704375 5.125056668 5.125056668 5.125747667] [0.000779861 0.000779915 0.000779915 0.00078002 ] 7
+9 32 [5.147836913 5.148102737 5.148103268 5.102107534] [ 0.002220124  0.002214484  0.00221452  -0.000800618] 4
+9 64 [5.147900628 5.148166681 5.148167048 5.102171324] [ 0.002279509  0.002273884  0.002273909 -0.000740525] 4
+9 128 [5.147916561 5.148182669 5.148182996 5.102187274] [ 0.002294526  0.002288906  0.002288928 -0.000725331] 4
+empirical design-angle errors, sampled independently in radians
+1e-05 parent sign failures 0 / 32, worst relative deviation 0.000684362562557439
+0.0001 parent sign failures 0 / 32, worst relative deviation 0.002250339632968057
+0.001 parent sign failures 0 / 32, worst relative deviation 0.02243223703656294
+0.01 parent sign failures 0 / 32, worst relative deviation 0.21315370050583382
+vacuum diagnostics passed
+Identical next word. k, strip A, full A, max length/input, parent signs, pairs intact/slot removed/slot X flipped, max solver diff, max relative gain error
+8 -0.16098741 -0.45997251 0.013618463 4 focus before strip ends
+16 -0.05552879 -0.32227278 0.006833782 4 focus before strip ends
+24 -0.01872258 -0.27357341 0.004551990 4 focus before strip ends
+32 -0.00001917 -0.24871824 0.003411517 4 focus before strip ends
+33 0.00169095 -0.24644218 0.003307889 4 2 2 2 1.092e-03 26.439873
+40 0.01129773 -0.23364584 0.002727787 4 5 5 5 1.071e-04 15.190907
+64 0.02840529 -0.21081564 0.001703332 4 7 7 7 3.741e-05 9.183293
+128 0.04278179 -0.19158930 0.000850942 4 7 7 7 2.073e-05 6.749835
+256 0.05001072 -0.18190815 0.000425276 4 7 7 7 1.614e-05 5.895448
+1024 0.05545012 -0.17461773 0.000106281 4 7 7 7 1.357e-05 5.357271
+k=64, mean child X in child units. Rows c=0 and c=1, columns 00 01 10 11
+[[-0.15347677 -0.15903403  0.01162097  0.08455736]
+ [-0.10640055 -0.12317439  0.24549879  0.21274553]]
+k=64 refinement. m, two-formulation max absolute discrepancy, correct pairs
+16 0.000592048485866109 7
+32 0.00014879191523881063 7
+64 3.7318656624346636e-05 7
+128 9.401924115109983e-06 7
+identical receiver audit complete
+All requested tests passed.
