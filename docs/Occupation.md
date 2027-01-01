@@ -79,6 +79,8 @@ Run `python3 -m unittest discover -s tests -p test_occupation.py` and `lean form
 
 ## Scope of this calculation
 
+The [spectral relay](Relay.md) gives a separate whole-line estimate for both polarizations. Its [finite experiment](RelayTest.md) tests masked branches with the same operands and a new reference at each step.
+
 [Paper I][vi] distinguishes an ideal spectral operation, a leading operation using dilations and cutoffs, and an exact model with further corrections. Even its ideal spectral update includes neighboring frequencies, a mask and convolution. Our calculation isolates the **pointwise scalar polynomial** inside that update. It assumes aligned inputs. The two SDK values are prescriptions for output tracks. A gravitational construction still needs the two sets of terminal embeddings, a sustained reference, timing and gain along both paths, full error estimates including edges and leakage, and evidence of physical energy and history transport. The [measured port limit](PairVerdict.md) concerns a different launch and full tensors at one time.
 
 [vi]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L17886-L17917

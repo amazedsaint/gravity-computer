@@ -8,6 +8,13 @@ trap 'rm -rf -- "$work"' EXIT
 export SOLVER_DIR="$work"
 python3 tools/math_pages.py
 python3 tools/check_proofs.py
+python3 tools/check_sources.py
+python3 -m examples.bridge
+python3 experiments/resonance/quartic.py
+python3 experiments/resonance/check_riemann.py
+python3 experiments/relay/vector_bound.py
+python3 experiments/relay/fork.py --refine
+python3 experiments/relay/two_modes.py
 python3 experiments/localized/check_self_log.py < results/self_certificate.txt
 python3 experiments/localized/linear_sign.py
 python3 experiments/localized/all_widths.py
@@ -57,6 +64,8 @@ done
 if [[ "${RUN_CUDA:-0}" = 1 ]]; then
   "${NVCC:-nvcc}" -arch="${ARCH:-native}" -O3 experiments/modal/tree.cu -o "$work/tree"
   "$work/tree"
+  "${NVCC:-nvcc}" -arch="${ARCH:-native}" -O3 experiments/relay/fork.cu -o "$work/fork"
+  python3 experiments/relay/fork.py --gpu "$work/fork"
 fi
 python3 -u experiments/modal/modes.py
 python3 -u experiments/radiation/news.py

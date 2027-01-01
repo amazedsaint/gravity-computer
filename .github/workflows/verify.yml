@@ -66,6 +66,15 @@ jobs:
           docker run --rm --network none gravity-replay python3 experiments/localized/single_source.py --cross-check
           docker run --rm --network none gravity-replay python3 experiments/localized/null_geometry.py
           docker run --rm --network none gravity-replay python3 experiments/localized/scalar_gate.py
+      - name: Test both helicities and the branched four-wave circuit
+        run: |
+          docker run --rm --network none gravity-replay python3 tools/check_sources.py
+          docker run --rm --network none gravity-replay python3 -m examples.bridge
+          docker run --rm --network none gravity-replay python3 experiments/resonance/quartic.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/check_riemann.py
+          docker run --rm --network none gravity-replay python3 experiments/relay/vector_bound.py
+          docker run --rm --network none gravity-replay python3 experiments/relay/fork.py --refine
+          docker run --rm --network none gravity-replay python3 experiments/relay/two_modes.py
       - name: Compare quadratic responses in two formulations
         run: |
           docker run --rm --network none gravity-replay bash -ec '

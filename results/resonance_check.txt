@@ -1,0 +1,3 @@
+Four off-grid geometries, both residual and secular helicities within 1e-10
+16 complex amplitude quartets, fixed polarization and signed product within 1e-10
+30 complex polarization quartets, largest ratio error factor 0.03771881

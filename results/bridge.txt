@@ -1,0 +1,25 @@
+Hierarchy floor at S = 1000 before choosing a transverse rate 733999999999999999999999999267
+Local trial only, S, Lambda, D, P, L/P 1000 100 1000000 2000 20000000
+Terminal, entrance, total drop 244 488999999/500000 366999999/500000
+Minimum private chain count, scheduled count 146067 250000
+Shortest chain gain, t, rate 122333333/24344500000 122333333/12172250000 12233392322/122333333
+t, front rate, chain rate, chain gain 1/125 503999/4000 125632750001/1000000000 366999999/125000000000
+Layer span, front, chain 1 250000 250000
+Cycles per bridge and multiplicity ((160000, 500000),)
+Cycles total 80000000000
+Per-bridge gain exponent and phase allowances 1/50000000000000000000000 1/1250000000000
+Layer span, front, chain 2 750000 250000
+Cycles per bridge and multiplicity ((160000, 1000000),)
+Cycles total 160000000000
+Per-bridge gain exponent and phase allowances 1/100000000000000000000000 1/2500000000000
+Relative multiplier error bound 4999999/6249997500000
+Single-sample error with perturbed arms, upper bound in billionths 27693785
+One Fourier term RouteCost(paths=36, receiving_terminals=24, private_bridges=6000000, front_visits=13000000, layers=4)
+Cycles to last gate layer 320000000000
+One Fourier term RouteCost(paths=108, receiving_terminals=72, private_bridges=18000000, front_visits=39000000, layers=8)
+Cycles to last gate layer 640000000000
+Logic mask capacity before clear buffers 249999
+Compressed trial satisfying hierarchy theorem premises
+S=10^900 Lambda=10^60 D=10^80 P=2000 L/P=1.25*10^90
+Bridges per chain 2.5*10^960, cycles per bridge 10^30
+Cycles per layer 5*10^990, eight layers 4*10^991

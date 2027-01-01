@@ -1,0 +1,5 @@
+16 basis columns agree with the rational Einstein calculation
+q 0.0040658781725452  main coefficient 13.655521683832
+Arm perturbation, passes, primary error, secondary error, off-line defect
+0.0e+00 4096 0.0007489514396 3.045145311e-06 3.46945e-18
+1.0e-06 4096 0.0007502819138 3.049769567e-06 8.04206e-11

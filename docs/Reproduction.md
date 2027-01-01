@@ -32,6 +32,20 @@ The [port experiment](PortModes.md) retains three contrast vectors through their
 
 Run `python3 -m examples.parametric` for the coherent gate and adder. The [three-stage derivation](ExactSwitch.md) and [finite tolerance enclosure](Parametric.md) distinguish nominal cancellation from finite perturbation control. The default suite runs the certificate with Python assertions enabled and checks an independent SciPy integration. The [finite pulses](Pulses.md), [arithmetic tests](WaveArithmetic.md) and [edge integration](Edges.md) use whole waveforms. A longer four-bit calculation with disturbances is available through `python3 experiments/parametric/arithmetic.py --full`.
 
+## Resonant spectral relay
+
+For the [complete protocol](RelayTest.md) run the following commands in order. They check the local Einstein coefficient, compare a second curvature calculation, test the bridge schedule, enclose the derivative of the vector gate and run the spectral forks. The SDK's optional relay dependency is NumPy. The [continuum bound](Relay.md) concerns an ideal transfer. The CPU and [optional GPU comparison](RelayTest.md#reproduce) use a finite window with different parameters.
+
+~~~bash
+export OPENBLAS_NUM_THREADS=1
+python3 experiments/resonance/quartic.py
+python3 experiments/resonance/check_riemann.py
+python3 -m examples.bridge
+python3 experiments/relay/vector_bound.py
+python3 experiments/relay/fork.py --refine
+python3 experiments/relay/two_modes.py
+~~~
+
 ## Independent verification
 
 * Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 339 standard-library statements.
