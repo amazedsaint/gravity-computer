@@ -54,7 +54,7 @@ Let $`q(x)=x_1^2/\lVert x\rVert^2`$ be the fraction of pulse energy in rail one.
 
 ```math
 \begin{aligned}
-f(t)&=\frac{(1-t)^2}{(1-t)^2+t^2},\\
+f(t)&=\frac{(1-t)^2}{(1-t)^2+t^2},\\[2pt]
 f'(t)&=\frac{-2t(1-t)}{((1-t)^2+t^2)^2}\leq 0.
 \end{aligned}
 ```
@@ -81,8 +81,8 @@ The unsigned adder uses a ripple carry. Write $`t_i=N(a_i,b_i)`$ and $`p_i=a_i\o
 
 ```math
 \begin{aligned}
-u_i&=N(p_i,c_{i-1}),\\
-s_i&=p_i\oplus c_{i-1},\\
+u_i&=N(p_i,c_{i-1}),\\[2pt]
+s_i&=p_i\oplus c_{i-1},\\[2pt]
 c_i&=N(t_i,u_i).
 \end{aligned}
 ```
@@ -98,8 +98,8 @@ For width $`n\ge2`$, all named answers finish at level $`D=2n+2`$. The first ful
 
 To see the counts, each sum $`s_i`$ for $`i\ge1`$ requests $`p_i`$ and $`c_{i-1}`$ at both $`D-2`$ and $`D-3`$. A carry $`c_i`$ for $`i\ge1`$ at level $`d`$ requests the same pair at $`d-2`$. Starting with $`c_{n-1}`$ at $`D`$ and walking down the bit indices gives exactly these distinct levels, with both ports serving coincident requests.
 
-* For $`0\le i<n-1`$, the carry $`c_i`$ ends once at each level from $`2i+3`$ through $`D-2`$.
-* For $`1\le i<n`$, the partial $`p_i`$ ends once at each level from $`2i+1`$ through $`D-2`$.
+* For $`0\le i\lt n-1`$, the carry $`c_i`$ ends once at each level from $`2i+3`$ through $`D-2`$.
+* For $`1\le i\lt n`$, the partial $`p_i`$ ends once at each level from $`2i+1`$ through $`D-2`$.
 
 Each XOR needs two ports of its internal NAND. A coincident third request for that NAND therefore costs an additional gate. Summing the table gives $`7n^2-5n+5`$ NAND gates and $`6n^2-6n+6`$ paid pulses.
 
@@ -107,7 +107,7 @@ An external-input XOR ending at $`d`$ needs two launches at $`d-2`$ and two at $
 
 ```math
 \begin{aligned}
-E_n&=2(1+2z)\left[z^{2n-1}+(1+z)\sum_{r=0}^{n-2}(r+1)z^{2r}\right]\\
+E_n&=2(1+2z)\left[z^{2n-1}+(1+z)\sum_{r=0}^{n-2}(r+1)z^{2r}\right]\\[2pt]
 &\longrightarrow \frac{2(1+2z)}{(1-z)(1-z^2)}.
 \end{aligned}
 ```

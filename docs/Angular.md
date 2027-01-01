@@ -69,7 +69,7 @@ where each duration controls the corresponding strip memory. The [pre-illuminate
 
 ## Two explicit constants
 
-Use $`x=|\omega_y|`$ for a direction $`\omega`$ on the sky, $`a=3/5`$ and $`b=4/5`$. Take $`H=\{x\ge b\}`$ and $`C=\{a<x<b\}`$. Incoming directions with $`|\omega_x|>4/5`$ or $`|\omega_z|>4/5`$ lie entirely below $`a`$. These two original beam pairs are separate from the history and the strip.
+Use $`x=|\omega_y|`$ for a direction $`\omega`$ on the sky, $`a=3/5`$ and $`b=4/5`$. Take $`H=\{x\ge b\}`$ and $`C=\{a\lt x\lt b\}`$. Incoming directions with $`|\omega_x|\gt 4/5`$ or $`|\omega_z|\gt 4/5`$ lie entirely below $`a`$. These two original beam pairs are separate from the history and the strip.
 
 The sky average of a function of $`x`$ equals its integral from 0 to 1. Within the strip the Hessian of $`x`$ itself is pure trace, and $`|Dx|^2=1-x^2`$. For a cutoff depending only on $`x`$ the squared norm becomes
 

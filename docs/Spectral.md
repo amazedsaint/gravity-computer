@@ -24,7 +24,7 @@ For rail pairs $`a,b`$, form $`X_i=|a_i|^4`$, $`Y_j=|b_j|^4`$ and $`m_{ij}=Q(X_i
 
 ```math
 \begin{aligned}
-s&=\left(\phi(m_{11}),\ \phi(m_{00}+m_{01}+m_{10})\right),\\
+s&=\left(\phi(m_{11}),\ \phi(m_{00}+m_{01}+m_{10})\right),\\[2pt]
 h&=\left(\phi(m_{00}),\phi(m_{01}),\phi(m_{10}),\phi(m_{11})\right).
 \end{aligned}
 ```
@@ -42,7 +42,7 @@ On exact inputs one monomial equals one and the others vanish. Since $`\phi`$ fi
 
 ## A uniform error bound
 
-Suppose each complex input amplitude is within $`\epsilon\le 2^{-16}`$ of its target. The maximum output error over both child ports and the history is at most $`21675\epsilon^2`$. For $`\epsilon>0`$ this is less than $`\epsilon/3`$.
+Suppose each complex input amplitude is within $`\epsilon\le 2^{-16}`$ of its target. The maximum output error over both child ports and the history is at most $`21675\epsilon^2`$. For $`\epsilon\gt 0`$ this is less than $`\epsilon/3`$.
 
 **Proof.** Each monomial is the product of two eighth powers of absolute amplitudes. The one that should equal one lies between $`(1-\epsilon)^{16}`$ and $`(1+\epsilon)^{16}`$. Its deviation is bounded by
 
@@ -58,7 +58,7 @@ For $`t\ge 0`$ there is an exact identity,
 1-\phi(t)=\frac{(t^4-1)^2(t^8+2t^4+3)}{3}.
 ```
 
-When $`|t-1|\le 17\epsilon<0.001`$, we have $`|t^4-1|\le5|t-1|`$ by factoring the difference of fourth powers, and $`(t^8+2t^4+3)/3<3`$. The error is at most $`75(17\epsilon)^2=21675\epsilon^2`$. Near zero it is at most $`4(6\epsilon^8)^4/3=1728\epsilon^{32}`$. This proves the bound.
+When $`|t-1|\le 17\epsilon\lt 0.001`$, we have $`|t^4-1|\le5|t-1|`$ by factoring the difference of fourth powers, and $`(t^8+2t^4+3)/3\lt 3`$. The error is at most $`75(17\epsilon)^2=21675\epsilon^2`$. Near zero it is at most $`4(6\epsilon^8)^4/3=1728\epsilon^{32}`$. This proves the bound.
 
 An extra error of at most $`\epsilon/2`$ per transmitted amplitude still leaves each child input inside the same ball. With a fresh second input within $`\epsilon`$ of its code, induction gives the bound at every finite depth. The proof uses normalized coordinates throughout.
 

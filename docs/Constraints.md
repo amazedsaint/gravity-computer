@@ -60,7 +60,7 @@ Outside the support, expanding the kernel gives $`\psi=1+m/(2r)+O(r^{-2})`$. The
 m=\frac{1}{16\pi}\int\rho\psi^{-7}\,d^3x,\qquad \mathbf p=0 .
 ```
 
-The momentum vanishes because $`K`$ is compactly supported. Thus $`0<(16/17)^7 m_0\le m\le m_0<\infty`$ where $`m_0`$ uses $`\psi=1`$. As an independent check, angular averages of $`\sin^2\theta`$ and $`\sin^4\theta`$ are $`2/3`$ and $`8/15`$. Integrating over the two balls yields, with the Euler beta function,
+The momentum vanishes because $`K`$ is compactly supported. Thus $`0\lt (16/17)^7 m_0\le m\le m_0\lt \infty`$ where $`m_0`$ uses $`\psi=1`$. As an independent check, angular averages of $`\sin^2\theta`$ and $`\sin^4\theta`$ are $`2/3`$ and $`8/15`$. Integrating over the two balls yields, with the Euler beta function,
 
 ```math
 m_0=\frac{1}{4}\left[\frac{16}3\mathrm B(5/2,17)

@@ -23,6 +23,8 @@ def check_tex(source):
         raise ValueError("nested math or code delimiters")
     if re.search(r"(?<!\\)%", source):
         raise ValueError(r"escape percent signs with \%")
+    if any(line.endswith(r"\\") for line in source.splitlines()):
+        raise ValueError(r"use \\[2pt] at a line break to avoid GitHub adding a backslash")
     stack = []
     for token in TEX.finditer(source):
         word = token[0]
@@ -74,6 +76,8 @@ def expressions(path):
                 if span[1] is not None:
                     if is_row and "|" in span[1]:
                         raise ValueError(r"use \lvert and \rvert inside tables")
+                    if "<" in span[1] or ">" in span[1]:
+                        raise ValueError(r"use \lt and \gt to avoid entity escaping in inline TeX")
                     check_tex(span[1])
                     yield i, False, span[1]
             prose = SPAN.sub("", line)

@@ -18,7 +18,7 @@ At time $`\tau=2.25`$ test the two balls centered at $`c_\pm=(0,\pm1.5,0)`$. Eac
 
 ```math
 \begin{aligned}
-D_\lambda(x)&=\lambda^{-1}T((x-c)/\lambda),\\
+D_\lambda(x)&=\lambda^{-1}T((x-c)/\lambda),\\[2pt]
 p_{ij}&=\frac{\int D_\lambda:K_{ij}^{\mathrm{row}}(\tau)\,d^3x}
 {\int |D_\lambda|^2\,d^3x}.
 \end{aligned}
@@ -73,9 +73,9 @@ The quadratic Ricci tensor is $`-\partial_k(h_{km}\Gamma^m_{ij})+\partial_j(h_{k
 
 ```math
 \begin{aligned}
-M&=\varepsilon^2 C+o(\varepsilon^2),\\
+M&=\varepsilon^2 C+o(\varepsilon^2),\\[2pt]
 C&=\frac{1}{\lVert D_\lambda\rVert_2^2}\int_0^\tau\!\int
-\bigg[\partial_k D_{ij}h_{km}\Gamma^m_{ij}\\
+\bigg[\partial_k D_{ij}h_{km}\Gamma^m_{ij}\\[2pt]
 &\qquad-D_{ij}\left(\Gamma^k_{jm}\Gamma^m_{ik}
 +\frac{1}{2}\dot h_{im}\dot h_{mj}\right)\bigg]_{ab}d^3x\,dt.
 \end{aligned}
@@ -89,7 +89,7 @@ The [C++ kernel](../experiments/localized/interaction.cpp) uses free-space Green
 
 ```math
 \begin{aligned}
-S_t f &=\frac{q_-^{11}-q_+^{11}}{31680r},\\
+S_t f &=\frac{q_-^{11}-q_+^{11}}{31680r},\\[2pt]
 C_t f &=\frac{(r-t)q_-^{10}+(r+t)q_+^{10}}{1440r}.
 \end{aligned}
 ```

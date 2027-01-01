@@ -10,7 +10,7 @@ Use null coordinates $`u,v`$ and transverse coordinates $`z,\xi`$. Write
 
 ```math
 \begin{aligned}
-ds^2&=-2e^{-M}du\,dv+A[e^\phi dz^2+e^{-\phi}(d\xi+Wdz)^2],\\
+ds^2&=-2e^{-M}du\,dv+A[e^\phi dz^2+e^{-\phi}(d\xi+Wdz)^2],\\[2pt]
 A&=R(u)^2+S(v)^2-1,\qquad U=-\log A .
 \end{aligned}
 ```
@@ -19,7 +19,7 @@ The polarization curve $`F=(\phi,W)`$ has metric $`d\phi^2+e^{-2\phi}dW^2`$. Its
 
 ```math
 \begin{aligned}
-P&=\sqrt{A}(\phi_u,e^{-\phi}W_u),\\
+P&=\sqrt{A}(\phi_u,e^{-\phi}W_u),\\[2pt]
 Q&=\sqrt{A}(\phi_v,e^{-\phi}W_v).
 \end{aligned}
 ```
@@ -28,19 +28,19 @@ Substituting $`\mathcal E=e^\phi+iW`$ into the [hyperbolic Ernst equation, Appen
 
 ```math
 \begin{aligned}
-P_v&=\tfrac{1}{2} U_u Q+Q_2 JP/\sqrt{A},\\
+P_v&=\tfrac{1}{2} U_u Q+Q_2 JP/\sqrt{A},\\[2pt]
 Q_u&=\tfrac{1}{2} U_v P+P_2 JQ/\sqrt{A} .
 \end{aligned}
 ```
 
-Use bounded piecewise smooth fields with $`A>0`$ on the closed rectangle. Across an ideal switch, $`P`$ is absolutely continuous along $`v`$ and $`Q`$ along $`u`$ on their respective characteristics. Thus integration below tolerates the finite jumps of the incident derivatives.
+Use bounded piecewise smooth fields with $`A\gt 0`$ on the closed rectangle. Across an ideal switch, $`P`$ is absolutely continuous along $`v`$ and $`Q`$ along $`u`$ on their respective characteristics. Thus integration below tolerates the finite jumps of the incident derivatives.
 
-On each incident axis set $`M=0`$. Start with radius $`1`$ and slope $`0`$. With $`k=0.64`$ and $`B=2k`$, the incident speed is $`B`$ for $`0<t<1`$, then zero for $`1<t<1+w`$, where $`0<w\le1/32`$. Angles may vary freely. The null constraint $`R''=-|F'|^2R/4`$ gives the same radius on each axis,
+On each incident axis set $`M=0`$. Start with radius $`1`$ and slope $`0`$. With $`k=0.64`$ and $`B=2k`$, the incident speed is $`B`$ for $`0\lt t\lt 1`$, then zero for $`1\lt t\lt 1+w`$, where $`0\lt w\le1/32`$. Angles may vary freely. The null constraint $`R''=-|F'|^2R/4`$ gives the same radius on each axis,
 
 ```math
 R(t)=S(t)=
 \begin{cases}
-\cos(kt) & t\le1,\\
+\cos(kt) & t\le1,\\[2pt]
 \cos k-k\sin k\,(t-1)&t>1 .
 \end{cases}
 ```
@@ -57,7 +57,7 @@ Measure the path length of the outgoing slot at $`u=L\le 1+w`$,
 
 A change of clock multiplies speed and duration by reciprocal factors. The length is unchanged, including when using affine time $`d\lambda=e^{-M}dv`$. It is also invariant under isometries of polarization space. The desired input has length $`B`$.
 
-**Step 1. Bound the area.** Set $`c=11/30`$. On $`[0,1]`$ the loss $`1-R^2=\sin^2(kt)`$ is convex since $`2k<\pi/2`$. It lies below the chord $`t\sin^2 k`$. The alternating sine series gives $`\sin k\le k-k^3/6+k^5/120`$, whose square is below $`357/1000`$. The loss rate is at most $`k`$ on the word and decreases from $`k\sin(2k)`$ on the quiet interval. Thus $`1-R^2\le ct`$ throughout. For the extension this follows by checking $`357/1000+k/32<c(33/32)`$ and the endpoint at $`1`$. Consequently,
+**Step 1. Bound the area.** Set $`c=11/30`$. On $`[0,1]`$ the loss $`1-R^2=\sin^2(kt)`$ is convex since $`2k\lt \pi/2`$. It lies below the chord $`t\sin^2 k`$. The alternating sine series gives $`\sin k\le k-k^3/6+k^5/120`$, whose square is below $`357/1000`$. The loss rate is at most $`k`$ on the word and decreases from $`k\sin(2k)`$ on the quiet interval. Thus $`1-R^2\le ct`$ throughout. For the extension this follows by checking $`357/1000+k/32\lt c(33/32)`$ and the endpoint at $`1`$. Consequently,
 
 ```math
 A\ge D=1-c(u+v)\ge 39/160>6/25,\qquad
@@ -77,16 +77,16 @@ The inequalities hold almost everywhere, including at differentiable zeros of th
 
 ```math
 \begin{aligned}
-|Q(L,v)|&\le hB\int_0^L D(u,v)^{-2}du\\
+|Q(L,v)|&\le hB\int_0^L D(u,v)^{-2}du\\[2pt]
 &=\frac{hB}{c}\left(\frac{1}{D(L,v)}-\frac{1}{D(0,v)}\right).
 \end{aligned}
 ```
 
-Here $`1/D(0,v)\ge30/19>3/2`$ and $`\sqrt{A}>12/25`$. Hence
+Here $`1/D(0,v)\ge30/19\gt 3/2`$ and $`\sqrt{A}\gt 12/25`$. Hence
 
 ```math
 \begin{aligned}
-\frac{\ell(L)}{B}&\le w\,\frac{48}{55}\left(\frac{25}{6}-\frac{3}{2}\right)\frac{25}{12}\\
+\frac{\ell(L)}{B}&\le w\,\frac{48}{55}\left(\frac{25}{6}-\frac{3}{2}\right)\frac{25}{12}\\[2pt]
 &=\frac{160w}{33}\le\frac{5}{33}.
 \end{aligned}
 ```
@@ -102,8 +102,8 @@ Set $`x=1-R^2`$, $`y=1-S^2`$, $`a=\sin^2 k`$ and $`b=1-(\cos k-kw\sin k)^2`$. Th
 ```math
 \begin{aligned}
 D_f(s)&=\frac{\sqrt{1-s}}{\pi}\int_0^{\min(s,a)}
-  \frac{dt}{\sqrt{t(1-t)(s-t)}},\\
-H(x,y)&=\int_0^x\frac{D_f(s)\,ds}{\sqrt{(x-s)(1-y-s)}},\\
+  \frac{dt}{\sqrt{t(1-t)(s-t)}},\\[2pt]
+H(x,y)&=\int_0^x\frac{D_f(s)\,ds}{\sqrt{(x-s)(1-y-s)}},\\[2pt]
 \phi(x,y)&=H(x,y)+H(y,x).
 \end{aligned}
 ```
@@ -131,7 +131,7 @@ The next argument allows arbitrary bounded profiles on a regular rectangle $`[0,
 
 ```math
 \begin{aligned}
-\partial_v e-\partial_u f&=(U_u-U_v)p\cdot q\\
+\partial_v e-\partial_u f&=(U_u-U_v)p\cdot q\\[2pt]
 &\quad +\frac{2}{\sqrt{A}}(q_2\,p\cdot J\bar P-p_2\,q\cdot J\bar Q).
 \end{aligned}
 ```
@@ -140,7 +140,7 @@ Take $`K`$ to be the supremum of $`|U_u-U_v|/2+(|\bar P|+|\bar Q|)/\sqrt{A}`$ on
 
 ```math
 \begin{gathered}
-\int_0^L |p(u,T)|^2 du\\
+\int_0^L |p(u,T)|^2 du\\[2pt]
 \ge \exp[-K(L+T)]
 \left(\int_0^L |p(u,0)|^2 du+\int_0^T |q(L,v)|^2 dv\right).
 \end{gathered}
@@ -154,7 +154,7 @@ At an incident switch $`u_j`$, $`Q`$ is continuous in $`u`$ and $`U_u`$ is conti
 
 ```math
 \begin{aligned}
-\partial_v[P]&=Q_2 J[P]/\sqrt{A},\\
+\partial_v[P]&=Q_2 J[P]/\sqrt{A},\\[2pt]
 |[P]|&=2B\cos(ku_j)\left|\sin\frac{\theta_{j+1}-\theta_j}{2}\right|.
 \end{aligned}
 ```
@@ -169,16 +169,16 @@ is invariant. Both the derivative and area derivative pick up the same clock fac
 
 ## Focusing and cost
 
-On an affinely parametrized ray the radius $`r=\sqrt{A}`$ obeys $`r''=-r|dF/d\lambda|^2/4`$. At the start of a quiet slot, $`A_v=-k\sin(2k)<0`$. Hence $`r'_0<0`$, whereas a fresh word starts with zero slope. Along the same congruence the slope cannot increase while $`r>0`$. Any regular continuation with positive radius must end by affine distance $`r_0/|r'_0|`$, by comparison with its tangent line. A focus need not be a curvature singularity.
+On an affinely parametrized ray the radius $`r=\sqrt{A}`$ obeys $`r''=-r|dF/d\lambda|^2/4`$. At the start of a quiet slot, $`A_v=-k\sin(2k)\lt 0`$. Hence $`r'_0\lt 0`$, whereas a fresh word starts with zero slope. Along the same congruence the slope cannot increase while $`r\gt 0`$. Any regular continuation with positive radius must end by affine distance $`r_0/|r'_0|`$, by comparison with its tangent line. A focus need not be a curvature singularity.
 
-**Two complete words on both original axes.** Suppose the next copy on an incident axis has affine duration $`\tau>0`$ and constant speed $`B/\tau`$. If the radius stays positive, its value after this copy is
+**Two complete words on both original axes.** Suppose the next copy on an incident axis has affine duration $`\tau\gt 0`$ and constant speed $`B/\tau`$. If the radius stays positive, its value after this copy is
 
 ```math
 R_{\mathrm{end}}=R_{\mathrm{start}}\cos k+\frac{\tau}{k}R'_{\mathrm{start}}\sin k
 \le \cos^2 k .
 ```
 
-The first word ended at $`\cos k`$ with negative slope, so even a quiet gap cannot raise the starting radius. The same argument holds on the other axis. At their joint endpoint we would have $`A\le2\cos^4 k-1<0`$, since $`\cos k\le1-k^2/2+k^4/24<0.803`$. Thus a positive-area rectangle cannot include that endpoint, regardless of the compression. A protocol using different rays or a new geometry needs its own focusing analysis.
+The first word ended at $`\cos k`$ with negative slope, so even a quiet gap cannot raise the starting radius. The same argument holds on the other axis. At their joint endpoint we would have $`A\le2\cos^4 k-1\lt 0`$, since $`\cos k\le1-k^2/2+k^4/24\lt 0.803`$. Thus a positive-area rectangle cannot include that endpoint, regardless of the compression. A protocol using different rays or a new geometry needs its own focusing analysis.
 
 Even an ideal restored word of length $`B`$ and affine duration $`\Delta\lambda`$ requires
 

@@ -72,7 +72,7 @@ The [programmable gate](gravity_computer/core.py) changes the rule to balance en
 
 ```math
 \begin{aligned}
-B_0&=a_1^2 b_1^2,\\
+B_0&=a_1^2 b_1^2,\\[2pt]
 B_1&=a_0^2 b_0^2+a_0^2 b_1^2+a_1^2 b_0^2.
 \end{aligned}
 ```
@@ -84,7 +84,7 @@ o_L=o_R=\frac{B}{\lVert B\rVert},\qquad
 G=\sqrt{1-\frac{2}{kE}}\,h.
 ```
 
-Here $`k`$ is the compression factor. In this model a pulse with the same normalized amplitude lasts $`1/k`$ as long at the next level, so it costs $`1/k`$ as much. Assume nonzero operands, positive summed amplitude and $`E>2/k`$. The balance and inverse are exact.
+Here $`k`$ is the compression factor. In this model a pulse with the same normalized amplitude lasts $`1/k`$ as long at the next level, so it costs $`1/k`$ as much. Assume nonzero operands, positive summed amplitude and $`E\gt 2/k`$. The balance and inverse are exact.
 
 ```math
 E=\lVert G\rVert^2+\frac{2}{k},\qquad h=G\sqrt{1+\frac{2}{k\lVert G\rVert^2}}.
@@ -92,13 +92,13 @@ E=\lVert G\rVert^2+\frac{2}{k},\qquad h=G\sqrt{1+\frac{2}{k\lVert G\rVert^2}}.
 
 For ideal inputs at $`k=8`$, two units enter. Each child receives $`1/8`$ and the record takes $`7/4`$. Reversal uses that record. The children have no access to it.
 
-**Restoration.** Let each active amplitude lie between 0.9 and 1.1 and the inactive one have magnitude at most 0.05. The unwanted power fraction relative to the wanted rail is at most $`r=(0.05/0.9)^2=1/324`$. The wrong output weight divided by the right one is at most $`2r+r^2<1/160`$. After normalization, each output is within $`1/160`$ of the ideal vector. It qualifies as the next input.
+**Restoration.** Let each active amplitude lie between 0.9 and 1.1 and the inactive one have magnitude at most 0.05. The unwanted power fraction relative to the wanted rail is at most $`r=(0.05/0.9)^2=1/324`$. The wrong output weight divided by the right one is at most $`2r+r^2\lt 1/160`$. After normalization, each output is within $`1/160`$ of the ideal vector. It qualifies as the next input.
 
 The [flow experiment](experiments/modal/modes.py) implements the map using a real differential equation with a complex Hamiltonian extension. For the symmetric output mode $`s`$ starting empty,
 
 ```math
 \begin{aligned}
-\dot s&=\sqrt{2/k}\,\frac{B}{\lVert B\rVert},\\
+\dot s&=\sqrt{2/k}\,\frac{B}{\lVert B\rVert},\\[2pt]
 \dot h&=-h\,\frac{s\cdot\dot s}{\lVert h\rVert^2}.
 \end{aligned}
 ```
@@ -135,8 +135,8 @@ The [constraint calculation](docs/Constraints.md) constructs matter-free initial
 
 ```math
 \begin{aligned}
-P&=\varepsilon(aT_L+bT_R),\\
-\gamma&=\psi^4 I,\qquad K=\psi^{-2}P,\\
+P&=\varepsilon(aT_L+bT_R),\\[2pt]
+\gamma&=\psi^4 I,\qquad K=\psi^{-2}P,\\[2pt]
 \Delta\psi&=-|P|^2\psi^{-7}/8,\qquad \psi\to1 .
 \end{aligned}
 ```
@@ -247,7 +247,7 @@ The 64 statements use the Lean standard library, with an axiom report for every 
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) includes the diagrams and bibliography.
 
-To check the equations run `python3 tools/check_math.py`. After pushing, run `python3 tools/github_math.py` in a clean checkout with the GitHub CLI signed in. It compares every formula with the text GitHub passes to its math renderer.
+To check the equations run `python3 tools/check_math.py`. After pushing, run `python3 tools/github_math.py` in a clean checkout with the GitHub CLI signed in. It compares every formula with the text GitHub passes to its math renderer. For an optional local typesetting check, make the Node package `mathjax-full@3.2.2` available and run `python3 tools/check_math.py --json | node tools/render_math.cjs`.
 
 [source]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L134-L156
 [restore]: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/build/main.tex#L17896-L17901

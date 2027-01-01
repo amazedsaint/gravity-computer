@@ -8,8 +8,8 @@ Use geometric units, an agreed Bondi frame and angular mean $`\langle f\rangle=(
 
 ```math
 \begin{aligned}
-F(\omega)&=\frac{1}{8}\int N_{AB}N^{AB}\,du,\\
-E&=\langle F\rangle,\\
+F(\omega)&=\frac{1}{8}\int N_{AB}N^{AB}\,du,\\[2pt]
+E&=\langle F\rangle,\\[2pt]
 \mathbf p&=\langle\omega F\rangle .
 \end{aligned}
 ```
@@ -35,7 +35,7 @@ g_i(\omega)=\exp\!\left(1-\frac{0.2}{|\omega_i|-0.8}\right)
 \quad\text{when}\quad |\omega_i|>0.8
 ```
 
-and vanishes elsewhere. Normalize so $`f_i=g_i^2`$ has unit mean. Since $`2(0.8)^2>1`$, at most one pair contributes at any point on the sky. The antipodal symmetry makes the net momentum zero. A smooth unit trace-free polarization tensor $`T_i`$ exists on each cap. Project a transverse reference vector into its tangent plane and complete an orthonormal frame. On that cap set $`N=\sqrt{8}\,g_i T_i\sum_j v_j h_j`$. Its fluence is $`d f_i\lVert v\rVert^2`$.
+and vanishes elsewhere. Normalize so $`f_i=g_i^2`$ has unit mean. Since $`2(0.8)^2\gt 1`$, at most one pair contributes at any point on the sky. The antipodal symmetry makes the net momentum zero. A smooth unit trace-free polarization tensor $`T_i`$ exists on each cap. Project a transverse reference vector into its tangent plane and complete an orthonormal frame. On that cap set $`N=\sqrt{8}\,g_i T_i\sum_j v_j h_j`$. Its fluence is $`d f_i\lVert v\rVert^2`$.
 
 For two unit inputs define the following allocation independently of the bits.
 
