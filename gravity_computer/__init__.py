@@ -22,9 +22,12 @@ from .passband import Passband, passband
 from .suspension import Suspension, suspension
 from .pilots import PilotClock, pilot_clock
 
-__version__ = "0.20.0"
+from .receiver import Spot, spot, Collector, collector
+
+__version__ = "0.21.0"
 
 __all__ = [
+    "Spot", "spot", "Collector", "collector",
     "Suspension", "suspension", "PilotClock", "pilot_clock",
     "Leveling", "leveling", "Passband", "passband",
     "Dither", "dither", "Bright", "bright",

@@ -12,6 +12,10 @@ The [force attribution analysis](Controls.md) uses a spherical unscreened Coulom
 
 The [balanced half-adder](Balanced.md) uses the spherical force law and computes all tip pairs. The angular coefficient bound follows by expanding the Newtonian potential in its convergent binomial series. The [rotated radiation source](Bundle.md) uses the conserved decay stress, retarded metric and free geodesics of the [emitter](Emission.md). These derivations specify their own mass, timing and readout assumptions. Neither design has been experimentally validated.
 
+## How large must a receiver be?
+
+The [ray test](Moving.md) asks whether light can read the twist of a gravitating mass. A distant wave receiver faces a different problem. Narrowing the range of directions spreads the field across the instrument. Simons and Wang, [*Spatiospectral concentration in the Cartesian plane*](https://geoweb.princeton.edu/people/simons/PDF/reprints/GEM-2011.pdf), equations (66)–(71), decompose the scalar disk problem by angular order. Their planar Shannon number is K²R²/4. Set the order to zero and use squared radial distance as the variable in (71). The factor multiplying the Bessel kernel becomes KR/2 and the squared singular value is the collected fraction. The [disk certificate](Collector.md) brackets the half-energy threshold in this normalization. The mathematics describes spatial concentration. Physical timing, tensor coupling and readout noise require separate models.
+
 ## Which operation is being tested?
 
 | Setting | Information carrier and operation | What the result allows |

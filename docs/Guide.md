@@ -87,6 +87,8 @@ Now [level the apparatus](../examples/leveling.html). Select **Tilt 60 µrad**. 
 
 Then [shake the clamp](../examples/suspension.html). With a 150 µm fiber, switch between the two modes. At the upper one a 1 nm drive moves the hub by 86.13 nm. Increase the diameter to 161 µm. The fiber needs to be longer to twist as easily. It runs into the reference sphere. [Fit a suspension](Suspension.md) to see why strength and space compete.
 
+[Move the mirror](../examples/receiver.html) one micrometre with the beam at 45°. The unwanted shift exceeds a neighboring wheel’s signal. Choose **Head on** and keep the same twist. The spot still reports the twist. [Follow word 0110](Moving.md) to see how that change affects both children, then check the voltage column. A wheel can land at the right angle after a poor read.
+
 ## Replace the wheels with waves
 
 A gravitational wave alternately stretches and squeezes transverse distances. A second wave travels through that changing geometry. We can ask whether their interaction creates an outgoing wave that both children can reuse. To answer, we need to specify what each child accepts, including frequency, direction, polarization, amplitude, phase and arrival time.
@@ -116,5 +118,7 @@ In [Did the probe gain energy?](../examples/line.html), a single pump meets an o
 Try [Narrow the receiver](../examples/leveling.html) for one second and one hour. The first zero moves from 1 Hz off center to about 0.000278 Hz. The orange line stays fixed. A narrower filter has steeper sides, but the same heights of successive peaks. [Count the rises and falls](Passband.md) to bound how much energy can cross the band edge.
 
 Now suppose you only count the front half of a pulse. Delay it slightly and you count less energy. [Move the opening time](../examples/suspension.html) using four early pulses. Choose **Between pilots**. The negative weight subtracts a delay. The [arrival calculation](Arrival.md) shows why these four readings suffice for the leading phase and what remains when the probe has to pay for them.
+
+[Resize the collecting disk](../examples/receiver.html). Cover the distance light travels during a 0.278 s exposure. Even the best beam in the specified cone can place less than one percent of its total squared amplitude there. The [disk calculation](Collector.md) works backwards from the fraction you want. It says how much of one timing pulse is available before asking how to separate it from the others.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

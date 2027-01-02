@@ -78,6 +78,8 @@ A wheel can also turn under its own weight. Transfer a milligram between opposit
 
 What sets the tilt? A wheel hanging from a [flexible fiber](docs/Suspension.md) can stay nearly vertical even when the top clamp tilts. The wrong spring correction then spoils 28 of 80 simulated writes. [Shake the clamp](examples/suspension.html) by one nanometre at 1.44113 Hz. The model predicts 86.13 nm of hub motion. We need to measure how much of that motion reaches the light spot.
 
+Now [follow the reflected beam](examples/receiver.html). Light approaching from the side can mistake a micrometre of translation for a whole bit. At 45° incidence a vibration spoils the voltage margin on 72 of 80 reads even though every wheel reaches its assigned angle. In the [coupled simulation](docs/Moving.md), aiming 0.04° from normal preserves all 80 writes under the tested offset and vibration. Removing gravity between stations spoils 36. The test uses balanced rotors, ideal guides and one sampled noise sequence.
+
 ## Could spacetime supply the power too?
 
 In empty space Einstein’s vacuum equation reads Rμν = 0 in the absence of a cosmological constant. A wave changes the geometry through which other waves travel. That nonlinearity gives us a place to look for logic. A reusable wave gate would have to take energy from a finite supply and send two correctly shaped waves to the next gates.
@@ -105,6 +107,8 @@ What if both receivers start bright? Move a pump pulse sideways by 30,000 km whi
 A frequency meter can also mistake redistribution for gain. [Narrow its band](examples/leveling.html) by averaging the probe for longer. The [energy calculation](docs/Passband.md) puts an upper limit on the interference for every averaging time. If the selected band and the rest of the beam both gain, the smaller gain is below 5.174 × 10⁻¹⁶ J in this example. Reading at a single clock setting can give a different answer.
 
 For a detector that opens only briefly, even a small delay can move energy out of view. [Four early pulses](docs/Arrival.md) let each direction follow its own delay to first order. [Try the clock](examples/suspension.html) with arrival offsets of 1, 2, 3 and 4 ns. The predicted shift between two pilots is 1.99 ns. Those readings must reach the detector before it opens.
+
+How big a dish would collect half of one timing pulse? A narrow range of directions spreads the wave over a vast area. At up to 900.9 Hz and 0.1 milliradian half-angle, a [flat collecting disk](docs/Collector.md) needs a radius above 883,338.61 km in a scalar model. A clock might work with much less wave power. We still need its sensitivity and propagation time.
 
 ## What can we test today?
 
@@ -136,9 +140,20 @@ gravity-computer leveling --json
 gravity-computer passband --seconds 3600
 gravity-computer suspension --json
 gravity-computer pilots --delays-ns 1 2 3 4
+gravity-computer spot --incidence-deg 0
+gravity-computer collector --json
 ~~~
 
-The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. Try dither for mechanical leakage and bright for the response to a shifted pump. Use leveling to budget torque and passband to vary the listening time. Use suspension to find both resonances and pilots to predict a delay. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension and pilots work without extras.
+Start with the sum. The circuit computes 8 with 53 gates and 42 paid pulses. The [SDK guide](SDK.md) explains how to recover its inputs and how to read each failure control.
+
+| Question | Commands to try |
+|---|---|
+| Can the light spot report a wrong bit? | balance, sample, shutter, read, spot |
+| What moves a loaded wheel? | dither, leveling, suspension, line |
+| Does the emitted wave fit the next receiver? | wave, packet, passband, pilots, collector |
+| Is there enough energy for the next stage? | budget, tree, crossings, forward, bright |
+
+The sum and both receiver geometry commands work with a standard Python installation. The guide identifies the experiments that need numerical libraries.
 
 ~~~python
 from gravity_computer import add

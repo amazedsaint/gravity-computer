@@ -426,6 +426,16 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Radiation.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radiation.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radiation.powers' does not depend on any axioms
+'Receiver.specular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.oblique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receiver.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reference.subtraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reference.reaction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reference.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -621,7 +631,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 621 theorem reports across 56 Lean files.
+Verified 631 theorem reports across 57 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -2695,6 +2705,55 @@ pilot derivative 0.01 -0.3785714045 1.841587077e-07 0
 pilot derivative 0.002 -0.3786056942 1.841587022e-07 0
 pilot expected -0.378607123 1.841587054e-07 0
 pilot example 0.004999997925 0.6650000015 0.6650000015 -0.335000001 1.990000002
+moving gradient ray_nm 4.963e-24 1.665e-08
+moving rational nm 8.39718785 0.0200719079 8.41725976
+moving raised nm 9.43060528
+moving isolated 0.05 1559.861978 2.31564306 717.2217165 520.4028482 196.8188668 1.551406854e-06
+moving isolated 0.025 1559.861978 2.315643059 717.2217157 520.402849 196.8188667 3.140371518e-09
+moving trial 45 0.0 0.0 8 1024 1 0 1 0 0 0 18.094419 2.2404955e-05 0.094752924 0.00019089282
+moving trial 45 1.0 0.0 8 1024 1 0 1 36 36 52 -8.1742366 0.78538647 0.094752871 0.00019089298
+moving trial 45 0.0 20.0 8 1024 1 0 1 0 0 72 5.9248544 2.2404955e-05 1553.2662 2.3097431
+moving trial 45 0.0 20.0 16 2048 1 0 4 0 0 72 5.9245926 2.2404955e-05 1553.2662 2.3097431
+moving shake change 0.0002742569
+moving trial 0.04 1.0 20.0 8 1024 1 1 1 0 0 0 17.812098 2.2424073e-05 1553.2771 2.3098084
+moving word 0000 19.9990847 18.1875639 18.1230344 18.4697116 18.4316803 0.3926766766 0.3926819364 0.3926819618 -0.3926769639 -0.3926769098
+moving word 0001 19.9990847 18.0747263 18.5346310 18.5576525 18.3016242 0.3926766881 0.3926819217 -0.3926766820 -0.3926769249 0.3926821775
+moving word 0010 19.9990847 18.4341051 18.1259664 18.0788256 18.9564763 0.3926766634 -0.3926767096 0.3926819690 0.3926821471 -0.3926769480
+moving word 0011 19.9990847 18.3716449 18.5027524 18.0863526 18.0493798 0.3926766877 -0.3926766882 -0.3926766975 0.3926821229 0.3926821366
+moving word 0100 18.4842807 18.2264139 18.2629569 18.5895794 18.4467676 0.3926819172 0.3926819649 0.3926819389 -0.3926769024 -0.3926769058
+moving word 0101 18.0902500 18.0787615 18.4399330 18.5572678 17.9861295 0.3926819299 0.3926819381 -0.3926767084 -0.3926769264 0.3926821479
+moving word 0110 18.1122788 18.6644460 18.1783562 18.1618650 18.4724590 0.3926819240 -0.3926766796 0.3926819225 0.3926821411 -0.3926769297
+moving word 0111 17.9756709 18.3352666 18.4782223 18.1228722 18.1752390 0.3926819087 -0.3926766788 -0.3926766812 0.3926821385 0.3926821614
+moving word 1000 18.2065654 18.2185307 18.0611160 18.4944914 18.6498410 0.3926818929 0.3926819618 0.3926819801 -0.3926769250 -0.3926769005
+moving word 1001 18.4202743 18.2249602 18.6112597 18.6192264 18.1764196 0.3926819119 0.3926819269 -0.3926766738 -0.3926768808 0.3926821366
+moving word 1010 18.3028503 18.7345504 18.2295515 17.8934728 18.4899205 0.3926819228 -0.3926767359 0.3926819501 0.3926821475 -0.3926769460
+moving word 1011 18.0619716 18.8236444 18.6340147 18.0878192 18.1353540 0.3926818812 -0.3926766706 -0.3926766641 0.3926821548 0.3926821269
+moving word 1100 18.4488433 19.9990847 19.9990847 18.5464009 18.2738229 -0.3926766576 0.3926766780 0.3926767097 -0.3926769137 -0.3926769032
+moving word 1101 18.3405865 19.9990847 17.8120979 18.2829493 18.6778799 -0.3926767143 0.3926766940 0.3926819279 -0.3926769317 -0.3926769340
+moving word 1110 18.4997224 18.0755421 19.9990847 18.5875784 18.3155500 -0.3926766689 0.3926819486 0.3926766888 -0.3926769029 -0.3926769321
+moving word 1111 18.4046599 18.1474497 18.1928540 18.5730421 18.4164687 -0.3926766988 0.3926819271 0.3926819526 -0.3926769002 -0.3926769082
+moving trial 0.04 1.0 20.0 8 1024 0 1 1 36 36 36 -18.363684 0.7853982 1553.1858 2.3096402
+moving raised 0.004 1.0 20.0 8 1024 1 1 1 0 0 0 17.788083 2.2424073e-05 1553.2771 2.3098084
+moving raised 0.004 1.0 20.0 8 1024 0 1 1 36 36 36 -18.337484 0.7853982 1553.1858 2.3096402
+moving trial 0.04 1.0 20.0 4 512 1 0 1 0 0 0 18.121809 2.2404955e-05 1549.7733 2.2998505
+moving trial 0.04 1.0 20.0 8 1024 1 0 2 0 0 0 18.12181 2.2404955e-05 1553.2662 2.3097431
+moving convergence 0.04 1024 6.087112e-07 1.609823e-15
+moving trial 0.04 1.0 20.0 16 2048 1 0 4 0 0 0 18.12181 2.2404955e-05 1553.2662 2.3097431
+moving convergence 0.04 2048 3.666071e-08 3.941292e-15
+moving trial 45 1.0 20.0 4 512 1 0 1 36 36 52 -3.5474763 0.78538647 1549.7733 2.2998505
+moving trial 45 1.0 20.0 8 1024 1 0 2 36 36 52 -3.5454493 0.78538647 1553.2662 2.3097431
+moving convergence 45 1024 0.006092545 1.498801e-15
+moving trial 45 1.0 20.0 16 2048 1 0 4 36 36 52 -3.5453204 0.78538647 1553.2662 2.3097431
+moving convergence 45 2048 0.000371512 3.941292e-15
+disk exact 1.6678729536 499999999984151 499999999984163
+disk exact 1.6678729537 500000000025437 500000000025450
+disk radial 4 1.6678729536393
+disk radial 8 1.6678729536384
+disk radial 16 1.6678729536384
+disk radial 32 1.6678729536384
+disk planar 288 0.49999999998 0.088998418563 0.088998418563 0.69545004734
+disk SI 0.0061399904645 883338.61213 2.9465004491
+disk causal 83275.68277777778 0.006180845904
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2718,6 +2777,8 @@ SDK passband 1.3665111e-31 6.7203977e-29
 SDK trim 1.2765
 SDK suspension 0.550844078 1.44112935 86.1253154
 SDK pilots 1.67 1.99
+SDK spot 1414.19981 -0.019446
+SDK collector 0.00613999046 883338.612
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -3654,6 +3715,16 @@ test_both_children (test_radiation.Radiation.test_both_children) ... ok
 test_degenerate (test_radiation.Radiation.test_degenerate) ... ok
 test_frames_and_isolation (test_radiation.Radiation.test_frames_and_isolation) ... ok
 test_gauge_and_cross (test_radiation.Radiation.test_gauge_and_cross) ... ok
+test_collector (test_receiver.ReceiverTests.test_collector) ... ok
+test_collector_cli (test_receiver.ReceiverTests.test_collector_cli) ... ok
+test_dilation (test_receiver.ReceiverTests.test_dilation) ... ok
+test_fraction (test_receiver.ReceiverTests.test_fraction) ... ok
+test_invalid (test_receiver.ReceiverTests.test_invalid) ... ok
+test_plane (test_receiver.ReceiverTests.test_plane) ... ok
+test_pointing (test_receiver.ReceiverTests.test_pointing) ... ok
+test_retroreflection (test_receiver.ReceiverTests.test_retroreflection) ... ok
+test_rock (test_receiver.ReceiverTests.test_rock) ... ok
+test_spot_cli (test_receiver.ReceiverTests.test_spot_cli) ... ok
 test_depletion (test_reference.ExchangeTest.test_depletion) ... ok
 test_relabel (test_reference.ExchangeTest.test_relabel) ... ok
 test_signature (test_reference.ExchangeTest.test_signature) ... ok
@@ -3764,7 +3835,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 280 tests in 8.062s
+Ran 290 tests in 8.163s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

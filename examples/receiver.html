@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the detector tell?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f1e9;color:#143b44;font:16px/1.5 system-ui,sans-serif;max-width:1140px;padding:clamp(16px,4vw,52px)}
+header p{max-width:760px}
+h1,h2{margin:10px 0;font:normal clamp(32px,4.1vw,52px)/1.08 Georgia,serif;letter-spacing:-.027em}
+h2{font-size:30px}p{margin:9px 0 16px}
+small{letter-spacing:.12em;font-size:13px;color:#006e70;font-weight:700;text-transform:uppercase}
+article{min-width:0;background:#fffef9;padding:clamp(16px,2vw,25px);border-top:4px solid #007375}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article+article{border-color:#b94b26}label,aside{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+input{width:100%;margin:8px 0 16px;accent-color:#007375}
+article+article input{accent-color:#b94b26}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a2afac;background:transparent;color:#143b44;border-radius:22px;padding:6px 12px;margin:2px}
+button:hover{background:#e4efea}
+output{font:600 15px ui-monospace,monospace}
+svg{width:100%;display:block;margin:10px 0;font:15px system-ui;fill:#143b44}
+aside{border-top:1px solid #d8dfd8;padding:12px 0}
+aside output{font-size:19px;color:#006c6c}
+#verdict,#meaning{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #d8dfd8}td:last-child,th:last-child{text-align:right}
+footer{max-width:840px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside output{font-size:16px}}
+</style>
+<style>
+svg{background:#f8f6ef}
+button[aria-pressed=true]{background:#143b44;color:white}
+.wrap{background:#fffef9;border-top:4px solid #143b44;padding:clamp(14px,2vw,26px)}
+.wrap p{max-width:780px}
+td,th{font-variant-numeric:tabular-nums}
+@media(max-width:500px){.wrap table{font-size:12px}aside output{font-size:14px}aside{flex-wrap:wrap}}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; Receiver experiments</small>
+<h1>Can the detector tell?</h1>
+<p>A moving mirror can imitate a twist. A narrow range of wave directions can spread a timing pulse across a continent. Try two different limits on reading a gravitational signal.</p>
+</header>
+<section>
+<article>
+<small>01 &nbsp; / &nbsp; Optical lever</small>
+<h2>Move a mirror</h2>
+<p>A neighboring mass turns the wheel by 9.723 µrad. Translate the mirror as well. Compare the true signal with the spot the detector sees.</p>
+<svg viewBox="0 0 420 215" role="img" aria-label="Horizontal positions on a detector in micrometres for pure yaw and translated mirror">
+<path d="M210 23V166 M30 165H390" stroke="#9da9a6" fill="none"/>
+<g stroke="#9da9a6"><path d="M30 165v6 M120 165v6 M210 165v6 M300 165v6 M390 165v6"/></g>
+<text x="14" y="193">−4</text><text x="108" y="193">−2</text><text x="205" y="193">0</text><text x="294" y="193">2</text><text x="379" y="193">4 µm</text>
+<text x="18" y="30" fill="#007375">Twist alone</text>
+<text x="18" y="101" fill="#a83b1b">Twist and shift</text>
+<path id="pure" stroke="#007375" stroke-width="3"/><circle id="p0" r="9" cy="55" fill="#007375"/>
+<path id="actual" stroke="#b94b26" stroke-width="3"/><circle id="p1" r="9" cy="130" fill="#b94b26"/>
+</svg>
+<label for="dx">Translation <output id="shift"></output></label>
+<input type="range" id="dx" min="-2" max="2" step=".01" value="1">
+<label for="inc">Incidence from normal <output id="angle"></output></label>
+<input type="range" id="inc" min="0" max="45" step=".001" value="45">
+<button id="zero">Head on</button><button id="bench">0.04°</button><button id="side">45°</button><button id="flip">Reverse twist</button>
+<button id="raised" aria-pressed="false">Raised path</button>
+<p id="meaning"></p>
+<aside>Observed spot<output id="measured"></output></aside>
+<aside>Error from translation<output id="err"></output></aside>
+<p>At 45° a 1 µm shift can overwhelm the signal. Near normal incidence the ray travels back toward the source. A beamsplitter can divert the return to the sensor. Both paths use a 50 mm lever. <span id="path"></span></p>
+</article>
+<article>
+<small>02 &nbsp; / &nbsp; Gravitational pulse</small>
+<h2>Size a collector</h2>
+<p>A pilot pulse is confined to a cone of directions. How much of its squared amplitude could a flat array collect? The highest frequency is 900.9 Hz.</p>
+<svg viewBox="0 0 420 215" role="img" aria-label="Collector disk compared with the minimum disk required for half energy">
+<circle id="area" cx="112" cy="105" fill="#c6562a" fill-opacity=".22" stroke="#b94b26" stroke-width="2"/>
+<circle id="need" cx="112" cy="105" fill="none" stroke="#007375" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="112" cy="105" r="2.5"/>
+<path d="M222 65h33" stroke-width="2" stroke="#b94b26"/><text x="265" y="70">Your disk</text>
+<path d="M222 107h33" stroke-width="2" stroke="#007375" stroke-dasharray="5 4"/>
+<text x="265" y="112">Minimum for</text><text x="265" y="133">half the energy</text>
+<text x="222" y="178" font-size="13">Scaled to the larger disk</text>
+</svg>
+<label for="radius">Array radius <output id="km"></output></label>
+<input type="range" id="radius" min="0" max="2000000" step="1" value="83000">
+<label for="rho">Cone half-angle <output id="width"></output></label>
+<input type="range" id="rho" min=".05" max=".2" step=".001" value=".1">
+<button id="short">One exposure</button><button id="half">Half-energy radius</button>
+<p id="verdict"></p>
+<aside>Area bound<output id="bound"></output></aside>
+<aside>Half-energy radius<output id="threshold"></output></aside>
+<aside>Light time across your radius<output id="lag"></output></aside>
+<p>At 0.1 mrad the half-energy threshold exceeds 883,338.61 km. At 83,000 km the area bound is 0.614%. A radius that passes the necessary test can still miss most of a particular pulse. No detector efficiency is assumed.</p>
+</article>
+</section>
+<div class="wrap">
+<small>03 &nbsp; / &nbsp; Recorded simulation</small>
+<h2>Check both children</h2>
+<p>Seven powered wheels perform five writes for each of 16 input words. The table shows archived runs, independent of the sliders. A low latch means the voltage margin fell below 10 units. A bad angle misses the requested level by more than 0.001 rad.</p>
+<table><thead><tr><th>Test</th><th>Beam</th><th>Low latch</th><th>Bad angle</th></tr></thead>
+<tbody>
+<tr><td>Shake alone</td><td>45°</td><td>72</td><td>0</td></tr>
+<tr><td>Offset and shake</td><td>45°</td><td>52</td><td>36</td></tr>
+<tr><td>Add noise, aim near normal</td><td>0.04°</td><td>0</td><td>0</td></tr>
+<tr><td>Remove intersite gravity</td><td>0.04°</td><td>36</td><td>36</td></tr>
+</tbody></table>
+<p>Explore the noisy run with gravity enabled. A and B set the parent. U and V are the independent companion bits at the children. Click a bit to change it.</p>
+<div id="bits"></div>
+<table><thead><tr><th>Wheel</th><th>Bit</th><th>Signed latch</th><th>Angle (rad)</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p>Each angle is measured after the powered write. The recorded run uses a 1 µm offset and 20 nm vibration amplitude. No hardware measurements are implied.</p>
+<button id="reset">Reset all</button>
+</div>
+<script>
+const el=id=>document.getElementById(id),show=(id,x)=>el(id).textContent=x
+const {PI,tan,sin,cos,abs,min,max}=Math
+let sense=1,word=6,raised=false
+function ray(){
+ const x=+el('dx').value,a=9.723e-6*sense,i=+el('inc').value*PI/180
+ const y=50e6*tan(2*a)
+ const u=raised?2e-6:0,z=u*cos(a),nx=cos(a)-u*z/(1+Math.sqrt(1-u*u)),ny=-sin(a)
+ const c=cos(i),s=sin(i),dot=-c*nx+s*ny
+ const path=(1000*x*nx-(raised?4e6*ny+30e6*z:0))/dot
+ const rx=-c-2*dot*nx,ry=s-2*dot*ny
+ const delta=-2*c*s*path+(50e6+(c*c-s*s)*path)*(s*rx-c*ry)/(c*rx+s*ry)-y
+ el('raised').setAttribute('aria-pressed',raised)
+ show('path',raised?'The raised path aims 4 mm to the side and 30 mm up. Rocking is 2 µrad about the transverse axis.':'This ray passes through the nominal hub without rocking.')
+ for(const [id,line,v,h] of [['p0','pure',y,55],['p1','actual',y+delta,130]]){
+  const xp=210+45*v/1000
+  el(id).setAttribute('cx',xp)
+  el(line).setAttribute('d','M210 '+h+'H'+xp)
+ }
+ show('shift',x.toFixed(2)+' µm');show('angle',(+el('inc').value).toFixed(3)+'°')
+ show('measured',(y+delta).toFixed(3)+' nm');show('err',delta.toFixed(4)+' nm')
+ show('meaning',(y+delta)*sense<=0?'The spot has crossed to the wrong side.':abs(delta)>9.723?'The sign survives. The error exceeds the pointing allowance.':'The shift fits the 9.723 nm pointing allowance.')
+}
+function disk(){
+ const r=+el('radius').value,rho=+el('rho').value,c=299792.458
+ const rate=PI*900.9*sin(.001*rho)/c,limit=1.6678729536/(2*rate)
+ for (const [id,v] of [['area',r],['need',limit]])el(id).setAttribute('r',93*v/max(r,limit))
+ show('km',r.toLocaleString('en-US')+' km');show('width',rho.toFixed(3)+' mrad')
+ show('bound',min(100,100*(r*rate)**2).toFixed(4)+' %')
+ show('threshold',limit.toFixed(2)+' km');show('lag',(r/c).toFixed(4)+' s')
+ show('verdict',r<limit?'This disk is too small to collect half of the pulse.':'The disk meets the necessary size for half collection.')
+ el('half').onclick=()=>{el('radius').value=Math.ceil(limit);disk()}
+}
+const trials=[[19.9990847, 18.1875639, 18.1230344, 18.4697116, 18.4316803, 0.3926766766, 0.3926819364, 0.3926819618, -0.3926769639, -0.3926769098], [19.9990847, 18.0747263, 18.534631, 18.5576525, 18.3016242, 0.3926766881, 0.3926819217, -0.392676682, -0.3926769249, 0.3926821775], [19.9990847, 18.4341051, 18.1259664, 18.0788256, 18.9564763, 0.3926766634, -0.3926767096, 0.392681969, 0.3926821471, -0.392676948], [19.9990847, 18.3716449, 18.5027524, 18.0863526, 18.0493798, 0.3926766877, -0.3926766882, -0.3926766975, 0.3926821229, 0.3926821366], [18.4842807, 18.2264139, 18.2629569, 18.5895794, 18.4467676, 0.3926819172, 0.3926819649, 0.3926819389, -0.3926769024, -0.3926769058], [18.09025, 18.0787615, 18.439933, 18.5572678, 17.9861295, 0.3926819299, 0.3926819381, -0.3926767084, -0.3926769264, 0.3926821479], [18.1122788, 18.664446, 18.1783562, 18.161865, 18.472459, 0.392681924, -0.3926766796, 0.3926819225, 0.3926821411, -0.3926769297], [17.9756709, 18.3352666, 18.4782223, 18.1228722, 18.175239, 0.3926819087, -0.3926766788, -0.3926766812, 0.3926821385, 0.3926821614], [18.2065654, 18.2185307, 18.061116, 18.4944914, 18.649841, 0.3926818929, 0.3926819618, 0.3926819801, -0.392676925, -0.3926769005], [18.4202743, 18.2249602, 18.6112597, 18.6192264, 18.1764196, 0.3926819119, 0.3926819269, -0.3926766738, -0.3926768808, 0.3926821366], [18.3028503, 18.7345504, 18.2295515, 17.8934728, 18.4899205, 0.3926819228, -0.3926767359, 0.3926819501, 0.3926821475, -0.392676946], [18.0619716, 18.8236444, 18.6340147, 18.0878192, 18.135354, 0.3926818812, -0.3926766706, -0.3926766641, 0.3926821548, 0.3926821269], [18.4488433, 19.9990847, 19.9990847, 18.5464009, 18.2738229, -0.3926766576, 0.392676678, 0.3926767097, -0.3926769137, -0.3926769032], [18.3405865, 19.9990847, 17.8120979, 18.2829493, 18.6778799, -0.3926767143, 0.392676694, 0.3926819279, -0.3926769317, -0.392676934], [18.4997224, 18.0755421, 19.9990847, 18.5875784, 18.31555, -0.3926766689, 0.3926819486, 0.3926766888, -0.3926769029, -0.3926769321], [18.4046599, 18.1474497, 18.192854, 18.5730421, 18.4164687, -0.3926766988, 0.3926819271, 0.3926819526, -0.3926769002, -0.3926769082]]
+function render(){
+ const bits=[3,2,1,0].map(j=>word>>j&1)
+ el('bits').replaceChildren()
+ bits.forEach((b,j)=>{
+  const btn=document.createElement('button')
+  btn.textContent='ABUV'[j]+' = '+b
+  btn.setAttribute('aria-pressed',!!b)
+  btn.onclick=()=>{word^=8>>j;render();el('bits').children[j].focus()}
+  el('bits').append(btn)
+ })
+ const p=1-bits[0]*bits[1],l=1-p*bits[2],r=1-p*bits[3],data=trials[word]
+ el('rows').replaceChildren()
+ ;[p,l,r,1-l,1-r].forEach((bit,j)=>{
+  const tr=document.createElement('tr')
+  for(const x of [['Parent','Left','Right','Left load','Right load'][j],bit,data[j].toFixed(3),data[j+5].toFixed(6)]){
+   const td=document.createElement('td');td.textContent=x;tr.append(td)
+  }
+  el('rows').append(tr)
+ })
+}
+for(const id of ['dx','inc'])el(id).oninput=ray
+for(const id of ['radius','rho'])el(id).oninput=disk
+for(const [id,v] of [['zero',0],['bench',.04],['side',45]])el(id).onclick=()=>{el('inc').value=v;ray()}
+el('raised').onclick=()=>{raised=!raised;el('inc').value=raised ? .004 : 45;ray()}
+el('flip').onclick=()=>{sense=-sense;ray()}
+el('short').onclick=()=>{el('radius').value=83275;disk()}
+el('reset').onclick=()=>{sense=1;word=6;raised=false;for(const x of document.querySelectorAll('input'))x.value=x.defaultValue;ray();disk();render()}
+ray();disk();render()
+</script>
+</html>

@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import suspension, pilot_clock, leveling, passband, dither, bright, line_budget, forward_bound
+from . import spot, collector, suspension, pilot_clock, leveling, passband, dither, bright, line_budget, forward_bound
 from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
@@ -103,8 +103,17 @@ def main(argv=None):
     clocks.add_argument('--azimuth-deg', type=float, default=60.)
     clocks.add_argument('--patch-mrad', type=float, default=.1)
     clocks.add_argument('--delays-ns', type=float, nargs=4, metavar=('C','R0','R120','R240'))
+    ray = cmds.add_parser('spot', help='trace a reflected ray from a moving hub')
+    aperture = cmds.add_parser('collector', help='bound energy in a finite wave receiver')
+    for command,values in [(ray, [('yaw-urad',9.723), ('x-um',1.), ('y-um',0.),
+                                  ('tilt-x-urad',0.), ('tilt-y-urad',0.), ('incidence-deg',45.),
+                                  ('aim-y-mm',0.), ('aim-z-mm',0.)]),
+                           (aperture, [('radius-km',83000.), ('patch-mrad',.1),
+                                       ('max-hz',900.9), ('fraction',.5)])]:
+        for option,default in values:
+            command.add_argument('--'+option,type=float,default=default)
     for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe,
-                mount, lit, stage, band, fiber, clocks):
+                mount, lit, stage, band, fiber, clocks, ray, aperture):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -117,6 +126,17 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'spot':
+            point = spot(**args)
+            data = asdict(point)
+            summary = (f"Spot ({point.horizontal_nm:.6g}, {point.vertical_nm:.6g}) nm, "
+                       f"horizontal error {point.error_nm:.6g} nm")
+        elif mode == 'collector':
+            disk = collector(**args)
+            data = asdict(disk)
+            summary = (f"Fraction at most {disk.fraction_upper:.6g}, "
+                       f"necessary radius {disk.required_radius_km:.6g} km, "
+                       f"radial light time {disk.light_time_s:.6g} s")
         elif mode == 'suspension':
             swing = suspension(**args)
             data = asdict(swing)

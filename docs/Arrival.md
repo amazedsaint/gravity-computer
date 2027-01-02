@@ -93,3 +93,7 @@ For target norm Bₜ, the integrated absolute difference of endpoint intensities
 This is below 5.238 × 10⁻¹⁰ J. A common window error of only 6.84 × 10⁻²⁹ seconds would produce a comparable first-order change for the specified sinc target. Its normalized slope per second is 0.9(1−4/π²). This comparison concerns differential timing systematics. A ceiling is no promise of detectable signal.
 
 The calculation covers the selected cubic channel and the timing functional at first order. It leaves pulse preparation, the response of matter and clocks, other signed interactions, the nonlinear remainder and the delivery of two restored gravitational fields open.
+
+## How much of each pilot reaches the array?
+
+Restricting directions makes the timing pulses wide. A [finite planar receiver](Collector.md) gives a quantitative test of the directional assumption. The answer depends on what fraction of each pulse the trigger needs and how quickly readings must reach the target.

@@ -167,6 +167,30 @@ class PublicationTests(unittest.TestCase):
     def test_pilot_replay(self):
         self.changed_text('results/verification.txt','pilot expected -0.378607123','pilot expected 0.0',pub.evidence)
 
+    def test_raised_path(self):
+        self.changed_text('docs/Moving.md','9.431 nm','8.431 nm',pub.evidence)
+
+    def test_moving_companion(self):
+        self.changed_text('results/moving.txt','moving word 0110','moving word 0100',pub.evidence)
+
+    def test_browser_angles(self):
+        self.changed_text('examples/receiver.html','0.392681924','0.292681924',pub.evidence)
+
+    def test_shake_reserve(self):
+        self.changed_text('docs/Moving.md','| 0 | 0 | 72 |','| 0 | 0 | 0 |',pub.evidence)
+
+    def test_optical_translation(self):
+        self.changed_text('SDK.md','0.019446','19.446',pub.evidence)
+
+    def test_half_norm(self):
+        self.changed_text('results/collector.txt','499999999984163','500000000000002',pub.evidence)
+
+    def test_remote_causal_fraction(self):
+        self.changed_text('docs/Collector.md','0.6181%','6.181%',pub.evidence)
+
+    def test_trigger_radius(self):
+        self.changed_text('examples/receiver.html','883,338.61','88,333.86',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

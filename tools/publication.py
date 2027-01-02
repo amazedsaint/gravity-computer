@@ -149,7 +149,24 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'suspension':[r'^fiber rational Hz \.550844 \.550845 1\.441129 1\.441130$',
+    checks = {'moving':[r'^moving raised nm 9\.43060528$',
+                         r'^moving raised 0\.004 1\.0 20\.0 8 1024 1 1 1 0 0 0 17\.788',
+                         r'^moving raised 0\.004 1\.0 20\.0 8 1024 0 1 1 36 36 36 -18\.33',
+                         r'^moving rational nm 8\.39718785 0\.0200719079 8\.41725976$',
+                         r'^moving isolated 0\.025 1559\.86\d* 2\.3156\d* 717\.221\d* 520\.402\d* 196\.818\d* ',
+                         r'^moving trial 45 1\.0 0\.0 8 1024 1 0 1 36 36 52 -8\.174',
+                         r'^moving trial 45 0\.0 20\.0 16 2048 1 0 4 0 0 72 5\.924',
+                         r'^moving trial 45 1\.0 20\.0 16 2048 1 0 4 36 36 52 -3\.545',
+                         r'^moving trial 0\.04 1\.0 20\.0 16 2048 1 0 4 0 0 0 18\.121',
+                         r'^moving trial 0\.04 1\.0 20\.0 8 1024 1 1 1 0 0 0 17\.8120\d* 2\.2424\d*e-05 ',
+                         r'^moving trial 0\.04 1\.0 20\.0 8 1024 0 1 1 36 36 36 -18\.36'],
+              'collector':[r'^disk exact 1\.6678729536 499999999984151 499999999984163$',
+                           r'^disk exact 1\.6678729537 500000000025437 500000000025450$',
+                           r'^disk radial 32 1\.6678729536384$',
+                           r'^disk planar 288 0\.49999999998 0\.088998418563 0\.088998418563 0\.69545004734$',
+                           r'^disk SI 0\.0061399904645 883338\.61213 2\.9465004491$',
+                           r'^disk causal 83275\.68\d* 0\.006180845904$'],
+              'suspension':[r'^fiber rational Hz \.550844 \.550845 1\.441129 1\.441130$',
                              r'^fiber rational nm nrad pNm \.9 10 \.030$',
                              r'^fiber stress floor MPa 1276\.531886$',
                              r'^fiber size 150 0\.1540730303 45\.92696966 1379\.76336 ',
@@ -251,7 +268,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK suspension 0\.550844078 1\.44112935 86\.1253154$',r'^SDK pilots 1\.67 1\.99$',
+              'sdk':[r'^SDK spot 1414\.19981 -0\.019446$',r'^SDK collector 0\.00613999046 883338\.612$',
+                     r'^SDK suspension 0\.550844078 1\.44112935 86\.1253154$',r'^SDK pilots 1\.67 1\.99$',
                      r'^SDK trim 1\.2765$',r'^SDK leveling 3\.9725 -2\.5135$',r'^SDK passband 1\.3665111e-31 6\.7203977e-29$',
                      r'^SDK dither 0\.087021707 90\.877432$',r'^SDK bright 1\.4336137e-29 1\.2476949e-28$',
                      r'^SDK line 35 212 58\.882154 4\.8336e-21$',r'^SDK forward 1\.44625e-34 3\.99475e-29$',
@@ -473,6 +491,40 @@ def evidence():
     for page in (bright,paper,guide,sdk):
         require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
                 'Review the bound relative to the translated pump difference.')
+    moving = (ROOT/'docs/Moving.md').read_text()
+    receiver = (ROOT/'examples/receiver.html').read_text()
+    disk = (ROOT/'docs/Collector.md').read_text()
+    for page in (paper,guide,moving):
+        require('8.42' in page and '9.431' in page,'Check both geometric pointing bounds.')
+    for page in (paper,sdk,moving):
+        require('1414.2' in page and '0.019446' in page,'Check both spot readings.')
+    for page in (paper,guide,disk,sdk,receiver):
+        require('883,338.61' in page,'Check the disk half-energy radius.')
+    for page in (paper,disk):
+        require(all(x in page for x in ('0.499999999984163','0.500000000025437','0.6181')),
+                'Review the two sides of the disk threshold and the short window.')
+    require('45 & 0 & 20 & 0 & 0 & 72' in paper and
+            '| 45° | 0 | 20 | Off | On | 0 | 0 | 72 |' in moving and
+            '<td>Shake alone</td><td>45°</td><td>72</td><td>0</td>' in receiver,
+            'Review the distinction between a low latch and a missed level.')
+    for source in ((ROOT/'results/moving.txt').read_text(),replay):
+        words = re.findall(r'^moving word ([01]{4}) (.+)$',source,re.M)
+        require([label for label,_ in words]==[format(i,'04b') for i in range(16)],
+                'Check that all companion settings are present.')
+        trials = [list(map(float,row.split())) for _,row in words]
+        require('const trials='+json.dumps(trials)+'\n' in receiver,
+                'Refresh the browser table from the recorded moving poses.')
+        for (label,_),row in zip(words,trials):
+            a,b,u,v=map(int,label)
+            parent=1-a*b
+            left,right=1-parent*u,1-parent*v
+            expected=[parent,left,right,1-left,1-right]
+            require(len(row)==10 and min(row[:5])>17 and
+                    all(abs(x-(2*bit-1)*0.3926990817)<.001 for x,bit in zip(row[5:],expected)),
+                    'Check the parent, both children and their loads for '+label)
+        for angle,limit in [('45',.000372),('0.04',3.67e-8)]:
+            data=re.search(r'^moving convergence '+re.escape(angle)+r' 2048 (\S+)',source,re.M)
+            require(data and 0<=float(data[1])<limit,'Check voltage convergence.')
     fiber = (ROOT/'docs/Suspension.md').read_text()
     pilot = (ROOT/'docs/Arrival.md').read_text()
     clock = (ROOT/'examples/suspension.html').read_text()
@@ -545,7 +597,8 @@ def evidence():
                  'gravity-computer line --words 2 --json','gravity-computer forward',
                  'gravity-computer dither --json','gravity-computer bright',
                  'gravity-computer leveling --json','gravity-computer passband --seconds 3600',
-                 'gravity-computer suspension --json','gravity-computer pilots --delays-ns 1 2 3 4'):
+                 'gravity-computer suspension --json','gravity-computer pilots --delays-ns 1 2 3 4',
+                 'gravity-computer spot --incidence-deg 0','gravity-computer collector --json'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')
