@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gravity-computer"
-version = "0.12.0"
-description = "Reversible wave-mode circuits and two-port measurements for gravitational computing research"
+dynamic = ["version"]
+description = "Reversible circuit audits, optical balance experiments and gravitational wave receiver models"
+readme = "SDK.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
 
@@ -15,3 +16,13 @@ relay = ["numpy>=1.24"]
 
 [tool.setuptools]
 packages = ["gravity_computer"]
+
+[tool.setuptools.dynamic]
+version = {attr = "gravity_computer.__version__"}
+
+[project.scripts]
+gravity-computer = "gravity_computer.cli:main"
+
+[project.urls]
+Repository = "https://github.com/amazedsaint/gravity-computer"
+Documentation = "https://github.com/amazedsaint/gravity-computer/blob/main/SDK.md"

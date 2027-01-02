@@ -22,6 +22,13 @@ jobs:
           python3 tools/test_publication.py
       - name: Build the CPU image
         run: docker build --tag gravity-replay .
+      - name: Test the installed SDK outside the checkout
+        run: |
+          python3 -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/sdk" .
+          chmod a+rX "$RUNNER_TEMP/sdk" "$RUNNER_TEMP"/sdk/*.whl
+          docker run --rm --network none -v "$RUNNER_TEMP/sdk:/wheels:ro" gravity-replay bash -ec '
+            cd /tmp
+            python3 /project/tools/check_wheel.py /wheels/*.whl --numerical'
       - name: Check Markdown math
         run: docker run --rm --network none gravity-replay python3 tools/check_math.py
       - name: Check published equations against the sources
@@ -130,6 +137,7 @@ jobs:
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/readout.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/resonance/packet_link.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/beam_swap.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 tools/sdk_examples.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/parity_scatter.py
           docker run --rm --network none gravity-replay python3 experiments/relay/vector_bound.py
           docker run --rm --network none gravity-replay python3 experiments/relay/fork.py --refine

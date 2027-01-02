@@ -364,6 +364,21 @@ python3 tools/check_math.py
 
 The last two checks work offline from a checkout. Commit the sources with their generated pages, image manifest and images. To verify GitHub's HTML at a published commit, run `python3 tools/github_math.py` with GitHub CLI access.
 
+## Test the installed package
+
+The [SDK guide](../SDK.md) starts with an unsigned addition and two receiver controls. Run the [rounded examples](../results/sdk.txt) from the checkout with the transport dependencies installed.
+
+~~~sh
+python3 tools/sdk_examples.py
+python3 -m unittest discover -s tests -p test_sdk.py
+python3 -m pip wheel --no-deps --wheel-dir dist .
+python3 tools/check_wheel.py dist/*.whl --numerical
+~~~
+
+Start with an empty wheel directory. The checker creates temporary environments outside the project. One installation loads the wheel without numerical dependencies. Another inherits NumPy and SciPy from the host. Both exercise the installed terminal command and the module entry point.
+
 ## Verify the published record
 
 Run `python3 tools/publication.py` from the repository root. This checks local documentation links, proof and test inventories, selected numerical records and the source fingerprint in the paper. With a full TeX Live installation, `python3 tools/publication.py --build` compiles the paper twice and embeds the fingerprint of the TeX and figure inputs. Run `python3 tools/test_publication.py` to check that deliberately changing a detector sign, a child amplitude or an extra momentum match makes the audit fail. These checks cover selected claims. They cannot decide whether a physical interpretation is justified. Compare the assumptions and controls with the [evidence ledger](Program.md).
+
+To prepare a GitHub release, use a clean checkout of a tested commit on the main branch. With setuptools, wheel, NumPy and SciPy installed, run `python3 tools/build_release.py ../release-assets` into an empty directory. It packages the Git tree, checks the paper, builds the wheel from the archived sources and tests both installation paths. Verify the recorded commit and run `sha256sum -c SHA256SUMS.txt` in the output directory. The tool does not publish anything. A release tag must identify the same commit as the assets, and the wheel version must agree with the tag. Keep release notes explicit about the difference between simulated measurements and physical hardware.

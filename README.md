@@ -74,21 +74,29 @@ The balance experiment tests whether gravity carries a signal. A [two-multiplier
 
 The [research guide](Research.md) connects these experiments to gravitational collapse, resonant scattering, reversible computation and programmable circuits. The [evidence ledger](docs/Program.md) separates mathematical results, simulations and measurements still needed.
 
-## Run the SDK
+## Try a calculation
 
-From the repository root, use Python 3.10 or later. The first command exercises a specified reversible interaction. The numerical experiments require NumPy and SciPy. The moving-mass replay also needs a C++17 compiler.
+Install the [research SDK](SDK.md) with Python 3.10 or newer. The [release downloads](https://github.com/amazedsaint/gravity-computer/releases/latest) include a Python wheel and the complete source archive. From the source directory, run
 
 ~~~sh
-python3 -m examples.add 5 3
 python3 -m pip install '.[transport]'
-python3 experiments/carry.py
-python3 experiments/action.py
-python3 experiments/bar.py
-python3 experiments/readout.py
-python3 experiments/resonance/handoff.py
-python3 experiments/beam_swap.py
-python3 experiments/resonance/packet_link.py
+gravity-computer add 5 3
+gravity-computer balance --clip-first
+gravity-computer wave --length-m 1e13 --json
 ~~~
+
+The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. For addition alone, installing the wheel without extras is sufficient.
+
+~~~python
+from gravity_computer import add
+
+run = add(5, 3)
+assert run.bits() == "1000"
+assert len(run.trace.recover()) == 42
+assert abs(run.energy.residual) < 1e-12
+~~~
+
+The full research replay also uses a C++17 compiler, Lean and the files in the source archive. The [reproduction guide](docs/Reproduction.md) gives individual commands for every experiment.
 
 To inspect a final record without running a trajectory, use this Python example. Wheel positions are classified only at the end.
 

@@ -1908,6 +1908,12 @@ stage subdivisions sign signed drive 32 1 12.668368097
 frozen pedestal gravity errors peak 0.0 1 0 2.4175048e-05
 frozen pedestal gravity errors peak 0.0 0 36 0.78541024
 frozen pedestal gravity errors peak -0.001 1 0 2.4175048e-05
+SDK sum 1000 53 42 0.0
+SDK balance nominal 13.039 0.674112
+SDK balance limited 7.821 0.404345
+SDK balance beam -4.358 -0.225310
+SDK wave nominal 0.999820 0.678880 0.679592 True
+SDK wave far 0.233596 0.158612 0.158779 False
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2835,6 +2841,14 @@ test_invalid (test_robustness.ThermalTests.test_invalid) ... ok
 test_stationary (test_robustness.ThermalTests.test_stationary) ... ok
 test_step (test_robustness.ThermalTests.test_step) ... ok
 test_windows (test_robustness.ThermalTests.test_windows) ... ok
+test_bad_cli_input (test_sdk.SDK.test_bad_cli_input) ... ok
+test_balance (test_sdk.SDK.test_balance) ... ok
+test_carry (test_sdk.SDK.test_carry) ... ok
+test_json (test_sdk.SDK.test_json) ... ok
+test_minimal (test_sdk.SDK.test_minimal) ... ok
+test_receiver (test_sdk.SDK.test_receiver) ... ok
+test_reverse (test_sdk.SDK.test_reverse) ... ok
+test_validation (test_sdk.SDK.test_validation) ... ok
 test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
 test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
 test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
@@ -2883,7 +2897,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 209 tests in 6.829s
+Ran 217 tests in 8.105s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

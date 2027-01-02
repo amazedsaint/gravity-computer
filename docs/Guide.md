@@ -17,6 +17,8 @@ The rule is NAND. Two ones give zero. Every other pair gives one.
 
 The last two loads each have a fixed second input of one, so they invert their neighbors. The five answers in order must be **1, 0, 1, 1, 0**. We could check this table with a few lines of code. What we want to find out is whether one physical interaction can leave the apparatus ready for the next one.
 
+The [SDK guide](../SDK.md) lets you run three parts of this investigation from a terminal. Use the Python trace to inspect the computational record, the balance model to vary the detector errors and the wave model to change the observation window.
+
 ## Make the inputs out of matter
 
 Suspend a horizontal wheel from a wire. Put small weights around its rim. Each weight attracts every weight on a neighboring wheel. For two masses m and M a distance r apart the pull is GmM/r². A force through the hub cannot turn the wheel. A force across the rim can. Multiply the sideways part of each pull by its distance from the axis, keeping track of direction, and add the torques.

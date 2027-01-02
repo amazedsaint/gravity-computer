@@ -8112,7 +8112,64 @@ in $[0.649,0.711]$. A physical child must select the right mode
 through its own pump overlap. Deriving this coupling and the emitted
 pulse from the same nonlinear evolution remains open.
 \newpage
-\section*{Reproducing the calculations}\hypertarget{replay}{}
+\section*{Three experiments with the installed SDK}\hypertarget{replay}{}
+\addcontentsline{toc}{section}{Three experiments with the installed SDK}
+Start with the \href{\repo/releases/latest}{downloadable Python wheel}
+or install the package from the root of the source archive. A minimal
+installation runs the reversible circuit. The transport extra adds
+NumPy and SciPy for the two receiver calculations. With Python 3.10
+or newer the following commands work from the source directory.
+\begin{verbatim}
+python3 -m pip install '.[transport]'
+gravity-computer add 5 3
+gravity-computer balance --clip-first
+gravity-computer wave --length-m 1e13 --json
+\end{verbatim}
+
+\para{Where does the carry come from}
+Write the two inputs as 101 and 011. At the least significant
+position $1+1$ produces zero and carries one. The two remaining
+positions each receive that carry and pass it on. All three sum
+positions are zero, and the extra terminal supplies a one.
+\begin{verbatim}
+from gravity_computer import add
+run = add(5, 3)
+assert run.bits() == "1000"
+assert len(run.trace.gates) == 53
+assert len(run.trace.recover()) == 42
+assert abs(run.energy.residual) < 1e-12
+\end{verbatim}
+The result is decoded from the recorded terminal pulses. Running
+the inverse gates recovers the 42 paid launches, including repeated
+inputs for clock alignment. The 53 gates refer to this modal circuit
+and its scheduler. The powered moving-mass adder uses different
+wiring and a different history record. Its controls follow below.
+
+\para{Which side of the detector is brighter}
+The balance experiment puts the mirrors at 440 and 433.436975
+microradians. With opposite detector gain errors the four exposures
+give a target of 13.039. Clipping each reading before taking their
+mean gives 7.821. This loses the margin for switching to hold.
+The calculation tests the optical comparison in Section 178 for
+fixed angles. No gravitational torque is inferred from it.
+
+\para{Does the pulse reach the right mode}
+The wave experiment evaluates the window integral in Section 176.
+With seed 0.68 the nominal overlap magnitude is 0.999820 and
+the two child input magnitudes are 0.678880 and 0.679592. At a
+flight length of $10^{13}$ m the overlap falls to 0.233596. The
+command returns normally in both cases. Inspect the magnitude test
+\code{inputs\_in\_band} and the phase separately. The reported numerical
+difference compares successive quadrature orders and two integral
+formulations. It is a convergence diagnostic. The analytic bounds
+require the specified windows, spectrum and interference budget.
+
+The \code{--json} option records the package version, experiment,
+parameters and result. The source archive includes \code{SDK.md},
+the controls in \code{results/sdk.txt} and the wheel installation
+test. Use the full trace in Python for an independent circuit audit.
+\newpage
+\section*{Reproducing the calculations}
 \begingroup\small
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -8224,7 +8281,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 544 theorem reports across 48 Lean files. The Python suite runs 209 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 544 theorem reports across 48 Lean files. The Python suite runs 217 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py
