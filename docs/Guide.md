@@ -49,6 +49,8 @@ The reference moves thermally. Open [Inside the signal band](../examples/stabili
 
 Open [What reaches the receiver?](../examples/handoff.html). Each current is hundreds of nanoamps. Subtracting them leaves a signal of about eight nanoamps. Choose **Inject 1% mismatch**. The wheel still leads its reference by the same angle, yet the target becomes −4.358. The [two-mirror experiment](Readout.md) gives a way to catch this mistake before measuring gravity.
 
+Now [exchange the light paths](../examples/window.html). The first reading is still negative. In the second exposure each detector sees the other mirror. Reverse the subtraction as well and the result is +30.436. Their mean is +13.039. Select **Limit each slot before averaging** to see why a real circuit needs enough voltage range. Then put the error **On the two beams**. The wrong sign returns. The [bench test](BeamSwap.md) explains how to tell the two errors apart.
+
 ## Find out which force did the computing
 
 Turning off gravity in a simulation is easy. Turning it off on a laboratory bench is impossible. A separate [charge model](Controls.md) makes the point uncomfortable. It can produce all 80 correct writes with gravity absent.
@@ -78,5 +80,7 @@ Now try to obtain the assumed paths from gravity. In one four-wave geometry a 60
 A second geometry keeps the carrier frequency fixed. Here a shared energy supply opens a path for energy to pass between the two intended outputs. In [the wave panel](../examples/stability.html), leave the self shift at 1. Turn the fixed offsets on and sweep the input from 0.646 to 0.714. The [energy calculation](Detuning.md) excludes simultaneous success without those offsets in this model. With them both magnitudes finish in the shaded region. The phase error still travels on, and the prescribed shifts have no demonstrated gravitational implementation.
 
 Follow one crest from the parent to a child. Use the [rotated receivers](../examples/handoff.html) with a phase error of 70 milliradians and a roll of 10. The children receive errors of −50 and −90. Each child reverses the sign again. The [wave calculation](Handoff.md) explains the factor of two and why collecting the wave over a finite area may be harder than matching its direction.
+
+In [Catch a spreading wave](../examples/window.html), start with **Nominal**. The two input magnitudes read 0.6789 and 0.6796. Slide the clock error to 100 µs. The bars hardly move, yet the phase changes by over half a radian. Choose **Long flight** to see both bars fall short. The [finite packet calculation](PacketLink.md) separates loss from unwanted beams, and explains why an ideal reading still leaves a physical gate to build.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

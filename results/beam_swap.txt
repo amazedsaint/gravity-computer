@@ -1,0 +1,14 @@
+pair gain drift 0.0 signed h lower 12.25526243
+pair gain drift 0.001 signed h lower 10.85532924
+exchange slots [-4.35803 30.43587 30.43587 -4.35803] target 13.038920
+clip first slots [-4.35803 30.43587 30.43587 -4.35803] target 7.820985
+beam error slots [-4.35803 -4.35803 -4.35803 -4.35803] target -4.358029
+stage subdivisions sign signed drive 1 -1 12.666050105
+stage subdivisions sign signed drive 1 1 12.668368181
+stage subdivisions sign signed drive 8 -1 12.666050023
+stage subdivisions sign signed drive 8 1 12.668368099
+stage subdivisions sign signed drive 32 -1 12.666050022
+stage subdivisions sign signed drive 32 1 12.668368097
+frozen pedestal gravity errors peak 0.0 1 0 2.4175048e-05
+frozen pedestal gravity errors peak 0.0 0 36 0.78541024
+frozen pedestal gravity errors peak -0.001 1 0 2.4175048e-05

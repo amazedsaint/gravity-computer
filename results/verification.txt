@@ -536,7 +536,15 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 536 theorem reports across 47 Lean files.
+'Window.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.beam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.axial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 544 theorem reports across 48 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1849,6 +1857,57 @@ step skew coupling failed writes peak level error (rad) max change (rad)
 0.25 2e-05 1 0 2.4175048e-05 -
 0.25 0.0 0 36 0.78541024 -
 0.25 -0.03 1 0 2.4175048e-05 -
+port 3 sum inverse Jacobian upper 37.13926869
+port 5 sum inverse Jacobian upper 37.31575801
+real overlap > 0.9993, leakage < 0.0032, magnitude bounds 0.6490451086 0.710498
+far control: child magnitude < 0.353
+radius m, half duration s, flight s 3786781872.410272 14.14710605261292 100.06922855944562
+energy coefficient J at scale 1e-21 1.3025052e+15
+earliest central collection after flight with immediate relays s 126.847679
+nominal 24 0.999752762 -0.011550686 0.999819486 6.5e-08 0
+nominal 48 0.999752827 -0.011550693 0.999819551 8.55e-15 6.5e-08
+nominal 96 0.999752827 -0.011550693 0.999819551 5.11e-15 9.33e-15
+seed 0.646 inputs and outputs 0.66360436 0.67119994 0.67199463 0.67591574 0.67532486 0.67773150
+seed 0.680 inputs and outputs 0.67888007 0.67959180 0.67854535 0.67946917 0.67883630 0.67962529
+seed 0.714 inputs and outputs 0.69125378 0.68610725 0.68342221 0.68206768 0.68144063 0.68101648
+far 24 0.049796910 -0.228220539 0.233590126 2.51e-08 0
+far 48 0.049797202 -0.228226676 0.233596184 1.93e-15 6.14e-06
+far 96 0.049797202 -0.228226676 0.233596184 8.35e-16 9.72e-16
+seed 0.646 inputs and outputs 0.15504342 0.15681804 0.19479478 0.24221971 0.19698779 0.24482978
+seed 0.680 inputs and outputs 0.15861242 0.15877870 0.19920386 0.24746346 0.19940916 0.24770724
+seed 0.714 inputs and outputs 0.16150339 0.16030096 0.20277134 0.25169496 0.20128798 0.24993674
+small 24 0.505039499 -0.008876959 0.505117507 5.55e-16 0
+small 48 0.505039499 -0.008876959 0.505117507 4.44e-15 1.55e-15
+small 96 0.505039499 -0.008876959 0.505117507 1.33e-15 3.66e-15
+seed 0.646 inputs and outputs 0.33525868 0.33909603 0.40695521 0.47265464 0.41114506 0.47667549
+seed 0.680 inputs and outputs 0.34297610 0.34333567 0.41536306 0.48069987 0.41575299 0.48107071
+seed 0.714 inputs and outputs 0.34922740 0.34662733 0.42211890 0.48709619 0.41931502 0.48444894
+short 24 0.816223359 -0.009430272 0.816277833 5.31e-08 0
+short 48 0.816223411 -0.009430277 0.816277886 4e-15 5.31e-08
+short 96 0.816223411 -0.009430277 0.816277886 5.55e-15 1.29e-14
+seed 0.646 inputs and outputs 0.54178333 0.54798455 0.59949793 0.63148021 0.60402097 0.63452085
+seed 0.680 inputs and outputs 0.55425481 0.55483588 0.60850773 0.63750292 0.60891909 0.63777461
+seed 0.714 inputs and outputs 0.56435701 0.56015526 0.61555117 0.64211499 0.61264958 0.64022531
+clock 24 0.837930008 -0.545446885 0.999819485 6.5e-08 0
+clock 48 0.837930059 -0.545446926 0.999819550 8.5e-15 6.5e-08
+clock 96 0.837930059 -0.545446926 0.999819550 5.05e-15 9.21e-15
+seed 0.646 inputs and outputs 0.66360436 0.67119994 0.67199463 0.67591574 0.67532486 0.67773150
+seed 0.680 inputs and outputs 0.67888007 0.67959180 0.67854535 0.67946917 0.67883630 0.67962529
+seed 0.714 inputs and outputs 0.69125378 0.68610725 0.68342221 0.68206768 0.68144063 0.68101648
+pair gain drift 0.0 signed h lower 12.25526243
+pair gain drift 0.001 signed h lower 10.85532924
+exchange slots [-4.35803 30.43587 30.43587 -4.35803] target 13.038920
+clip first slots [-4.35803 30.43587 30.43587 -4.35803] target 7.820985
+beam error slots [-4.35803 -4.35803 -4.35803 -4.35803] target -4.358029
+stage subdivisions sign signed drive 1 -1 12.666050105
+stage subdivisions sign signed drive 1 1 12.668368181
+stage subdivisions sign signed drive 8 -1 12.666050023
+stage subdivisions sign signed drive 8 1 12.668368099
+stage subdivisions sign signed drive 32 -1 12.666050022
+stage subdivisions sign signed drive 32 1 12.668368097
+frozen pedestal gravity errors peak 0.0 1 0 2.4175048e-05
+frozen pedestal gravity errors peak 0.0 0 36 0.78541024
+frozen pedestal gravity errors peak -0.001 1 0 2.4175048e-05
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2814,9 +2873,17 @@ test_profile_symmetry_and_order (test_transport.TransportTests.test_profile_symm
 test_quartic_convergence (test_transport.TransportTests.test_quartic_convergence) ... ok
 test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ... ok
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
+test_beam_error (test_window.WindowTests.test_beam_error) ... ok
+test_clock (test_window.WindowTests.test_clock) ... ok
+test_exchange (test_window.WindowTests.test_exchange) ... ok
+test_far (test_window.WindowTests.test_far) ... ok
+test_feed (test_window.WindowTests.test_feed) ... ok
+test_inputs (test_window.WindowTests.test_inputs) ... ok
+test_pedestal (test_window.WindowTests.test_pedestal) ... ok
+test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 201 tests in 6.743s
+Ran 209 tests in 6.829s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

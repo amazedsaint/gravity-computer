@@ -61,6 +61,8 @@ python3 experiments/resonance/detuned.py
 python3 experiments/resonance/detuning_bounds.py
 python3 experiments/resonance/handoff.py
 python3 experiments/readout.py
+python3 experiments/resonance/packet_link.py
+python3 experiments/beam_swap.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine

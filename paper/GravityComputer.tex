@@ -46,7 +46,8 @@ For radiation in vacuum we separate a local nonlinear response from
 the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
 pumps can restore two magnitudes while transmitting phase errors.
-A physical realization remains open.
+We bound the signal and interference at two finite receivers for
+specified outgoing packets. Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -152,6 +153,8 @@ Sections & Question\\
 \hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
 \hyperlink{section.171}{171--172} & Can a finite detector lose the beam and recover?\\
 \hyperlink{section.173}{173--174} & Which directions and apertures can receive both waves?\\
+\hyperlink{section.175}{175--177} & How much of each packet reaches a finite disk?\\
+\hyperlink{section.178}{178} & Can exchanging light paths repair a wrong sign?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -212,6 +215,8 @@ child feels $1-1-1=-1$ and the right feels $1-1+1=1$.
 The two further loads check whether those twists became new sources.
 The finite detectors in \hyperlink{section.171}{Sections 171--172}
 can lose the light during a write and recover during the next read.
+\hyperlink{section.178}{Section 178} shows why the order of subtraction
+and limiting matters.
 
 \para{What could give the same answers?}
 The mounting itself transmits torque. A spherical reference can
@@ -277,7 +282,9 @@ energy. It exposes an exchange between outputs, and a frequency
 correction can restore both magnitudes for a specified test law
 (\hyperlink{section.163}{Sections 163--165} and
 \hyperlink{section.168}{168--170}). Rotating both children matches the central rays
-(\hyperlink{section.173}{Sections 173--174}). Phase errors survive.
+(\hyperlink{section.173}{Sections 173--174}). The wave can still
+spread beyond the receiving window
+(\hyperlink{section.175}{Sections 175--177}). Phase errors survive.
 Our five-write test still needs a second logical level, real routes
 and a single geometry that supplies both the gain and the timing.
 
@@ -7780,6 +7787,241 @@ both receiver models. They do not certify packet propagation.
 
 
 \newpage
+\section{Why a long flight can spoil a matched carrier}
+A ray can pass through the center of a receiver while most of the
+wave misses the desired mode. To test both receivers of Section 173
+we must choose an outgoing pulse, propagate it, specify what the
+receivers observe and account for other waves crossing their fields of
+view. The following calculation starts from the two complex numbers
+produced by the six-mode model. It prescribes a common shape for their
+outgoing fields. This assumption separates a question of linear
+propagation from the open problem of producing that shape by gravity.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.78cm,>=stealth,every node/.style={font=\small}]
+\draw[ink,->] (-.1,0)--(8.2,0) node[right] {ray};
+\draw[sea,thick] (0,.36) .. controls (3,.36) and (5,.64) .. (8,1.25);
+\draw[sea,thick] (0,-.36) .. controls (3,-.36) and (5,-.64) .. (8,-1.25);
+\draw[ink,thick] (0,-.55)--(0,.55);
+\draw[clay,line width=2pt] (4,-.82)--(4,.82);
+\draw[clay,line width=2pt] (7.8,-.82)--(7.8,.82);
+\node at (0,1.15) {exit};
+\node at (4,1.4) {matched window};
+\node at (7.8,1.83) {same window farther away};
+\node at (3.9,-1.65) {Beam spreading, schematic cross section};
+\end{tikzpicture}
+\end{center}
+
+\para{A finite-energy free solution}
+Use $k=2\pi\nu/c$, $\nu=900$ Hz, $b=0.0007$, $d=0.0002$.
+Let $q$ range over the unit disk, $r=|q|$, and $-1\le s\le1$.
+Put $v=1+ds$ and $a=\sqrt{v^2-b^2r^2}$. The normalized four-vector
+$(v,bq_1,bq_2,a)$ is null. Its distance from the central carrier
+is below 0.0008 since $v-a=b^2r^2/(v+a)$. Use unit spectral profiles
+\[
+ A(r)=\sqrt{11/\pi}(1-r^2)^5,\qquad B(s)=\cos(\pi s/2),
+\]
+zero elsewhere, with measures $d^2q,ds$. Rotate the central screen
+to each ray by the shortest rotation. Its circular tensor $H$ has
+unit Frobenius norm, zero trace and zero longitudinal component.
+Each plane wave solves the transverse traceless linear vacuum equations.
+Use the physical field plus its complex conjugate. Spectral compactness
+permits tails at all times, so this is no finite-front construction.
+
+On the receiving plane at distance $L$, use $X=kb\,x_\perp$ and
+$\tau=2\pi\nu d(t-L/c)$. Suppress the common carrier
+$e^{-i\tau/d}$. The residual phase and the tensor contraction with the
+central polarization after accounting for the child's roll are
+\[
+ \phi=kL(a-v)=-kLb^2r^2/(v+a),\qquad P=[(1+a/v)/2]^2.
+\]
+Indeed one screen vector in the plane of the turn contributes a cosine
+$a/v$ and the other contributes one. The complex vector overlap is
+their mean. Squaring gives the tensor result. For the conjugate the
+magnitude is $[(1-a/v)/2]^2<10^{-12}$. The central roll contributes
+the factor $e^{2i\gamma}$ of Section 173.
+
+\newpage
+\section{Two finite windows among sixteen waves}
+Let $u$ be the unitary inverse transform of $AB$ and $w$ that of
+$ABP e^{i\phi}$. Take the time transform with negative exponent.
+The measurement is $M=\langle Wu,w\rangle$, where $W$ restricts
+$|X|\le R=50$, $|\tau|\le T=16$. We keep the original normalization.
+Performing the angular integral, integrating the radial Bessel
+transform by parts five times and splitting the cosine in time gives
+\[
+ u(X,\tau)=\sqrt{11/\pi}\,\frac{3840J_6(|X|)}{|X|^6}
+ \frac{\pi\cos\tau}{\sqrt{2\pi}(\pi^2/4-\tau^2)}.
+\]
+Use continuous limits. From $|J_6|\le1$ and integration of the two
+tails, $p=\norm{(1-W)u}^2\le p_x+p_t<0.0162^2$, where
+\[
+ p_x=\frac{22\cdot3840^2}{10R^{10}},\qquad
+ p_t=\frac{\pi}{3T^3(1-\pi^2/(4T^2))^2}.
+\]
+For $L=3\cdot10^{10}$ m, $|\phi|\le0.139r^2$. The density of
+$y=r^2$ is $11(1-y)^{10}$ and its second moment is $1/78$.
+Using $1-\cos\phi\le\phi^2/2$ and $1-P<10^{-6}$ gives
+\[
+ 1-\Re\langle u,w\rangle\le\ell=10^{-6}+0.139^2/156,\qquad
+ \norm{w-u}\le\sqrt{2\ell}<0.0159.
+\]
+Write $w=u+(w-u)$ in the missed region. This yields
+$\Re M\ge1-\ell-p-\sqrt p\,\norm{w-u}>0.9993$. Also $|M|\le1$.
+
+\para{Interference from the other fifteen directions}
+Allow one packet per direction with arbitrary shifts and phases and
+total squared coefficients at most 198, counting shared links once.
+For either normal $n$ the other directions $m$ satisfy
+$7/25\le|n\cdot m|\le423/425$. Their central transverse projections
+exceed 0.096 in magnitude. Thus at every time the spatial Fourier
+supports for either sign are disjoint from the test profile. Their
+infinite-plane contributions vanish even inside the time window.
+
+Only the omitted spatial tail can leak. At fixed frequency the
+Jacobian for changing transverse momenta between planes is
+$|n\cdot\hat k|/|m\cdot\hat k|$, by projecting the area element of
+the frequency sphere. The sign stays fixed on each cap, so there is
+one sheet. The direction changes by less than 0.000701 in chord,
+giving the lower bound $J_m=|n\cdot m|-0.000701$. Parseval bounds
+the tilted norm by $1/\sqrt{J_m}$. The exact directions give
+$\sum_m1/J_m<37.32$ for each receiver. Cauchy--Schwarz bounds the
+unwanted amplitude per sign by $\sqrt{198p_x\,37.32}<0.00157$.
+Allowing both signs and the self-conjugate term costs less than
+0.0032. From the incident enclosure in Section 174,
+\[
+ 0.652702\cdot0.9993-0.0032\le|D_{\rm child}|
+ \le0.707298+0.0032.
+\]
+Thus both projections lie in $[0.649,0.711]$ in magnitude. This
+describes a coherent measurement under specified spectral assumptions.
+A passive gravitational receiver would need to select that mode
+through its own interaction with the pumps.
+
+\newpage
+\section{Flight, clock and energy controls}
+A larger separation helps distinguish the sites but eventually destroys
+the overlap with the original pulse. At $10^{13}$ m, fix $s$ and
+integrate in $y=r^2$. The weight $11(1-y)^{10}P$ decreases to zero
+and $|\phi'|=kLb^2/(2a)$ increases. Integration by parts bounds
+the magnitude by the sum of the boundary term and the total variation
+of the weight divided by $|\phi'|$. Each is at most the ratio at zero.
+Hence the full overlap is at most $22(1+d)/(kLb^2/2)<0.477$.
+The window can add at most $\sqrt p<0.0162$. Including the other
+directions still gives a child magnitude below 0.353. This control
+keeps the same detector. It does not rule out refocusing.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Window experiment & $\Re M$ & $\Im M$ & $|M|$\\
+\midrule
+Nominal & .999753 & $-.011551$ & .999820\\
+Long flight & .049797 & $-.228227$ & .233596\\
+Radius 3 & .505039 & $-.008877$ & .505118\\
+Half duration 2 & .816223 & $-.009430$ & .816278\\
+Clock late by 100 microseconds & .837930 & $-.545447$ & .999820\\
+\bottomrule
+\end{tabular}
+\end{center}
+The clock multiplies the spectrum by $e^{-2\pi i\nu v\Delta t}$.
+The magnitude can look right while the phase changes by 0.56549 rad.
+One quadrature integrates the transformed test profile on the plane.
+Another integrates the Bessel pair analytically over the disk and uses
+a sinc kernel for the time window. With 96 nodes the two results agree
+within $10^{-11}$. For seed 0.68, using just the desired projections
+as model inputs gives magnitudes 0.678880 and 0.679592. All four
+child output magnitudes lie between 0.67854 and 0.67963. These are
+conditional numerical trajectories.
+
+\para{A distributed measurement}
+The radius is $R/(kb)=3.787\cdot10^9$ m, half duration
+$T/(2\pi\nu d)=14.147$ s and flight time 100.069 s. The center
+separation $1.64639L$ exceeds two radii plus light travel across the
+observation time. Thus the two windows are spacelike separated.
+A central collector must allow a further 12.63 s for light from
+the rim after the window closes. No such device is assumed available.
+
+\para{Energy of the prescribed spectrum}
+Write the real metric perturbation as $h_0z$ times the normalized
+tensor packet plus its conjugate. In weak transverse traceless theory
+the energy flux coefficient is $c^3/(32\pi G)$ for the squared time
+derivative, with axial factor $a/v$. Integrating the entire plane and
+time by Parseval gives
+\[
+ E=\frac{c^3h_0^2|z|^2(2\pi\nu)}{16\pi G(kb)^2 d}\langle va\rangle .
+\]
+Both signs contribute, and $0.999<\langle va\rangle<1.001$.
+At the illustrative metric scale $h_0=10^{-21}$ the coefficient is
+$1.303\cdot10^{15}$ J. A budget of 198 units costs roughly
+$2.58\cdot10^{17}$ J at this scale. It gives no prediction of the
+strain needed for nonlinear gain. Pump efficiency and backreaction
+remain open.
+
+\newpage
+\section{Let each balance mirror use both detectors}
+A much smaller experiment tests another part of the same problem.
+The sign of the twist should survive imperfections in a receiver.
+At a common tilt near 440 microradians, Section 172 finds a sign
+error with opposite one percent detector gains. Exchange the beams
+before detection and reverse the electrical subtraction as well.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Exposure & 1 & 2 & 3 & 4\\
+\midrule
+Detector A & wheel & sphere & sphere & wheel\\
+Detector B & sphere & wheel & wheel & sphere\\
+Polarity & $+$ & $-$ & $-$ & $+$\\
+Oriented target & $-4.358$ & 30.436 & 30.436 & $-4.358$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each slot lasts 25 ms with a centered 20 ms exposure. Integrate
+signed currents, take their mean, then apply the gain and limiter.
+The four signs cancel a constant or affine detector pedestal. The
+mean gives 13.039. Limiting every exposure first gives 7.821.
+If the imbalance travels with the beams, all four readings are
+$-4.358$. These alternatives are distinguishable on a tilt stage.
+
+\para{Moving mirrors}
+Pair each direct slot $i$ with the adjacent exchanged slot $j$.
+Let $F,G$ denote the detector curves, fixed within a pair. The sum
+of the oriented readings before gain is
+\[
+ [F(\theta_i)-F(r_j)]+[G(\theta_j)-G(r_i)].
+\]
+Assume angles within 699 microradians before routing, at most 0.05
+microradians route error per spot and at most 2.5 microradians motion
+between corresponding instants of paired exposures. With a signed
+lead of at least 6.563025 microradians before routing, each signed
+cross difference remains above 3.96 microradians. Their sum equals
+the sum of the two simultaneous differences. For slopes at least
+$0.99\cdot157$ per radian, residual pedestal at most 8 parts per
+million and target error 0.2 the signed drive is at least
+\[
+ g=12500(0.99\cdot157\cdot6.463025\cdot10^{-6}-8\cdot10^{-6})-0.2 .
+\]
+Allow 0.2 s for the first wholly valid held block. The remaining time
+exceeds 9.95 electrical time constants. From $-21$ the signed voltage
+exceeds $g-(g+21)e^{-9.95}>12.25$. A change in gain up to 0.001
+times the ideal contrast within a pair costs at most 1.4 in drive
+and still leaves more than 10.85. Optical path repeatability of
+5 nm and a residual pedestal of 64 pA need measurement.
+
+\para{Controls and replay}
+At 100 microradians/s the simulated stage gives a signed target
+above 12.66 in both directions. Freezing each block at its instantaneous
+angles in the slow mechanical model gives 80 successful writes.
+Removing gravity spoils 36. This approximation cannot establish
+switch settling. Run \code{experiments/beam\_swap.py} and
+\code{experiments/resonance/packet\_link.py}. The eight identities
+in \code{formal/Window.lean} check the algebra of the comparisons.
+The analytic tail bounds and the hardware requirements need separate
+justification.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -7796,7 +8038,9 @@ optical probes describe different parts of the energy ledger.
 Neither includes all electrical losses. A bench test can isolate
 one failure before hanging any masses. At a common tilt near 440
 microradians, opposite one percent gain errors reverse the sign
-of a 6.563025 microradian differential read.
+of a 6.563025 microradian differential read. Exchange the optical
+paths to distinguish an error fixed to the detector from one
+that follows the beam.
 
 \para{Why a correct result can be misleading}
 Take $15+0+1$. The carry reaches every digit, leaving four
@@ -7862,10 +8106,11 @@ operate further gates. Sections 168--170 show how fixed shifts can
 recover a magnitude band in a reduced model. Relative timing can spoil it.
 The two central rays can feed rotated data ports. With a narrow
 spectral cap of 0.0008 at 900 Hz, a 0.99 overlap requires a disk
-radius above 131,000 km. Test whether separating the pump pulses
-in space and time permits a wider cap. Derive the shifts and
-overlap from the same finite waves. General nonlinear gravitational computation
-remains open.
+radius above 131,000 km. For prescribed outgoing pulses and a
+radius of 3.79 million km the two coherent readings have magnitudes
+in $[0.649,0.711]$. A physical child must select the right mode
+through its own pump overlap. Deriving this coupling and the emitted
+pulse from the same nonlinear evolution remains open.
 \newpage
 \section*{Reproducing the calculations}\hypertarget{replay}{}
 \begingroup\small
@@ -7970,7 +8215,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 536 standard-library reports across 47 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 544 standard-library reports across 48 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -7979,7 +8224,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 536 theorem reports across 47 Lean files. The Python suite runs 201 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 544 theorem reports across 48 Lean files. The Python suite runs 209 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

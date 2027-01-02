@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can a receiver keep?</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f4f2ec;color:#173442;font:16px/1.48 system-ui,sans-serif;padding:30px 4%;max-width:1180px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;margin:10px 0}h1{font-size:clamp(38px,5vw,64px)}h2{font-size:31px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px;margin:24px 0}section{background:#fff;padding:clamp(16px,2.3vw,32px);border-top:4px solid #ab4b28;border-radius:5px}section+section{border-color:#006c70}small{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.1em}p{margin:12px 0}header p,footer{max-width:780px}label{display:block;margin:13px 0 0}output{float:right;font-variant-numeric:tabular-nums;font-weight:600}select,button{font:inherit;font-size:14px;padding:8px;border:1px solid #adbec3;border-radius:5px;background:#f4f8f7;color:inherit;cursor:pointer}select,input[type=range]{width:100%;display:block;margin:5px 0;accent-color:#006c70}input{height:22px;vertical-align:middle}button{margin:8px 5px 0 0}svg{width:100%;background:#f5f7f7;border-radius:5px;display:block;margin:16px 0;font:14px system-ui;fill:#173442}strong{display:block;font-size:21px}.answer{background:#e4f3ee;border-radius:5px;padding:14px;min-height:100px}.bad{background:#fbe8df}footer,aside{font-size:14px;margin-top:16px}
+</style></head>
+<body><header><small>Gravity computer &nbsp; / &nbsp; receiver experiments</small>
+<h1>What can a receiver keep?</h1>
+<p>Change how a balance compares its mirrors. Then follow a gravitational wave to a disk that can record only part of the passing field. Each test has a setting that defeats the receiver.</p></header>
+<main><section><small>01 &nbsp; Torsion balance</small><h2>Exchange the light paths</h2>
+<p>One mirror leads by 6.563025 µrad. For four successive exposures we alternate which detector sees which mirror, reversing the subtraction at the same time.</p>
+<label>Wheel angle <output id="angle"></output><input id="theta" type="range" min="-693" max="700" value="440"></label>
+<label>Opposite errors <output id="skew"></output><input id="pct" type="range" min="0" max="1" value="1" step=".01"></label>
+<label>Where does the mismatch live?<select id="route"><option value="detector">On detectors A and B</option><option value="beam">On the two beams</option></select></label>
+<label><input id="clip" type="checkbox"> Limit each slot before averaging</label>
+<svg viewBox="0 0 360 158" role="img" aria-label="Signed targets in each exposure, then the average">
+<path stroke="#91aaad" d="M12 96H348"/><g id="bars" text-anchor="middle"></g></svg>
+<div class="answer" id="status"><strong id="readout"></strong><span id="description"></span></div>
+<aside>Numbers are voltage targets in units of 51.7 mV. The latch needs a signed voltage of 10 at transfer. This stationary test holds both angles fixed. A moving apparatus must also control drift and settling.</aside>
+</section>
+<section><small>02 &nbsp; Vacuum radiation</small><h2>Catch a spreading wave</h2>
+<p>Test a 900 Hz pulse against its original shape during a 28.29 second window. Both rotated children see the same propagation factor. Each has a different signal from the parent.</p>
+<label>Flight length <output id="distance"></output><input id="length" type="range" min="10" max="13" step="any" value="10.47712125472"></label>
+<label>Receiver radius <output id="aperture"></output><input id="radius" type="range" min="3" max="50" value="50"></label>
+<label>Clock error <output id="delay"></output><input id="clock" type="range" min="-100" max="100" value="0"></label>
+<button id="base">Nominal</button><button id="far">Long flight</button><button id="small">Small disk</button>
+<svg viewBox="0 0 360 158" role="img" aria-label="Projected input magnitude on each arm. Green marks the allowed interval.">
+<g transform="translate(52 0)"><rect x="219.64" y="16" width="23.12" height="105" fill="#c9e7dd"/>
+<path stroke="#789797" d="M0 121H272"/><text y="143">0</text><text x="130" y="143">0.4</text><text x="262" y="143">0.8</text>
+<text x="-36" y="51">D₁</text><text x="-36" y="99">D₂</text>
+<g stroke-width="9" stroke="#006c70"><path id="a1"/><path id="a2"/></g>
+<text id="m1" y="52"></text><text id="m2" y="100"></text></g></svg>
+<div class="answer" id="signal"><strong id="mag"></strong><span id="phase"></span></div>
+<aside>The shaded input band runs from 0.646 to 0.714. The numerical integral uses prescribed wave packets with a central polarization measurement. The clock rotates the carrier even if almost all of the amplitude survives.</aside>
+</section></main>
+<footer>These models isolate receiver errors. The optical circuit still needs a real gravitational torque. The wave calculation assumes a known outgoing profile and an ideal coherent projection. It omits the other beams here and does not simulate a nonlinear gravitational gate.</footer>
+<script>
+const el=id=>document.getElementById(id), val=id=>+el(id).value, put=(id,x)=>el(id).textContent=x;
+const {PI,sin,cos,sqrt,abs}=Math;
+function contrast(theta){
+ const u=50*Math.tan(2*theta),p=x=>sqrt(2/PI)*Math.exp(-2*x*x);
+ function sum(f,a,b){let s=0,n=256,h=(b-a)/n;for(let i=0;i<=n;i++)s+=f(a+i*h)*(i===0||i===n?1:i%2?4:2);return s*h/3}
+ return sum(p,-3,3)*sum(x=>p(x-u)-p(x+u),.01,3)
+}
+function swap(){
+ const t=val('theta'),g=val('pct')/100,w=contrast(t*1e-6),r=contrast((t-6.563025)*1e-6);
+ const limit=x=>Math.max(-20,Math.min(20,x));
+ const slots=[1,-1,-1,1].map(s=>{
+ const h=12500*(w-r-g*(el('route').value==='beam'?1:s)*(w+r));return el('clip').checked?limit(h):h});
+ const h=limit(slots.reduce((x,y)=>x+y,0)/4);slots.push(h);
+ put('angle',t+' µrad');put('skew',val('pct').toFixed(2)+'%');
+ el('bars').innerHTML=slots.map((v,i)=>{
+ const x=36+72*i,y=96-v*2.15;
+ return '<path stroke="'+(v<0?'#ab4b28':'#006c70')+'" stroke-width="22" d="M'+x+' 96V'+y+'"/><text x="'+x+'" y="'+(v>=0?y-8:y+16)+'">'+v.toFixed(2)+'</text><text x="'+x+'" y="150">'+['A','B','B','A','Mean'][i]+'</text>'
+ }).join('');
+ put('readout','Target '+h.toFixed(3));put('description',h<0?'The measured sign is wrong.':h<10.21?'The lead survives but the latch margin is insufficient.':'The measured lead clears the hold threshold with tracking margin.');
+ el('status').classList.toggle('bad',h<10.21)
+}
+// Gauss-Legendre nodes, then a direct radial Fourier transform of the
+// finite disk. Angular averaging of a plane wave gives J0.
+function rule(n,l,h){
+ return Array.from({length:n},(_,i)=>{
+ let x=cos(PI*(i+.75)/(n+.5)),d;
+ for(let k=0;k<9;k++){let a=1,b=x;for(let j=2;j<=n;j++){const c=((2*j-1)*x*b-(j-1)*a)/j;a=b;b=c}
+ d=n*(x*b-a)/(x*x-1);x-=b/d}
+ return [(h+l+(h-l)*x)/2,(h-l)/((1-x*x)*d*d)]
+ })
+}
+const rr=rule(64,0,1).map(([r,w])=>[r,w*r*sqrt(11/PI)*(1-r*r)**5]);
+const ss=rule(64,-1,1).map(([s,w])=>[s,w*cos(PI*s/2)]);
+const sinc=x=>abs(x)<1e-10?1:sin(x)/x;
+const times=ss.map(([s,w])=>[1+.0002*s,w*ss.reduce((sum,[z,a])=>sum+a*16/PI*sinc(16*(s-z)),0)]);
+const angles=Array.from({length:96},(_,i)=>cos(2*PI*i/96));
+let cached,radial;
+function wave(){
+ const length=10**val('length'),R=val('radius'),k=2*PI*900/299792458,delay=val('clock');
+ if(R!==cached){
+ cached=R;radial=rr.map(()=>0);
+ for(const [x,w] of rule(64,0,R)){
+ const g=rr.map(([r,z])=>z*angles.reduce((a,c)=>a+cos(x*r*c),0)/96);
+ const h=2*PI*x*w*g.reduce((a,b)=>a+b,0);
+ g.forEach((v,i)=>radial[i]+=h*v)
+ }}
+ let re=0,im=0;
+ rr.forEach(([r],i)=>{for(const [v,y] of times){
+ const q=(.0007*r)**2,a=sqrt(v*v-q),p=-k*length*q/(v+a)-2*PI*900e-6*delay*v,m=radial[i]*y*((1+a/v)/2)**2;
+ re+=m*cos(p);im+=m*sin(p)
+ }});
+ const f=Math.hypot(re,im),z=[.67900260*f,.67971446*f],ok=z.every(x=>x>=.646&&x<=.714);
+ put('distance',(length/1e9).toFixed(1)+' million km');put('aperture',(R/(k*.0007)/1e9).toFixed(3)+' million km');put('delay',delay+' µs');
+ z.forEach((x,i)=>{el('a'+(i+1)).setAttribute('d','M0 '+(47+i*48)+'H'+340*x);const m=el('m'+(i+1));m.setAttribute('x',340*x+7);m.textContent=x.toFixed(4)});
+ put('mag','Overlap '+f.toFixed(6));put('phase','Phase '+Math.atan2(im,re).toFixed(5)+' rad. '+(ok?'Both inputs fall inside the band.':'At least one input misses the band.'));
+ el('signal').classList.toggle('bad',!ok)
+}
+for(const id of ['base','far','small'])el(id).onclick=()=>{el('length').value=id==='far'?13:Math.log10(3e10);el('radius').value=id==='small'?3:50;el('clock').value=0;wave()};
+document.addEventListener('input',()=>{swap();wave()});swap();wave()
+</script></body></html>
