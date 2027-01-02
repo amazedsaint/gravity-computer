@@ -504,6 +504,21 @@ def evidence():
     for page in (bright,paper,guide,sdk):
         require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
                 'Review the bound relative to the translated pump difference.')
+    intro = (ROOT/'README.md').read_text()
+    for plate in ('balance','readout','handoff'):
+        name = f'figures/{plate}.png'
+        require(f'](paper/{name})' in intro and '{'+name+'}' in paper,
+                f'Check the shared bench illustration {name}.')
+    for source in ((ROOT/'results/head.txt').read_text(),replay):
+        # Only the local fixed pair is installed. The two settings are b=+0.2 and -0.2.
+        model = re.search(r'^head model (.+)$',source,re.M)
+        torque = .2*float(model[1].split()[5])
+        angle = torque*1e-12/1e-5
+        spot_nm = 2*.05*angle*1e9
+        for page in (intro,paper):
+            require(all(x in page.replace('−','-') for x in
+                        (f'{torque:.3f}',f'{angle*1e6:.3f}',f'{spot_nm:.1f}',f'{2*abs(spot_nm):.0f} nm')),
+                    'Check the torque, angle, signed half-difference and full optical separation.')
     sight = (ROOT/'docs/Head.md').read_text()
     lab = (ROOT/'examples/head.html').read_text()
     for page in (paper,guide,sdk,(ROOT/'docs/Array.md').read_text(),lab):

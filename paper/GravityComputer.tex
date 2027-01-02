@@ -11080,6 +11080,67 @@ Blind the swaps and monitor charge and tilt. Fixed glass and a
 mount-following ray still need a common optical layout.
 
 \newpage
+\section*{Reading the balance on the bench}
+The simplest force test uses a single suspended wheel. Keep the
+two nearby test masses on a separate fixture. The drawing shows
+the incident beam, enlarges the mirror and omits shielding,
+ballast and support details. It is a schematic of the proposed
+experiment. Qualify the suspension before loading.
+\begin{center}
+\includegraphics[width=.99\linewidth]{figures/balance.png}
+\end{center}
+\para{From attraction to rotation}
+Each tip of mass $m$ feels a force $GmM/r^2$ toward an external
+mass $M$ a distance $r$ away. Only the tangential component
+contributes to the twist. Multiply it by the tip radius and sum
+with signs as in Section 234. With gravity the only applied
+torque and the wheel at rest the restoring torque balances the
+sum, giving $\theta=\tau_g/\kappa$.
+
+\para{From rotation to a spot on a detector}
+The normal to the mirror bisects the two ray directions.
+Rotating that normal through $\theta$ turns the reflected ray
+through $2\theta$. For an ideal mirror rotating about the hit
+point and a detector normal to the neutral ray, the displacement
+is $L\tan(2\theta)$. At an optical distance $L=50$ mm each
+microradian gives about 100 nm of motion. Section 228 treats
+translation of the reflecting plane. The mirror, splitter and
+detector need an independent pointing calibration.
+
+\newpage
+\section*{Two tests with different outcomes}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/readout.png}
+\end{center}
+\para{Can we measure the pull}
+Filled and open tips weigh 450 and 50 g respectively. The two
+fixed masses occupy the seats of Section 234. With $300$ g in
+the upper seat of the plan and $200$ g in the lower seat,
+$b=0.2$. Reverse them. Take half the first reading minus half
+the second to reject a constant offset. With clockwise yaw
+positive and $\kappa=10^{-5}$ N m/rad the local prediction is
+\[
+ -34.032\ {\rm pN\,m}\quad\longrightarrow\quad
+ -3.403\,\mu{\rm rad}\quad\longrightarrow\quad-340.3\ {\rm nm}.
+\]
+The two spots are about 681 nm apart. Equal masses cancel the
+neutral tip torque. Repeat the exchange with identical inserts
+and monitor tilt and charge to look for correlated disturbances.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/handoff.png}
+\end{center}
+\para{Can the receiver become a source}
+Here each wheel shows its final bit in the powered model.
+The parent first reads $A,B$ and writes $P=1$. Those input
+wheels then read $P$ together with $U,V$ respectively. The
+children write different bits. The stations that held $U,V$
+now read the children and the fixed outer ones, giving loads
+$1,0$. Arrows indicate the intended readings. The force sum
+continues to include all pairs. Resolving the bench reversal
+alone would leave this simultaneous loaded handoff to test.
+
+\newpage
 \section{Can a small fraction carry four timings?}
 Section 232 asks how much of one wave a finite disk can collect.
 To read four clocks we also need to distinguish waves that

@@ -388,6 +388,22 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 - In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
 - In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
 
+## The illustrated bench experiment
+
+The README and paper use the same [three image files](../paper/figures). The apparatus is a conceptual illustration. Use the dimensions in the [suspension and test-mass model](Head.md) for calculations. The optical and circuit diagrams are typeset with TikZ. To rebuild those two diagrams with TeX Live and Poppler, run from the checkout root
+
+~~~sh
+out=$(mktemp -d)
+for plate in readout handoff
+do
+  pdflatex -halt-on-error -output-directory="$out" "paper/figures/$plate.tex"
+  pdftoppm -singlefile -r 240 -png "$out/$plate.pdf" "paper/figures/$plate"
+done
+python3 tools/publication.py --build
+~~~
+
+The signed optical half-difference uses the local torque in pN m from the [head record](../results/head.txt) multiplied by 0.2, divided by 10⁻⁵ N m/rad and multiplied by twice the 0.05 m path, with SI conversion. The full separation is twice its magnitude. For the circuit diagram inspect the five final angles in the balanced 0110 word row.
+
 ## Independent verification
 
 * Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 643 standard-library statements.

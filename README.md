@@ -1,10 +1,36 @@
 # Gravity Computer
 
-Imagine a horizontal bar suspended at its midpoint by a thin wire, with a weight at each end. Bring a heavy object near one end and the wire twists. Now let that tiny twist control a motor which turns the weights far enough to move another balance by gravity. Can the second balance pass the signal on?
+Hang a wheel by a thin fibre. Bring a weight near one spoke and gravity twists the fibre. Could that tiny turn control a motor, reposition the wheel’s own masses and send a gravitational signal to two more wheels?
 
-**That handoff works in a simulation of powered torsion balances.** The calculation uses gravity between stations, light to measure the twist and electricity to turn the masses. The proposed apparatus has yet to be built and tested. Whether gravitational waves alone can do all three jobs remains open.
+**The handoff works in a powered simulation.** Gravity carries the signal between stations. Light measures the twist and electricity turns each wheel. The physical handoff still needs a bench test. Whether gravitational waves alone could do all three jobs remains open.
+
+![Proposed torsion balance with a suspended eight-tip wheel, two independently supported test masses and a laser aimed at a mirror. The equations relate attraction, twist and spot shift.](paper/figures/balance.png)
+
+*Figure 1. A proposed bench test.* The two copper-coloured masses stand on a separate fixture. Only the wheel hangs from the fibre. The drawing shows the incident beam and enlarges the mirror. It omits the returning light, shielding and auxiliary hardware. The positions are schematic.
 
 [Follow one calculation](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore the research](Research.md) · [Inspect the evidence](docs/Program.md) · [Run the experiments](docs/Reproduction.md)
+
+## What should move on the bench?
+
+**Follow the force.** A fixed mass M attracts a wheel tip of mass m a distance r away with force F = GmM/r². A pull straight toward the axle produces no twist. The tangential part of the force, multiplied by the tip’s distance from the axle, gives a turning moment. Add these moments with their signs to get the gravitational torque τ.
+
+**Watch the mirror.** As the wheel turns through angle θ, the fibre pushes back. At rest, κθ = τ, where κ is the torsional stiffness. The mirror turns with the wheel. The reflected ray turns through twice the angle. A detector an optical distance L from the mirror sees its spot shift by approximately 2Lθ. With L = 50 mm, a twist of one microradian moves the spot by 100 nm.
+
+![Top view of the eight alternating masses and the two fixed seats, followed by the optical path from the laser through a beam splitter to a mirror and back to a split detector.](paper/figures/readout.png)
+
+*Figure 2. Reverse the pull without moving the seats.* The filled tips weigh 450 g each and the open tips 50 g. The two fixed centres lie 84 mm to the right of the axle, 35 mm either side of the horizontal centreline and 45 mm above the tip plane. The reflected angle is exaggerated. The dashed line marks the return when the mirror is at rest in its neutral position.
+
+**Try a reversal.** Put 300 g in the upper seat of the plan view and 200 g in the lower one. Swap them, wait for the wheel to settle and record the spot again. Subtract the second reading from the first and divide by two. This cancels a constant offset. With clockwise rotation positive and κ = 10⁻⁵ N m/rad, the [local two-weight model](docs/Head.md#an-experiment-before-a-powered-gate) predicts
+
+| Half-difference | Prediction |
+|---|---:|
+| Gravitational torque | −34.032 pN m |
+| Wheel angle | −3.403 µrad |
+| Spot position at 50 mm | −340.3 nm |
+
+The full spot separation should be about **681 nm**. These are predictions for one wheel in the small-angle approximation. With two equal 250 g masses the neutral tip torque cancels. Repeat blind swaps with unchanged masses and monitor tilt and charge. A signal that follows the act of swapping would undermine the gravitational interpretation. Qualify the loaded fibre and clamps before suspending the wheel.
+
+A successful reversal would show that we can resolve a controlled pull. To compute with it, the wheel must become a source in its own right.
 
 ## How a pull becomes a bit
 
@@ -18,15 +44,15 @@ Put a wheel between two neighbors. Each neighbor carries heavy and light masses.
 
 That is NAND. With this one rule and the ability to route and reuse outputs, we can build any finite Boolean circuit. The difficult step is turning a few microradians of motion into a reliable source for two more wheels. A local optical sensor and powered drive turn the receiving wheel to a standard position, +π/8 or −π/8. Its masses now supply the pull that its neighbors feel.
 
-~~~text
-                  parent writes P
-                   ↙           ↘
-       left reads P and U    right reads P and V
-                ↓                    ↓
-         a further load       a further load
-~~~
+![Seven stations after five writes. The parent writes 1, the children write 0 and 1, and the two loads write 1 and 0 between fixed outer ones.](paper/figures/handoff.png)
 
-Give the children different inputs U and V. If P = 1, U = 1 and V = 0, the left child must write 0 while the right writes 1. Each must move its own load. The [seven-wheel experiment](docs/Yaw.md) tests all 16 choices of the two parent inputs and the two child inputs. Five writes per choice give 80 opportunities to catch a faulty handoff.
+*Figure 3. Follow one word through the powered simulation.* The centre of each wheel shows its final bit. The arrows mark which inputs each station reads. Gravity acts in both directions, including between more distant wheels.
+
+1. **Parent.** Start with A = 0 and B = 1 beside the middle wheel. The middle wheel writes P = 1 − AB = 1.
+2. **Children.** The wheels that held A and B now read the parent. Their other inputs are U = 1 on the left and V = 0 on the right. The left child writes C = 0 and the right child writes D = 1.
+3. **Loads.** The wheels that held U and V each read a child and an outer 1. They must write the opposite of the child’s bit. The left load writes 1 and the right load writes 0.
+
+The [seven-wheel experiment](docs/Head.md#follow-two-independently-loaded-children) tries all 16 choices of A, B, U and V. With equal support weights it passes all 80 simulated writes. Removing gravity between stations spoils 36. The test checks whether each child can move a further load even when the two children give different answers.
 
 ## What could fool us?
 
