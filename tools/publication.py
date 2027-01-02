@@ -149,6 +149,11 @@ def evidence():
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
     checks = {'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
+              'handoff':[r'^12100 signed multisets, counts \[1, 1, 1, 1\]',
+                         r'^cap 1/1250 900 Hz disk radius necessary \(m\) > 131159200$',
+                         r'^twists .* \(3, 1\) 2 \[\(1, 27, 11\), \(4, 11, 27\)\] ',
+                         r'^twists .* \(Fraction\(2, 3\), 2\) 4 \[\] 6512704/31002587890625 '],
+              'readout':[r'^0\.125 -2e-05 1 0 ',r'^0\.25 0\.0 0 36 ',r'^0\.25 -0\.03 1 0 '],
               'yaw':[r'^absolute differential 80 \S+ 0 ',r'^absolute frame 80 \S+ 10 '],
               'detuned':[r'^1\.0 1 0\.68 0\.67900\d+ 0\.67971\d+ ',r'^0\.05 0\.71441\d+ 0\.64701\d+'],
               'detuning_bounds':[r'^trimmed port 1 .*half-width 0\.0272979',
@@ -158,6 +163,26 @@ def evidence():
         for pattern in patterns:
             require(all(re.search(pattern,s,re.M) for s in (result,replay)),
                     f'Review {name}, the CPU replay and the corresponding worked example: {pattern}')
+    # Follow each measured column into the claims a reader sees. Use the
+    # standalone run for precision and require the same controls in the replay.
+    for source in ((ROOT/'results/readout.txt').read_text(),replay):
+        latch = re.search(r'^Rational slope enclosure 157 to 160, signed latch > (\S+)',source,re.M)
+        flip = re.search(r'^440 urad, skew, signed target -0\.01 (\S+)',source,re.M)
+        require(latch and flip and float(latch[1])>12.62 and float(flip[1])<0,
+                'Check the finite detector margin and sign reversal.')
+        reversed_target = f'{float(flip[1]):.3f}'
+        for page in ['docs/Guide.md','docs/Readout.md','paper/GravityComputer.tex']:
+            require(reversed_target in (ROOT/page).read_text().replace('−','-'),
+                    f'{page} disagrees with the sign reversal control.')
+    for source in ((ROOT/'results/handoff.txt').read_text(),replay):
+        seeds = re.search(r'^seed 0\.68 child D \[\s*([\d.]+)\s*[+-]\S+j\s+([\d.]+)\s*[+-]\S+j',source,re.M)
+        require(seeds and all(v in guide and v in (ROOT/'docs/Handoff.md').read_text()
+                              and v[1:] in PAPER.read_text() for v in seeds.groups()),
+                'Review the two complex inputs across the guide, derivation and paper.')
+        for page in ['docs/Handoff.md','paper/GravityComputer.tex']:
+            matches = re.findall(r'^twists depth extras min nonzero squared defect \(3, 1\) 1 \[\] (\d+/\d+)',source,re.M)
+            require(len(matches)==1 and matches[0] in (ROOT/page).read_text(),
+                    f'{page} needs the exact three-cell gap.')
     print('Checked the carry records and selected mechanical and wave controls.')
 
 

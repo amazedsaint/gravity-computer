@@ -34,9 +34,10 @@ def gravity(q):
 
 
 def fork(*, subtract=True, coupling=1., ratio=1., rate=W, drag=DRAG,
-         step=.5, cycles=1, track=.1):
+         step=.5, cycles=1, track=.1, readout=None):
     """Continuous optical track/hold and critical mechanics. Reset after each word.
 
+    Optional readout(wheel, reference) supplies the clipped tracking target.
     Use exact critical subflows at predicted midpoint forces. No sign decision
     in the drive. Alternate the external operands with their complements.
     """
@@ -44,6 +45,8 @@ def fork(*, subtract=True, coupling=1., ratio=1., rate=W, drag=DRAG,
             or min(ratio,step,track)<=0 or min(rate,drag)<0 or step>1
             or type(cycles) is not int or cycles<1):
         raise ValueError('check clock and suspension parameters')
+    if readout is not None and not subtract:
+        raise ValueError("custom readout requires both angles")
     bits = initial(False)
     n = int(np.ceil(34/step))
     dt = 34/n
@@ -61,6 +64,8 @@ def fork(*, subtract=True, coupling=1., ratio=1., rate=W, drag=DRAG,
         target = 16*z
         if resetting:
             target = cmd = 0.
+        elif active.any() and readout is not None:
+            target[:,active] = readout(x[:,active],a)
         elif active.any():
             angle = x[:,active]-a if subtract else x[:,active]
             target[:,active] = np.clip(500*erf(1000*np.sqrt(2)*np.tan(2*angle)),-20,20)

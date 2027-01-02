@@ -34,6 +34,8 @@ Only η = Wᵀω matters for the magnitudes. Leave η₁,η₂ on the two receiv
 
 For any action-only F, replacing the initial D by exp(iφ)D rotates both R modes by −φ and leaves S and the other pumps unchanged. Substitution in all three products proves the covariance. Thus amplitude statements extend to complex seeds. On any nonzero output the phase error has derivative −1. Fixed offsets cannot suppress this error, even if they exactly restore the magnitudes.
 
+A [rotated child](Handoff.md) gives this phase a physical meaning. The direction of its incident wave fixes two rotation angles. The free roll about that direction sets the phase of a circular polarization. This determines how the actual complex outputs enter the next pair of interactions.
+
 ## A time-independent obstruction
 
 Use

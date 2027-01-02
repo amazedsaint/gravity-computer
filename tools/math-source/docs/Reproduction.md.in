@@ -216,7 +216,7 @@ lean formal/Cubic.lean
 lean formal/Forward.lean
 ~~~
 
-### Thermal motion and frequency shifts
+### Measuring a twist and transferring a wave
 
 For [thermal motion](#frame-reaction-and-thermal-motion) the disturbance changes the measured twist. Here a phase rate changes the energy exchanged between waves. First check whether a linear converter preserves wave action. Then reproduce the nonlinear example with unequal, depleting pumps.
 
@@ -235,6 +235,15 @@ lean formal/Detuning.lean
 ~~~
 
 The [linear action bound](Action.md) and [nonlinear exchange](Exchange.md) use different hypotheses. Compare the [exact vertices](../results/exchange.txt) and [unshifted enclosure](../results/exchange_bounds.txt) with the [energy limits and corrected interval](../results/detuning_bounds.txt) and the [duration and shift controls](../results/detuned.txt). The [frequency analysis](Detuning.md) gives the derivation. Open the [offline experiment](../examples/stability.html) to vary the seed and offsets.
+
+~~~sh
+python3 experiments/readout.py
+python3 experiments/resonance/handoff.py
+python3 -m unittest discover -s tests -p test_handoff.py
+lean formal/Handoff.lean
+~~~
+
+Use the [two-spot test](Readout.md) to compare the [quadrature, sign reversal and gravity control](../results/readout.txt). The [rotation experiment](Handoff.md) checks [exact channels and the transferred complex seeds](../results/handoff.txt). Open [What reaches the receiver?](../examples/handoff.html) offline to change detector gains, input phase, roll and angular support.
 
 ## Powered receivers
 
@@ -314,7 +323,7 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 530 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 536 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.
@@ -351,4 +360,4 @@ The last two checks work offline from a checkout. Commit the sources with their 
 
 ## Verify the published record
 
-Run `python3 tools/publication.py` from the repository root. This checks local documentation links, proof and test inventories, selected numerical records and the source fingerprint in the paper. With a full TeX Live installation, `python3 tools/publication.py --build` compiles the paper twice and embeds the fingerprint of the TeX and figure inputs. The checks cannot decide whether a physical interpretation is justified. Compare the assumptions and controls with the [evidence ledger](Program.md).
+Run `python3 tools/publication.py` from the repository root. This checks local documentation links, proof and test inventories, selected numerical records and the source fingerprint in the paper. With a full TeX Live installation, `python3 tools/publication.py --build` compiles the paper twice and embeds the fingerprint of the TeX and figure inputs. Run `python3 tools/test_publication.py` to check that deliberately changing a detector sign, a child amplitude or an extra momentum match makes the audit fail. These checks cover selected claims. They cannot decide whether a physical interpretation is justified. Compare the assumptions and controls with the [evidence ledger](Program.md).

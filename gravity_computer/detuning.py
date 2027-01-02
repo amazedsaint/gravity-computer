@@ -43,7 +43,7 @@ def pulse(t, delay):
 
 
 def transfer(seed=SEED, *, offsets=(0.,)*6, kappa=0., delays=None,
-             duration=STOP, reduced=False, tol=1.e-11):
+             duration=STOP, reduced=False, tol=1.e-11, phases=(0.,0.)):
     """Empty receivers, fixed pumps at entry. Reduced returns a rotating frame.
 
     With delays, the physical integration window includes the union of all
@@ -60,6 +60,11 @@ def transfer(seed=SEED, *, offsets=(0.,)*6, kappa=0., delays=None,
             raise ValueError('three finite delays required')
         windows = np.unique(STOP*np.r_[delays,delays+1])
     z = np.array([1.,seed,POINT[1],0.,POINT[2],0.],complex)
+
+    phases = np.asarray(phases,float)
+    if phases.shape!=(2,) or not np.isfinite(phases).all():
+        raise ValueError("two finite pump phases required")
+    z[[2,4]] *= np.exp(1j*phases)
 
     def ode(t,z):
         rates = off+kappa*abs(z)**2

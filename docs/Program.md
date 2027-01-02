@@ -43,6 +43,7 @@ An actuator, a support or a patch of charge can transmit the data through a chan
 | Test | Evidence and scope | Missing measurement or derivation |
 |---|---|---|
 | Shared frame | [Differential suspension](Yaw.md) removes common acceleration in the matched model. Rational margin for independent fixed rate errors up to 0.01% | Measure complex response, thermal noise and residual gravity of the supports under yaw injection |
+| Optical readout | [Finite detectors](Readout.md) give a conditional signed voltage above 12.62. Simulated writes pass with both spots tracked | Sweep common tilt with a calibrated difference. Reject a sign flip, delayed recovery or drift above 128 pA referred to the input |
 | Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
@@ -97,6 +98,7 @@ A fixed-pump sequence preserving positive wave action cannot feed two disjoint m
 | Forward scattering | [Finite boxes, angular bound and phase kernel](Forward.md) | Repeated labels, feedback of the probe stress and treatment of zero transfer |
 | Resonant exchange | [Sharp local polarization bound](Exchange.md) and certified amplitude interval for a conditional three-quartet Hamiltonian | Include diagonal phases and finite packets, establish a logical code, drive actual child regions |
 | Diagonal shifts | [Energy exclusion and fixed offsets](Detuning.md) for a specified diagonal Hamiltonian | Derive both projected shifts and overlap profiles from finite waves in the same geometry |
+| Rotated children | [Exact central directions and spin](Handoff.md) for three cells. A second layout avoids extra triples for 31 cells | Propagate finite packets and compare both complex overlaps against the 0.99 transmission target, including child pumps and forward terms |
 
 ### Bandwidth and competing interactions
 
@@ -117,6 +119,8 @@ At one width of delay the [principal value and regular terms](../results/retarde
 The two intended momentum matches force an exchange channel. The [exact polarization calculation](../results/exchange.txt) gives a positive lower bound on the maximum response over incident polarizations. A selected state can still be dark. The [integer enclosure](../results/exchange_bounds.txt) uses the product of three incident scales divided by the receiving scale, with an independent bound from shared action on the first arm. It controls one amplitude band. It leaves phase errors undamped.
 
 A [Hamiltonian inequality](Detuning.md) rules out simultaneous arrival for a class of uncorrected self shifts. The [fixed correction](../results/detuning_bounds.txt) permits nonzero residual errors at unit strength. Independent rotating coordinates and fixed-step equations reproduce the trajectories. Equal integrated overlaps with different timing can fail. Compute the diagonal and off-diagonal interactions of the same finite packet before treating the offsets as available controls.
+
+Even perfect alignment leaves a spatial problem. In the three-cell example the chosen spectral cap and 0.99 collection specification require a disk radius above 131,000 km at 900 Hz. [Count the competing directions](../results/handoff.txt) before assigning an aperture. A useful alternative is to separate interactions in time and compute which packets actually meet. This can relax the need to exclude every momentum match everywhere.
 
 ## What if a receiver uses light and local power?
 
