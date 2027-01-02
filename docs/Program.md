@@ -73,6 +73,8 @@ Error bounds and resource scaling ───────────────�
 18. Retaining both recoiling absorbers gives a positive delayed transverse drive in the thin-ring model. Evaluate disturbance at readout, including the response of the receiver. The nearby test fails its tolerance. A smaller local response at larger distance still needs an extended detector calculation.
 19. Let each moving mass serve as both source and receiver. The [mechanical test](../results/torsion_check.txt) succeeds with gravity and fails without it. Fixed NAND polarity has a monotonicity obstruction to XOR on a line. Programmed electrode polarity allows exchange and circuit compilation. Next fit a two-site response as a function of pitch with symmetric-source and fixed-source controls. Test whether the measured support response and stray torques fit the analytic margins before adding more cells.
 
+20. The [damped oscillator envelope](Torsion.md#how-closely-must-the-damping-be-tuned) protects the operating interval for fixed ratios within 4% of critical damping at 34 units per phase. Excess damping can preserve the wrong bit. Measure step responses under load, check for delayed support motion and test leakage over a three-phase hold. The [stress tests](../results/damping.txt) do not bound unmodeled dynamics.
+
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 
 ## Source and verification scope

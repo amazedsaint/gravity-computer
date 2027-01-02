@@ -77,7 +77,7 @@ def expected():
     return np.column_stack((parent, children, ~children))
 
 
-def run(sense=24., gravity=True, rtol=1.e-10):
+def run(sense=24., gravity=True, rtol=1.e-10, damping=1., write=24.):
     a, b, u, v = WORDS.T
     ones = np.ones(len(a), bool)
     cmd = TRUE*np.where(np.column_stack((ones, u, a, a, b, v, ones)), 1., -1.)
@@ -86,7 +86,7 @@ def run(sense=24., gravity=True, rtol=1.e-10):
 
     def rhs(_, y):
         angle, velocity = y.reshape(state.shape)
-        acceleration = cmd-angle-2*velocity
+        acceleration = cmd-angle-2*damping*velocity
         if gravity:
             acceleration += torque(angle)/K
         return np.stack((velocity, acceleration)).ravel()
@@ -98,7 +98,7 @@ def run(sense=24., gravity=True, rtol=1.e-10):
             raise ArithmeticError(result.message)
         state[:] = result.y[:, -1].reshape(state.shape)
 
-    evolve(24.)
+    evolve(write)
     measurements, held, written = [], [], []
     for sites in ([3], [2, 4], [1, 5]):
         cmd[:, sites] = BIAS
@@ -106,7 +106,7 @@ def run(sense=24., gravity=True, rtol=1.e-10):
         measurements.append(state[0][:, sites])
         cmd[:, sites] = readout(measurements[-1])
         held.append(cmd[:, sites])
-        evolve(24.)
+        evolve(write)
         written.append(state[0][:, sites])
     return tuple(np.hstack(x) for x in (measurements, held, written))
 

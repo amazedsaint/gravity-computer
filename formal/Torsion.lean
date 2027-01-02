@@ -52,6 +52,11 @@ theorem recoil (x : R) :
     (6-5*(x^2-1))+(x+2)*(x^2-3+2*(x-1)) =
       (x-1)^2*(x+1) := by grind
 
+-- Determinant of the constant-force damped oscillator flow.
+theorem flow (z c s : R) :
+    (c+z*s)*(c-z*s)+s*s = c^2+(1-z^2)*s^2 := by grind
+
+#print axioms flow
 #print axioms distance
 #print axioms torque
 #print axioms plates

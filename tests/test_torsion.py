@@ -49,3 +49,14 @@ class Torsion(unittest.TestCase):
                 self.assertAlmostEqual(x,y,places=7)
         self.assertAlmostEqual(response(14+299792458/(2*np.pi*50000))[1],.026807,places=6)
         self.assertLess(response(4000.,850.)[0]*2.1,.003)
+
+    def test_damped_flow(self):
+        from scipy.linalg import expm
+        for z in (.96, 1., 1.04, 1.3):
+            matrix = np.array([[0., 1.], [-1., -2*z]])
+            target = expm(3.7*matrix) @ [-.2, 0.]
+            line = Line.prepare([True], gravity=0, damping=z, duration=3.7)
+            np.testing.assert_allclose([line.angle[0]-.2, line.speed[0]], target,
+                                       atol=1.e-15, rtol=0)
+        with self.assertRaises(ValueError):
+            Line.prepare([True], damping=-1.)

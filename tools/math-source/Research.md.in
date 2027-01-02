@@ -14,6 +14,8 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 Seven simulated balances made 80 correct writes across all 16 input words. Removing intersite gravity caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The four-bit adder is a Boolean replay of the schedule.
 
+A [damping calculation](docs/Torsion.md#how-closely-must-the-damping-be-tuned) gives a 52.55 minute tick for balances within 4% of critical damping. At twice critical damping, [320 of 1,280 writes fail](results/damping.txt) under the same clock and error test.
+
 [Try seven rotors](examples/torsion.html) · [Read the construction and bench test](docs/Torsion.md) · [Check all 80 writes](results/torsion_check.txt) · [Inspect the logic replay](results/torsion.txt)
 
 A purely radiative computer remains open. A [calculation with absorber recoil](docs/Recoil.md) shows why a receiver that is quiet at pulse arrival can move too far by readout.

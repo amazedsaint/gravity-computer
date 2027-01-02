@@ -5556,6 +5556,63 @@ overwritten bits nor recovery of the history in gravitational
 radiation has been demonstrated.
 
 \newpage
+\section{How accurately must the damping be set?}
+
+A balance can overshoot or settle slowly. Both effects matter when
+a change of $0.2$ rad must give way to a signal of a few microradians.
+Allow a different constant damping ratio $\zeta$ on each site.
+With $2\zeta$ in place of the coefficient 2 of $\theta'$, each
+ratio in $[.96,1.04]$ suffices for the stated margin if preparation,
+sensing and writing each last at least 34 time units. Neighboring
+sources must hold through the full sensing interval. This is a
+sufficient clock setting.
+
+The unit impulse response has signed integral one. For $\zeta<1$
+it is $h(t)=e^{-\zeta t}\sin(bt)/b$, where $b=\sqrt{1-\zeta^2}$.
+For $\zeta>1$ replace sine by hyperbolic sine and take
+$b=\sqrt{\zeta^2-1}$. At equality use $t e^{-t}$.
+In the oscillatory case successive lobes have alternating signs
+and absolute area ratio $q=e^{-\pi\zeta/b}$. Hence
+\[
+ \int_0^\infty |h|=\frac{1+q}{1-q}<M=1.00005,
+ \qquad q\le e^{-3.14(.96)/.28}.
+\]
+Otherwise the absolute integral is one. Since
+$1.04-\sqrt{1.04^2-1}>.75$, all three responses obey
+$|h(t)|\le t e^{-.75t}$. Integrating gives the tail cap
+$F(t)=(1+.75t)e^{-.75t}/.75^2$.
+
+The global angle cap follows from
+$M(.20025+12\Omega_g)<.201$. After 17 units of sensing the angle
+is bounded by $.201F(17)+M(12\Omega_g+1.15B)<.0005$.
+Compare with a constant nominal input over the whole past.
+The nearest pair, distant sources, residual angle and stray torque
+cost at most $.500M$ in bias units. Allow $.04$ for the sensor.
+The signed sample in bias units therefore exceeds
+\[
+ 1-.500M-.04-(12/.185+2)F(17)-.202 F(34)/B > .455.
+\]
+The write error is at most
+$M(.00035+12\Omega_g)+.41 F(34)<.000751$ rad.
+These bounds use absolute response for errors and signed response
+for the nominal constant. The script \code{experiments/damping.py}
+checks the constants with rationals.
+
+A tick at this setting takes 52.55 minutes. Holding a sample over
+three phases requires about 4730 seconds. A $1\,\mu{\rm F}$
+capacitor with the entire 5.17 mV allowance devoted to leakage
+permits only $1.09$ pA. A longer clock needs a new retention check.
+
+For each of 16 words, apply the 16 sign choices of the four
+disturbances at their limits relative to the desired bit. All
+1,280 simulated writes succeeded at each endpoint. With
+$\zeta=2$ the same schedule produced 320 wrong signs. An independent force solver reproduced the counts and passed a line alternating the two endpoint ratios. These
+simulations cross-check the bound and give a failing
+control outside its scope. They do not locate a sharp threshold
+or test feedback delay, extra mechanical modes or time-dependent
+damping.
+
+\newpage
 \section{A program for exchanging and adding bits}
 
 With NAND alone in a line, complement the encoding on odd sites.
