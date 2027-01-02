@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
+from . import line_budget, forward_bound
 from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
@@ -58,7 +59,16 @@ def main(argv=None):
     read = cmds.add_parser('read', help='bound a shuttered latch at 300 K with mechanical motion')
     read.add_argument('--skew-us', type=float, default=.8)
     read.add_argument('--pointing-nrad', type=float, default=97.23, help='absolute allowance per spot')
-    for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read):
+    line = cmds.add_parser('line', help='size a moving-frame serial adder at 300 K')
+    line.add_argument('--width', type=int, default=4, help='operand bits, at least four')
+    line.add_argument('--words', type=int, default=1)
+    line.add_argument('--skew-us', type=float, default=.8)
+    line.add_argument('--pointing-nrad', type=float, default=97.23)
+    probe = cmds.add_parser('forward', help='bound probe energy change and dark-port transfer')
+    probe.add_argument('--pump-j', type=float, default=2.862e19)
+    probe.add_argument('--frequency-hz', type=float, default=900.)
+    probe.add_argument('--radius', type=float, default=.002)
+    for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -71,6 +81,17 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'line':
+            budget = line_budget(**args)
+            data = asdict(budget)
+            verdict = 'sufficient' if budget.sufficient else 'inconclusive'
+            summary = (f"{budget.wheels} wheels, {budget.writes} writes, {budget.hours:.3f} hours, "
+                       f"guard risk at most {budget.guard_risk:.5g}, latch {verdict}")
+        elif mode == 'forward':
+            bound = forward_bound(**args)
+            data = asdict(bound)
+            summary = (f"Forward interference ceiling {bound.relative_energy:.6g} of probe energy, "
+                       f"smaller cubic dark-port gain at most {bound.smaller_gain:.6g}")
         elif mode == 'crossings':
             bound = crossings(**args)
             data = asdict(bound)

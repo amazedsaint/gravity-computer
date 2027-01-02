@@ -77,7 +77,9 @@ At tick 16 site 9 holds a copy of the carry. At tick 17 site 10 feels the pull o
 
 Select **Cut 9 ↔ 10 after tick 16**. The first digit finishes, but the displayed result is 18. Now select **Gravity off**. The display reads 16 again. Try other inputs and watch it stay there. The two copies disagree and the input record is lost.
 
-Why keep a record? The parent answer 1 could have come from 00, 01 or 10. A reversible device has to leave three distinguishable states somewhere else. The [full set of trajectories](../results/carry.csv) distinguishes the original input words before clearing. Clearing is a separate physical operation. The browser uses a settled approximation. The trajectories integrate motion and feedback through all 64 ticks. The adder model assumes fixed supports, so the seven-wheel noise result cannot be extrapolated to it.
+Why keep a record? The parent answer 1 could have come from 00, 01 or 10. A reversible device has to leave three distinguishable states somewhere else. The [full set of trajectories](../results/carry.csv) distinguishes the original input words before clearing. Clearing is a separate physical operation. The browser uses a settled approximation. The trajectories integrate motion and feedback through all 64 ticks. Those 512 runs assume fixed supports.
+
+Now open [Two additions on one rail](../examples/line.html). In this experiment each wheel has a suspended reference. Clear the first word, keep the frame and wheels moving and add 3 and 5. Compare the two displays with gravity removed. The second catches the false answer that the first missed. The [record of all 424 nominal writes](../results/line.txt) tests both histories. Move the width slider to see what an additional digit costs. The calculation assumes [one rigid yaw mode](Line.md).
 
 ## Replace the wheels with waves
 
@@ -100,5 +102,7 @@ In [Connect both children](../examples/budget.html), choose **Stronger drive**. 
 For a wave that spreads, try [Listen for a difference](../examples/diffraction.html). Imagine subtracting two runs with opposite data pulses. At depth two, each of four outputs retains at most 14/51 of the input difference in this model. Drag the slider to 64. Combining all the outputs still leaves less than 1.43%. The [derivation](Diffraction.md) counts every path through a pump and explains where the model departs from gravity.
 
 Now try [Divide the pump energy](../examples/crossings.html). Put everything into the parent. Both fifth-order responses vanish because no local pump is left. Move the slider to half. The upper limit peaks here. The [calculation](Crossings.md) follows the whole intermediate field, even during the first interaction.
+
+In [Did the probe gain energy?](../examples/line.html), a single pump meets an opposing probe. Lower the fractional radius from 0.002 to 0.001. Compare the energy bound for the whole beam with the amplitude bound for two empty patches. The [conservation equations](Transfer.md) explain why those bounds scale differently.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

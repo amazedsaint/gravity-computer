@@ -51,6 +51,7 @@ An actuator, a support or a patch of charge can transmit the data through a chan
 | Finite exposure timing | [Paired currents](Sampling.md) give a conditional signed latch above 10.066 | Inject synchronized 100 Hz ripple and 100 µs skew. Check equal mirrors and sweep the phase before trusting the clock |
 | Arbitrary illumination changes | [Shutter overlap](Shutter.md) gives 8.163199 ppm for 0.8 µs skew. Ideal counting gives a conditional final level above 10.0167 | Measure time kernels, velocity, timing gaps, noise bandwidth and covariance. Test the −11.285577 sign reversal |
 | Loaded read windows | [Mechanical rates and counting](Speed.md) give a conditional latch above 10.41539. In 80 simulated writes, 0 fail at nominal skew, 36 without gravity and 28 at 100 µs skew | Resolve 9.723 nm of pointing per spot, check detector covariance and test the loaded suspension under injected yaw |
+| Repeated additions | [One moving frame](Line.md), 424 of 424 simulated writes, 156 misses with gravity removed. Analytic bounds for at least four digits under rigid and thermal assumptions | Test local bending under loaded yaw, measure the gravity of the frame and repeat the hidden-mass controls through reloading |
 | Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
@@ -73,6 +74,8 @@ The [damped oscillator envelope](Torsion.md#how-closely-must-the-damping-be-tune
 Alternating hidden cores on two squares preserve the inertia tensor. Both loaded outputs for sum and carry work in a [nine-rotor mechanical model](../results/balanced.txt). Equal tip masses can still torque a receiver during motion. Run a settled triple reversal with blinded source and receiver contrasts and an independent tilt and charge budget. Compare against a support model before extending the powered circuit.
 
 [Four-digit trajectories](../results/carry.csv) pass all 512 input words with electrically powered retention. Independent review matched all 144 row entries to Lean and checked the final-unit voltage bound. Cutting the first carry interaction throughout would also disturb its formation. The [delayed cut](../results/carry.txt) preserves all first-digit writes. Test the real front end with sham exchanges and loaded endpoints before building a line.
+
+The [two-word replay](../results/line.txt) includes the reactions, thermal motion and timed reads of 35 loaded stations. Independent derivations checked the yaw tails, force sums and variance bounds. For the next mechanical test, vary the load distribution at fixed inertia. A differential response above the allowance invalidates the one-mode support model even if the sums agree.
 
 ## What must escape from a gravitational collision?
 
@@ -112,6 +115,7 @@ A fixed-pump sequence preserving positive wave action cannot feed two disjoint m
 | Diffracting waves | [Causal cubic network](Diffraction.md) gives 7/17 and 14/51 difference ceilings. A periodic simulation tests both signs | Derive a uniform estimate for the derivative interactions and changing geometry |
 | Cubic radiation | The selected on-shell vacuum term gives less than 2.526 × 10⁻³⁶ in the narrow 900 Hz example | Check which other bands can reach a receiving mode and whether phase can be restored |
 | Both interactions | [Full signed fifth-order response](Crossings.md) at fixed angles, coefficient 0.369234493875 for radius 0.001. Integer bounds and analytic time ordering | Control the nonlinear remainder and forward channels. Verify causal access with finite sources |
+| Overlapping pump | [Cubic interference](Transfer.md) in total energy costs at most 80 times squared fractional radius times normalized pump energy. Two separated patches have a different amplitude limit | With both inputs varying the [difference bound](Transfer.md#could-a-weak-signal-steer-a-stronger-probe) costs a factor 2/√3. Test illuminated receivers with backreaction and a phase reference |
 
 ### Bandwidth and competing interactions
 

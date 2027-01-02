@@ -149,7 +149,21 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'two_crossings':[r'^two crossings side gap costs -1 3239/12500 116524059 3234227264$',
+    checks = {'transfer':[r'^forward cap constants 124\.27419224 79\.11571571$',
+                          r'^forward width energy gain floor 0\.002 1\.446253587e-34 3\.994748902e-29 7\.164405249e\+47$',
+                          r'^quartet gap vertex exchange -32000000/64000011999999 16000008000001/4000000 -32000008/15999999$',
+                          r'^forward symbol ceilings 3\.994748902e-29 4\.612738708e-29$',
+                          r'^reversed helicity contractions 16$'],
+              'line_bounds':[r'^line tails peak late mismatch .* 4\.81499706e-05 1\.67580218e-08$',
+                             r'^line torque slope neutral held gap speeds .* 0\.718137013 3\.258081 0\.485652998$',
+                             r'^line read risk terms and sum .* 2\.27238484e-23$'],
+              'line':[r'^line trial 0\.5 1 0\.8 1 15 0 1 0 0 16 ',
+                      r'^line trial 0\.5 1 0\.8 1 3 5 0 0 0 8 ',
+                      r'^line trial 0\.5 0 0\.8 1 15 0 1 76 8 16 ',
+                      r'^line trial 0\.5 0 0\.8 1 3 5 0 80 9 16 ',
+                      r'^line trial 0\.5 1 100\.0 1 15 0 1 180 31 15 ',
+                      r'^line trial 0\.5 1 100\.0 1 3 5 0 144 24 15 '],
+              'two_crossings':[r'^two crossings side gap costs -1 3239/12500 116524059 3234227264$',
                             r'^two crossings side gap costs 1 16227/62500 114344247 3074004926$',
                             r'^crossing radius levels coefficient floor gain 1/1000 20 0\.3692344939 5\.895206396e\+50 2\.356900396e-63$',
                             r'^exact coefficient 2953875951/8000000000$'],
@@ -193,7 +207,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK crossings 2\.3569e-63 5\.89521e\+50$',r'^SDK read 10\.415396 9\.869672$',
+              'sdk':[r'^SDK line 35 212 58\.882154 4\.8336e-21$',r'^SDK forward 1\.44625e-34 3\.99475e-29$',
+                     r'^SDK crossings 2\.3569e-63 5\.89521e\+50$',r'^SDK read 10\.415396 9\.869672$',
                      r'^SDK tree terminal 2\.4378e-55$',r'^SDK shutter ppm 8\.163199$',
                      r'^SDK budget terminal 7\.84434e-74$',r'^SDK sample single paired -2\.303923 12\.830070$',
                      r'^SDK packet alternate False 0\.088045 -17\.024595$',
@@ -350,13 +365,42 @@ def evidence():
     for n in (0,36,28):
         require(f'<td>{n} / 80</td>' in lab and f'| {n} | {n} |' in speed
                 and f'& {n} & {n} &' in paper,'Review the clocked write controls.')
+    line = (ROOT/'docs/Line.md').read_text()
+    browser = (ROOT/'examples/line.html').read_text()
+    chart = json.loads(re.search(r'const samples=(\[.*?\]);',browser)[1])
+    for source in ((ROOT/'results/line.txt').read_text(),replay):
+        samples = [r.split()[2:] for r in source.splitlines() if r.startswith('line sample ')]
+        require(len(samples)==424 and [len(row) for row in chart]==[212,212],
+                'Check the number of clocked reads.')
+        for j,fields in enumerate(samples):
+            word,i = divmod(j,212)
+            target,level,angle = map(float,fields[4:])
+            require(fields[:4]==[['15','0','1'],['3','5','0']][word]+[str(i+1)]
+                    and chart[word][i]==[target,level,angle] and target in (0,1)
+                    and level*(2*target-1)>10 and abs(angle-(2*target-1)*.392699082)<.001,
+                    'Review the signed voltage, target and angle plotted for each write.')
+        step = re.search(r'^line refinement (\S+) (\S+)',source,re.M)
+        require(step and float(step[1])<.021113 and float(step[2])<3e-13,
+                'Review the line refinement.')
+    for a,b in ((0,0),(76,80),(180,144)):
+        require(f'| {a} | {b} |' in line and f'& {a} & {b} &' in paper and
+                f'<td>{a+b}</td>' in browser,'Review the two additions and both failure controls.')
+    for page in (line,paper,guide):
+        require('0.7181' in page and '148.38' in page and '4.834' in page,
+                'Review the position margin, light budget and model risk.')
+    for page in (paper,guide,sdk,(ROOT/'docs/Transfer.md').read_text()):
+        require(('1.447 × 10⁻³⁴' in page or r'1.447\cdot10^{-34}' in page) and
+                ('3.995 × 10⁻²⁹' in page or r'3.995\cdot10^{-29}' in page) and
+                ('4.613 × 10⁻²⁹' in page or r'4.613\cdot10^{-29}' in page),
+                'Review energy interference and angular transfer.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
                  'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed',
                  'gravity-computer budget --json','gravity-computer sample --single',
                  'gravity-computer tree --json','gravity-computer shutter',
-                 'gravity-computer crossings --json','gravity-computer read'):
+                 'gravity-computer crossings --json','gravity-computer read',
+                 'gravity-computer line --words 2 --json','gravity-computer forward'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

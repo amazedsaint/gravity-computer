@@ -58,6 +58,8 @@ Stereographic projection from a point of the separating circle maps the hemisphe
 
 This defines the separated operator up to contact by density. Overlapping spectra with nonzero overlap at zero transfer can give a logarithmic divergence. This estimate does not remove that ambiguity.
 
+A different question survives full overlap. The [probe energy calculation](Transfer.md) pairs reciprocal scattering events before removing the angular cutoff. This controls the interference in total energy and, separately, transfer across a boundary on the probe side.
+
 ### Why the limiting constant cannot be improved
 
 Use compact smooth profiles with positive transverse gap in scaled coordinates. As δ tends to zero, the time delta fixes q_D = q_S with factor 1/2, q_R = q_H, and t/δ² tends to |X_S−X_D|². The exact numerator calculation and smoothness give a limiting kernel −4πi/|X_S−X_D|² with the two longitudinal matches and the transverse conservation delta. All polarizations are included by taking the S,D inner product and leaving the H polarization unchanged. A direct triangular integration for the boxes above gives modulus about 0.156011.

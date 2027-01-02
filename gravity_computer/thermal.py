@@ -16,20 +16,29 @@ N = 2*SITES+1
 
 def bath(temperature=300., rates=None):
     """Return dimensionless drift, stationary covariance and driving covariance."""
-    rates = np.ones(SITES) if rates is None else np.asarray(rates, float)
-    if (rates.shape!=(SITES,) or not np.isfinite(rates).all() or min(rates)<=0
+    return line_bath(SITES, FRAME, temperature, rates)
+
+
+def line_bath(sites, inertia, temperature=300., rates=None):
+    """Dense linear bath for a specified line. Inertia excludes local spins."""
+    if (type(sites) is not int or sites<1 or isinstance(inertia,bool)
+            or not isfinite(inertia) or inertia<=0):
+        raise ValueError('positive station count and frame inertia required')
+    size = 2*sites+1
+    rates = np.ones(sites) if rates is None else np.asarray(rates, float)
+    if (rates.shape!=(sites,) or not np.isfinite(rates).all() or min(rates)<=0
             or not isfinite(temperature) or temperature<=0):
-        raise ValueError('positive temperature and seven positive reference rates required')
-    spin = np.repeat([1.,RHO],SITES)
-    base = FRAME/INERTIA
+        raise ValueError('positive temperature and matching positive reference rates required')
+    spin = np.repeat([1.,RHO],sites)
+    base = inertia/INERTIA
     mass = np.diag(np.r_[spin,base+spin.sum()])
     mass[-1,:-1] = mass[:-1,-1] = spin
     inv = np.linalg.inv(mass)
-    omega = np.r_[np.ones(SITES),rates]
+    omega = np.r_[np.ones(sites),rates]
     spring = np.diag(np.r_[spin*omega**2,base*W**2])
     drag = np.diag(np.r_[2*spin*omega,base*DRAG])
     zero = np.zeros_like(mass)
-    drift = np.block([[zero,np.eye(N)],[-inv@spring,-inv@drag]])
+    drift = np.block([[zero,np.eye(size)],[-inv@spring,-inv@drag]])
     energy = KB*temperature/K
     return (drift, energy*block_diag(np.linalg.inv(spring),inv),
             2*energy*block_diag(zero,inv@drag@inv.T))

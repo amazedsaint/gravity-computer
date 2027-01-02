@@ -10,9 +10,13 @@ from .retarded_budget import Crossings, crossings
 from .diffraction import Separation, separation, wave_tree
 from .sdk import Addition, BalanceReading, WaveReading, PacketShape, add, balance, wave, packet
 
-__version__ = "0.16.0"
+from .line import LineBudget, line_budget
+from .transfer import Forward, forward_bound, forward_symbols
+
+__version__ = "0.17.0"
 
 __all__ = [
+    "LineBudget", "line_budget", "Forward", "forward_bound", "forward_symbols",
     "Crossings", "crossings", "read_margin",
     "Separation", "separation", "wave_tree", "shutter", "optimal_mismatch",
     "Bound", "from_energy", "transfer_bound", "sample",

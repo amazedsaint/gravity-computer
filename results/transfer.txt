@@ -1,0 +1,7 @@
+forward cap constants 124.27419224 79.11571571
+forward width energy gain floor 0.002 1.446253587e-34 3.994748902e-29 7.164405249e+47
+forward width energy gain floor 0.001 3.615633968e-35 3.994748902e-29 7.164405249e+47
+forward width energy gain floor 0.0001 3.615633968e-37 3.994748902e-29 7.164405249e+47
+forward symbol ceilings 3.994748902e-29 4.612738708e-29
+quartet gap vertex exchange -32000000/64000011999999 16000008000001/4000000 -32000008/15999999
+reversed helicity contractions 16

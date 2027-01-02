@@ -98,3 +98,5 @@ The [numerical experiment](../experiments/speed.py) evolves seven wheels and ref
 With photon noise off and the same free thermal path, halving the mechanical step changes the final latch samples by at most 0.001101 units. The records are [here](../results/speed.txt). The stochastic integrations test the controls. They cannot measure the small tail probability above.
 
 Before suspending a wheel, drive two calibrated mirrors through the measured trajectories. Inject independent pointing errors at 97.23 nrad, check the 0.8 µs skew and try the 100 µs reversal. Record spot motion against a separate position monitor, shutter responses, charge noise and held voltage. Repeat with a suspended wheel and bob, measuring relative motion and support yaw. Only then use the [blinded mass exchange](Controls.md) to separate gravity from electrical and mechanical coupling.
+
+The [serial adder](Line.md) uses the same optical comparison. Its much larger moving support needs a separate estimate of the reaction and noise during 212 reads per word.
