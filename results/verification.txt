@@ -456,6 +456,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Timing.axisWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Timing.flatSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Timing.flatBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torsion.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torsion.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torsion.torque' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torsion.plates' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -494,7 +495,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 494 theorem reports across 40 Lean files.
+Verified 495 theorem reports across 40 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1271,7 +1272,7 @@ Both input errors < .029, far line < .256, residual angle < .065 bias units
 Signed sample > .44 bias, write error < .00076 rad, allowed .001
 swap step, min sample magnitude in bias units, max written error rad 0.8 0.84082867 3.9685547e-05
 swap step, min sample magnitude in bias units, max written error rad 0.4 0.84082866 3.9685547e-05
-max change in output angles 4.058e-14
+max change in output angles 4.061e-14
 swap step, min sample magnitude in bias units, max written error rad 0.2 0.84082866 3.9685547e-05
 max change in output angles 1.01e-14
 Final continuous register positions, inputs 00 01 10 11
@@ -1308,6 +1309,20 @@ sites      min signed sense(rad)   max held error(rad)   max written error(rad) 
 0             6.746846461e-07          0.04161007529            0.04159108468            0
 -1,+1           -0.1471751399                    0.4             0.4000254626           12
 -2,+2            -0.147163555                    0.4             0.4000105604            4
+Ratio [0.96,1.04], phase >= 34. Rational bounds displayed as decimals
+Mass cap, tail caps at 17 and 34 1.00005 7.09456099892347e-05 3.9685669368229226e-10
+Sample lower bound in B, write upper bound in rad 0.4552182465048089 0.0007504956856112444
+1280 writes per row. Ratio, phase time, step, min signed sample / B, max error rad, wrong
+1.0 24 0.5 0.655178245 0.0002888179 0
+1.0 24 0.25 0.655178242 0.0002888179 0
+0.96 34 0.5 0.655147261 0.000288818091 0
+0.96 34 0.25 0.655147261 0.000288818091 0
+1.04 34 0.5 0.655147811 0.000288818088 0
+1.04 34 0.25 0.655147811 0.000288818088 0
+1.04 24 0.5 0.656183763 0.000288811684 0
+1.04 24 0.25 0.656183743 0.000288811684 0
+2.0 34 0.5 -3.16884591 0.400251737 320
+2.0 34 0.25 -3.16884357 0.400251737 320
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2220,6 +2235,7 @@ test_rectangle_against_enumerated_lattice (test_timing.TimingTests.test_rectangl
 test_sharp_flat_ball_time (test_timing.TimingTests.test_sharp_flat_ball_time) ... ok
 test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_requires_a_common_point) ... ok
 test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
+test_damped_flow (test_torsion.Torsion.test_damped_flow) ... ok
 test_front (test_torsion.Torsion.test_front) ... ok
 test_gravity_off (test_torsion.Torsion.test_gravity_off) ... ok
 test_macros (test_torsion.Torsion.test_macros) ... ok
@@ -2236,7 +2252,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 162 tests in 3.740s
+Ran 163 tests in 3.783s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

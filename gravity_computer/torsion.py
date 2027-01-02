@@ -51,28 +51,46 @@ class Line:
     drive: np.ndarray
     gravity: float = 1.
 
+    damping: float = 1.
+
     @classmethod
-    def prepare(cls, bits, gravity=1., step=.5):
+    def prepare(cls, bits, gravity=1., step=.5, damping=1., duration=WAIT):
         drive = np.where(np.asarray(bits,bool),LEVEL,-LEVEL)
-        state = cls(np.zeros_like(drive),np.zeros_like(drive),drive,gravity)
-        state.advance(WAIT,step)
+        state = cls(np.zeros_like(drive),np.zeros_like(drive),drive,gravity,damping)
+        state.advance(duration,step)
         return state
 
     def advance(self, duration, step=.5):
-        """Second-order frozen midpoint gravity with exact critical flow."""
+        """Second-order frozen midpoint gravity with exact damped flow."""
         if min(step,duration)<=0:
             raise ValueError("positive time and step required")
         n = int(np.ceil(duration/step))
         h = duration/n
-        def flow(force,t):
-            q = self.angle-force
-            u = t*(q+self.speed)
-            return force+(q+u)*np.exp(-t), (self.speed-u)*np.exp(-t)
-        for _ in range(n):
-            mid = flow(self.drive+self.gravity*torque(self.angle)/K,h/2)[0]
-            self.angle,self.speed = flow(self.drive+self.gravity*torque(mid)/K,h)
+        z = self.damping
+        if not np.isfinite(z) or z < 0:
+            raise ValueError("finite nonnegative damping ratio required")
 
-    def tick(self, parity, gates, step=.5, sense=WAIT):
+        def coefficients(t):
+            if z == 1.:
+                return np.exp(-t), t*np.exp(-t)
+            if z < 1.:
+                b = sqrt(1.-z*z)
+                return np.exp(-z*t)*np.cos(b*t), np.exp(-z*t)*np.sin(b*t)/b
+            b = sqrt(z-1.)*sqrt(z+1.)
+            slow = np.exp(-t/(z+b))
+            return slow*(1+np.exp(-2*b*t))/2, -slow*np.expm1(-2*b*t)/(2*b)
+
+        half, full = coefficients(h/2), coefficients(h)
+        def flow(force,coeff):
+            c,s = coeff
+            q = self.angle-force
+            return (force+(c+z*s)*q+s*self.speed,
+                    (c-z*s)*self.speed-s*q)
+        for _ in range(n):
+            mid = flow(self.drive+self.gravity*torque(self.angle)/K,half)[0]
+            self.angle,self.speed = flow(self.drive+self.gravity*torque(mid)/K,full)
+
+    def tick(self, parity, gates, step=.5, sense=WAIT, write=WAIT):
         """Execute a row, including precharge. Keep every mass moving."""
         n = self.drive.shape[-1]
         if parity not in (0,1) or any(i%2!=parity or i<=0 or i>=n-1 or
@@ -84,7 +102,7 @@ class Line:
         self.advance(sense,step)
         sample = self.angle[...,sites].copy()
         self.drive[...,sites] = np.array(list(gates.values()))*local_command(sample)
-        self.advance(WAIT,step)
+        self.advance(write,step)
         return sample
 
 

@@ -31,7 +31,9 @@ button[aria-pressed=true]{background:#105d55;color:white}#bits{display:flex;gap:
 <section><h2>Set the four inputs</h2>
 <div id="bits"><button>A</button><button>B</button><button>U</button><button>V</button></div>
 <label><input type="checkbox" id="gravity" checked> Enable gravity between rotors</label>
-<label>Sensing time <output id="duration"></output><input id="wait" type="range" min="1" max="24" step=".5" value="24"></label>
+<label>Sensing time <output id="duration"></output><input id="wait" type="range" min="1" max="36" step=".5" value="24"></label>
+<label>Damping ratio <output id="ratio"></output><input id="damping" type="range" min=".8" max="2" step=".01" value="1"></label>
+<label><input id="slow" type="checkbox"> Allow 34 units for preparation and writes</label>
 <button id="reset">Reset experiment</button>
 </section>
 <section><h2>Measurements at each write</h2>
@@ -39,6 +41,7 @@ button[aria-pressed=true]{background:#105d55;color:white}#bits{display:flex;gap:
 <div id="readings" aria-live="polite"></div>
 </section></div>
 <p><strong>Try removing gravity.</strong> The local bias stays on. The input-dependent torques disappear. Then restore gravity and shorten the sensing time to see how an old position can survive into the next reading.</p>
+<p><strong>Try a slower clock.</strong> Set the damping ratio to 1.04, allow 34 units for writes and choose 26.3 minutes for sensing. This lies in the calculated range for ratios from 0.96 to 1.04. Try 2.00 to test the limit. The sliders apply the same damping to all seven sites.</p>
 <p class="small">All pairs interact in this ideal Newtonian model. A powered optical sensor and electrostatic actuator at each site supply gain. External clocks set the schedule. The model omits hardware leakage, vibration and random noise. This is a proposed hybrid experiment.</p>
 </main>
 <script>
@@ -68,12 +71,21 @@ function run(){
  const [a,b,u,v]=bits,wait=+el('wait').value,couple=el('gravity').checked;
  buttons.forEach((b,i)=>{b.textContent=names[i]+' '+bits[i];b.setAttribute('aria-pressed',!!bits[i])});
  el('duration').textContent=(unit*wait/60).toFixed(1)+' min';
+ const damping=+el('damping').value,write=el('slow').checked?34:24;
+ el('ratio').textContent=damping.toFixed(2);
  const cmd=[1,u,a,.5,b,v,1].map(x=>L*(2*x-1));
  let x=Array(7).fill(0),vel=x.slice();
  function evolve(seconds,label,active){
   function flow(y,h){
-   const f=couple?torque(y):Array(7).fill(0),t=Math.exp(-h),z=[],w=[];
-   x.forEach((r,i)=>{const target=cmd[i]+f[i],diff=r-target,g=h*(diff+vel[i]);z.push(target+t*(diff+g));w.push(t*(vel[i]-g))});
+   const f=couple?torque(y):Array(7).fill(0),t=Math.exp(-h*damping),z=[],w=[];
+   const b=Math.sqrt(Math.abs(1-damping*damping));
+   const c=t*(damping>1?Math.cosh(b*h):Math.cos(b*h));
+   const s=t*(b===0?h:(damping>1?Math.sinh(b*h):Math.sin(b*h))/b);
+   x.forEach((r,i)=>{
+    const target=cmd[i]+f[i],diff=r-target;
+    z.push(target+(c+damping*s)*diff+s*vel[i]);
+    w.push((c-damping*s)*vel[i]-s*diff)
+   });
    return [z,w]
   }
   for(let k=0;k<seconds/dt;k++){
@@ -81,7 +93,7 @@ function run(){
    frames.push({x,label,active});
   }
  }
- evolve(24,'Prepare the inputs',[]);
+ evolve(write,'Prepare the inputs',[]);
  const target=1-a*b,left=1-target*u,right=1-target*v;
  const goals=[target,left,right,1-left,1-right],titles=['Parent','Left child','Right child','Left next','Right next'];
  let out='',n=0;
@@ -90,7 +102,7 @@ function run(){
   sites.forEach(i=>cmd[i]=B);evolve(wait,'Sense · '+layer,sites);
   let samples=sites.map(i=>x[i]);
   sites.forEach(i=>cmd[i]=L*Math.tanh(500*erf(Math.SQRT2*1000*Math.tan(2*x[i]))));
-  evolve(24,'Write · '+layer,sites);
+  evolve(write,'Write · '+layer,sites);
   sites.forEach((i,j)=>{
     const answer=+(x[i]>0),ok=answer===goals[n];
     out+='<div class="line"><span>'+titles[n++]+'</span><span class="'+(ok?'yes':'no')+'">'+(samples[j]*1e6).toFixed(2)+' → '+answer+(ok?' ✓':' ✗')+'</span></div>';
@@ -113,7 +125,7 @@ buttons.forEach((b,i)=>b.onclick=()=>{bits[i]^=1;run()});
 el('play').onclick=()=>{if(timer)return stop();if(+el('track').value===frames.length-1)el('track').value=0;el('play').textContent='Pause';timer=setInterval(()=>{el('track').value=+el('track').value+1;draw();if(+el('track').value>=frames.length-1)stop()},32)};
 el('end').onclick=()=>{stop();el('track').value=frames.length-1;draw()};
 el('track').oninput=()=>{stop();draw()};
-el('gravity').onchange=el('wait').oninput=run;
-el('reset').onclick=()=>{bits=[1,1,1,0];el('gravity').checked=true;el('wait').value=24;run()};run()
+el('slow').onchange=el('damping').oninput=el('gravity').onchange=el('wait').oninput=run;
+el('reset').onclick=()=>{bits=[1,1,1,0];el('gravity').checked=true;el('wait').value=24;el('damping').value=1;el('slow').checked=false;run()};run()
 </script>
 </html>

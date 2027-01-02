@@ -93,6 +93,27 @@ The minimum signed sample gives a differential-pair argument above 4.2 using erf
 
 The same bound holds while the command is held. It is inside the 0.001 rad input interval. This induction covers every finite legal program under the deterministic assumptions, including back-action from both moving children. It makes no probability guarantee for unlimited time. Optical absorption, discharged capacitors and damping baths carry history. No reversible record or radiation-only history channel has been established.
 
+## How closely must the damping be tuned?
+
+Too little damping lets a rotor overshoot. Too much lets the stored position survive into the next sample. **A clock of 34 mechanical units per phase tolerates any fixed damping ratio from 0.96 to 1.04 at each site** under the same torque and readout assumptions. The ratios can differ. Hold the inputs throughout sensing. The phase times are lower bounds for settling, subject to the upper limit imposed by voltage retention.
+
+Replace the damping coefficient 2 in the equation by 2ζ. Each impulse response h has signed integral one. Below critical damping it is exp(−ζt) sin(bt)/b with b = √(1−ζ²). Above critical damping use sinh(bt) with b = √(ζ²−1). At equality use t exp(−t). Errors of unknown sign require an absolute integral. For an oscillatory response the lobes alternate with area ratio q = exp(−πζ/b). Summing the signed and unsigned geometric series gives
+
+    ∫ |h| = (1+q)/(1−q) < M = 1.00005,     q ≤ exp(−3.14 × 0.96/0.28).
+
+For the nonnegative kernels the integral is one. Use |sin x| ≤ x and sinh x ≤ x exp(x) for x ≥ 0. Since 1.04−√(1.04²−1) > 0.75, all kernels have magnitude at most t exp(−0.75t). Their absolute tail beyond t is at most F(t) = (1+0.75t) exp(−0.75t)/0.75².
+
+The global cap follows from M(0.20025+12 Ω) < 0.201. After 17 units of sensing the angle magnitude is at most 0.201 F(17)+M(12 Ω+1.15 B) < 0.0005. Compare with a constant nominal input over the whole past. The nearest, distant, residual and nuisance contributions sum to at most (0.029+0.256+0.065+0.15)M bias units. Thus
+
+    signed sample / B ≥ 1−0.500 M−0.04−(12/0.185+2) F(17)−0.202 F(34)/B > 0.455,
+    write error ≤ M(0.00035+12 Ω)+0.41 F(34) < 0.000751 rad.
+
+The [rational calculation](../experiments/damping.py) uses a positive Taylor sum to bound exponentials from below. The [Lean identity](../formal/Torsion.lean) checks the algebra of the flow determinant. The kernel proof is analytic. The SDK applies the exact damped flow over each substep with gravity evaluated at a predicted midpoint. A test compares the unforced propagator to a matrix exponential.
+
+**Stress test.** Choose either sign of each of four errors relative to the desired output. Apply 0.15 B in equivalent sense torque divided by K, 0.04 B of sample error, 0.1 of differential-pair offset and 0.00025 rad of write error. Use the same four relative signs at each write. The desired sign sets only these test disturbances. The physical control path receives the measured angle. Across 16 combinations, 16 words and five writes per word, both endpoints gave 1,280 correct writes each. At ratio 2, 320 writes failed. [Halving the step](../results/damping.txt) preserved the counts. An [independent 14-body integration](../results/damping_check.txt) reproduced all counts and passed the alternating 0.96 and 1.04 layout. Success for ratio 1.04 even at 24 units illustrates that the sufficient clock bound can be conservative.
+
+**Cost and calibration.** A tick lasts 52.55 minutes. Three phases require about 4,730 seconds of retention, giving at most 1.09 pA leakage for 1 µF and 5.17 mV of drift. To test this range, fit small torque steps and releases from both stored positions, with the drive and readout active. Compare the measured impulse response, integral and tail with the envelopes above. Ringdown fits alone can miss slow support modes. The proof assumes linear damping with a fixed ratio and leaves feedback delay, additional modes and drift untested.
+
 ## Programming, routing and an obstruction
 
 A line with fixed NAND orientation alone is inadequate. Complement the meaning of every odd site. Every even update is now OR and every odd update is AND. Holding and writing constants are monotone too. Thus a fixed schedule computes functions that are monotone after the input and output sign changes. XOR cannot be realized on two independent single-rail bits. A program-controlled swap of local electrode polarity supplies the additional operation. The program is independent of the input word.

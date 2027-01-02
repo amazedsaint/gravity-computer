@@ -10,11 +10,13 @@ Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks th
 
 ## Gravity between powered cells
 
-The [torsion construction](Torsion.md) gives the assumptions, error bound and bench test. Install NumPy and SciPy for the numerical experiments. The [clock and circuit record](../results/torsion.txt) separates the coupled exchange from Boolean replay of the adders. The [independent force solver](../results/torsion_check.txt) checks 80 writes and two failing controls. Open the [seven-rotor experiment](../examples/torsion.html) in a browser to vary the input word and settling time. The separate [recoil record](../results/recoil_check.txt) compares two evaluations of a radiative disturbance.
+The [torsion construction](Torsion.md) gives the assumptions, error bound and bench test. Install NumPy and SciPy for the numerical experiments. The [clock and circuit record](../results/torsion.txt) separates the coupled exchange from Boolean replay of the adders. The [independent force solver](../results/torsion_check.txt) checks 80 writes and two failing controls. Open the [seven-rotor experiment](../examples/torsion.html) in a browser to vary the input word and settling time. The [damping record](../results/damping.txt) includes simultaneous errors, two integration steps and excessive damping as a control. The separate [recoil record](../results/recoil_check.txt) compares two evaluations of a radiative disturbance.
 
 ~~~sh
 python3 experiments/torsion.py
 python3 experiments/torsion_check.py
+python3 experiments/damping.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/damping_check.py
 python3 experiments/resonance/recoil_check.py
 python3 -m unittest discover -s tests -p test_torsion.py
 lean formal/Torsion.lean
@@ -163,7 +165,7 @@ python3 experiments/relay/two_modes.py
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 494 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 495 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.
