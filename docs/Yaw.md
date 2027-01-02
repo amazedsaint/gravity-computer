@@ -42,6 +42,8 @@ At λᵢ = 1 the difference obeys D(θᵢ−rᵢ) = uᵢ exactly. Gravity still 
 
 Prepare h at ±16. The schedule changes the local connection, with no bit test in the feedback. Assume up to 0.15b extra torque while sensing and 0.00025 rad equivalent extra command in hold and clear. The measurement allowance after reference mismatch is 0.02B. These are design requirements.
 
+The two-reflection law assumes an ideal measurement of the difference. A [separate design with two split detectors](Readout.md) subtracts currents instead and bounds the nonlinearity of that subtraction. It uses the same mechanical guards and clock.
+
 ## Bounding the moving frame
 
 Introduce a virtual reference Dv = −s²ψ. First match all the rates. Eliminating the base gives

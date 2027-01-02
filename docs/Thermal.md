@@ -58,6 +58,8 @@ The deterministic signed read exceeds 0.7544B throughout each final unit after b
 
 This uses the integral lower bound for erf and tan(x) ≥ x on the positive read range. On switching to the target 16 tanh(h+δ), signed h ≥ 10 is invariant. The level command (π/8)tanh(h+δ) then misses saturation by less than 0.786 exp(−19.8) < 10⁻⁸ rad. That is within the assumed force envelope. The [rational checks](../experiments/yaw_bounds.py) verify these inequalities. This reasoning uses the spare latch margin. It does not increase the optical error specification.
 
+For a pair of finite detectors, the same two thermal guards bound the individual spot positions as well as their difference. The [photocurrent calculation](Readout.md) derives the tracking voltage directly for that design. It requires separate evidence for alignment, calibration and amplifier recovery.
+
 ## A bound between samples
 
 For the free wheel process, variance is a and the ratio of RMS derivative to RMS angle is √(1+I/10). For the differential process at one site,

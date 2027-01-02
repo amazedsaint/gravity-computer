@@ -160,6 +160,12 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Front.moment' does not depend on any axioms
 'Front.contactGeometry' does not depend on any axioms
 'Front.signWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Helicity.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Helicity.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Helicity.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -530,7 +536,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 530 theorem reports across 46 Lean files.
+Verified 536 theorem reports across 47 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1802,6 +1808,47 @@ center 0.70975 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.056135
 center 0.70975 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03771470579 0.04322582646 0.573643487
 trimmed port 1 slope 0.7735446275966484 half-width 0.02729796353838976
 trimmed port 2 slope 0.6071693596301577 half-width 0.020929332952439855
+twists depth extras min nonzero squared defect (3, 1) 1 [] 72576/3453125 0.02101748416289593
+twists depth extras min nonzero squared defect (3, 1) 2 [(1, 27, 11), (4, 11, 27)] 16128/166015625 9.714748235294118e-05
+twists depth extras min nonzero squared defect (Fraction(1, 3), 1) 1 [(0, 7, 9), (0, 8, 10), (1, 7, 9), (1, 8, 10)] 3176/2348125 0.0013525685387277082
+twists depth extras min nonzero squared defect (Fraction(2, 3), 2) 1 [] 22111352/19078515625 0.0011589660555680677
+twists depth extras min nonzero squared defect (Fraction(2, 3), 2) 2 [] 10980507659203456/14559590338134765625 0.0007541769654358402
+twists depth extras min nonzero squared defect (Fraction(2, 3), 2) 3 [] 6512704/31002587890625 2.1006968911680445e-07
+twists depth extras min nonzero squared defect (Fraction(2, 3), 2) 4 [] 6512704/31002587890625 2.1006968911680445e-07
+cap 1/1250 900 Hz disk radius necessary (m) > 131159200
+cap 1/125000000 900 Hz disk radius necessary (m) > 13115920037500
+child 1 spin factor (7/25, -24/25)
+child 2 spin factor (-1, 0)
+All nine positive helicity contractions agree in local frames
+12100 signed multisets, counts [1, 1, 1, 1] min competing infinity distance 128/1445
+pump phases rad [-2.01641807 -1.8699997 ]
+seed 0.646 child D [0.6637019-0.00543247j 0.6713184-0.00189613j]
+next D [[0.67204223+0.00284662j 0.67592944+0.00460552j]
+ [0.67537663+0.0004805j  0.67775819+0.0014157j ]]
+total action 197.15109161779532
+seed 0.68 child D [0.6790026 -8.86441562e-15j 0.67971446+6.14138050e-15j]
+next D [[0.67859551-1.65354618e-04j 0.6794961 -5.77953771e-05j]
+ [0.67888631-4.73740984e-05j 0.67965211-1.65589545e-05j]]
+total action 197.1961756178574
+seed 0.714 child D [0.69135391+0.00583492j 0.68622804+0.0020435j ]
+next D [[0.68345853-0.00385763j 0.68207367-0.00508835j]
+ [0.68148837-0.00098857j 0.68104023-0.00166413j]]
+total action 197.24357161790843
+phase 0.07 with rolls +0.01,-0.01 gives 0.05,0.09 rad at next outputs
+Rational slope enclosure 157 to 160, signed latch > 12.622409966468984
+440 urad, skew, signed target 0.0 13.038920109648654
+440 urad, skew, signed target -2e-05 13.004126211277853
+440 urad, skew, signed target -0.01 -4.3580290757726585
+Max quadrature discrepancy 3.3306690738754696e-16
+h RMS shot estimate 0.0008077709999669401
+step skew coupling failed writes peak level error (rad) max change (rad)
+1.0 -2e-05 1 0 2.278176e-05 -
+0.5 -2e-05 1 0 2.378996e-05 1.3547232e-06
+0.25 -2e-05 1 0 2.4175048e-05 4.9874301e-07
+0.125 -2e-05 1 0 2.4275818e-05 1.476431e-07
+0.25 2e-05 1 0 2.4175048e-05 -
+0.25 0.0 0 36 0.78541024 -
+0.25 -0.03 1 0 2.4175048e-05 -
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2652,6 +2699,12 @@ test_aligned_adder_schedule (test_gravity_computer.ProgramTests.test_aligned_add
 test_half_adder_and_xor (test_gravity_computer.ProgramTests.test_half_adder_and_xor) ... ok
 test_third_use_pays_for_recomputation (test_gravity_computer.ProgramTests.test_third_use_pays_for_recomputation) ... ok
 test_three_bit_adder_every_pair_noisy (test_gravity_computer.ProgramTests.test_three_bit_adder_every_pair_noisy) ... ok
+test_actual_seeds (test_handoff.HandoffTests.test_actual_seeds) ... ok
+test_dark_slew (test_handoff.HandoffTests.test_dark_slew) ... ok
+test_empty_and_extra_channels (test_handoff.HandoffTests.test_empty_and_extra_channels) ... ok
+test_frames (test_handoff.HandoffTests.test_frames) ... ok
+test_gain (test_handoff.HandoffTests.test_gain) ... ok
+test_phase_error (test_handoff.HandoffTests.test_phase_error) ... ok
 test_energy (test_impulse.Impulse.test_energy) ... ok
 test_impulse_state (test_impulse.Impulse.test_impulse_state) ... ok
 test_independent_solver (test_impulse.Impulse.test_independent_solver) ... ok
@@ -2763,7 +2816,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 195 tests in 6.171s
+Ran 201 tests in 6.743s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

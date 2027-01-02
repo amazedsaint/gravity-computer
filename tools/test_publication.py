@@ -29,6 +29,15 @@ class PublicationTests(unittest.TestCase):
         self.changed_text('Research.md','| Wheel relative to frame | 10 |',
                           '| Wheel relative to frame | 0 |',pub.evidence)
 
+    def test_wrong_sensor_sign(self):
+        self.changed_text('docs/Guide.md','−4.358','+4.358',pub.evidence)
+
+    def test_stale_child_inputs(self):
+        self.changed_text('Research.md','0.67900260','0.68000000',pub.evidence)
+
+    def test_extra_triples(self):
+        self.changed_text('results/handoff.txt','(1, 27, 11)','(1, 27, 12)',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

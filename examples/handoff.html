@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What reaches the receiver?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1180px;background:#f6f4ec;color:#142e39;font:17px/1.5 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;line-height:1.09;font-weight:500}h1{font-size:clamp(38px,6vw,68px);margin:12px 0}h2{font-size:30px;margin:8px 0}header{max-width:810px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px;margin:28px 0}article{background:white;border-top:4px solid #10766f;border-radius:4px;padding:clamp(16px,3vw,30px)}article+article{border-color:#b45432}small,b{font-weight:650;letter-spacing:.08em;font-size:13px;text-transform:uppercase}label{display:block;margin:18px 0 6px}input,select{width:100%;accent-color:#10766f;display:block;margin:8px 0}select,button{background:#f5f7f7;border:1px solid #aac2c3;color:inherit;border-radius:6px;padding:8px;font:inherit;font-size:15px}button{cursor:pointer;margin:5px 4px 0 0}output{float:right;font-weight:600;font-variant-numeric:tabular-nums}svg{width:100%;display:block;margin:12px 0;background:#f3f6f6;border-radius:8px;font:15px system-ui;fill:#163748}p{margin:12px 0}strong{font-size:23px}.answer{background:#e5f4ef;border-radius:6px;padding:14px;min-height:100px}.bad{background:#fce8de}footer{font-size:15px;max-width:800px}input{height:22px}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; field notes</small>
+<h1>What reaches the receiver?</h1>
+<p>Leave the transmitted signal alone. Change how the next device sees it. A twist can change sign at the detector, and a rotated wave receiver can change the phase of its input.</p></header>
+<main><article><small>01 &nbsp; Torsion balance</small><h2>Two moving spots</h2>
+<p>The wheel leads its reference by 6.563025 µrad. Both mirrors share a much larger tilt. Each detector subtracts left from right.</p>
+<label>Wheel angle <output id="ang"></output><input id="theta" type="range" min="-693" max="700" value="440"></label>
+<label>Opposing gain error <output id="mismatch"></output><input id="error" type="range" min="-12000" max="12000" step="20" value="-20"></label>
+<button id="match">Calibrated</button><button id="fail">Inject 1% mismatch</button>
+<svg viewBox="0 0 380 134" role="img" aria-label="Wheel and reference currents after calibration, on the same scale">
+<path stroke="#a7bdbd" d="M190 16V118"/><text x="12" y="23" id="ia"></text><text x="12" y="87" id="ib"></text>
+<path id="a" stroke="#10766f" stroke-width="11"/><path id="b" stroke="#b45432" stroke-width="11"/></svg>
+<div class="answer" id="box" aria-live="polite"><strong id="target"></strong><div id="sign"></div></div>
+<p>The voltage unit is 51.7 mV. The display uses a fixed Gaussian image on a 6 mm square diode with a 20 µm dead strip. It shows the instantaneous target. The design calls for a signed voltage of at least 10 when the circuit switches to hold.</p></article>
+<article><small>02 &nbsp; Gravitational radiation</small><h2>Two rotated children</h2>
+<p>Use a parent seed of 0.68. Calibrate each pump once. Change the incoming phase and roll the two children in opposite directions.</p>
+<label>Input phase <output id="phaseval"></output><input id="phase" type="range" min="-200" max="200" value="70"></label>
+<label>Extra roll on child 1 <output id="rollval"></output><input id="roll" type="range" min="-100" max="100" value="10"></label>
+<svg viewBox="0 0 380 134" role="img" aria-label="Phase errors in milliradians after successive interactions">
+<path fill="none" stroke="#789797" stroke-width="2" d="M62 64L132 30H248 M62 64L132 98H248"/>
+<g text-anchor="middle"><text x="42" y="44">Input</text><text x="173" y="17">Child input</text><text x="312" y="17">Output</text>
+<g font-weight="bold"><text id="source" x="33" y="70"></text><text id="c1" x="171" y="52"></text><text id="c2" x="171" y="119"></text><text id="d1" x="309" y="52"></text><text id="d2" x="309" y="119"></text></g></g></svg>
+<p>Errors in milliradians relative to each nominal trajectory. Each interaction reverses the phase error. A roll adds twice its angle at the input. This panel holds spatial overlap fixed.</p>
+<label>Angular spectrum at 900 Hz<select id="cap"><option value=".0008">3 cells · cap of 0.0008</option><option value="8e-9">31 cells · cap of 0.000000008</option></select></label>
+<div class="answer"><small>Necessary disk radius for 0.99 overlap</small><br><strong id="radius"></strong></div>
+<p>The cap bounds the transverse wave number as a fraction of the carrier. It keeps unintended triples away from resonance in the selected geometry. A narrower spread in direction requires a larger receiving area.</p></article></main>
+<footer>Both experiments are models. The first integrates the light reaching the active parts of each detector. The second evaluates the spin-two phase law and a Fourier bound. The two cap settings describe different arrangements of the pumps. Neither panel evolves a spacetime.</footer>
+<script>
+const el=id=>document.getElementById(id),val=id=>Number(el(id).value),put=(id,t)=>el(id).textContent=t;
+// Integrate the translated Gaussian on both halves using composite Simpson quadrature.
+function contrast(theta){
+ const u=50*Math.tan(2*theta),p=x=>Math.sqrt(2/Math.PI)*Math.exp(-2*x*x);
+ function sum(f,a,b){let s=0,n=256,h=(b-a)/n;for(let i=0;i<=n;i++)s+=f(a+i*h)*(i===0||i===n?1:i%2?4:2);return s*h/3}
+ return sum(p,-3,3)*sum(x=>p(x-u)-p(x+u),.01,3)
+}
+function draw(){
+ const t=val('theta'),g=val('error'),p=val('phase'),r=val('roll');
+ for(const [id,x] of Object.entries({ang:t+' µrad',mismatch:g+' ppm',phaseval:p+' mrad',rollval:r+' mrad',source:p,c1:2*r-p,c2:-2*r-p,d1:p-2*r,d2:p+2*r}))put(id,x);
+ const a=contrast(t*1e-6)*(1+g*1e-6),b=contrast((t-6.563025)*1e-6)*(1-g*1e-6),h=Math.min(20,Math.max(-20,12500*(a-b)));
+ for(const [id,x,y,name] of [['a',a,45,'Wheel'],['b',b,109,'Reference']]){
+ el(id).setAttribute('d','M190 '+y+'h'+x*1500);put('i'+id,name+'   '+(8000*x).toFixed(2)+' nA')}
+ put('target','Target  '+h.toFixed(3));put('sign',h<0?'Sign reversed despite the positive twist.':h<10.21?'Positive, with little or no margin for holding.':'Positive with room for the specified tracking error.');
+ el('box').classList.toggle('bad',h<10.21);
+ put('radius',Math.ceil(.99*299792458/(900*Math.PI*val('cap')*1000)).toLocaleString('en-US')+' km  (rounded up)')
+}
+for(const [id,g] of [['fail',-10000],['match',-20]])el(id).onclick=()=>{el('theta').value=440;el('error').value=g;draw()};
+document.addEventListener('input',draw);draw();
+</script></html>

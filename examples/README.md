@@ -13,6 +13,7 @@ For the wave experiments, start by assuming that the paths supply exactly what a
 | [Spectral relay](relay_lab.html) | Change the prescribed gain and phase | Both children use the propagated parent spectrum. |
 | [Converter](conversion_lab.html) and [axis geometry](axis_lab.html) | Lengthen the pulse or tilt the background | A correct central frequency leaves phase and routing requirements. |
 | [Inside the signal band](stability.html) | Change temperature, seed and frequency offsets | Watch both wave trajectories and the thermal crossing bound for one word. |
+| [What reaches the receiver?](handoff.html) | Change two detector gains or rotate the child frames | A current can change sign and an angle appears twice in the wave phase. |
 | [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
 
 [Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)

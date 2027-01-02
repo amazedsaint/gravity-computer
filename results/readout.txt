@@ -1,0 +1,14 @@
+Rational slope enclosure 157 to 160, signed latch > 12.622409966468984
+440 urad, skew, signed target 0.0 13.038920109648654
+440 urad, skew, signed target -2e-05 13.004126211277853
+440 urad, skew, signed target -0.01 -4.3580290757726585
+Max quadrature discrepancy 3.3306690738754696e-16
+h RMS shot estimate 0.0008077709999669401
+step skew coupling failed writes peak level error (rad) max change (rad)
+1.0 -2e-05 1 0 2.278176e-05 -
+0.5 -2e-05 1 0 2.378996e-05 1.3547232e-06
+0.25 -2e-05 1 0 2.4175048e-05 4.9874301e-07
+0.125 -2e-05 1 0 2.4275818e-05 1.476431e-07
+0.25 2e-05 1 0 2.4175048e-05 -
+0.25 0.0 0 36 0.78541024 -
+0.25 -0.03 1 0 2.4175048e-05 -

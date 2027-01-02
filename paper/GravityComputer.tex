@@ -150,6 +150,8 @@ Sections & Question\\
 \hyperlink{section.163}{163--165} & What happens when two outputs share wave pumps?\\
 \hyperlink{section.166}{166--167} & How much thermal motion can a powered receiver tolerate?\\
 \hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
+\hyperlink{section.171}{171--172} & Can a finite detector lose the beam and recover?\\
+\hyperlink{section.173}{173--174} & Which directions and apertures can receive both waves?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -208,6 +210,8 @@ selects the direction. The two children now see the same turned
 parent, but their other neighbors differ. In bias units the left
 child feels $1-1-1=-1$ and the right feels $1-1+1=1$.
 The two further loads check whether those twists became new sources.
+The finite detectors in \hyperlink{section.171}{Sections 171--172}
+can lose the light during a write and recover during the next read.
 
 \para{What could give the same answers?}
 The mounting itself transmits torque. A spherical reference can
@@ -272,7 +276,8 @@ A six-mode model keeps the carrier fixed and lets the pumps lose
 energy. It exposes an exchange between outputs, and a frequency
 correction can restore both magnitudes for a specified test law
 (\hyperlink{section.163}{Sections 163--165} and
-\hyperlink{section.168}{168--170}). Phase errors survive.
+\hyperlink{section.168}{168--170}). Rotating both children matches the central rays
+(\hyperlink{section.173}{Sections 173--174}). Phase errors survive.
 Our five-write test still needs a second logical level, real routes
 and a single geometry that supplies both the gain and the timing.
 
@@ -7528,6 +7533,253 @@ algebra for the two models. The continuous crossing argument,
 Hamiltonian estimates and integer programs require separate review.
 
 \newpage
+
+\section{How a finite detector can miss the beam and still read a bit}
+A mirror at the writing angle $\pi/8$ deflects the reflected ray by
+$\pi/4$. At a distance of 50 mm the spot moves 50 mm. A detector
+6 mm across loses the beam. The clock makes this tolerable. The
+wheel should act as a source when turned, and measure a torque
+only near neutral. The circuit must recover before the clock
+switches it to positive feedback.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\foreach \h/\name/\v in {0/wheel/1,-1/reference/2}{
+\node[anchor=east] at (0,\h) {\name};
+\draw[ink,thick] (.1,\h-.25) -- (.3,\h+.25);
+\draw[->,sea] (.8,\h+.32) -- (.2,\h) -- (1.8,\h);
+\draw[fill=ink!10] (1.85,\h-.24) rectangle (2.15,\h-.02);
+\draw[fill=ink!10] (1.85,\h+.02) rectangle (2.15,\h+.24);
+\draw[->] (2.2,\h) -- (4.3,\h) node[midway,above] {$I_R-I_L$};
+}
+\draw (4.4,0) -- (4.4,-1);
+\draw[->,clay,thick] (4.4,-.5) -- (6.1,-.5) node[midway,above]{subtract};
+\node[draw=ink,rounded corners,align=center] at (7.5,-.5){limit and track\\then hold};
+\end{tikzpicture}
+\end{center}
+
+Each mirror pivots at its illuminated point. Each detector faces
+the reflected ray at zero twist. Assume a fixed Gaussian image with
+$1/e^2$ radius $w=1$ mm. In units of $w$ the displacement is
+$u=50\tan(2\alpha)$ for mirror angle $\alpha$. Integrate the vertical
+coordinate and split the horizontal one at a dead strip of half-width
+$g=0.01$. In units of the calibrated incident photocurrent the result is
+\[
+ p(x)=\sqrt{2/\pi}\,e^{-2x^2},\quad
+ C(\alpha)=A\int_g^3[p(x-u)-p(x+u)]\,dx,\quad A=\mathrm{erf}(3\sqrt2).
+\]
+For wheel and reference angles $\theta,r$, set the tracking target to
+$12500[(1+\epsilon)C(\theta)-(1+\eta)C(r)]$ limited to $\pm20$.
+This replaces the ideal angular subtraction. Keep $0.1h'=T+e-h$
+with $|e|\le0.2$ and $h$ in units of 51.7 mV.
+
+\para{Why both absolute angles matter}
+On the thermal guards of Sections 166--167 the forced wheel
+contributes at most $679$ microradians and free motion at most one.
+For the reference the corresponding bounds are $450+0.155$ and
+$1+0.729225$, using the triangle inequality on the two guards.
+Allow the allocated differential measurement error once. Require
+both effective angles within $700$ microradians and signed difference
+at least $0.675 B=6.563025$ microradians throughout the final time unit.
+Here $|u|<0.0701$ and
+\[
+ C'=100 A\sec^2(2\alpha)
+ [p(g-u)+p(g+u)-p(3-u)-p(3+u)].
+\]
+Pairing the inner terms gives a factor $\cosh(4gu)\ge1$.
+Use $e^{-x}\ge1-x$ for their common exponential. The two outer
+exponentials are each below $10^{-6}$. Hence $157<C'<160$ per
+radian and $|C|\le0.112$. For $|\epsilon|,|\eta|\le 2\cdot10^{-5}$
+the mean value theorem gives a signed drive at least
+\[
+ G=12500(157\cdot0.675B-4\cdot10^{-5}\cdot0.112)-0.2.
+\]
+The limiter preserves this bound. Even from signed voltage $-21$,
+ten time constants give $G-(21+G)e^{-10}>12.62$. The hold threshold
+is 10. This argument requires recovery without extra delay.
+
+\newpage
+\section{A calibration test before measuring gravity}
+Put two mirrors on a common stage and set one ahead by
+$6.563025$ microradians. Change the common tilt without changing
+this lead. A spurious sign change is decisive because the angular
+ordering is known independently. At $\theta=440$ microradians
+and $r=433.436975$ microradians the calculated targets are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Calibration & $\epsilon$ & $\eta$ & Target\\
+\midrule
+Matched & 0 & 0 & 13.039\\
+Small opposed errors & $-0.00002$ & $+0.00002$ & 13.004\\
+Deliberate imbalance & $-0.01$ & $+0.01$ & $-4.358$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference current is about 8.3 nA in the first row. The two
+signals being subtracted are each about 560 nA. This explains why
+one percent matters. Reverse the lead and sweep both ways. Blank
+the beams and drive the amplifier into either limit to test recovery.
+
+\para{Readout budget}
+Use two enclosed 1064 nm beams at $10$ microwatts each. At 0.8 A/W,
+$I=8$ microamperes per detector before losses. Subtract before
+applying the effective $80.78$ megohm transimpedance. Limit the
+target at $1.034$ V in either direction. A buffered 1 megohm
+resistance and 4.8 microfarads approximate the required time constant.
+The additive allowance of 0.2 corresponds to 128 pA, or roughly
+10 nm of relative image drift near neutral if spent entirely on drift.
+For independent shot noise use one-sided current spectra $2eI$
+per channel. The equivalent bandwidth of the first-order filter is
+$1/(4\tau_e)$ with $\tau_e=4.796$ s. The predicted rms in $h$ is
+\[
+ 12500\sqrt{e/(I\tau_e)}\simeq 0.00081 .
+\]
+A reflected beam at a lever of 10 micrometres can supply
+$2P\ell/c\simeq6.7\cdot10^{-19}$ N m. We still need measurements of
+spot shape, detector imbalance, frame flexure, mirror mass asymmetry,
+scattered light and drift during the full 3.624 hours. A two-mirror
+test can reject the readout without making any gravitational claim.
+
+\para{Why test the common tilt separately}
+Numerical integration of the spot profile on 201 samples agrees with
+the error function evaluation within $2\cdot10^{-13}$. In the seven-wheel
+model put both finite detectors in the continuous loop, including the
+dark intervals. All 80 writes pass for opposed 20 parts per million
+errors. Successive peak changes in the written angles are
+$1.35\cdot10^{-6}$, $4.99\cdot10^{-7}$ and $1.48\cdot10^{-7}$
+rad on halving the step from one to one eighth. Removing gravity
+spoils 36 writes. Even opposing three percent errors pass the sampled
+mechanical trajectory. The common stage reaches configurations that
+this trajectory misses. The thermal argument conditions on the guards
+and the deterministic trajectories omit random forces.
+
+Run \code{experiments/readout.py} for the rational bounds, quadrature
+and moving loads. The same question arises for radiation. What does a
+receiver actually see when the incident field is expressed in its own
+coordinates?
+
+\newpage
+\section{Two rotated children for one radiative parent}
+Let the parent emit into $R_1,R_2$ of the six-mode geometry in
+Section 163. We want each of these directions to serve directly
+as the data direction $D$ of a fresh cell. In the order
+$S,D,H_1,R_1,H_2,R_2$ the unit directions are
+\[
+ \frac1{85}\begin{pmatrix}
+ 51&51&-51&-51&45&45\\68&0&0&68&-72&-4\\0&68&68&0&-4&-72
+ \end{pmatrix}.
+\]
+The momenta satisfy $S+H_i=D+R_i$ and $H_1+R_2=H_2+R_1$.
+Place a child at $(ct,\mathbf x)=(L,Ln_i)$ for each outgoing
+direction $n_i$. The phase $k(n_i\cdot\mathbf x-ct)$ is unchanged
+from the origin. The two arrivals are spacelike separated by
+$\sqrt{19584}\,L/85$ at equal time in this flat matching model.
+
+\para{Which polarization arrives}
+Write $F(n)=(e,f,n)$ with
+$e=\hat x-n_x(n+\hat z)/(1+n_z)$ and $f=n\times e$. Rotate the
+entire child by $U_i=F(n_i)Z(\gamma_i)F(D)^T$ where $Z$ is a
+rotation about the third axis. Thus $U_iD=n_i$. In the rolled frame
+$e+if$ acquires $e^{-i\gamma_i}$. The tensor $(e+if)^{\otimes2}/2$
+acquires its square. The coefficient representing the same field
+therefore gains $e^{2i\gamma_i}$. For half-angle tangents $(3,1)$
+these factors are $(7-24i)/25$ and $-1$. Recomputing the nine cubic
+contractions with the rotated screens gives the same three local
+coefficients in each cell.
+
+\para{The input to each child}
+Use the unit self shift and fixed offsets of Sections 168--170.
+Let $r_i(x)$ be the complex exit amplitude for real input $x$ and
+real pumps $(1,8.005493439335382,0.7)$. Giving the data phase
+$\phi$ and the two $H_i$ phases $\beta_i$ leaves the quartet products
+invariant if the $R_i$ phases change by $\beta_i-\phi$. Set
+$\beta_i=-\arg r_i(0.68)-2\gamma_i$ once for every cell. In a unit
+link the child receives $e^{i(2\gamma_i+\beta_i-\phi)}r_i(x)$.
+Starting at 0.68, integrating through both children and expressing
+their fields in prospective receiving frames gives
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Child & Incoming $D$ & First exit & Second exit\\
+\midrule
+1 & .67900260 & $.678596-.000165i$ & $.679496-.000058i$\\
+2 & .67971446 & $.678886-.000047i$ & $.679652-.000017i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four untransferred parent modes and twelve child modes account
+for the initial action $0.68^2+3(1+8.005493439335382^2+0.7^2)$
+within $10^{-8}$. No second copy of the two transferred modes is
+counted. This model has no physical energy normalization. Input
+phase error 0.07 and added rolls $\pm0.01$ give output phase changes
+0.05 and 0.09 rad after two conjugations at fixed overlap.
+Magnitude recovery alone supplies neither phase restoration nor a
+second logical operand.
+
+\newpage
+\section{When more directions approach resonance}
+Include all carrier directions from every cell and identify a parent's
+output with its child's input. Test every $i\le j$ and $k\notin\{i,j\}$
+for $\Delta=|\norm{n_i+n_j-n_k}^2-1|=0$. Clear denominators to
+compute the defects exactly. Each distinct local quartet contributes
+four triples. Forward terms require separate analysis.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Half-angle tangents & Cells & Directions & Extra triples & Min.\ positive $\Delta$\\
+\midrule
+$1/3,1$ & 3 & 16 & 4 & .001353\\
+$3,1$ & 3 & 16 & 0 & .021017\\
+$3,1$ & 7 & 36 & 2 & .00009715\\
+$2/3,2$ & 7 & 36 & 0 & .0007542\\
+$2/3,2$ & 31 & 156 & 0 & $2.101\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the three cells at $(3,1)$ the exact gap is $72576/3453125$.
+Take the original data and nine pumps as incident modes. Among
+$220\cdot55$ choices of three positive and two negative legs with
+repetitions, each child output has exactly one match,
+$S_c+H_c+D_p-S_p-H_p$, with subscripts for child and parent.
+All other sums miss by at least $128/1445$ in maximum coordinate
+norm. Among subsets of two through four legs of the matching sum,
+only the parent triple is null. This identifies a possible internal
+propagating line. Whether the packets meet still matters.
+
+\para{A geometric limitation}
+For $N\ge2$ distinct directions let $d$ be the minimum chord.
+Disjoint spherical caps of half the minimum angular separation give
+$N(1-\sqrt{1-d^2/4})\le2$. Using the closest pair with one direction
+repeated gives $\Delta=2d^2\le32(N-1)/N^2$. Thus a fixed gap for
+every nonforward triple cannot persist with unboundedly many distinct
+directions. A small defect need not imply a large coupling.
+
+\para{From spectral width to receiver size}
+If every normalized four-vector varies by Euclidean norm at most
+$\rho$, the signed sum varies by $3\rho$ from a norm at most
+$3\sqrt2$. Its Minkowski square changes by at most
+$18\sqrt2\rho+9\rho^2$. Taking $\rho=0.0008$ in the second row or
+$8\cdot10^{-9}$ in the last keeps every nonzero defect away from
+zero. Intended interactions may detune.
+
+The amplitude enclosure $0.68\pm0.027298$ remains inside
+$[0.646,0.714]$ under scalar transmission between 0.99 and 1.
+For a transverse spectrum supported on a disk of radius $k\rho$,
+the unitary inverse Fourier integral and Cauchy--Schwarz give
+$\norm{u}_\infty^2\le\pi(k\rho)^2\norm{u}_2^2/(2\pi)^2$.
+A disk of radius $a$ therefore contains at most $(ak\rho/2)^2$
+of the squared norm. Overlap 0.99 with a unit mode confined to that
+disk requires $a\ge1.98/(k\rho)$. At 900 Hz the choices above
+require radii over $1.31\cdot10^8$ and $1.31\cdot10^{13}$ m.
+These costs apply to the chosen caps and collection target.
+Time separation could relax the spectral requirement. Run
+\code{experiments/resonance/handoff.py} for the enumeration.
+The six identities in \code{formal/Handoff.lean} check algebra for
+both receiver models. They do not certify packet propagation.
+
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -7541,7 +7793,10 @@ input. Across all 512 inputs the time integrator passed 108,544
 writes. The modeled 58.88 hours include preparation and clearing.
 The 381 microjoules of mechanical work and 74.2 joules for continuous
 optical probes describe different parts of the energy ledger.
-Neither includes all electrical losses.
+Neither includes all electrical losses. A bench test can isolate
+one failure before hanging any masses. At a common tilt near 440
+microradians, opposite one percent gain errors reverse the sign
+of a 6.563025 microradian differential read.
 
 \para{Why a correct result can be misleading}
 Take $15+0+1$. The carry reaches every digit, leaving four
@@ -7605,7 +7860,11 @@ the pump response. An optical power reading or a local increase
 in field amplitude cannot certify that both gravitational outputs
 operate further gates. Sections 168--170 show how fixed shifts can
 recover a magnitude band in a reduced model. Relative timing can spoil it.
-Derive the shifts and overlap from the same finite gravitational waves. General nonlinear gravitational computation
+The two central rays can feed rotated data ports. With a narrow
+spectral cap of 0.0008 at 900 Hz, a 0.99 overlap requires a disk
+radius above 131,000 km. Test whether separating the pump pulses
+in space and time permits a wider cap. Derive the shifts and
+overlap from the same finite waves. General nonlinear gravitational computation
 remains open.
 \newpage
 \section*{Reproducing the calculations}\hypertarget{replay}{}
@@ -7711,7 +7970,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 530 standard-library reports across 46 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 536 standard-library reports across 47 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -7720,7 +7979,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 530 theorem reports across 46 Lean files. The Python suite runs 195 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 536 theorem reports across 47 Lean files. The Python suite runs 201 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py
