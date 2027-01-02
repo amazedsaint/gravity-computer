@@ -4,6 +4,8 @@ A gravitationally shifted optical probe can reach a mechanical receiver while th
 
 [Independent quadrature](../experiments/resonance/recoil_check.py) · [Raw results](../results/recoil_check.txt) · [Axial response](../gravity_computer/recoil.py)
 
+A [finite free arm](Radar.md) includes the returning light and central clock for paths clear of the fronts. A small angular asymmetry can dominate the circular answer. The damped response on this page is a separate local model.
+
 ## Keep all the endpoints
 
 Use the [balanced emitter](Emission.md) at z = D with s = 0. Measure time T as ct in metres. Each active unit sends energy E in both axial directions at T = −D. At T = D the pulses hit resting targets of rest energy E at z = −D and 3D. Each outgoing target has energy 2E and velocity c/2 directed away from the observer. Subtract the inactive configuration. Work to first order in G and average the free radial and tangential strains for a small transverse separation at Z = 10 m on axis, inside a hollow circular source. Use A = 4GE/c⁴.

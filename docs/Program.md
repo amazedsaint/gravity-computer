@@ -25,6 +25,8 @@ Error bounds and resource scaling ───────────────�
 
 | Stage | Evidence now | Missing test |
 |---|---|---|
+| Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
+| Finite receiver | [Free radar length and optimal angular sampling](Radar.md) | Resolve partial wavefronts and bound nonlinear and elastic transfer before combining actual optical signals |
 | Gravitational links | [Powered torsion line](Torsion.md), analytic bounds, 80 simulated writes and a continuous register exchange | Isolate a two-site signal, measure the loaded response, then test two children and downstream loads |
 | Routing | [Clocked site schedules](../results/torsion.txt), Boolean replay of all four-bit sums | Measure analog drift and parasitic torque over the program duration, quantify history and reset |
 | Absorber recoil | [Retarded transverse mean](Recoil.md) in linearized gravity | Include extended mirrors, clock response and elastic transit |
@@ -74,6 +76,9 @@ Error bounds and resource scaling ───────────────�
 19. Let each moving mass serve as both source and receiver. The [mechanical test](../results/torsion_check.txt) succeeds with gravity and fails without it. Fixed NAND polarity has a monotonicity obstruction to XOR on a line. Programmed electrode polarity allows exchange and circuit compilation. Next fit a two-site response as a function of pitch with symmetric-source and fixed-source controls. Test whether the measured support response and stray torques fit the analytic margins before adding more cells.
 
 20. The [damped oscillator envelope](Torsion.md#how-closely-must-the-damping-be-tuned) protects the operating interval for fixed ratios within 4% of critical damping at 34 units per phase. Excess damping can preserve the wrong bit. Measure step responses under load, check for delayed support motion and test leakage over a three-phase hold. The [stress tests](../results/damping.txt) do not bound unmodeled dynamics.
+
+21. Alternating electric charges can pass the full line test even with gravitational coupling removed. Exchange hidden masses with the same clock and outer surfaces. A [synthetic correlated force](../results/controls.txt) defeats this statistic too. Calibrate charge and load dependence, then repeat at changed pitch before assigning a gravitational origin.
+22. Include the free arm, clock and returning light for a finite hollow source. The fourth angular harmonic survives an orthogonal pair. A [minimax calculation](Radar.md) gives an exact worst kick for positive weighted combinations. The two-control case requires eight directions in the stated class. A weight error defeats a seven-arm nominal example. Next bound local fields and large individual mirror motion before cancellation and derive a supported detector with a measured transfer function.
 
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 

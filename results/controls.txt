@@ -1,0 +1,20 @@
+Charge per sphere in pC. Pair match, sufficient all-site cap for 0.15 bias
+86.17517199 4.14403132
+Case, min signed sample/B, wrong signs in direct and midpoint solvers
+gravity 0.84516625 0 0
+off -1.00003057 36 36
+charge only 0.84498762 0 0
+charge cancels gravity -1.00003057 36 36
+Pitch m, vertical, transverse, heavy vertical, heavy transverse, swap odd, settled odd (pN m)
+0.2 -61.5749818 129.6733217 -42.4501515 110.5484914 -76.4993214 -76.5050893
+0.25 -27.5098771 55.6942836 -19.1894610 47.3738676 -33.2816643 -33.2832120
+0.3 -13.6009254 24.6307607 -9.7777568 20.8075921 -15.2926745 -15.2931079
+0.4 -4.1191150 6.1517643 -3.0920271 5.1246763 -4.1083517 -4.1084018
+Equal gross masses. Ordinary and double odd at .2 rad (pN m)
+34.0491700 0.0000000
+Synthetic rejection of block offsets, linear slopes, global quadratic drift and drive leakage
+nuisance 0.0000000 pN m
+correlated false signal -76.4993214 pN m
+gravity plus nuisance -76.4993214 pN m
+1% torque goal, capacitance at 200 V, tilt for 2 kg at 1 um (pN m, fF/rad, nrad)
+0.7649932 0.0382497 38.9904798

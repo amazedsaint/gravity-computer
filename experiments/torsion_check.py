@@ -25,7 +25,7 @@ SELF = ORIGIN[:, None] == ORIGIN[None, :]
 WORDS = np.array(list(product((False, True), repeat=4)))
 
 
-def torque(theta):
+def torque(theta, gravity=True, charges=None):
     """Generalized torque from the direct 14-body accelerations."""
     s = LEVER*np.repeat(np.sin(theta), 2, axis=-1)
     c = LEVER*np.repeat(np.cos(theta), 2, axis=-1)
@@ -34,7 +34,11 @@ def torque(theta):
     dy = c[..., None, :] - c[..., :, None]
     r2 = dx*dx + dy*dy
     r2[..., SELF] = np.inf
-    weight = G*MASS/r2**1.5
+    force = float(gravity)*G*MASS**2
+    if charges is not None:
+        q = np.repeat(charges, 2)
+        force = force-8.98755179e9*np.outer(q,q)
+    weight = force/(MASS*r2**1.5)
     ax, ay = (weight*dx).sum(-1), (weight*dy).sum(-1)
     # Positive theta runs clockwise, tangent vector (c, -s).
     per_mass = MASS*(c*ax - s*ay)
@@ -77,7 +81,7 @@ def expected():
     return np.column_stack((parent, children, ~children))
 
 
-def run(sense=24., gravity=True, rtol=1.e-10, damping=1., write=24.):
+def run(sense=24., gravity=True, rtol=1.e-10, damping=1., write=24., charges=None):
     a, b, u, v = WORDS.T
     ones = np.ones(len(a), bool)
     cmd = TRUE*np.where(np.column_stack((ones, u, a, a, b, v, ones)), 1., -1.)
@@ -87,8 +91,8 @@ def run(sense=24., gravity=True, rtol=1.e-10, damping=1., write=24.):
     def rhs(_, y):
         angle, velocity = y.reshape(state.shape)
         acceleration = cmd-angle-2*damping*velocity
-        if gravity:
-            acceleration += torque(angle)/K
+        if gravity or charges is not None:
+            acceleration += torque(angle,gravity,charges)/K
         return np.stack((velocity, acceleration)).ravel()
 
     def evolve(duration):
