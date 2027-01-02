@@ -19,9 +19,13 @@ from .bright import Bright, bright
 from .leveling import Leveling, leveling
 from .passband import Passband, passband
 
-__version__ = "0.19.0"
+from .suspension import Suspension, suspension
+from .pilots import PilotClock, pilot_clock
+
+__version__ = "0.20.0"
 
 __all__ = [
+    "Suspension", "suspension", "PilotClock", "pilot_clock",
     "Leveling", "leveling", "Passband", "passband",
     "Dither", "dither", "Bright", "bright",
     "LineBudget", "line_budget", "Forward", "forward_bound", "forward_symbols",

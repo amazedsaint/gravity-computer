@@ -79,6 +79,8 @@ python3 experiments/mounts.py
 python3 experiments/resonance/bright.py
 python3 experiments/leveling.py
 python3 experiments/resonance/passband.py
+python3 experiments/suspension_check.py
+python3 experiments/resonance/pilots.py
 python3 tools/sdk_examples.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py

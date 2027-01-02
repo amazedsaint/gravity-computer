@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling and passband commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension and pilots commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -372,3 +372,44 @@ assert b.relative_energy == min(b.smooth_ratio, b.variation_ratio)
 ~~~
 
 The [filter](docs/Passband.md) averages the demodulated wave over the specified seconds. Its first zero lies 1/seconds Hz from the carrier. Integrate the flux of the filtered pulse over the full record, including the tail. The energy interference from one cubic vacuum channel is below 1.367 × 10⁻³¹ of incident probe energy for a one-second average and below 6.721 × 10⁻²⁹ for any duration at these beam settings. The two estimates use the steepest filter slope and the sum of all rises and falls. Both use total incident probe energy as denominator. This is a calculation of an upper bound, with floating-point rounding. Inputs must be finite and positive, with fractional radius at most 0.002 and representable intermediate results.
+
+## Shake the upper clamp
+
+A fiber supports the weight of a wheel and lets it twist. It also lets the wheel swing. The [suspension calculation](docs/Suspension.md) follows the hub and the tilt of a lower counterweight when the clamp moves sinusoidally across the heavy side of the wheel.
+
+~~~sh
+gravity-computer suspension --json
+gravity-computer suspension --frequency-hz 1 --diameter-um 161
+~~~
+
+~~~python
+from gravity_computer import suspension
+
+s = suspension(frequency_hz=1.44113, base_nm=1, decay_per_s=.1,
+               diameter_um=150, swap_mg=1)
+print(s.low_hz, s.high_hz, s.hub_nm, s.dipole_pnm)
+assert suspension(swap_mg=0).dipole_pnm == 0
+~~~
+
+The undamped poles are near 0.550844 and 1.441129 Hz. The default drive gives 86.13 nm of absolute hub motion and 1.66633 pN m of yaw torque. These amplitudes assume mass-proportional damping relative to the base. A zero frequency drive carries the hub along with no rocking. The static lean is a magnitude. The yaw estimate uses a separate critical torsion response.
+
+Use 0–10 Hz, 0–1000 nm of drive, 0.001–2 per second of damping, 120–200 µm diameter and 0–10 mg moved between opposite tips. The fiber length adjusts to keep the torsion constant fixed. Clearance in mm is measured before fitting the clamp. At 161 µm even this bare clearance is negative. A computed response can describe an assembly that would not fit. Check the stress in MPa separately.
+
+## Time a finite window
+
+A timing reference must track the shift of each direction in the probe. The [arrival model](docs/Arrival.md) uses four early intensity crossings with uniform slope over circular patches. Enter offsets in ns, starting at the center, then at azimuths 0°, 120° and 240° on the 1 mrad ring.
+
+~~~sh
+gravity-computer pilots --delays-ns 1 2 3 4
+gravity-computer pilots --angle-mrad .8 --azimuth-deg 35 --patch-mrad .1 --json
+~~~
+
+~~~python
+from gravity_computer import pilot_clock
+
+c = pilot_clock(angle_mrad=1, azimuth_deg=60, patch_mrad=.1)
+print(c.weights, c.gain, c.delay([1, 2, 3, 4]))
+assert abs(c.delay([5]*4) - 5) < 1e-12
+~~~
+
+Python returns the shift in the units supplied. Here it is 1.99 ns. The sum of absolute weights bounds the error multiplier by 1.671 throughout the field. Use target radius 0–1 mrad, any finite azimuth in degrees and patch radius 0–0.1 mrad. Zero patch size is a limiting ray. Geometrical interpolation also works within a pilot disk, where the separate energy calculation requires an unoccupied target direction. The command estimates a delay from readings. It assumes the detector can obtain them in time.

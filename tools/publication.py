@@ -149,7 +149,17 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'leveling':[r'^level extended guard .* 0\.7086666486 4\.054163928$',
+    checks = {'suspension':[r'^fiber rational Hz \.550844 \.550845 1\.441129 1\.441130$',
+                             r'^fiber rational nm nrad pNm \.9 10 \.030$',
+                             r'^fiber stress floor MPa 1276\.531886$',
+                             r'^fiber size 150 0\.1540730303 45\.92696966 1379\.76336 ',
+                             r'^fiber shake 1\.44113 86\.12531535 0\.1295197136 1\.666330203 ',
+                             r'^fiber slew 0\.8862647\d+ 9\.932545\d+ .* 0\.0298629\d+$'],
+              'pilots':[r'^pilot constants 1\.670000671 2\.552905363 3\.660015739e-29 5\.237482522e-10$',
+                        r'^pilot grid 6060 \S+ 1\.670000002 1\.0050041464$',
+                        r'^pilot expected -0\.378607123 1\.841587054e-07 0$',
+                        r'^pilot example .* -0\.335000001 1\.990000002$'],
+              'leveling':[r'^level extended guard .* 0\.7086666486 4\.054163928$',
                           r'^level spring pNm 117\.6798 9\.180495397 13\.3058559 121\.8051605$',
                           r'^level common 60 0 1 36 36 ',
                           r'^level common 60 1 1 0 0 17\.83',
@@ -241,7 +251,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK trim 1\.2765$',r'^SDK leveling 3\.9725 -2\.5135$',r'^SDK passband 1\.3665111e-31 6\.7203977e-29$',
+              'sdk':[r'^SDK suspension 0\.550844078 1\.44112935 86\.1253154$',r'^SDK pilots 1\.67 1\.99$',
+                     r'^SDK trim 1\.2765$',r'^SDK leveling 3\.9725 -2\.5135$',r'^SDK passband 1\.3665111e-31 6\.7203977e-29$',
                      r'^SDK dither 0\.087021707 90\.877432$',r'^SDK bright 1\.4336137e-29 1\.2476949e-28$',
                      r'^SDK line 35 212 58\.882154 4\.8336e-21$',r'^SDK forward 1\.44625e-34 3\.99475e-29$',
                      r'^SDK crossings 2\.3569e-63 5\.89521e\+50$',r'^SDK read 10\.415396 9\.869672$',
@@ -462,6 +473,34 @@ def evidence():
     for page in (bright,paper,guide,sdk):
         require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
                 'Review the bound relative to the translated pump difference.')
+    fiber = (ROOT/'docs/Suspension.md').read_text()
+    pilot = (ROOT/'docs/Arrival.md').read_text()
+    clock = (ROOT/'examples/suspension.html').read_text()
+    for source in ((ROOT/'results/suspension.txt').read_text(),replay):
+        mesh = re.search(r'^fiber mesh 512 \S+ \S+ (\S+)',source,re.M)
+        require(mesh and 0<=float(mesh[1])<1e-8,'Review the independent beam mesh.')
+        for sign,gravity,label,n in [(0,1,'0',0),(1,1,'+60',28),(-1,1,'−60',36),(0,0,'0',36)]:
+            row = re.search(rf'^fiber frozen {sign} {gravity} {n} {n} (\S+)',source,re.M)
+            status = 'On' if gravity else 'Off'
+            require(row and (float(row[1])>10 if n==0 else float(row[1])<0) and
+                    f'<td>{label} µrad</td><td>{status}</td><td>{n}</td>' in clock,
+                    'Review the spring setting on the vertical stations.')
+    require('Misses & 0 & 28 & 36 & 36' in paper and 'spoils 28 writes' in fiber,
+            'Check the interpretation of the frozen controls.')
+    for source in ((ROOT/'results/pilots.txt').read_text(),replay):
+        row = re.search(r'^pilot derivative 0\.002 (\S+) (\S+) (\S+)',source,re.M)
+        require(row and abs(float(row[1])+.378605694)<1e-9 and
+                abs(float(row[2])-1.84159e-7)<1e-12 and abs(float(row[3]))<2e-12,
+                'Compare fixed, central and four-patch arrival controls.')
+    for page in (fiber,guide,paper,sdk,clock):
+        require('86.13' in page,'Check the predicted 1 nm shake response.')
+    for page in (pilot,guide,paper,sdk,clock):
+        require('1.671' in page,'Review timing interpolation and its error.')
+    for page in (pilot,paper,sdk):
+        require('1.99 ns' in page,'Check the four timing offsets.')
+    for page in (paper,pilot,guide):
+        require('3.661 × 10⁻²⁹' in page or r'3.661\cdot10^{-29}' in page,
+                'Review the differential reading including pilot energy.')
     level = (ROOT/'docs/Leveling.md').read_text()
     panel = (ROOT/'examples/leveling.html').read_text()
     band = (ROOT/'docs/Passband.md').read_text()
@@ -505,7 +544,8 @@ def evidence():
                  'gravity-computer crossings --json','gravity-computer read',
                  'gravity-computer line --words 2 --json','gravity-computer forward',
                  'gravity-computer dither --json','gravity-computer bright',
-                 'gravity-computer leveling --json','gravity-computer passband --seconds 3600'):
+                 'gravity-computer leveling --json','gravity-computer passband --seconds 3600',
+                 'gravity-computer suspension --json','gravity-computer pilots --delays-ns 1 2 3 4'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

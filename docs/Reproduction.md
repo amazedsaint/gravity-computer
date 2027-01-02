@@ -266,6 +266,9 @@ OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/bright.py
 lean formal/Leveling.lean
 OPENBLAS_NUM_THREADS=1 python3 experiments/leveling.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/passband.py
+lean formal/Pilots.lean
+OPENBLAS_NUM_THREADS=1 python3 experiments/suspension_check.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/pilots.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
 python3 tools/shape_example.py
@@ -290,6 +293,10 @@ For [linked mounts](Mounts.md), compare the [bounds](../results/mount_bounds.txt
 The [alignment calculation](Leveling.md) prints [torque reserves](../results/leveling.txt) in pN m. Trial columns give tilt in µrad, mass transfer in mg, mutual force flag, step, wrong signs, missed levels, smallest signed voltage, peak angle error, mount yaw and sampled read speed. The control retains Earth weight. Compare the potential derivative, then change the tilt sign and remove the trim. The common rows rotate the entire nominal rail. They give tilt, spring factor (zero, correct or reversed), mutual force flag, then the same outputs from wrong signs onward with photon counts enabled.
 
 The [filter calculation](Passband.md) prints an [interval and numerical checks](../results/passband.txt) for the total variation, angular integral and full-record average. SI columns give seconds, first null offset in Hz, the two relative bounds, their minimum and the corresponding upper bound in joules.
+
+The [suspension run](Suspension.md) prints [intervals and sampled responses](../results/suspension.txt). Mesh rows give element count, both frequencies and largest error in Hz. Shake rows give Hz, nm of hub motion, µrad of tilt, pN m of torque and nrad of yaw. Frozen rows give correction sign, gravity flag, sign and level misses, minimum signed voltage, peak angle error, mount yaw and sampled read speed. They omit swing.
+
+The [timing run](Arrival.md) prints [weight and exposure tests](../results/pilots.txt). The grid row gives count, maximum interpolation residual and two weight norms. Derivative rows give the step followed by fixed, central and four-pilot responses in units of target energy. The example ends with the predicted delay in ns.
 
 ## Powered receivers
 
@@ -369,7 +376,7 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 609 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 621 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

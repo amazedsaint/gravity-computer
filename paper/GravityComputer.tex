@@ -42,7 +42,8 @@ receivers. In a numerical model of torsion balances, gravity carries
 the data and local electrical power restores the motion. A dedicated
 adder passes 512 fixed-support trials and two successive words on
 a yaw suspension. Soft mounts can preserve signs but lose levels.
-On a tilted wheel a milligram of imbalance can reverse the bit.
+A milligram of imbalance can reverse a bit. A flexible fiber
+changes which tilt matters.
 A fixed spring adjustment works for a common rail tilt.
 For radiation in vacuum we separate a local nonlinear response from
 the field delivered to each child. Conserved action obstructs linear
@@ -52,7 +53,8 @@ We bound both fifth-order responses in one geometry, including
 the driven intermediate field. A translated pump gives a finite
 change even at illuminated ports, too weak for copying in our
 cubic example. A bound on filtered energy holds even for narrow
-frequency bands. Physical realization remains open.
+frequency bands. Four pilot pulses track the leading delay in a
+short exposure. Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -150,17 +152,17 @@ Sections & Question\\
 \hyperlink{section.120}{120--135} & Can a probe read the field and actuate a powered receiver?\\
 \hyperlink{section.136}{136--143} & How can a moving source drive two independent loads?\\
 \hyperlink{section.144}{144--153} & How do geometry and symmetry affect the measurement?\\
-\hyperlink{section.154}{154--157} & Can the carry persist and can the mirror follow a pulse?\\
-\hyperlink{section.158}{158--162} & What do action and frame motion constrain?\\
+\hyperlink{section.154}{154--162} & How do carry, motion and action constrain reuse?\\
 \hyperlink{section.163}{163--170} & What do shared pumps, thermal motion and offsets cost?\\
 \hyperlink{section.171}{171--189} & What limits pump overlap, illumination and sampling?\\
 \hyperlink{section.190}{190--197} & How much of a message survives two wave interactions?\\
 \hyperlink{section.198}{198--204} & Can the moving line read and add again?\\
-\hyperlink{section.205}{205--207} & Does a forward interaction supply energy?\\
-\hyperlink{section.208}{208--211} & Can a flexible support spoil a correct bit?\\
+\hyperlink{section.205}{205--211} & How do forward scattering and support motion affect a bit?\\
 \hyperlink{section.212}{212--214} & Can a moving pump steer two illuminated ports?\\
 \hyperlink{section.215}{215--218} & Can a tilt turn a balanced reading into a false bit?\\
 \hyperlink{section.219}{219--221} & What does a narrow receiver measure?\\
+\hyperlink{section.222}{222--224} & Can a hanging wheel stay in place?\\
+\hyperlink{section.225}{225--227} & When should a wave detector open?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -10283,6 +10285,333 @@ does not imply infinite energy. The receiver's clock and the
 source still need to be evolved in the same geometry.
 
 \newpage
+\section{Can the wheel hang from a single fiber?}
+Sections 215--218 use a surveyed rotor axis. How closely does it
+follow the angle of an upper clamp? A taut fiber can bend near
+both ends. The spindle can hang almost vertically while its
+support leans. A spring correction based on the support can
+then create the very error it was meant to remove.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[dashed] (0,-1.7)--(0,1.6);
+\draw[ink,thick] (0,1.65) circle (.36);
+\draw[sea,thick,->] (-.8,1)--(0,1) node[right] {clamp at $Y$};
+\draw[clay,thick] (0,1) .. controls (0,.75) and (.35,.3) .. (.4,0);
+\draw[ink,very thick] (-1.1,-.25)--(1.9,.25);
+\draw[ink,thick] (.4,0)--(.65,-1.45);
+\fill[sea] (.65,-1.45) circle (.24);
+\draw[->] (.48,0)--(2.3,0) node[right] {hub at $X$};
+\node[right] at (2.3,1.65) {fixed reference sphere};
+\node[right] at (2.3,-1.4) {ballast at $X+H\theta$};
+\end{tikzpicture}
+\end{center}
+
+The eight tips carry 2 kg in total. A spherical shell with inner
+and outer radii 80 and 100 mm supplies spin inertia 0.00268 kg m$^2$.
+Integrating spherical layers gives mass $m=0.486316$ kg to the
+precision shown. Place its center $H=0.75$ m below the hub. For
+massless arms and spindle the mass, first moment and transverse
+inertia in SI units are
+\[
+ M=2+m,\quad P=mH,\quad J=0.010+0.00032+0.00268+mH^2.
+\]
+The orbital part of $J$ is half the tip orbital spin inertia.
+The two transverse axes are equivalent.
+
+\para{Length costs strength}
+Let $T=Mg$, $g=9.80665$ m/s$^2$. For diameter $d$, effective
+loaded shear modulus $G$ and torsion constant $K$,
+\[
+ K=\frac{\pi Gd^4}{32L},\qquad \sigma=\frac{4T}{\pi d^2},
+ \qquad L\sigma^2=\frac{GT^2}{2\pi K}.
+\]
+With $G=31$ GPa and $K=10^{-5}$ N m/rad a 1 GPa working
+stress limit requires at least 293 mm. The 50 mm radius
+reference centered 250 mm above the hub leaves 180 mm after
+reserving 20 mm for a clamp. Thus a uniform round fiber needs at
+least 1.2765 GPa here. This excludes the assumed 1 GPa limit
+for every diameter.
+
+At $150\,\mu$m the length is 154.073 mm and stress 1.380 GPa.
+With $E=72$ GPa the estimated axial strain is already 1.92 percent.
+Test loaded stiffness, creep, clamp survival and loss before
+using the assumed moduli. Other load paths evade this constraint.
+\newpage
+\section{How much does a nanometre of shake matter?}
+Take positive tilt $\theta$ toward increasing $X$ down the
+spindle. In the low frequency limit neglect fiber inertia. The
+slope $v$ minimizes
+\[
+ \tfrac12\int_0^L(Bv'^2+Tv^2)\,dz,\quad
+ B=E\pi d^4/64,\quad v(0)=0,\quad v(L)=\theta,\quad
+ \int_0^L v\,dz=X-Y.
+\]
+Set $\ell=\sqrt{B/T}$ and $c=\ell\tanh(L/(2\ell))$. The
+Euler equation has constant right hand side. The solution is
+\[
+ v=\theta\frac{\sinh(z/\ell)}{\sinh(L/\ell)}
+ +\frac{X-Y-c\theta}{L-2c}
+ \left(1-\frac{\cosh((z-L/2)/\ell)}{\cosh(L/(2\ell))}\right).
+\]
+The two parts are orthogonal in the energy by integration by
+parts. Adding the potential of the ballast gives
+\[
+ 2V=k(X-Y-c\theta)^2+h\theta^2,\qquad
+ k=\frac{T}{L-2c},\quad h=Pg+T\ell\coth(L/\ell).
+\]
+For $q=(X,\theta)^t$ the kinetic energy is $\dot q^t A\dot q/2$.
+The mass and stiffness matrices are positive definite since
+$MJ>P^2$ and $kh>0$,
+\[
+ A=\begin{pmatrix}M&P\\P&J\end{pmatrix},\qquad
+ S=\begin{pmatrix}k&-kc\\-kc&h+kc^2\end{pmatrix}.
+\]
+Use drag $\gamma A$ on relative velocities with $\gamma=0.1$
+s$^{-1}$. For $s=2\pi if$ base acceleration gives
+\[
+ q/Y=e_1-s^2[S+s(s+\gamma)A]^{-1}Ae_1 .
+\]
+For the $150\,\mu$m example, rational enclosures of the undamped
+roots of $\det(S-4\pi^2 f^2 A)=0$ give
+\[
+ 0.550844<f_1<0.550845,\qquad 1.441129<f_2<1.441130
+ \quad\text{in Hz}.
+\]
+An independent cubic Hermite beam mesh resolves the 0.271 mm
+bend length near the ends. Eliminating interior coordinates
+at 16, 64, 256 and 512 elements gives maximum frequency errors
+$4.47\cdot10^{-4},1.91\cdot10^{-6},7.69\cdot10^{-9}$ and
+$4.82\cdot10^{-10}$ Hz, approximately.
+
+At 1.44113 Hz a 1 nm drive produces 86.13 nm of hub motion and
+$0.12952\,\mu$rad of rocking. Only 11.3 percent optical coupling
+of hub displacement consumes a 9.723 nm spot allowance. Sweep
+the loaded fixture in both directions at roughly 0.002 Hz steps
+near each pole, settling for several 20 s decay times. Measure
+spot, hub and spindle separately.
+\newpage
+\section{Which direction does the heavy side pull?}
+Move 1 mg between opposite tips. Write $D=2\cdot10^{-7}$ kg m
+and $n=(\sin w,\cos w)$ at yaw $w$. For horizontal vectors
+$X,\theta$ the extra kinetic and potential terms are
+$D\dot X\cdot\dot n$ and $Dg\theta\cdot n$. They give transverse
+force $-D(\ddot n,gn)$ and yaw torque
+\[
+ -D(\ddot X+g\theta)\cdot\partial_w n.
+\]
+For the perpendicular shake of Section 223 this gives 1.66633 pN m
+including relative phase. The critical yaw response divides by
+$K(1+2300\omega^2)$, giving only 0.000884 nrad. At rest the
+lean $-Dgn/h$ contributes zero torque by orthogonality.
+
+\para{A settled write}
+Hold the base fixed. Subtract the instantaneous equilibrium
+$l n$ with $l=-Dg S^{-1}e_2$. Assume rest initially and
+$|\dot w|\le0.01$, $|\ddot w|\le0.002$ in SI units.
+Then $|\ddot n|\le0.0021$. In mass-normalized modes
+$Sv_j=\lambda_j A v_j$, put $\nu_j^2=\lambda_j-\gamma^2/4$.
+The residual forcing is bounded by
+\[
+ F_j=0.0021|v_j^t(D e_1+A l)|+0.01\gamma |v_j^t A l|.
+\]
+Integrate the absolute damped sine impulse and its derivative
+using unit trigonometric bounds. Displacement, speed and
+acceleration are bounded respectively by
+\[
+ Q_j=\frac{2F_j}{\gamma\nu_j},\quad
+ V_j=\frac{2F_j}{\gamma}(1+\gamma/(2\nu_j)),\quad
+ F_j+\gamma V_j+\lambda_j Q_j .
+\]
+Project back with absolute components and include $0.0021|l_1|$
+in hub acceleration. Rational bounds give tracking errors below
+0.9 nm and 10 nrad and dipole torque below 0.030 pN m.
+Integrating a critical reversal from $-\pi/8$ to $\pi/8$ over
+320 s gives a sampled peak near $6.47\cdot10^{-5}$ pN m.
+
+\para{A wrong zero}
+Upper slope $\beta$ adds $\beta\sinh((L-z)/\ell)/\sinh(L/\ell)$
+to the homogeneous term and replaces $c\theta$ by $c(\theta+\beta)$.
+At centered equilibrium $h\theta=T\ell\beta/\sinh(L/\ell)$.
+With $L/\ell>560$ the lower axis stays nearly vertical.
+Apply the rigid spring setting to vertical stations with alternating
+$2\,\mu$m offsets, mean optical counts and thermal yaw noise.
+The sampled misses in 80 writes are
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Assumed tilt in $\mu$rad & 0 & $+60$ & $-60$ & 0, gravity off\\
+Misses & 0 & 28 & 36 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only mutual gravity is disabled in the control. These runs freeze
+the axes. Loaded arms, swing, gyroscopic effects and optical
+pickup still need a joint test with two children.
+\newpage
+\section{When should the detector open?}
+A full-record energy is blind to a delay. A finite exposure
+can change simply because part of the pulse now arrives after the
+detector closes. Can earlier pulses tell us when to open and
+close each directional receiver?
+
+For the cubic channel $S+H=D+R$ of Section 212 use dimensionless
+time $\tau=2\pi f_0 t_{\rm lab}$, frequency $\omega=|p|$ and
+direction $n=p/\omega$. With phase $e^{i(\omega\tau+p\cdot x)}$
+the forward logarithm multiplying the probe $h$ is
+\[
+ -i\omega a(n)\log(1/\eta),\qquad
+ a(n)=2\pi^2(U-n\cdot M),\quad
+ (U,M)=\int\omega^2(1,n)|P|^2\,d^3p .
+\]
+Here $P$ is the pump and $\eta$ the lower cutoff on transfer.
+For smooth compact spectra, differentiate at zero interaction for
+each cutoff before passing to the limit. Multiplication by
+$i\omega$ differentiates the pulse. The log coefficient in
+directional intensity is $-a(n)\partial_\tau I$.
+
+\para{An endpoint experiment}
+Let both edges of an exposure $[l,u]$ move with log coefficient
+$b(n)$. The contribution to the energy derivative is
+\[
+ \int(a(n)-b(n))[I(l,n)-I(u,n)]\,d\Omega .
+\]
+Matched endpoints suffice for special pulses. To cancel for
+arbitrary targets it suffices to match the delay on each ray.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[->,ink] (0,0)--(9,0) node[right] {time};
+\draw[sea,thick] plot[domain=0:4,samples=70] (\x,{1.1*exp(-4*(\x-1.6)^2)});
+\draw[clay,thick] plot[domain=4:9,samples=70] (\x,{1.35*exp(-1.5*(\x-7)^2)});
+\draw[dashed] (.4,.5)--(2.8,.5);
+\draw[->] (1.16,.5)--(5.95,.5);
+\draw[ink] (6,0)--(6,1.5)--(7.7,1.5)--(7.7,0);
+\node at (1.7,1.5) {pilot};
+\node at (4,.78) {latency};
+\node at (6.85,1.8) {exposure};
+\end{tikzpicture}
+\end{center}
+
+Trigger on a first rising intensity crossing at $\tau_j$ in an
+earlier patch $C_j$. A nonzero slope gives
+\[
+ \delta\tau_j=-\frac{\int_{C_j}\delta I(\tau_j,n)\,d\Omega}
+ {\int_{C_j}\partial_\tau I(\tau_j,n)\,d\Omega}.
+\]
+For uniform slopes the log coefficient is the patch average of
+$a$. Use a flat interior with a smooth taper outside each patch.
+Keep the tapers separate from the target. For unequal slopes use
+their weighted moments. The pilots must lead by enough for
+discrimination, propagation, time adjustment and jitter. This
+calculation presumes synchronized references.
+\newpage
+\section{How many pilot signals are enough?}
+Place one circular patch at the pole $-z$ and three at
+$\alpha=0.001$ radians with azimuths $\phi_j=0,2\pi/3,4\pi/3$.
+For radius $\rho\le0.0001$ integration against $\sin\theta$
+gives mean direction $\mu n_j$, $\mu=(1+\cos\rho)/2$.
+At a target $(\theta,\phi)$ with $0\le\theta\le\alpha$, put
+\[
+ t=\frac{1-\cos\theta/\mu}{1-\cos\alpha},\quad
+ v=\frac{\sin\theta}{\mu\sin\alpha},\quad
+ w_0=1-t,\quad w_j=\frac{t+2v\cos(\phi-\phi_j)}3 .
+\]
+The ring's planar unit vectors sum to zero and their outer
+products sum to $3I/2$. Thus $\sum w_j=1$ and
+$\sum w_j\mu n_j=n$. Use $\sum w_j\delta\tau_j$ to move both
+endpoints. The logarithm cancels pointwise. For the smooth
+spectra the uniform forward remainder on the compact cap gives
+a finite derivative. Regular pilot shifts still enter it.
+
+Four scalar linear measurements are necessary for all affine
+delays on an open field. The functions $1,n_x,n_y,n_z$ are
+independent there. Varying positive power in four small pump
+patches with affinely independent means varies all four moments
+locally. A smaller set of samples leaves an invisible direction.
+This argument allows fewer clocks for restricted pump families.
+
+\para{Prediction error}
+Recovering all moments has condition number about $9.24$ million
+at maximum patch size. Predicting nearby delays is easier.
+Set $u=\sin\theta/\sin\alpha$, $e=0.005001$, $f=3\cdot10^{-9}$.
+Half angles and $1-\mu\le\rho^2/4$ give
+\[
+ u^2-e\le t\le u^2,\qquad u\le v\le(1+f)u .
+\]
+Indeed the unaveraged ratio is
+$u^2\cos^2(\alpha/2)/\cos^2(\theta/2)$ and averaging subtracts
+at most $(1-\mu)/(\mu(1-\cos\alpha))$.
+For one, two or three negative ring weights the total negative
+mass is bounded by $(2v-t)/3,(2v-2t)/3,e$, respectively.
+Using $2u-u^2\le1$ and $2u-2u^2\le1/2$ gives $\norm w_1<1.671$.
+Also
+\[
+ \norm w_2^2=(1-t)^2+t^2/3+2v^2/3
+ \le 1+2e+4e^2/3+2(2f+f^2)/3<1.006^2 .
+\]
+Here the expression at $t=u^2,v=u$ is $1-4u^2(1-u^2)/3$.
+
+At $\theta=\alpha,\phi=60^\circ$ and maximum patch size the
+weights are about $(0.005,0.665,0.665,-0.335)$. Pilot offsets
+$(1,2,3,4)$ ns give 1.99 ns. A negative weight subtracts time.
+No negative energy is required.
+\newpage
+\section{Paying for the clock}
+Use $x=0.001\tau$ and unit-energy intensity
+$\operatorname{sinc}^2(x-\pi/2)/\pi$, with $\operatorname{sinc} y=\sin y/y$.
+Trigger at zero in pilot coordinates. Read the target on
+$[0,\pi/2]$, lasting 0.27778 s at 900 Hz. To isolate timing,
+prescribe a delay $\epsilon[1-n\cdot(0.001,0,0.999999)]$ in $x$.
+At $0.8$ mrad and $35^\circ$ integrate the four patches and
+locate the crossings. The change per unit target energy is
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Trigger & Derivative & Central difference at 0.002\\
+\midrule
+Fixed & $-0.378607123$ & $-0.378605694$\\
+Pole only & $1.84159\cdot10^{-7}$ & $1.84159\cdot10^{-7}$\\
+Four patches & 0 & magnitude below $2\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{A separate finite difference of fields}
+The sinc example has sharp spectral edges. For these use the
+energy norm difference of Section 214 directly. Translate the
+pump by 30,000 km between words with $r=0.002$, 900 Hz and
+$1.431\cdot10^{19}$ J per beam. The pump moments agree, so
+the log difference already vanishes. Count the effect of the
+remaining field difference $Y$ on the four clocks too.
+
+Write $B=\norm{\omega h}_2$, $E_0=\pi c^5/(2Gf_0)$ and use the
+unitary time transform with radial amplitude $\omega^2 h$
+and the square root of the frequency Jacobian in $x$. Give each
+pilot $B_j^2=B^2/8$ and the disjoint target $B_t^2=B^2/2$.
+The incident band $|\omega-1|\le0.001$ fits in the probe ball
+even at 1.1 mrad. The transfer bound
+$|\Delta\omega|\le2r^2(1+r)/\sqrt{1-r^2}$ gives envelope
+bandwidth $b<1.0081$ in $x$.
+Point evaluation costs at most $\sqrt{b/\pi}$ by Cauchy--Schwarz.
+At the crossing the normalized intensity and slope are $4/\pi^3$
+and $16/\pi^4$. Thus
+\[
+ |\delta x_j|\le(\pi^2/4)\sqrt b\,\norm{Y_j}/B_j .
+\]
+Integrated absolute endpoint contrast is at most $B_t^2/\pi$ by
+evaluation on each ray. Direct interference costs at most
+$2B_t\norm{Y_t}$. Combining disjoint norms with Section 226 gives
+\[
+ \frac{|\delta E|}{E_0 B^2}
+ \le\sqrt{2+b\pi^2(1.006)^2/8}\,\frac{\norm Y}B
+ <3.661\cdot10^{-29}.
+\]
+This ceiling is below $5.238\cdot10^{-10}$ J at cubic order.
+A differential timing error of $6.84\cdot10^{-29}$ s has
+comparable effect. A physical clock, other channels and two
+restored outputs remain open.
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -10341,9 +10670,9 @@ disturbs delivery to the next digit. Its numerical intervention
 cannot be implemented by shielding gravity.
 
 \para{What to build first}
-Reverse tilt and trim as in Section 215. Survey the settled
-mounts. Test the common tilt correction of Section 218 and
-measure motion at the next station as in Section 211.
+Test loaded strength, swing and optical pickup in Sections
+222--224. Survey the spindle before applying the correction in
+Section 218. Reverse tilt and trim and measure adjacent motion.
 Then use two shielded balances. Reverse the
 source angle and independently exchange heavy and light cores in
 each wheel. The torque component odd under all three reversals
@@ -10369,8 +10698,8 @@ gain below $2.357\cdot10^{-63}$ in Section 197. For overlapping
 pumps Section 206 separates angular transfer from energy gain.
 Even with a probe in both ports a translated pump gives weaker
 gain below $1.248\cdot10^{-28}$ in Section 214. For complementary
-bands Section 221 bounds the weaker positive energy gain. A
-physical clock and nonlinear backreaction remain open.
+bands see Section 221. Four early pulses cancel the leading
+delay in Section 226. Physical timing and backreaction remain open.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
@@ -10394,12 +10723,12 @@ gravity-computer dither --json
 gravity-computer bright
 gravity-computer leveling --json
 gravity-computer passband --seconds 3600
+gravity-computer suspension --json
+gravity-computer pilots --delays-ns 1 2 3 4
 \end{verbatim}
 
 \para{Where does the carry come from}
-Write the two inputs as 101 and 011. At the least significant
-position $1+1$ produces zero and carries one. The two remaining
-positions pass it along, giving 1000.
+In $101+011$, the low bit generates a carry. Both higher bits pass it on.
 \begin{verbatim}
 from gravity_computer import add
 run = add(5, 3)
@@ -10411,21 +10740,16 @@ assert abs(run.energy.residual) < 1e-12
 Reversing the 53 modal gates recovers 42 paid launches.
 
 \para{Which side of the detector is brighter}
-The balance experiment puts the mirrors at 440 and 433.436975
-microradians. With opposite detector gain errors the four exposures
-give a target of 13.039. Clipping each reading before taking their
-mean gives 7.821. This loses the margin for switching to hold.
-The calculation tests the optical comparison in Section 178 for
-fixed angles. No gravitational torque is inferred from it.
+With mirrors at 440 and 433.436975 microradians, opposite gain
+errors give 13.039 after four exposures. Clipping before averaging
+gives 7.821, losing the hold margin. This tests the optical
+comparison in Section 178 at fixed angles.
 
 \para{Does the pulse reach the right mode}
-The wave experiment evaluates the window integral in Section 176.
-With seed 0.68 the nominal overlap magnitude is 0.999820 and
-the two child input magnitudes are 0.678880 and 0.679592. At a
-flight length of $10^{13}$ m the overlap falls to 0.233596. The
-command succeeds in both cases. Inspect \code{inputs\_in\_band} and
-phase separately. Comparing quadratures checks convergence for
-the specified spectrum and window.
+For the window of Section 176 a seed of 0.68 gives overlap
+0.999820 and input magnitudes 0.678880 and 0.679592. At $10^{13}$
+m the overlap falls to 0.233596. Both commands succeed.
+Check \code{inputs\_in\_band} and phase separately.
 
 The packet command follows the actual selected Gaussian in Section
 182. Repeating arm one three times gives a minimum width of
@@ -10435,8 +10759,8 @@ entrance ball of Section 185. The sample command shows the sign
 error of Section 187. Pair the exposures by omitting \code{--single}.
 Use tree for separation, shutter for timing, crossings for the pump
 budget, read for motion, line for run cost and forward for energy.
-Use dither and leveling for leakage and tilt, bright and passband
-for a moving pump and a narrow receiver.
+Use dither, leveling and suspension for leakage, tilt and swing.
+Use bright, passband and pilots for translation, filtering and timing.
 
 Use \code{--json} for the inputs and result. See \code{SDK.md}
 for controls and \code{results/sdk.txt} for values.
@@ -10544,7 +10868,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 609 standard-library reports across 55 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 621 standard-library reports across 56 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -10553,7 +10877,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 609 theorem reports across 55 Lean files. The Python suite runs 272 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 621 theorem reports across 56 Lean files. The Python suite runs 280 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py
