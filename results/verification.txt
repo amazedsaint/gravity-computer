@@ -456,6 +456,14 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Timing.axisWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Timing.flatSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Timing.flatBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torsion.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torsion.torque' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torsion.plates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torsion.margin' depends on axioms: [propext, Quot.sound]
+'Torsion.exchange' does not depend on any axioms
+'Torsion.sign' does not depend on any axioms
+'Torsion.fullAdder' does not depend on any axioms
+'Torsion.recoil' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Transport.areaDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Transport.areaRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Transport.parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -486,7 +494,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 486 theorem reports across 39 Lean files.
+Verified 494 theorem reports across 40 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1195,6 +1203,111 @@ Arrival label, radial, tangent, trace mean in detuning units 99.0 13.1071064 -13
 count 0.0 contrast, two children and four grandchildren 1.00000000 0.99987592 -0.99987612 -0.99987594 -0.99987594 0.99987594 0.99987594
 count 1.0 contrast, two children and four grandchildren 0.99997066 0.99987594 -0.99987610 -0.99987594 -0.99987594 0.99987594 0.99987594
 count 2.0 contrast, two children and four grandchildren -0.99988192 0.99987663 0.99987605 -0.99987594 -0.99987594 -0.99987594 -0.99987594
+D 100.0 m. Free strains divided by A, in inverse metres
+T          emission       moving         rest removed   null removed   total          thin total
+   14.000  1.6790103e-03  0.0000000e+00  0.0000000e+00  0.0000000e+00  1.6790103e-03  1.6790123e-03
+  209.000  2.9966031e-02  0.0000000e+00  0.0000000e+00  0.0000000e+00  2.9966031e-02  2.9966049e-02
+  211.000  3.0391270e-02  2.2313742e-03 -2.2519724e-03  2.0660852e-05  3.0391333e-02  3.0391352e-02
+  389.000  7.9225261e-02 -5.7742635e-03  4.4347267e-03  3.6983461e-03  8.1584070e-02  8.1584120e-02
+  391.000  7.9897414e-02 -5.0127967e-03  3.6845761e-03  3.7426410e-03  8.2311834e-02  8.2311884e-02
+  968.269  3.8857958e-01 -3.7437812e-02  6.9962860e-02  1.7385704e-02  4.3849033e-01  4.3849059e-01
+ 1922.538  1.4000541e+00 -9.3028830e-02  3.2427211e-01  3.9938712e-02  1.6712361e+00  1.6712371e+00
+22916.457  1.8166971e+02 -1.3325221e+00  5.1554379e+01  5.3610488e-01  2.3242767e+02  2.3242780e+02
+Max component quadrature errors vs closed displacement (16,48,128) 0.0143 2.52e-08 6.17e-13
+Max relative difference from thin-ring total 1.246e-06
+Lag, free and critical axial detuning for fixed control energy
+0.0 0.000201879027 0.000197060448
+0.94 0.0469021231 0.0247074661
+1.0 0.0527226933 0.026807002
+1.06 0.0588907061 0.0289055195
+2.0 0.200944151 0.0581391518
+3.0 0.445892258 0.077803014
+4.0 0.787607815 0.0880429632
+24.0 27.9463684 0.0967846706
+D 500.0 m. Free strains divided by A, in inverse metres
+T          emission       moving         rest removed   null removed   total          thin total
+   14.000  5.1203147e-05  0.0000000e+00  0.0000000e+00  0.0000000e+00  5.1203147e-05  5.1203155e-05
+  968.269  4.0708249e-03  0.0000000e+00  0.0000000e+00  0.0000000e+00  4.0708249e-03  4.0708250e-03
+ 1009.000  4.3285131e-03  0.0000000e+00  0.0000000e+00  0.0000000e+00  4.3285131e-03  4.3285132e-03
+ 1011.000  4.3413479e-03  4.8827343e-04 -4.8923397e-04  9.6116576e-07  4.3413485e-03  4.3413486e-03
+ 1922.538  1.1960558e-02 -1.4278540e-03  1.1716030e-03  8.7710309e-04  1.2581410e-02  1.2581410e-02
+ 1989.000  1.2654211e-02 -1.5753562e-03  1.3539485e-03  9.4098423e-04  1.3373787e-02  1.3373787e-02
+ 1991.000  1.2675375e-02 -1.4122449e-03  1.1918921e-03  9.4301917e-04  1.3398042e-02  1.3398042e-02
+22916.457  1.1646727e+00 -5.6978044e-02  4.9151593e-01  2.3412279e-02  1.6226229e+00  1.6226229e+00
+Max component quadrature errors vs closed displacement (16,48,128) 2.75e-07 5e-16 5.46e-15
+Max relative difference from thin-ring total 1.528e-07
+Lag, free and critical axial detuning for fixed control energy
+0.0 6.15650218e-06 6.00480687e-06
+0.94 0.000447342183 0.000204840577
+1.0 0.000489462861 0.000215137309
+1.06 0.000533277024 0.000225136287
+2.0 0.00151274814 0.000384704046
+3.0 0.00319021339 0.000517243418
+4.0 0.00553914195 0.000597225521
+24.0 0.195098947 0.000679911523
+D 850.0 m. Free strains divided by A, in inverse metres
+T          emission       moving         rest removed   null removed   total          thin total
+   14.000  1.7249756e-05  0.0000000e+00  0.0000000e+00  0.0000000e+00  1.7249756e-05  1.7249757e-05
+  968.269  1.0968807e-03  0.0000000e+00  0.0000000e+00  0.0000000e+00  1.0968807e-03  1.0968807e-03
+ 1709.000  2.4645021e-03  0.0000000e+00  0.0000000e+00  0.0000000e+00  2.4645021e-03  2.4645021e-03
+ 1711.000  2.4688213e-03  2.9002157e-04 -2.9035946e-04  3.3801992e-07  2.4688214e-03  2.4688214e-03
+ 1922.538  2.9447107e-03  1.4427928e-04 -2.0997799e-04  7.1842233e-05  2.9508542e-03  2.9508542e-03
+ 3389.000  7.2816789e-03 -9.5624359e-04  8.3084684e-04  5.6753650e-04  7.7238187e-03  7.7238187e-03
+ 3391.000  7.2888326e-03 -8.5946201e-04  7.3445708e-04  5.6825129e-04  7.7320789e-03  7.7320790e-03
+22916.457  2.3795135e-01 -1.8928105e-02  9.8823523e-02  7.9248699e-03  3.2577164e-01  3.2577164e-01
+Max component quadrature errors vs closed displacement (16,48,128) 7.81e-10 9.02e-17 1e-15
+Max relative difference from thin-ring total 8.505e-08
+Lag, free and critical axial detuning for fixed control energy
+0.0 2.07405513e-06 2.02278317e-06
+0.94 0.000121491999 5.3114909e-05
+1.0 0.000131885394 5.51626329e-05
+1.06 0.000142611307 5.71049707e-05
+2.0 0.000354801194 7.78583061e-05
+3.0 0.00069339143 9.79742277e-05
+4.0 0.00116249638 0.000113982258
+24.0 0.0391697307 0.000137031527
+Torque at nearest +.2 in (-.184514,-.184513) Gm^2/d
+Both input errors < .029, far line < .256, residual angle < .065 bias units
+Signed sample > .44 bias, write error < .00076 rad, allowed .001
+swap step, min sample magnitude in bias units, max written error rad 0.8 0.84082867 3.9685547e-05
+swap step, min sample magnitude in bias units, max written error rad 0.4 0.84082866 3.9685547e-05
+max change in output angles 4.058e-14
+swap step, min sample magnitude in bias units, max written error rad 0.2 0.84082866 3.9685547e-05
+max change in output angles 1.01e-14
+Final continuous register positions, inputs 00 01 10 11
+[[-0.20003969 -0.20003969]
+ [ 0.20002499 -0.20003959]
+ [-0.20003959  0.20002499]
+ [ 0.20002497  0.20002497]]
+width, words, sites, instructions, clock ticks, sensed writes, days without setup
+1 4 53 64 440 5795 11.33442
+2 16 97 154 1088 26340 28.02694
+3 64 141 270 1944 68499 50.07754
+4 256 185 412 3008 139136 77.48623
+SI bias angle, torque, thermal RMS, nominal spring energy, angular frequency
+6.173727499999999e-06 6.1737275e-11 2.0351773878460814e-08 2.0000000000000004e-07 0.021566554640687685
+Silica fibre radius, tensile stress (2.1 kg)
+0.0001197097730035018 457592834.16503567
+Link torque at nominal angle 6.157498181329496e-11
+Potential derivative vs acceleration max discrepancy 5.687e-25 N m
+Time unit 46.368092 s. Preparation and six full stages 7789.8395 s. Bias 6.1737275e-06 rad.
+16 simultaneous words in a batch of separate seven-site systems
+Refinement max differences in sense, held and written angles (rad) 2.358e-17 0 1.11e-16
+All interactions, full sense
+sites      min signed sense(rad)   max held error(rad)   max written error(rad)   wrong signs
+0             5.217826107e-06        2.345989653e-08          3.878614628e-05            0
+-1,+1         5.678832517e-06        5.388798574e-09          3.826474698e-05            0
+-2,+2         5.690829824e-06        5.186413909e-09          3.626625013e-05            0
+Gravity off, retaining the same bias
+sites      min signed sense(rad)   max held error(rad)   max written error(rad)   wrong signs
+0            -6.173727494e-06           0.3999999989             0.3999999987            4
+-1,+1        -6.173916251e-06           0.3999999989             0.3999999987           12
+-2,+2        -6.173916251e-06           0.3999999989             0.3999999987           20
+All interactions, one time unit per sense
+sites      min signed sense(rad)   max held error(rad)   max written error(rad)   wrong signs
+0             6.746846461e-07          0.04161007529            0.04159108468            0
+-1,+1           -0.1471751399                    0.4             0.4000254626           12
+-2,+2            -0.147163555                    0.4             0.4000105604            4
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2107,6 +2220,11 @@ test_rectangle_against_enumerated_lattice (test_timing.TimingTests.test_rectangl
 test_sharp_flat_ball_time (test_timing.TimingTests.test_sharp_flat_ball_time) ... ok
 test_sphere_requires_a_common_point (test_timing.TimingTests.test_sphere_requires_a_common_point) ... ok
 test_stationary_slab_and_refinement (test_timing.TimingTests.test_stationary_slab_and_refinement) ... ok
+test_front (test_torsion.Torsion.test_front) ... ok
+test_gravity_off (test_torsion.Torsion.test_gravity_off) ... ok
+test_macros (test_torsion.Torsion.test_macros) ... ok
+test_schedule (test_torsion.Torsion.test_schedule) ... ok
+test_sign (test_torsion.Torsion.test_sign) ... ok
 test_clock_is_frozen (test_transport.TransportTests.test_clock_is_frozen) ... ok
 test_control_area (test_transport.TransportTests.test_control_area) ... ok
 test_exact_clock (test_transport.TransportTests.test_exact_clock) ... ok
@@ -2118,7 +2236,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 157 tests in 1.772s
+Ran 162 tests in 3.740s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

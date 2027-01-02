@@ -4,6 +4,10 @@
 
 The [December 31, 2026 entry](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026) lists four families. We use the six vacuum and five Newtonian manuscripts directly. The fluid papers give a comparison about stability. The arithmetic tensor curve papers supply no premise for the gates. OpenAI describes [a research collection at varying stages of verification](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/README.md). We checked the source statements and the [vacuum](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/390.md) and [Newtonian](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/391.md) formalization scopes. We have not independently reconstructed those external proofs. The catalogued results and this project's [local proofs](Proof.md) have different statements.
 
+## A laboratory test of gravitational communication
+
+[Westphal, Hepach, Pfaff and Aspelmeyer, Fig. 1 and Methods](https://arxiv.org/abs/2009.09546) report a modulated gravitational signal from millimetre-scale masses using a torsion balance and optical lever. Their grounded 150 µm shield and electrostatic controls address forces that could imitate gravity. Their estimate of electrostatic contamination below 3% applies to their apparatus. The [two-site test](Torsion.md) needs its own measurements with the drive running. Reading a small force does not demonstrate restoration or operation of two children.
+
 ## Which operation is being tested?
 
 | Setting | Information carrier and operation | What the result allows |

@@ -2,11 +2,21 @@
 
 [Quick start](README.md) · [Frequency conversion](docs/Conversion.md) · [SDK](#run-the-research-sdk) · [Two receivers](#two-receivers-can-read-nand) · [Information and energy](#where-does-the-past-go) · [Reproduction](docs/Reproduction.md)
 
-**Can a gravitational wave carry a calculation from one gate to the next?** A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. To build a computer, each answer must arrive at two more gates as a usable wave. Reading a bit on an instrument only tests part of that requirement.
+**Can one gravitational source drive two gates that become the same kind of source?** A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. To build a computer, each answer must arrive at two more gates as a reusable physical signal. Reading a bit on an instrument only tests part of that requirement.
 
-The vacuum Einstein equations give a local interaction that can preserve a wave's polarization. With specified paths and amplification, the simulated circuit passes all 4,096 input patterns. **A finite-energy network driven by gravity alone remains unproved.** The main open question is how spacetime could deliver the right frequencies, amplitudes and timing to both receivers.
+The vacuum Einstein equations give a local interaction that can preserve a wave's polarization. With specified paths and amplification, the simulated circuit passes all 4,096 input patterns. **A finite-energy network driven by gravity alone remains unproved.** For a radiative computer we still need to show how spacetime could deliver the right frequencies, amplitudes and timing to both receivers.
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
+
+## Can a moving mass pass the answer on?
+
+**Yes, in a clocked hybrid model.** Two neighboring torsion balances pull on a third. Its twist sets a local optical and electrostatic drive. The same masses turn far enough to drive two more balances by gravity. Local power supplies the gain. Gravity carries the data between cells.
+
+Seven simulated balances made 80 correct writes across all 16 input words. Removing intersite gravity caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The four-bit adder is a Boolean replay of the schedule.
+
+[Try seven rotors](examples/torsion.html) · [Read the construction and bench test](docs/Torsion.md) · [Check all 80 writes](results/torsion_check.txt) · [Inspect the logic replay](results/torsion.txt)
+
+A purely radiative computer remains open. A [calculation with absorber recoil](docs/Recoil.md) shows why a receiver that is quiet at pulse arrival can move too far by readout.
 
 ## Can a short signal operate a slow gate?
 

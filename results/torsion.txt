@@ -1,0 +1,23 @@
+Torque at nearest +.2 in (-.184514,-.184513) Gm^2/d
+Both input errors < .029, far line < .256, residual angle < .065 bias units
+Signed sample > .44 bias, write error < .00076 rad, allowed .001
+swap step, min sample magnitude in bias units, max written error rad 0.8 0.84082867 3.9685547e-05
+swap step, min sample magnitude in bias units, max written error rad 0.4 0.84082866 3.9685547e-05
+max change in output angles 4.058e-14
+swap step, min sample magnitude in bias units, max written error rad 0.2 0.84082866 3.9685547e-05
+max change in output angles 1.01e-14
+Final continuous register positions, inputs 00 01 10 11
+[[-0.20003969 -0.20003969]
+ [ 0.20002499 -0.20003959]
+ [-0.20003959  0.20002499]
+ [ 0.20002497  0.20002497]]
+width, words, sites, instructions, clock ticks, sensed writes, days without setup
+1 4 53 64 440 5795 11.33442
+2 16 97 154 1088 26340 28.02694
+3 64 141 270 1944 68499 50.07754
+4 256 185 412 3008 139136 77.48623
+SI bias angle, torque, thermal RMS, nominal spring energy, angular frequency
+6.173727499999999e-06 6.1737275e-11 2.0351773878460814e-08 2.0000000000000004e-07 0.021566554640687685
+Silica fibre radius, tensile stress (2.1 kg)
+0.0001197097730035018 457592834.16503567
+Link torque at nominal angle 6.157498181329496e-11
