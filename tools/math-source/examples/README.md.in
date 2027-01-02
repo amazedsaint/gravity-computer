@@ -24,6 +24,7 @@ For the wave experiments, start by assuming that the paths supply exactly what a
 | [How much room for error?](leveling.html) | Tilt a wheel, balance its tips and narrow a frequency band | Compare the sensing reserve with sampled settings and the filter slope with its total variation |
 | [What moves the reading?](suspension.html) | Sweep the two modes of a hanging rotor and combine four early wave readings | Compare support motion with a detector allowance and test the sensitivity of a timed exposure |
 | [Can the detector tell?](receiver.html) | Translate a mirror and choose the incidence angle. Resize a planar disk | Compare optical error with a neighboring pull and measure the cost of collecting a timing pulse |
+| [What reaches the receiver?](head.html) | Split a support weight and change the diameter of a wave array | Compare the torque with one bit and the field error with the recovered timing error |
 | [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
 
 [Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)

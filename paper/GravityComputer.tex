@@ -42,10 +42,10 @@ receivers. In a numerical model of torsion balances, gravity carries
 the data and local electrical power restores the motion. A dedicated
 adder passes 512 fixed-support trials and two successive words on
 a yaw suspension. Soft mounts can preserve signs but lose levels.
-A milligram of imbalance can reverse a bit. In a suspended model
-with balanced tips, near-normal optical readout preserves 80 writes
-under a specified offset and vibration. Removing gravity between
-stations spoils 36.
+A mirror support can pull harder than a signal. With reflected
+weights and a suspended glass mirror all 80 sampled writes pass.
+One-sided weights spoil 28. Removing gravity between stations
+with balanced weights spoils 36.
 For radiation in vacuum we separate a local nonlinear response from
 the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
@@ -54,8 +54,8 @@ We bound both fifth-order responses in one geometry, including
 the driven intermediate field. A translated pump gives a finite
 change even at illuminated ports, too weak for copying in our
 cubic example. Four pilots track the leading delay in a short
-exposure. A scalar disk needs a radius above 883,338 km to collect
-half of one specified pilot. Physical realization remains open.
+exposure. A finite disk can separate four known coherent patterns
+at a cost in noise sensitivity. Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -161,9 +161,9 @@ Sections & Question\\
 \hyperlink{section.205}{205--214} & How do forward scattering and support motion affect a bit?\\
 \hyperlink{section.215}{215--218} & Can a tilt turn a balanced reading into a false bit?\\
 \hyperlink{section.219}{219--221} & What does a narrow receiver measure?\\
-\hyperlink{section.222}{222--224} & Can a hanging wheel stay in place?\\
-\hyperlink{section.225}{225--227} & When should a wave detector open?\\
-\hyperlink{section.228}{228--232} & Can a moving mirror or a finite disk read the signal?\\
+\hyperlink{section.222}{222--232} & Can a moving mirror or a finite disk read the signal?\\
+\hyperlink{section.233}{233--235} & Does the support itself move the wheel?\\
+\hyperlink{section.236}{236--238} & Can one disk distinguish four timing pulses?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -10916,8 +10916,349 @@ needs radius above 883,338.61 km, over 2.9465 light seconds.
 If fresh samples have only $5/18$ s to reach the center, the
 accessible disk collects at most 0.6181 percent of the full
 pilot norm squared. Earlier pilots, distributed clocks or using
-less power can change this timing test. Separating overlapping
-pilots and estimating trigger jitter remain open.
+less power can change this timing test. Sections 236--238 test a joint fit
+for four specified coherent patterns.
+\newpage
+\section{How heavy is the mirror?}
+To read the wheel near normal incidence, aim at a point 30 mm above
+the hub and 4 mm to the side. An off-axis piece of glass could
+itself unbalance the wheel. Give it three companions. Attach the
+fiber at the top of their common post.
+
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\draw[ink,very thick] (0,-1.2)--(0,.85);
+\draw[sea,thick] (-1,-1.2)--(1,-1.2);
+\draw[ink] (0,.85)--(0,1.6);
+\fill[sea] (-.6,.25) rectangle (.6,.85);
+\draw[clay,->] (2,.55)--(.62,.55);
+\node at (1.7,.9) {beam};
+\node at (0,-1.58) {side};
+\begin{scope}[shift={(5,0)}]
+\fill[ink] (-.1,-.1) rectangle (.1,.1);
+\foreach \i in {0,90,180,270}{
+\fill[sea,rotate=\i] (-.04,.1) rectangle (0,1.44);}
+\draw[clay,->] (2,.8)--(.02,.8);
+\node at (1.6,1.12) {4 mm};
+\node at (0,-1.78) {top};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Use SI units except where marked. The post is a square of side
+$l=1$ mm and height $H=33.2$ mm. In mm, the reflecting vane
+occupies $[-0.2,0]\times[0.5,7.2]\times[26.8,33.2]$ above
+the tip plane. The three others are quarter turns. The four
+images of $(x,y)$ sum to zero and cancel the mixed products
+$xy,xz,yz$. This gives equal transverse inertias. At density
+2,200 kg/m$^3$ the post mass $p$ is 73.04 mg and each vane mass
+$v$ is 18.8672 mg. Total glass weighs 148.5088 mg. For vane thickness $d$, height $h$ and radial
+endpoints $y_0,y_1$, integration gives spin inertia
+\[
+ I_g=4v(d^2+y_0^2+y_0y_1+y_1^2)/3+pl^2/6
+     \simeq1.4141321\,10^{-9}\ {\rm kg\,m^2}.
+\]
+Uniformly lighten the spherical ballast by the fraction
+$I_g/0.00268$, about 0.25661 mg removed. The wheel retains
+$0.023$ kg m$^2$ of spin inertia. With remaining ballast mass
+$m$, the suspended mass, depth moment and transverse inertia
+about the raised pin are
+\begin{align*}
+ M&=2+m+p+4v,\quad P=2H+m(H+0.75)+pH/2+2vh,\\
+ J&=0.01032+2H^2+0.00268-I_g+m(H+0.75)^2\\
+  &\quad+I_g/2+pH^2/3+4vh^2/3.
+\end{align*}
+Use these entries in the clamped suspension of Sections 222--224.
+For diameter $147\,\mu$m, shear modulus 31 GPa and torsion
+constant $10^{-5}$ N m/rad the length is 142.112 mm. This leaves
+24.688 mm for a nominal 20 mm clamp. Nominal tensile stress is
+1.437 GPa. Test the fiber, bonds and clamp before loading.
+The transverse modes lie at 0.578267 and 1.582681 Hz.
+
+\newpage
+\section{Can a support supply a false bit?}
+Place two fixed seats at $(84,\pm35,45)$ mm from each hub.
+Each carries a spherical mass of $250(1\pm b)$ g and radius
+20 mm. Keep the pair stationary in the laboratory. At $b=1$
+the occupied seat beside the central wheel pulls with
+$-170.162$ pN m. At 250 mm pitch the other six stations supply
+$+54.676$ pN m. Their sum of $-115.487$ pN m exceeds one
+neighbor's 97.23 pN m in magnitude.
+
+For a source of mass $m$ at $(X,Y,Z)$ and a tip of mass $m_k$
+at $(x,y,0)$ differentiate the Newtonian potential with respect
+to clockwise yaw. Since $(x',y')=(y,-x)$ the torque in pN m is
+\[
+ 66.743\,m m_k\frac{Xy-Yx}{[(X-x)^2+(Y-y)^2+Z^2]^{3/2}}.
+\]
+Reflecting $y,Y$ changes its sign. The eight alternating masses
+at radius $a=0.1$ m have this reflection symmetry at neutral.
+Hence the tip torque from any pair equals $b$ times the value
+with only the positive seat occupied. Include a bonded pair of
+8 mm glass cubes at $(32,\pm4,30)$ mm to represent a fold
+and its counterweight. Their torque on neutral tips cancels too.
+The moving vanes need not share the reflection symmetry.
+
+\para{How precisely must the seats match}
+Allow $|b|\le0.005$ independently and $5\,\mu$m center error per
+sphere. Limit receiver yaw to $400\,\mu$rad, every pin translation
+to $3\,\mu$m and every tilt to $10\,\mu$rad in norm. The total
+relative displacement is below $50\,\mu$m. The yaw tangent changes
+by at most $0.00041a$. With $D$ the nominal separation reduced
+by $50\,\mu$m, the derivative norm of $r/|r|^3$ is at most $2/D^3$.
+The resulting cost per pair is
+\[
+  66.743\,m m_k a (0.00041/D^2+0.0001/D^3).
+\]
+Sum the neutral mass errors by station and the displacement terms
+by tip. Bound the fold distances below by 60 mm locally and
+$250j-140$ mm at distance $j$ pitches. The moving glass has mass
+below 0.15 g and yaw lever below 7.4 mm. Use local clearances of
+20, 80, 210 and 700 mm to folds, brackets, reference and support.
+For foreign glass against tips and foreign masses against glass
+use $250j-109$ mm. The rational sum in \code{head\_bounds.py}
+bounds the extra direct torque in pN m by
+\[
+ 1.136+1.799+0.025+0.092+0.238 <3.30 .
+\]
+The terms are mismatch, pose and positioning, folds, external
+pull on glass and remote glass on tips. This compares identical
+poses. Reactions and unmodeled arms can change the poses.
+
+\newpage
+\section{Let the children write with the glass in place}
+Start the seven stations at $1,U,A,1,B,V,1$. The central wheel
+reads $A,B$. The children combine its output with $U,V$.
+Each outer load supplies the complement of its adjacent child.
+All gravitational interactions remain live except in the control
+that removes pairs between sites. Electrical power drives the
+rotors. The correct bits enter only the grading.
+
+For rotated horizontal lever $(x,y)$, vertical offset $z$ from
+the new pin, pin translation $X$ and downward tilt $u$, use
+the first-order position
+\[
+ (X_1+x-zu_1,\ X_2+y-zu_2,\ z+u_1x+u_2y).
+\]
+The optical hub thus translates by $X+Hu$. Differentiate the
+pair potential for all 35 coordinates. Use exact spherical
+interactions and the glass centroids for gravity. A complex-step
+potential calculation checks the force components. With $b=0.75$
+integrate over the moving glass at 31 yaws keeping the fixed fold
+centroids. Eighth-order volume quadrature differs from the moving
+centroids by at most $3.06\,10^{-7}$ pN m on this grid.
+
+Drive every clamp along the line with $1\,\mu$m offset plus
+$20(1-\cos(2\pi76t/T))$ nm over the final $T=\sqrt{2300}$ s
+of each read. Use the raised $0.004^\circ$ beam, 300 K baths and
+photon counts. Across 16 words the table gives failures in 80
+writes and the smallest signed latch value. A level miss exceeds
+0.001 rad and a low latch falls below 10.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$b$ & link gravity & wrong sign & level & low latch & minimum\\
+\midrule
+$+1$ & on & 28 & 28 & 44 & $-3.892$\\
+0 & on & 0 & 0 & 0 & 17.809\\
+0 & off & 36 & 36 & 36 & $-18.365$\\
+$-1$ & on & 36 & 36 & 52 & $-3.516$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $ABUV=0110$ the five final angles in mrad are approximately
+$393,-393,393,393,-393$. With matched seats the sampled peak
+motion component rises from 193 nm at 69 cycles to 1,675 nm at
+76 cycles. With noise off, doubling read subdivisions from 256
+to 512 to 1,024 reduces the largest voltage change from
+$1.74\,10^{-6}$ to $9.62\,10^{-8}$. These samples cannot certify
+continuous poses or rare failures.
+
+For a bench control use the local pair alone. Reverse $b$ between
+$\pm0.2$ and measure the predicted half-difference $-34.032$ pN m.
+Blind the swaps and monitor charge and tilt. Fixed glass and a
+mount-following ray still need a common optical layout.
+
+\newpage
+\section{Can a small fraction carry four timings?}
+Section 232 asks how much of one wave a finite disk can collect.
+To read four clocks we also need to distinguish waves that
+illuminate the same disk. At 900 Hz a radius of 79,602 km can
+admit 74 percent leakage in amplitude between two channels.
+Knowing the shapes of the incoming waves makes a joint fit
+possible even here.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\draw[ink,dashed] (0,0) circle (1.2);
+\fill[sea] (0,0) circle (.12);
+\foreach \i in {0,120,240}{\fill[clay] (\i:1.2) circle (.12);}
+\node at (0,-1.55) {angular spectra};
+\draw[ink,->] (1.8,0)--(3.6,0) node[midway,above]{Fourier};
+\draw[sea,thick] (5.45,0) circle (1.2);
+\draw[ink,->] (5.45,0)--(6.65,0) node[midway,above]{$R$};
+\node at (5.45,-1.55) {one receiver};
+\end{tikzpicture}
+\end{center}
+
+Assume isolated, coherent pilots and access to the complex
+scalar field at a fixed frequency $f$. Let $p$ be the transverse
+part of the unit direction $n=(p,-\sqrt{1-|p|^2})$. Put
+$\alpha=0.000999$, $r=\alpha/10$. Center four disks of radius
+$r$ at $\alpha c_j$, with $c_0=0$ and $c_1,c_2,c_3$ unit vectors
+$120^\circ$ apart. Use uniform amplitude in transverse wave
+vector $k=2\pi fp/c$. This changes the weighting from solid
+angle. Assume the affine delay law on all four patches.
+
+Each disk in $k$ has radius $K=2\pi fr/c$. Set its spectrum
+to $1/(\sqrt\pi K)$ there, zero elsewhere. The whole-plane
+squared norm is one. In the inverse Fourier integral with factor
+$1/(2\pi)$ put the physical position equal to $Rx$. Multiply
+the field by $R$ to preserve norm as we scale to $|x|\le1$.
+With $s=KR$, angular integration gives $J_0$, then radial
+integration yields the four columns
+\[
+ H_j(x)=\frac{s}{2\sqrt\pi}e^{10is c_j\cdot x}
+          \frac{2J_1(s|x|)}{s|x|}.
+\]
+The measured field for arbitrary complex coefficients $q$ is
+$Hq$ plus error. A single matched reading
+$\langle H_i,Hq\rangle/\|H_i\|^2$ would give $q_i$ if the
+columns were orthogonal. To measure the interference, integrate
+over the receiver angle. The Gram entry for
+$\kappa=10|c_i-c_j|$ is
+\[
+ g_\kappa=2\int_0^s J_1(u)^2J_0(\kappa u)\,du/u.
+\]
+
+\newpage
+\section{A certificate for separating the fields}
+Write $d=g_0$, $b=g_{10}$ and $h=g_{\sqrt{300}}$. A ring vector
+of sum zero with the central component off has eigenvalue
+$d-h$. The remaining two coordinates are the central amplitude
+and the normalized common ring amplitude. Thus
+\[
+ H^*H=\begin{pmatrix}
+ d&b&b&b\\ b&d&h&h\\ b&h&d&h\\ b&h&h&d
+ \end{pmatrix},\qquad
+ G_{\rm common}=\begin{pmatrix}
+ d&\sqrt3 b\\ \sqrt3 b&d+2h
+ \end{pmatrix}.
+\]
+The least eigenvalue is $\min(d-h,d+h-\sqrt{h^2+3b^2})$.
+Its reciprocal square root gives the largest ratio of coefficient
+error to additive field error in a least-squares fit. The
+coefficient norm is Euclidean and the field norm is $L^2$ on
+the disk.
+
+\para{Enclosing the small eigenvalue}
+Let $U,V$ be independent uniform points on the unit disk and
+$e$ a unit vector. Average the plane-wave phase difference over
+both disks. Expanding the angular average $J_0$ and integrating
+the aperture radius gives, with $z=s^2/4$,
+\begin{align*}
+ g_\kappa&=\sum_{n=0}^\infty
+ \frac{(-1)^n z^{n+1}M_n}{(n!)^2(n+1)},\\
+ M_n&=\mathbb E|\kappa e+U-V|^{2n}
+ =\sum_{j=0}^n {n\choose j}^2\kappa^{2(n-j)}
+ \frac{{2j+2\choose j+1}}{(j+1)(j+2)} .
+\end{align*}
+In complex coordinates expand each power and its conjugate.
+Angular averaging keeps equal powers. Since
+$\mathbb E|U|^{2i}=1/(i+1)$, the remaining moment of $U-V$
+is the sum of $\binom{j}{i}^2/[(i+1)(j-i+1)]$.
+Binomial convolution gives the displayed factor.
+
+For $s\le2$ we have $z\le1$ and $|\kappa e+U-V|<20$.
+The terms decrease beyond order 86. At that truncation the
+entrywise error is at most $400^{87}/[(87!)^2\,88]$.
+Multiply by four for the eigenvalue error. Evaluate with rational
+arithmetic and integer square roots rounded down at spacing
+$10^{-20}$, charging one such unit for the subtracted radical.
+At $s=0.15$ we find $d\simeq0.0056092$, $|b|/d\simeq0.744144$
+and least eigenvalue above $0.00013586887$. The amplitude
+error gain is at most 85.79065902.
+
+\para{Why a profile is needed}
+Any bounded linear reading on a finite aperture has a compactly
+supported integrable representing kernel. Its Fourier transform
+is real analytic. Rejecting all illuminations on an open angular
+patch forces the transform to vanish there and hence everywhere.
+Exact linear rejection of arbitrary unwanted profiles would
+also discard the desired field.
+
+\newpage
+\section{A delay varies across a finite patch}
+Subtract the known equal in-phase pilots and divide out the
+common first-order phase factor of Section 225. The remaining
+angular multiplier $a(n)$ is affine. Its four values $q_i$ at
+the centers determine the value everywhere. For $v=p/\alpha$
+put
+\[
+ t=\frac{1-\sqrt{1-\alpha^2|v|^2}}{1-\sqrt{1-\alpha^2}},
+ \qquad w_0=1-t,\qquad w_j=(t+2v\cdot c_j)/3,\quad j>0 .
+\]
+The weights sum to one and reproduce $n$ since
+$\sum_{j>0}c_jc_j^T=3I/2$ and $\sum_{j>0}c_j=0$.
+Multiply the summed spectra by $w_i$ before transforming to
+form column $B_i$. Take an orthonormal basis $Q$ for the
+columns of $H$. Project the observed field with $Q^*$ and
+solve with $D=Q^*B$.
+
+On patch $j$, write $\Delta v=U/10$, $\Delta t=t-|c_j|^2$.
+For coordinate vector $e_j$,
+\[
+ |w-e_j|^2=\tfrac43\Delta t^2+\tfrac23|\Delta v|^2.
+\]
+Rationalizing shows $|t-|v|^2|<10^{-6}$ for $|v|\le1.1$.
+Each $\mathbb E|\Delta v|^2=0.005$. Summing the mean squared
+change in $|v|^2$ over all four patches gives $0.03+0.0004/3$.
+Add $2\,10^{-6}$ to its square root to cover the error in $t$.
+Thus $\sum_j\mathbb E|w-e_j|^2<0.232^2$. Plancherel bounds
+$\|B-H\|$ by 0.232. Each mean residual has norm below
+$\sqrt{4/3}\,(0.005001)<0.0058$. After extracting each central
+phase the exponential differs from one by at most $s|U\cdot x|$
+of rms at most $s/2$. Cauchy--Schwarz over four patches and
+integration over the unit aperture therefore give
+\[
+ \sigma_{\min}(D)\ge\sigma_{\min}(H)
+ -\min(0.232,s(0.0232+0.232s)/2).
+\]
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$s$ & km at 900 Hz & affine gain ceiling & quadrature\\
+\midrule
+0.15 & 79,602 & 136.86854445 & 82.71964\\
+0.50 & 265,340 & 5.26526226 & 4.46375\\
+1.00 & 530,680 & 2.99719241 & 2.15428\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $(1,2,3,4)$ at $s=0.15$, using $Q^*H$ gives maximum
+error 0.0443904. Solving with $D$ recovers its own synthetic
+data within $10^{-13}$. Angular and radial quadrature agrees
+on $D^*D$ to $10^{-11}$ at the two finest grids.
+An 80,000 km disk can select $s=0.15$ subdisks over
+899.1--900.9 Hz. The radial light time is 0.267 s. Spectral
+selection may need future samples. A causal trigger, a physical
+phase reference, target isolation and detector noise remain open.
+
+\para{The clock that cannot be fitted away}
+At zero delay let each pilot have an unknown constant phase
+error of magnitude at most $\delta$. Since $|e^{i\delta}-1|
+\le|\delta|$, subtraction of the nominal waves leaves field error
+at most $4\sqrt d\,\delta$. At $s=0.15$ we have $\sqrt d<0.075$.
+Divide by the phase slope $2\pi f$ to estimate delay in seconds.
+At 900 Hz the spurious delay vector has norm bounded by
+\[
+ \frac{137\cdot4\cdot0.075\,\delta}{2\pi\cdot900}
+ <10^{-9}\ {\rm s}\quad\text{if }\delta\le1.37\,10^{-7}\ {\rm rad}.
+\]
+This illustrative tolerance covers phase alone. A common launch
+time error has exactly the same first derivative as a common
+propagation delay because the weights sum to one. No aperture
+can distinguish those two effects without extra timing information.
 \newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
@@ -10977,9 +11318,9 @@ disturbs delivery to the next digit. Its numerical intervention
 cannot be implemented by shielding gravity.
 
 \para{What to build first}
-Translate a mirror at fixed angle as in Section 228.
-Test beam clearance and guide reactions before relying on the
-80 simulated writes of Section 230. Reverse tilt and trim.
+Calibrate mirror motion at fixed angle in Section 228.
+Reverse the support masses in Section 235. Test beam clearance,
+bond strength and guide reaction before loading both children.
 Then use two shielded balances. Reverse the
 source angle and independently exchange heavy and light cores in
 each wheel. The torque component odd under all three reversals
@@ -11005,8 +11346,8 @@ gain below $2.357\cdot10^{-63}$ in Section 197. For overlapping
 pumps Section 206 separates angular transfer from energy gain.
 Even with a probe in both ports a translated pump gives weaker
 gain below $1.248\cdot10^{-28}$ in Section 214. For complementary
-bands see Section 221. Four pilots track delay but the aperture
-limit of Section 232 leaves physical timing and gain open.
+bands see Section 221. Four coherent pilots admit a joint fit
+in Section 238. Causal readout and physical gain remain open.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
@@ -11034,6 +11375,8 @@ gravity-computer suspension --json
 gravity-computer pilots --delays-ns 1 2 3 4
 gravity-computer spot --incidence-deg 0
 gravity-computer collector --json
+gravity-computer head --imbalance 0
+gravity-computer array --size .15 --json
 \end{verbatim}
 
 \para{Where does the carry come from}
@@ -11060,14 +11403,11 @@ For the window of Section 176 a seed of 0.68 gives overlap
 m the overlap falls to 0.233596. Both commands succeed.
 Check \code{inputs\_in\_band} and phase separately.
 
-Packet follows the Gaussian in Section 182. Three fixed turns on
-arm one give a minimum width of $1/\sqrt7$ pump radii. Budget
-uses Section 185. Omit \code{--single} to pair the exposures in sample.
-Use tree for separation, shutter for timing, crossings for the pump
-budget, read for motion, line for run cost and forward for energy.
-Use dither, leveling and suspension for leakage, tilt and swing.
-Use bright, passband and pilots for translation, filtering and timing.
-Spot traces the mirror ray. Collector sizes the aperture.
+Packet follows the Gaussian of Section 182. Omit \code{--single} in
+sample to pair exposures. For a moving receiver use suspension
+for swing, spot for pointing and head for support torque. For
+timing, pilots combines readings, collector sizes the disk and
+array bounds the error in separating four known patterns.
 
 Use \code{--json} for the inputs and result. See \code{SDK.md}
 for controls and \code{results/sdk.txt} for values.
@@ -11175,7 +11515,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 631 standard-library reports across 57 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 643 standard-library reports across 58 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -11184,7 +11524,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 631 theorem reports across 57 Lean files. The Python suite runs 290 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 643 theorem reports across 58 Lean files. The Python suite runs 300 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

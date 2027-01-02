@@ -149,7 +149,19 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'moving':[r'^moving raised nm 9\.43060528$',
+    checks = {'head':[r'^head budget pNm .* 3\.288429318$',
+                        r'^head model 148\.5088 0\.2566101159 .* -170\.1623419 54\.6755228 -115\.4868191$',
+                        r'^head centroid pNm 3\.0507\d*e-07$',
+                        r'^head frequencies 0\.578267\d* 1\.58268\d*$',
+                        r'^head trial 1 76 0\.004 1\.0 20\.0 4 512 1 1 1 28 28 44 -3\.891',
+                        r'^head trial 0 76 0\.004 1\.0 20\.0 4 512 1 1 1 0 0 0 17\.809\d* \S+ 1675\.4',
+                        r'^head trial 0 76 0\.004 1\.0 20\.0 4 512 0 1 1 36 36 36 -18\.36',
+                        r'^head trial -1 76 0\.004 1\.0 20\.0 4 512 1 1 1 36 36 52 -3\.515',
+                        r'^head trial 0 69 0\.004 1\.0 20\.0 4 512 1 1 1 0 0 0 17\.806\d* \S+ 192\.68'],
+              'array':[r'^array disk 0\.15 79602\.02134 .* 0\.0001358688789 85\.79065902 136\.8685445$',
+                       r'^array fit 0\.15 24 \S+ 82\.71963745 0\.04439039059 \S+ 0\.7441440711$',
+                       r'^array fit 1\.0 24 \S+ 2\.154280139 0\.009408848444 '],
+              'moving':[r'^moving raised nm 9\.43060528$',
                          r'^moving raised 0\.004 1\.0 20\.0 8 1024 1 1 1 0 0 0 17\.788',
                          r'^moving raised 0\.004 1\.0 20\.0 8 1024 0 1 1 36 36 36 -18\.33',
                          r'^moving rational nm 8\.39718785 0\.0200719079 8\.41725976$',
@@ -268,7 +280,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK spot 1414\.19981 -0\.019446$',r'^SDK collector 0\.00613999046 883338\.612$',
+              'sdk':[r'^SDK head -115\.486819 0$',r'^SDK array 85\.790659 136\.868544$',
+                     r'^SDK spot 1414\.19981 -0\.019446$',r'^SDK collector 0\.00613999046 883338\.612$',
                      r'^SDK suspension 0\.550844078 1\.44112935 86\.1253154$',r'^SDK pilots 1\.67 1\.99$',
                      r'^SDK trim 1\.2765$',r'^SDK leveling 3\.9725 -2\.5135$',r'^SDK passband 1\.3665111e-31 6\.7203977e-29$',
                      r'^SDK dither 0\.087021707 90\.877432$',r'^SDK bright 1\.4336137e-29 1\.2476949e-28$',
@@ -491,6 +504,43 @@ def evidence():
     for page in (bright,paper,guide,sdk):
         require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
                 'Review the bound relative to the translated pump difference.')
+    sight = (ROOT/'docs/Head.md').read_text()
+    lab = (ROOT/'examples/head.html').read_text()
+    for page in (paper,guide,sdk,(ROOT/'docs/Array.md').read_text(),lab):
+        require('85.79065902' in page and '136.86854445' in page,
+                'Check the four-amplitude and finite-patch error ceilings.')
+    require(137*4*.075*1.37e-7 < 2*3.14159*900*1e-9 and '1.37 × 10⁻⁷' in (ROOT/'docs/Array.md').read_text()
+            and r'1.37\,10^{-7}' in paper,
+            'Check the one nanosecond phase tolerance.')
+    for page in (paper,guide,sight):
+        require(all(x in page for x in ('115.487','3.30','148.5088')),
+                'Check the one-sided pull, direct torque bound and mirror mass.')
+    for b,on,count,low in [('+1','On',28,44),('0','On',0,0),('0','Off',36,36),('−1','On',36,52)]:
+        symbol = b if b=='0' else '$'+b.replace('−','-')+'$'
+        require(f'| {b} | {on} | {count} | {count} | {low} |' in sight and
+                f'{symbol} & {on.lower()} & {count} & {count} & {low} &' in paper and
+                f'<td>{b}</td><td>{on}</td><td>{count}</td><td>{low}</td>' in lab,
+                'Check the bracket reversals and the gravity-off trial.')
+    rows = json.loads(re.search(r'^const rows=(.+)$',lab,re.M)[1])
+    require(rows[1][0]==.15 and rows[1][2]<.075**2 and rows[1][-1]<137,
+            'Check field norm and inverse gain at s=0.15.')
+    for source in ((ROOT/'results/array.txt').read_text(),replay):
+        disks = re.findall(r'^array disk (.+)$',source,re.M)
+        require([' '.join([str(float(row[0]))]+[f'{v:.10g}' for v in row[1:]]) for row in rows]==disks,
+                'Refresh the array from the SDK at each size.')
+    for source in ((ROOT/'results/head.txt').read_text(),replay):
+        words = re.findall(r'^head trial 0 76 word ([01]{4}) (.+)$',source,re.M)
+        require([label for label,_ in words]==[format(i,'04b') for i in range(16)],
+                'Check the companion bits for the suspended mirror.')
+        for label,raw in words:
+            a,b,u,v=map(int,label)
+            y=1-a*b
+            left,right=1-y*u,1-y*v
+            angles=[(2*bit-1)*0.3926990817 for bit in (y,left,right,1-left,1-right)]
+            row=list(map(float,raw.split()))
+            require(len(row)==10 and min(row[:5])>17 and
+                    max(abs(x-z) for x,z in zip(row[5:],angles))<.001,
+                    'Check the loaded mirror trial for '+label)
     moving = (ROOT/'docs/Moving.md').read_text()
     receiver = (ROOT/'examples/receiver.html').read_text()
     disk = (ROOT/'docs/Collector.md').read_text()
@@ -598,7 +648,8 @@ def evidence():
                  'gravity-computer dither --json','gravity-computer bright',
                  'gravity-computer leveling --json','gravity-computer passband --seconds 3600',
                  'gravity-computer suspension --json','gravity-computer pilots --delays-ns 1 2 3 4',
-                 'gravity-computer spot --incidence-deg 0','gravity-computer collector --json'):
+                 'gravity-computer spot --incidence-deg 0','gravity-computer collector --json',
+                 'gravity-computer head --imbalance 0','gravity-computer array --size .15 --json'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

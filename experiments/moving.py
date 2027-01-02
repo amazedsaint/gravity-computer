@@ -118,10 +118,13 @@ def expose(data,inc,shots,quad,raised):
     return np.tensordot(hold,drive,axes=1)
 
 
-def mechanics():
+def mechanics(profile=None,frequency=W):
     # Transverse displacement relative to the static clamp setting.
-    _,_,c,k,h=_wire(150)
-    m=np.array([[MASS,FIRST],[FIRST,INERTIA]])
+    if profile is None:
+        _,_,c,k,h=_wire(150)
+        m=np.array([[MASS,FIRST],[FIRST,INERTIA]])
+    else:
+        m,c,k,h=profile
     stiffness=k*np.outer([1,-c],[1,-c])+np.diag([0,h])
     a=np.zeros((8,8))
     a[:2,2:4]=np.eye(2)
@@ -131,18 +134,19 @@ def mechanics():
     # Last two states carry amplitude times cos and sin. The DC part of
     # Y=A(1-cos Wt) is applied through the two force columns.
     a[2:4,6]=a[2:4,0]
-    a[2,7]=.1*W
-    a[6,7],a[7,6]=-W,W
+    a[2,7]=.1*frequency
+    a[6,7],a[7,6]=-frequency,frequency
     thermal=KB*300*block_diag(np.linalg.inv(stiffness),np.linalg.inv(m))
     return a,thermal,stiffness[:,0]
 
 
-def run(load,inc,shift,shake,slow=8,fast=1024,mutual=True,noisy=False,quad=1,raw=False,raised=False):
+def run(load,inc,shift,shake,slow=8,fast=1024,mutual=True,noisy=False,quad=1,raw=False,raised=False,
+        profile=None, height=0., label=None, frequency=W):
     a,C,D,F=mounted_bath(N,100,500,1,RATES)
     assert np.linalg.norm(a@C+C@a.T+D)<1e-24
     gen=np.zeros((8*N,8*N))
     gen[:6*N]=np.hstack([a,F])
-    beam,cov,dc=mechanics()
+    beam,cov,dc=mechanics(profile,frequency)
     rng=np.random.default_rng(179)
     shots=np.random.default_rng(181) if noisy else None
     def sample(shape,mat):
@@ -173,6 +177,10 @@ def run(load,inc,shift,shake,slow=8,fast=1024,mutual=True,noisy=False,quad=1,raw
             angles=np.concatenate([q,yaw[:,None,2*N:3*N],yaw[:,None,N:2*N]],axis=1)
             speeds=np.concatenate([yaw[:,None,3*N:4*N],TIME*transverse[:,:,:,2],
                                    TIME*transverse[:,:,:,3],yaw[:,None,5*N:],yaw[:,None,4*N:5*N]],axis=1)
+            # For a raised attachment the optical origin is below the pin.
+            if height:
+                angles[:,1:3]+=height*angles[:,3:5]
+                speeds[:,1:3]+=height*speeds[:,3:5]
             data.append(np.concatenate([angles,dt*speeds],axis=1)[:,:,ids])
             peak=max(peak,abs(transverse[:,:,:,0]).max())
             lean=max(lean,abs(transverse[:,:,:,1]).max())
@@ -188,7 +196,7 @@ def run(load,inc,shift,shake,slow=8,fast=1024,mutual=True,noisy=False,quad=1,raw
                 zp=transverse@side[:4,:4].T
                 if active:
                     f[:,0]+=shake*dc
-                    arg=W*TIME*j*dt
+                    arg=frequency*TIME*j*dt
                     zp[:,0]+=shake*(side[:4,6]*np.cos(arg)+side[:4,7]*np.sin(arg))
                 zp+=f@side[:4,4:6].T+dz
                 return yp,zp,ref+(h-ref)*np.exp(-10*t)
@@ -214,11 +222,11 @@ def run(load,inc,shift,shake,slow=8,fast=1024,mutual=True,noisy=False,quad=1,raw
     latch=np.hstack(reads)*SIGNS
     err=abs(y-LEVEL*SIGNS)
     bad,miss=(y*SIGNS<0).sum(),(err>.001).sum()
-    print('moving raised' if raised else 'moving trial',inc,shift*1e6,round(shake*1e9,4),slow,fast,int(mutual),int(noisy),quad,
+    print(label or ('moving raised' if raised else 'moving trial'),inc,shift*1e6,round(shake*1e9,4),slow,fast,int(mutual),int(noisy),quad,
           bad,miss,(latch<10).sum(),*(f'{v:.8g}' for v in [latch.min(),err.max(),peak*1e9,lean*1e6]),flush=True)
     if raw:
         for i in range(16):
-            print('moving word',format(i,'04b'),*(f'{v:.7f}' for v in latch[i]),
+            print('moving word' if label is None else label+' word',format(i,'04b'),*(f'{v:.7f}' for v in latch[i]),
                   *(f'{v:.10f}' for v in y[i]))
     return latch,y,bad,miss
 

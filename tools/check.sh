@@ -83,6 +83,8 @@ python3 experiments/suspension_check.py
 python3 experiments/resonance/pilots.py
 python3 experiments/moving.py
 python3 experiments/resonance/collector.py
+python3 experiments/head_check.py
+python3 experiments/resonance/array_check.py
 python3 tools/sdk_examples.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py

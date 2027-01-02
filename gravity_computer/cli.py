@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import spot, collector, suspension, pilot_clock, leveling, passband, dither, bright, line_budget, forward_bound
+from . import head, pilot_array, spot, collector, suspension, pilot_clock, leveling, passband, dither, bright, line_budget, forward_bound
 from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
@@ -112,8 +112,17 @@ def main(argv=None):
                                        ('max-hz',900.9), ('fraction',.5)])]:
         for option,default in values:
             command.add_argument('--'+option,type=float,default=default)
+    bracket = cmds.add_parser('head', help='calculate the torque of seven pairs of bracket masses')
+    bracket.add_argument('--mass-g',type=float,default=500.)
+    bracket.add_argument('--imbalance',type=float,default=1.)
+    bracket.add_argument('--site',type=int,default=3)
+    bracket.add_argument('--yaw-urad',type=float,default=0.)
+    bracket.add_argument('--diameter-um',type=float,default=147.)
+    array = cmds.add_parser('array',help='separate four coherent pilots on a circular receiver')
+    array.add_argument('--size',type=float,default=.16)
+    array.add_argument('--frequency-hz',type=float,default=900.)
     for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe,
-                mount, lit, stage, band, fiber, clocks, ray, aperture):
+                mount, lit, stage, band, fiber, clocks, ray, aperture, bracket, array):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -126,6 +135,20 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'head':
+            part = head(**args)
+            data = asdict(part)
+            summary = (f"Bracket torque {part.total_pnm:.6g} pN m, "
+                       f"local {part.local_pnm:.6g}, other sites {part.other_pnm:.6g}. "
+                       f"Glass {part.glass_mg:.6g} mg, clamp space {part.clamp_mm:.6g} mm")
+        elif mode == 'array':
+            response = pilot_array(**args)
+            data = asdict(response)
+            guard = response.affine_gain_upper
+            bound = 'inconclusive' if guard is None else f'at most {guard}'
+            summary = (f"Radius {response.radius_km:.6g} km, "
+                       f"template gain at most {response.noise_gain_upper}, "
+                       f"affine error gain {bound}")
         elif mode == 'spot':
             point = spot(**args)
             data = asdict(point)

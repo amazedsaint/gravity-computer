@@ -191,6 +191,24 @@ class PublicationTests(unittest.TestCase):
     def test_trigger_radius(self):
         self.changed_text('examples/receiver.html','883,338.61','88,333.86',pub.evidence)
 
+    def test_head_bias(self):
+        self.changed_text('docs/Head.md','| +1 | On | 28 |','| +1 | On | 0 |',pub.evidence)
+
+    def test_head_pose(self):
+        self.changed_text('results/head.txt','-0.3926722705','0.3926722705',pub.evidence)
+
+    def test_head_controls(self):
+        self.changed_text('results/verification.txt','36 36 52 -3.515','36 36 51 -3.515',pub.evidence)
+
+    def test_trigger_ceiling(self):
+        self.changed_text('docs/Array.md','136.86854445','13.686854445',pub.evidence)
+
+    def test_array_test_vector(self):
+        self.changed_text('results/array.txt','array fit 0.15 24','array fit 0.15 12',pub.evidence)
+
+    def test_pilot_table(self):
+        self.changed_text('examples/head.html','79602.02134','796.02134',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)
