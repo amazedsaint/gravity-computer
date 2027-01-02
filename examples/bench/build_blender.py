@@ -173,6 +173,14 @@ for area in bpy.context.screen.areas:
         area.spaces.active.region_3d.view_perspective = 'CAMERA'
         area.spaces.active.overlay.show_overlays = False
         area.spaces.active.shading.color_type = 'MATERIAL'
+# Use only relative output paths in the shared scene and preview.
+scene.render.filepath = '//renders/'
+scene.render.use_stamp_filename = False
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        for space in area.spaces:
+            if space.type == 'FILE_BROWSER' and space.params:
+                space.params.directory = b'//'
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'balance.blend'))
 bpy.ops.export_scene.gltf(filepath=str(out/'balance.glb'), export_format='GLB',

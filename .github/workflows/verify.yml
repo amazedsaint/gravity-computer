@@ -21,7 +21,9 @@ jobs:
           python3 tools/publication.py
           python3 tools/test_publication.py
       - name: Check the single-wheel simulator and its controls
-        run: python3 examples/bench/reference.py --check
+        run: |
+          python3 examples/bench/reference.py --check
+          python3 examples/bench/check_assets.py
       - name: Build the CPU image
         run: docker build --tag gravity-replay .
       - name: Test the installed SDK outside the checkout
