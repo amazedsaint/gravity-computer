@@ -140,6 +140,15 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Detuning.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Detuning.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Detuning.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffraction.feedback' depends on axioms: [propext, Quot.sound]
+'Diffraction.firstPort' depends on axioms: [propext, Quot.sound]
+'Diffraction.secondPort' depends on axioms: [propext, Quot.sound]
+'Diffraction.binary' depends on axioms: [propext]
+'Diffraction.decay' depends on axioms: [propext, Quot.sound]
+'Diffraction.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffraction.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffraction.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diffraction.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Emission.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Emission.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Emission.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -560,7 +569,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 560 theorem reports across 50 Lean files.
+Verified 569 theorem reports across 51 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -2004,6 +2013,31 @@ signed finite exposure 1 4 12.8155260249
 signed finite exposure 1 8 12.8155260249
 signed finite exposure 1 16 12.8155260249
 signed finite exposure 1 32 12.8155260249
+depth single joint 1 7/17 0.5823232316
+depth single joint 2 14/51 0.5490196078
+depth single joint 8 896/37179 0.3855940181
+depth single joint 64 64563604257983430656/19457541648324237413061144839259 0.01425146988
+cap modulus coefficient ratio 2.786425697 6.752222995e-08 2.525771797e-36
+energy threshold strength 4.554209603e+45 9.351630563e-30
+SI depth two 2.437800798e-55
+cone fourth powers 16 0.159154943092 0.238732414638
+cone fourth powers 32 0.159154943092 0.238732414638
+diffract dark 12 64 14 0.00490001536 0 0 0 0 0 0 0 2.22044605e-16 0
+diffract unloaded 12 64 14 0.00490001536 9.41862426e-05 9.51349378e-05 0 0 0 0 1.394855e-07 4.4408921e-16 5.89802031e-16
+diffract coarse 16 96 14 0.0048779378 8.24430856e-05 8.27482539e-05 6.76090758e-09 6.56804978e-09 6.09757312e-09 6.57011708e-09 1.45807125e-07 2.22044605e-16 2.81042281e-16
+diffract mesh 24 96 14 0.00487785533 8.14074371e-05 8.13987093e-05 6.60066353e-09 6.46205492e-09 5.95056984e-09 6.48805472e-09 1.49547669e-07 2.22044605e-16 3.94775656e-16
+diffract time 24 192 14 0.00487785533 8.14071944e-05 8.13984666e-05 6.60063095e-09 6.46202791e-09 5.95056181e-09 6.4880274e-09 1.46641504e-07 2.22044605e-16 3.94775656e-16
+diffract box 32 192 18 0.00487785533 8.1406317e-05 8.13969028e-05 6.60065907e-09 6.46227642e-09 5.95073164e-09 6.48817817e-09 1.46638321e-07 2.22044605e-16 5.97325897e-16
+relative mesh time box 0.02470407 4.936265e-06 3.845596e-05
+box skew ppm target 0.8 8.16319867 12.13332950
+box skew ppm target 100.0 1019.36799185 -11.28557731
+bins box optimum direct 2 10101.01010101 10101.01010101 10101.01010101
+bins box optimum direct 4 5076.14213198 5050.63388335 5050.63388335
+bins box optimum direct 8 2544.52926209 2525.33304639 2525.33304639
+bins box optimum direct 12 1697.79286927 1683.55735252 1683.55735252
+bins box optimum direct 2500 8.16319867 8.08108293 8.08108293
+box ppm drive noisy latch union 9.79582241 10.80833811 10.01678967 1.5019321e-25
+Bernstein linear half exponents 67.97765324535835 219.6238373287169
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2012,6 +2046,10 @@ SDK wave nominal 0.999820 0.678880 0.679592 True
 SDK wave far 0.233596 0.158612 0.158779 False
 SDK packet alternate False 0.088045 -17.024595
 SDK packet alternate True 0.343393 -25.680245
+SDK budget terminal 7.84434e-74
+SDK sample single paired -2.303923 12.830070
+SDK tree terminal 2.4378e-55
+SDK shutter ppm 8.163199
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2844,6 +2882,14 @@ test_malformed_inputs (test_diagnostics.DiagnosticTests.test_malformed_inputs) .
 test_orthogonal_history_fails_on_one_port (test_diagnostics.DiagnosticTests.test_orthogonal_history_fails_on_one_port) ... ok
 test_pump_archive (test_diagnostics.DiagnosticTests.test_pump_archive) ... ok
 test_sharp_bound_and_sign (test_diagnostics.DiagnosticTests.test_sharp_bound_and_sign) ... ok
+test_bad_arguments (test_diffraction.DiffractionTest.test_bad_arguments) ... ok
+test_branching (test_diffraction.DiffractionTest.test_branching) ... ok
+test_cli (test_diffraction.DiffractionTest.test_cli) ... ok
+test_dark (test_diffraction.DiffractionTest.test_dark) ... ok
+test_feedback (test_diffraction.DiffractionTest.test_feedback) ... ok
+test_physical_scale (test_diffraction.DiffractionTest.test_physical_scale) ... ok
+test_shutters (test_diffraction.DiffractionTest.test_shutters) ... ok
+test_two_signs (test_diffraction.DiffractionTest.test_two_signs) ... ok
 test_direct (test_emission.FiniteSource.test_direct) ... ok
 test_margins (test_emission.FiniteSource.test_margins) ... ok
 test_port_fields (test_emission.FiniteSource.test_port_fields) ... ok
@@ -3009,7 +3055,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 231 tests in 7.933s
+Ran 239 tests in 7.982s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

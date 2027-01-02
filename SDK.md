@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-Addition and the energy bound need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree and shutter commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -90,6 +90,24 @@ print(sample(440, 440))                # zero within roundoff
 
 Mirror angles are in microradians. A finite exposure integrates a uniform shutter ending at the specified sample time on the right and earlier by the skew on the left. Use `speed_urad_s` for a common angular speed, `spacing_ms` for the two-exposure spacing and `weight` for the late fraction. Angles are specified at time zero. The result is the instantaneous target before electrical tracking.
 
+## Bound the effect of arbitrary flicker
+
+~~~sh
+gravity-computer shutter
+gravity-computer shutter --skew-us 0.8 --width-us 2000 --extra-tv 0.00008 --json
+~~~
+
+Each beam may vary independently within 2% of nominal. The two halves of one detector receive the same illumination through shifted rectangular shutters. The largest fractional deviation of either half from the pair mean is 8.163199 ppm for 0.8 µs skew. The second command allows 0.00008 additional total variation distance between normalized kernels, giving 9.795822 ppm. This is a power imbalance before residual gains. The corresponding voltage depends on the mirror angles.
+
+~~~python
+from gravity_computer import shutter, optimal_mismatch
+
+print(shutter(100))             # 100 µs skew, about 1019 ppm
+print(optimal_mismatch(2500))   # 8.081083 ppm with an optimal taper
+~~~
+
+The optimum assumes one common exposure shape displaced by at most one bin, with an even number of bins across the exposure. Use ripple as a fraction, such as 0.02. These estimates alone do not constrain photon noise.
+
 ## Ask which waves arrive
 
 ~~~sh
@@ -158,6 +176,31 @@ print(action[[3, 5, 8, 10, 13, 15]]**.5, drift)
 The bound uses dimensionless strength μ = k W M² / 2, where M controls the largest entrance norm on the specified points, lines, planes and volume. The default roll tangents are −1 and −5/3. The `--standard` option uses 3 and 1. Above the respective limits of 1/280 and 1/1792 both ratios are `None` in Python or `null` in JSON. An inconclusive estimate does not predict amplification.
 
 The periodic simulation needs the transport extra. Its argument β = k W |h|² / 2 uses the Gaussian peak h, so μ = π^(3/2) β for equal incident peaks. It has no entrance cutoff. The returned actions are relative to the original shared pump. The example reads the two links followed by the four terminals. Compare `load=False`, `seed=0.` and `exchange=False` separately. These dimensionless stress tests omit metric backreaction.
+
+## Follow the difference between two symbols
+
+~~~sh
+gravity-computer tree --json
+gravity-computer tree --depth 64 --energy-j 4.77e18 --frequency-hz 900 --radius .001
+~~~
+
+Change one incident pulse and leave every other channel untouched. In a flat wave model with cubic sources, tree bounds the outgoing difference relative to the input difference. The norm weights both frequency signs by angular wavenumber. Depth is the shortest directed path from the changed channel. Include edges through shared pumps. The joint bound uses at most two to the power of depth separate receivers.
+
+The default example gives 2.4378 × 10⁻⁵⁵ per terminal at depth two. Each initial packet has positive frequency and fits in a wavevector ball of radius 0.001 times the central angular wavenumber. The energy limit applies per channel. The sum of absolute coefficient bounds may reach 14 per equation and 6 on the data row, with no data term feeding itself there.
+
+~~~python
+from gravity_computer import separation, wave_tree
+from gravity_computer.diffraction import propagate
+
+print(separation(1/112, 2).per_channel)  # 14/51 within roundoff
+print(wave_tree(4.77e18, 900, .001, 64).log10_per_channel)
+norm, negative, strength, drift, balance = propagate(nodes=24, steps=96)
+print(norm[[3, 5, 8, 10, 13, 15]], negative[3], drift, balance)
+~~~
+
+For direct use, strength is k²M²/4 with M the largest initial norm in either trial. Above 1/112 all ceilings are null. A positive ceiling can round to zero at great depth. Read the base-ten logarithm in that case. Zero strength has no finite logarithm.
+
+The simulation uses the transport extra. It evolves sixteen coupled fields at kW=6 with peak 0.004 and Gaussian profiles on a periodic envelope grid. Its normalization is the initial shared pump. The last two values track total signed charge and the data minus links plus terminals balance. Compare seed=0 and load=False. This finite simulation has different initial conditions from the frequency-limited energy example.
 
 ## Save a reproducible measurement
 

@@ -120,6 +120,8 @@ When an error follows the beam, each detector can measure how much light arrived
 
 Beam powers cancel from the sign only when both halves see matching illumination. A [timing experiment](docs/Sampling.md) reads the two halves 100 µs apart under 100 Hz ripple. A stationary positive twist then gives −2.303923. Two exposures 5 ms apart give 12.830070. The [finite exposure check](results/sampling.txt) allows mirror motion but leaves little room for electrical drift.
 
+For arbitrary flicker within ±2%, [open both halves for 2 ms](docs/Shutter.md). The important measurement is the area where the two normalized shutter responses disagree. A displacement of 0.8 µs between ideal boxes gives at most 8.163199 ppm relative imbalance. The [optimal taper](results/shutter.txt) gives 8.081083 ppm. At 100 µs, two timed bursts instead give −11.285577. The conditional latch margin with photon counting is below a millivolt. Measure the actual shutter, mirror speed and charge noise before relying on it.
+
 ### Which force carried the information?
 
 An [electrical imitation](docs/Controls.md) gives every correct write with gravity absent. A blinded mass exchange makes a stronger test than a truth table. Keep the conducting shells fixed and independently reverse source orientation and the mass contrasts in source and receiver. The torque component odd under all three operations should change from −72.07 pN m at 25 cm to −12.04 pN m at 30 cm. Sham exchanges, charge and tilt measurements bound other effects with the same symmetry. [Try the reversals](examples/controls.html).
@@ -423,7 +425,13 @@ Let the input cross two Gaussian pump waves. In [weak cubic transport](docs/Shap
 
 A link is both a parent output and an input to a pumped receiver. In the [coupled calculation](docs/Budget.md) the same wave appears in both equations. Nine pumps and the original seed supply sixteen traveling fields. The child pumps can transfer energy back into each link. At a dimensionless drive of 0.03 the first link norm increases from 0.052615 to 0.052823 under load. [Disconnect the child pumps](examples/budget.html) and both children go dark.
 
-The [exact geometry](results/budget.txt) also gives an obstruction. For half-angle tangents −1 and −5/3 and strength μ ≤ 1/280, the terminal norm is at most 252/650183 of the initial data norm, even with arbitrary real diagonal phase shifts. This controls all regular solutions of the selected transport equations with the stated entrance bounds. The grid calculation independently tests Gaussian pulses. Diffraction and pump stress still require a metric evolution.
+The [exact geometry](results/budget.txt) also gives an obstruction. For half-angle tangents −1 and −5/3 and strength μ ≤ 1/280, the terminal norm is at most 252/650183 of the initial data norm, even with arbitrary real diagonal phase shifts. This controls all regular solutions of the selected transport equations with the stated entrance bounds. The grid calculation independently tests Gaussian pulses. A straight ray never spreads. How much of this conclusion survives when each beam can diffract?
+
+### Can a bright output still lose the message?
+
+Send two different inputs with exactly the same pumps. The [causal wave calculation](docs/Diffraction.md) bounds the difference between the two outgoing fields. For local cubic sources with bounded coefficients and weak incident waves the first link retains at most 7/17 of the initial difference. Each of four terminals retains at most 14/51. Even across a full binary generation the joint bound falls below 0.014252 after 64 steps. [Vary the depth](examples/diffraction.html) to see why the number of branches cannot make up for this loss.
+
+The [two-sign simulation](results/diffraction.txt) follows both children and recovers four nonzero terminal ratios between 5.9507 and 6.6007 in units of 10⁻⁹. This model freezes the coupling. Keeping the momentum dependence in the vacuum Einstein equations gives a separate bound below 2.526 × 10⁻³⁶ for one signed cubic term in the specified 900 Hz example. The full retarded interaction through two events remains open.
 
 ### Will a finite packet reach both children?
 
@@ -531,7 +539,7 @@ The four inputs are 0, 1, 1, 0. We have deliberately weakened the first pulse an
 
 ### Run the research SDK
 
-Start with the [installed package](SDK.md). Six calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. Only the addition executes an arithmetic circuit.
+Start with the [installed package](SDK.md). Eight calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Only the addition executes an arithmetic circuit.
 
 Use Python 3.10 or later. The following examples run from this checkout with the standard library. Install the package for other projects with `python3 -m pip install .`. For the spectral relay, install NumPy as well with `python3 -m pip install '.[relay]'`.
 
@@ -558,7 +566,8 @@ python3 -m examples.screen
 | [gravity_computer.packet_link](docs/PacketLink.md) | Project a finite TT pulse in space or spectrum and drive the conditional children |
 | [gravity_computer.shape](docs/Shape.md) | Propagate centered Gaussian precision matrices and calculate the two-selection norm |
 | [gravity_computer.budget](docs/Budget.md) | Bound a loaded sixteen-wave system from an energy and bandwidth limit, or evolve Gaussian pulses |
-| [gravity_computer.sampling](docs/Sampling.md) | Expose a false sign under synchronized illumination ripple and test paired measurements |
+| [gravity_computer.diffraction](docs/Diffraction.md) | Bound the separation of two symbols at arbitrary distance and simulate the loaded wave equation |
+| [gravity_computer.sampling](docs/Sampling.md) | Test paired measurements and [bound arbitrary flicker](docs/Shutter.md) |
 | [gravity_computer.handoff.cross_drive](docs/CrossRead.md) | Compare four simultaneous diode currents under independent illumination and gain errors |
 | [gravity_computer.beam_swap](docs/BeamSwap.md) | Compare two mirrors through alternating detector paths |
 | [gravity_computer.exchange](docs/Exchange.md) | Track all six wave amplitudes, including pump depletion and exchange |
@@ -621,6 +630,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Window.lean](formal/Window.lean) | 8 | Detector exchange, affine pedestal cancellation, axial dispersion, spin and overlap identities |
 | [Shape.lean](formal/Shape.lean) | 8 | Moving centers, Gaussian squares, fixed axes, shift costs and four-current comparison |
 | [Budget.lean](formal/Budget.lean) | 8 | Feedback elimination, scaled terminal ceilings, empty seed and sampling identities |
+| [Diffraction.lean](formal/Diffraction.lean) | 9 | Frequency signs, cubic differences, scaled feedback, branch decay and detector products |
 | [Reference.lean](formal/Reference.lean) | 7 | Frame reaction and common-mode subtraction, forced exchange, action balances and characteristic determinant |
 | [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
 | [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
@@ -640,7 +650,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 560 statements across 50 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **589** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 231 unit tests run in the CPU suite.
+The standard-library suite checks 569 statements across 51 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **598** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 239 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `python3 tools/publication.py --build` from the repository root. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

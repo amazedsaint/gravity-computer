@@ -56,4 +56,6 @@ Budget 20 ms common processing delay, a 10 ms wait for the next sample and the w
 
 Use a common tilt stage, two independent intensity modulators and the four calibrated current channels. With beam paths enclosed, inject the power ripple, sweep its phase through a full cycle and compare one exposure with two. Save raw currents, sample timestamps and held voltage. Also set equal mirror angles, turn modulation off, and move the frequency continuously through 100 Hz. Failure to reproduce the single-exposure error calls for measuring the actual filter and delay before interpreting the paired result.
 
+When the frequency is unknown, try a [single 2 ms exposure](Shutter.md) and measure the mismatch between the two shutters directly. It requires tighter alignment in time but accepts arbitrary flicker within the power limits.
+
 A prototype can use synchronized sampling at 200 exposures per second per half and four local pairs of storage capacitors. Measure gain, droop, charge injection and timing under illumination before adding the multipliers. Allow roughly USD 200–800 for timing and modulation electronics if a programmable optical source and four-channel acquisition are available. This is a planning estimate in addition to the optical setup. No physical measurement is reported. A suspended receiver still needs the [torque attribution controls](Controls.md).

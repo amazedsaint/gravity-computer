@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample
+from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree
 
 
 def main(argv=None):
@@ -41,7 +41,17 @@ def main(argv=None):
     clock.add_argument('--ripple', type=float, default=.02)
     clock.add_argument('--phase-rad', type=float, default=0.)
     clock.add_argument('--exposure-us', type=float, default=0.)
-    for sub in (circuit, mirror, packet, path, energy, clock):
+    tree = cmds.add_parser('tree', help='bound symbol separation in a local cubic wave model')
+    tree.add_argument('--energy-j', type=float, default=4.77e18, help='per incident channel')
+    tree.add_argument('--frequency-hz', type=float, default=900.)
+    tree.add_argument('--radius', type=float, default=.001, help='fractional Fourier radius')
+    tree.add_argument('--depth', type=int, default=2, help='minimum graph distance')
+    box = cmds.add_parser('shutter', help='bound illumination mismatch for rectangular exposures')
+    box.add_argument('--skew-us', type=float, default=.8)
+    box.add_argument('--width-us', type=float, default=2000.)
+    box.add_argument('--ripple', type=float, default=.02)
+    box.add_argument('--extra-tv', type=float, default=0.)
+    for sub in (circuit, mirror, packet, path, energy, clock, tree, box):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -54,6 +64,20 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'tree':
+            bound = wave_tree(**args)
+            data = asdict(bound)
+            if bound.per_channel is None:
+                summary = "Outside sufficient range. No separation bound."
+            elif bound.per_channel == 0 and bound.strength:
+                summary = f"Per-channel ceiling log10 ratio {bound.log10_per_channel:.6g}"
+            else:
+                summary = (f"Separation ceilings per channel {bound.per_channel:.6g}, "
+                           f"binary group {bound.joint_binary:.6g}")
+        elif mode == 'shutter':
+            value = shutter(**args)
+            data = dict(mismatch_ppm=value)
+            summary = f"Relative illumination mismatch at most {value:.6f} ppm"
         elif mode == 'budget':
             bound = from_energy(**args)
             data = asdict(bound)

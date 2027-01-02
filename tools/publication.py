@@ -149,7 +149,19 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'budget':[r'^fork standard lines planes retained gap False 30 348 326 88448/17265625$',
+    checks = {'diffraction':[r'^depth single joint 1 7/17 0\.5823232316$',
+                            r'^depth single joint 2 14/51 0\.5490196078$',
+                            r'^depth single joint 64 \S+ 0\.01425146988$',
+                            r'^cap modulus coefficient ratio 2\.786425697 6\.752222995e-08 2\.525771797e-36$',
+                            r'^SI depth two 2\.437800798e-55$',
+                            r'^cone fourth powers 32 0\.159154943092 0\.238732414638$',
+                            r'^diffract dark 12 64 14 \S+ 0 0 0 0 0 0 0 ',
+                            r'^diffract unloaded 12 64 14 \S+ \S+ \S+ 0 0 0 0 '],
+              'shutter':[r'^box skew ppm target 0\.8 8\.16319867 12\.13332950$',
+                         r'^box skew ppm target 100\.0 1019\.36799185 -11\.28557731$',
+                         r'^bins box optimum direct 2500 8\.16319867 8\.08108293 8\.08108293$',
+                         r'^box ppm drive noisy latch union 9\.79582241 10\.80833811 10\.01678967 1\.5019321e-25$'],
+              'budget':[r'^fork standard lines planes retained gap False 30 348 326 88448/17265625$',
                        r'^fork standard lines planes retained gap True 30 343 340 72576/3453125$',
                        r'^exact strength link terminal 1/280 12810/650183 252/650183$',
                        r'^exact strength link terminal 1/1792 168504/56334493 504/56334493$',
@@ -170,7 +182,9 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK packet alternate False 0\.088045 -17\.024595$',
+              'sdk':[r'^SDK tree terminal 2\.4378e-55$',r'^SDK shutter ppm 8\.163199$',
+                     r'^SDK budget terminal 7\.84434e-74$',r'^SDK sample single paired -2\.303923 12\.830070$',
+                     r'^SDK packet alternate False 0\.088045 -17\.024595$',
                      r'^SDK packet alternate True 0\.343393 -25\.680245$',
                      r'^SDK sum 1000 53 42 0\.0$',r'^SDK balance limited 7\.821 ',
                      r'^SDK wave nominal 0\.999820 0\.678880 0\.679592 True$',
@@ -292,11 +306,29 @@ def evidence():
             require(drive and all(f'{float(drive[1]):.6f}' in page.replace('−','-')
                                   for page in (timing,guide,paper,sdk)),
                     'Check the timing sign and the paired readout.')
+    wave = (ROOT/'docs/Diffraction.md').read_text()
+    shutter = (ROOT/'docs/Shutter.md').read_text()
+    for source in ((ROOT/'results/diffraction.txt').read_text(),replay):
+        run = re.search(r'^diffract box 32 192 18 (.*)$',source,re.M)
+        require(run and len(run[1].split())==10,'Check the two-sign wave evolution.')
+        fields = list(map(float,run[1].split()))
+        require(0 < fields[7] < fields[1] and max(fields[-2:])<1e-10,
+                'Review negative frequency and the signed charge identities.')
+        for page in (paper,guide,wave):
+            require(all(f'{x*1e9:.4f}' in page for x in (min(fields[3:7]),max(fields[3:7])))
+                    and '14/51' in page and '2.526' in page,
+                    'Review terminal range, separation and vacuum scattering term.')
+    for page in (paper,guide,shutter):
+        require(all(v in page.replace('−','-') for v in ('-11.285577','8.163199','8.081083')),
+                'Review the shutter optimum and reversed optical target.')
+    require(all('10.0167' in p and '10.808338' in p for p in (paper,shutter)),
+            'Review the conditional count margin.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
                  'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed',
-                 'gravity-computer budget --json','gravity-computer sample --single'):
+                 'gravity-computer budget --json','gravity-computer sample --single',
+                 'gravity-computer tree --json','gravity-computer shutter'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

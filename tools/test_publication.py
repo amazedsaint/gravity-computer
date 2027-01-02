@@ -68,6 +68,18 @@ class PublicationTests(unittest.TestCase):
     def test_ripple_sign(self):
         self.changed_text('docs/Sampling.md','−2.303923','+2.303923',pub.evidence)
 
+    def test_diffracting_terminal(self):
+        self.changed_text('docs/Diffraction.md','5.9507','7.9507',pub.evidence)
+
+    def test_vacuum_term(self):
+        self.changed_text('results/diffraction.txt','2.525771797e-36','2.525771797e-12',pub.evidence)
+
+    def test_shutter_sign(self):
+        self.changed_text('docs/Shutter.md','−11.285577','+11.285577',pub.evidence)
+
+    def test_photon_margin(self):
+        self.changed_text('docs/Shutter.md','10.0167','11.0167',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

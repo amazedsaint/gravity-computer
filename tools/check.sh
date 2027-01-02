@@ -67,6 +67,8 @@ python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
 python3 experiments/budget.py
 python3 experiments/sampling.py
+python3 experiments/diffraction.py
+python3 experiments/shutter.py
 python3 tools/sdk_examples.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py

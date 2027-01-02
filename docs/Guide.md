@@ -57,6 +57,8 @@ In [Keep the sign](../examples/shape.html), keep the mirrors still and change th
 
 Now [delay the left halves](../examples/budget.html). With one exposure and 100 µs of skew the two halves see slightly different illumination. The error repeats every 10 ms. Change the ripple phase and watch the sign. Select **Two exposures** to average opposite parts of the cycle before multiplying. The [timing margin](Sampling.md) explains why this control needs a limit on mirror speed.
 
+Try [Make a mirror lie](../examples/diffraction.html). The powers now change in short bursts. Select 100 µs, then 0.8 µs. The two mirrors never move. The [shutter calculation](Shutter.md) uses only the size of the power changes and the overlap of the two exposures.
+
 ## Find out which force did the computing
 
 Turning off gravity in a simulation is easy. Turning it off on a laboratory bench is impossible. A separate [charge model](Controls.md) makes the point uncomfortable. It can produce all 80 correct writes with gravity absent.
@@ -92,5 +94,7 @@ In [Catch a spreading wave](../examples/window.html), start with **Nominal**. Th
 In [Keep the pulse wide](../examples/shape.html) the pump samples the arriving field itself. Follow arm one for 64 crossings. With fixed rolls the narrowest width is 0.088045 of a pump radius. Alternating rolls gives 0.343393. Look at the norm column before deciding which to use. The [line integral](Shape.md) explains why the wider pulse can be weaker.
 
 In [Connect both children](../examples/budget.html), choose **Stronger drive**. The first link reads 0.052823. Turn the children off at the same drive. The link falls to 0.052615. A child can put energy into its own input. Compare all four terminals with the unit seed before declaring success. The [loaded calculation](Budget.md) tracks every field and gives a separate small-field obstruction.
+
+For a wave that spreads, try [Listen for a difference](../examples/diffraction.html). Imagine subtracting two runs with opposite data pulses. At depth two, each of four outputs retains at most 14/51 of the input difference in this model. Drag the slider to 64. Combining all the outputs still leaves less than 1.43%. The [derivation](Diffraction.md) counts every path through a pump and explains where the model departs from gravity.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

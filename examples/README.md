@@ -17,6 +17,7 @@ For the wave experiments, start by assuming that the paths supply exactly what a
 | [What can a receiver keep?](window.html) | Exchange optical paths or change the flight length and clock | Compare detector errors with beam errors. Watch a frequency-matched packet miss the receiver. |
 | [What survives a handoff?](shape.html) | Choose a branch and depth or change detector illumination | A wider packet can lose more signal. Detector imbalance can imitate a twist. |
 | [What changes under load?](budget.html) | Disconnect both children or vary the ripple phase | A powered receiver can feed its input. A delayed reading can reverse a twist. |
+| [How much of the message survives?](diffraction.html) | Change the number of wave interactions and shift the shutter | Even the combined signal fades. Two light bursts can reverse the readout. |
 | [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
 
 [Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)

@@ -37,6 +37,8 @@ def check(wheel, numerical):
         assert result['version']==version and result['result']['bits']=='1000'
         assert 'width' in run(cli,'add','5','3','--width','2',status=2)
         assert '7.84434e-74' in run(cli,'budget')
+        assert '8.163199' in run(cli,'shutter')
+        assert '2.4378e-55' in run(cli,'tree')
         if numerical:
             # An outer virtualenv may hold the dependencies. Expose its
             # library directories after the installed wheel, never the checkout.
