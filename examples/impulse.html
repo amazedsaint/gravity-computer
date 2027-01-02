@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catch the peak · Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#163944;font:16px/1.5 system-ui,sans-serif}
+main{max-width:945px;padding:34px 18px;margin:auto}h1{font:normal clamp(2.4rem,6vw,4.3rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.15em 0}
+h2{font:normal 24px Georgia,serif;margin:0 0 12px}.cap{letter-spacing:.09em;text-transform:uppercase;color:#0b7465;font-size:.78rem;font-weight:bold}
+section{padding:23px;background:white;border-radius:13px;border:1px solid #d7dedb;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin:24px 0}
+input[type=range],svg{display:block;width:100%;margin:.6em 0 1.3em}input{accent-color:#147261}
+label{display:block}select,button{font:inherit;color:inherit;border:1px solid #609187;border-radius:6px;padding:.38em .67em;background:#f4faf5}
+output{float:right;font-variant-numeric:tabular-nums;font-weight:600}
+button{cursor:pointer;margin-top:1em}aside{padding:1em 0;border-top:1px solid #9aa}.result{margin-top:12px;background:#ecf6f0;border-radius:8px;padding:12px}
+.result.fail{background:#fff0db}.values{font:600 15px/2 monospace}
+.small{font-size:.92rem}.big{font:normal 25px Georgia,serif;margin:.2em 0}
+@media(max-width:710px){.grid{grid-template-columns:1fr}section{padding:16px}}
+</style>
+<main>
+<div class="cap">Gravity computer · Optical and mechanical model</div>
+<h1>Catch the peak</h1>
+<p>A short light pulse pushes a mirror. A powered cavity reads the motion a few microseconds later. Try arriving early and watch how much of the signal reaches the next two layers.</p>
+<div class="grid">
+<section>
+<h2>Set the clock</h2>
+<label>Active controls &nbsp; <select id="n"><option>0</option><option>0.1</option><option>0.95</option><option selected>1</option><option>1.1</option><option>1.9</option><option>2</option><option>2.1</option></select></label>
+<p class="small">Signed probe energy <output id="signal"></output></p>
+<label>Read delay <output id="lag"></output><input id="d" type="range" min=".2" max="2" step=".01" value="1"></label>
+<label>Laser detuning error <output id="err"></output><input id="shift" type="range" min="-.5" max=".5" step=".005" value=".005"></label>
+<label><input type="checkbox" id="imb" checked> 100 ppm drive imbalance</label>
+<button id="reset">Restore design timing</button>
+</section>
+<section>
+<h2>Mirror response to one impulse</h2>
+<svg viewBox="0 0 365 139" role="img" aria-label="Critical oscillator response versus delay with read window">
+<path d="M15 10 V113 H352" stroke="#aec1be" fill="none"/>
+<path d="M15 13 H352" stroke="#aec1be" stroke-dasharray="4,4"/>
+<rect id="window" width="16" height="103" y="10" fill="#f5c68c"/>
+<path id="curve" stroke="#12695f" stroke-width="3" fill="none"/>
+<circle id="mark" r="5" fill="#b35024"/>
+<g font-size="12" fill="#163944"><text x="15" y="132">0</text><text x="175" y="132" text-anchor="middle">3.18 µs</text><text x="335" y="132" text-anchor="end">6.37 µs</text></g>
+</svg>
+<div id="list" aria-live="polite"></div>
+<p class="small">Signed energies use one input pulse as the unit. Positive means true. The two children receive opposite companion bits. All four grandchildren receive a true companion.</p>
+</section>
+</div>
+<aside><strong>What is tested?</strong> The incident energy comes from three finite Gaussian modes in a model of a gravitationally shifted probe. Each transistor uses two pumped pairs of cavities. Its optical force drives two descendants. The clock supplies timing independently of the word. The design tolerates a 0.01 timing shift and 0.005 detuning error under the stated assumptions.</aside>
+<aside><strong>Physical limit.</strong> The calculation omits direct gravitational disturbances of the children. A nearby radial receiver fails that test. Only the first optical signal responds to a gravitational source. At 13.29 µJ per powered gate, the energy supply is external. No gravity-only cascade is implied.</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),h=.1,N=512,root=Math.sqrt(3);
+// Quadrature moments of each force packet from gravity_computer.impulse.incident,
+// sum exp(t)*v and sum t*exp(t)*v in mechanical time.
+const packet=[[1.000000000504,3.23e-11],[.974572779787,-1.117e-10],[.993125483887,-3.747e-10],[.999970654351,-7.693e-10],[.967539134462,-1.857e-9],[-.942058587293,-1.620e-9],[-.999881918107,1.571e-9],[-.942022510935,4.898e-9]];
+const times=Array.from({length:2*N+1},(_,j)=>h*(j/(2*N)-.5));
+const s=times.map(t=>Math.sqrt(2/h)*Math.cos(Math.PI*t/h));
+function moments(flow){
+ let a=0,b=0;
+ flow.forEach((f,j)=>{const t=times[2*j],v=(j===0||j===N?1:j%2?4:2)*h/(3*N)*f*Math.exp(t);a+=v;b+=t*v});
+ return [a,b];
+}
+const bias=moments(Array.from({length:N+1},(_,k)=>s[2*k]**2));
+const H=t=>t*Math.exp(1-t);
+$('curve').setAttribute('d',Array.from({length:211},(_,j)=>(j?'L':'M')+(15+1.6*j)+' '+(113-100*H(j/100))).join(' '));
+function run(){
+ const shift=+$('shift').value,lag=+$('d').value,eps=$('imb').checked?.0001:0;
+ const pulse=packet[$('n').selectedIndex];
+ const [a,b]=[lag-h/2, Math.exp(1-lag+h/2)/root];
+ function read([u,v]){
+  let y=[(a*u-v)*b,((1-a)*u+v)*b,0,0,0,0];
+  const powers=[],dt=h/N;
+  function rhs([x,w,r,i,z,j],k){
+   const p=37.4407632472*((1+eps)*(r*r+i*i)-(1-eps)*(z*z+j*j));
+   return [w,p-x-2*w,2000*(s[k]-r-(x+shift)*i),2000*((x+shift)*r-i),2000*(s[k]-z-(-x+shift)*j),2000*((-x+shift)*z-j)];
+  }
+  const step=(k,c)=>y.map((v,j)=>v+dt*c*k[j]);
+  for(let k=0;k<=2*N;k+=2){
+   powers.push(s[k]*((1+eps)*y[3]-(1-eps)*y[5]));
+   if(k===2*N)break;
+   let r=rhs(y,k),p=rhs(step(r,.5),k+1),q=rhs(step(p,.5),k+1),z=rhs(step(q,1),k+2);
+   y=y.map((v,j)=>v+dt/6*(r[j]+2*p[j]+2*q[j]+z[j]));
+  }
+  const m=moments(powers);
+  return [m,moments(powers.map((f,j)=>f*Math.exp(-times[2*j])))[0]];
+ }
+ function gate(input,other){
+  const [x]=read(input.map((v,j)=>bias[j]*(1-other)-v));
+  return read(x.map(v=>2*v));
+ }
+ $('lag').textContent=(lag*10/Math.PI).toFixed(3)+' µs';
+ $('err').textContent=shift.toFixed(3);
+ $('signal').textContent=pulse[0].toFixed(5);
+ $('window').setAttribute('x',7+160*lag);$('mark').setAttribute('cx',15+160*lag);$('mark').setAttribute('cy',113-100*H(lag));
+ $('list').innerHTML=[-1,1].map((other,j)=>{
+   const [u,p]=gate(pulse,other),[,g]=gate(u,1);
+   const ideal=+$('n').value<1.5&&other===1?-1:1;
+   const pass=Math.max(Math.abs(p-ideal),Math.abs(g+ideal))<.05;
+   return '<div class="result '+(pass?'':'fail')+'"><b>Child '+(j?'B':'A')+' · '+(pass?'within 5%':'outside 5%')+'</b><div class="values">'+p.toFixed(5)+' → '+g.toFixed(5)+' × 2</div></div>'
+ }).join('');
+}
+document.addEventListener('input',run);
+$('reset').onclick=()=>{$('d').value=1;$('shift').value=.005;$('imb').checked=true;run()};run();
+</script></html>

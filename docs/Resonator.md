@@ -66,6 +66,10 @@ Equipartition gives RMS motion √(kBT/K). This is an instantaneous classical no
 
 A second failure is force imbalance. On resonance the stored energy per cavity is 2(P/4)/γ. Dividing by L gives an individual internal force 1377 times K X₀. An uncompensated fractional imbalance of 10⁻⁵ already shifts the force by about 0.0138 units at resonance. A 0.01 allowance would require a residual below about 7.3 parts per million there. Symmetry in a noiseless ODE provides no such experimental guarantee. Shot noise, mechanical cross coupling, absorption, the stability of unbalanced motion and the memory stored in dissipative baths all need tests. The discarded optical modes and bath retain information absent from the NAND power. No reversible history recovery is demonstrated.
 
+## Can a pulse shorter than a mechanical period drive this architecture?
+
+The [pulsed model](Impulse.md) uses both the displacement and velocity left by an incident force pulse. It bounds the time-integrated output with independent cavity offsets and a fixed repetition interval. Its linewidth, energy supply and thermal budget are specified separately. It also identifies direct tidal motion as a risk for mechanical receivers close to the gravitational source.
+
 ## A small test before building mechanics
 
 At 10 kHz a resistor and capacitor implement the same phase relation in a buffered first-order all-pass section. Its transfer is (1−iωRC)/(1+iωRC). Swap the reference sign for the desired quadrature. With C = 10 nF, tune R through 0.919, 1.592 and 2.757 kΩ to reach 1/√3, 1 and √3. Use a common-clock quadrature reference and two normalized sum and difference amplifiers. Use 0.1% ratios and buffers with at least 10 MHz gain bandwidth. Budget USD 20–60 for the board and passives excluding instruments. Fit both output powers over 100 cycles with a scope at ≥1 MS/s. Hold gains fixed throughout the sweep. Reject if the two reciprocal settings differ by over 0.01 in normalized difference or the peak misses unity by over 0.01. Disconnect the reference and verify that the power difference vanishes. This tests only the transfer curve.

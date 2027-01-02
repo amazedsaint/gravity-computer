@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. A conserved finite emitter cancels the logarithmic signal at a free clock. Folded optical paths retain a mirror response that gives two NAND power readings in linear geometric optics. Schwarzschild parity scattering gives an exact rational phase response with a reflected energy bound. A powered optomechanical model drives two children under ideal force balance. Gravitational amplification and autonomous reuse remain open.
+Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. A conserved finite emitter cancels the logarithmic signal at a free clock. Folded optical paths retain a mirror response that gives two NAND power readings in linear geometric optics. Schwarzschild parity scattering gives an exact rational phase response with a reflected energy bound. A pulsed optomechanical model restores both signals and bounds repeated use under independent cavity drift. A nearby radial receiver fails a direct tidal test. Gravitational amplification and autonomous reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -5053,6 +5053,291 @@ and \code{resonator\_gate.py}. The polynomial identities in
 \code{formal/Resonator.lean} cover the potential and optical algebra.
 The packet estimate is analytic. The radial and mechanical evolutions
 are numerical observations.
+
+\newpage
+\section{A finite packet feeding a powered receiver}
+
+A flash much shorter than the response time of a mirror delivers
+an impulse. A second pulse reads the resulting displacement near
+its peak. This separates the duration of the input from the time
+available for amplification. We give a conditional construction in
+two models. The gravitational front end uses a scalar optical relay.
+The reusable gates use powered cavities and critical oscillators.
+Only the front end contains a gravitational interaction.
+
+\para{Optical hypothesis}
+Use the annular emitter and the three nominal mirror radii above.
+On each mirror impose the first-order delay at $b+x$ as a thin
+screen, where $x$ is the local radial coordinate. Take a Gaussian
+with intensity proportional to $\exp(-2r^2/w^2)$, $w=3$ mm.
+Cut at 12 mm radius, propagate by the unitary Fresnel operator
+over distance $b$, cut at 12 mm again, and project onto the freely
+propagated nominal mode. Compensate static path differences and
+match polarizations. These operations assume a scalar optical
+design. A finite moving mirror and its supports require a Maxwell
+and elasticity calculation.
+
+\para{Envelope}
+Set $\ell=T-14$ in metres and take
+$g(\ell)=\cos(\pi\ell/.03)/\sqrt{.015}$ on $|\ell|\le.015$ and
+zero elsewhere. This gives about 100 ps of illumination.
+For each source cell add the common term
+$\log(|q|/1\,{\rm m})+(w_f-R_0)/(2R_0)$ to $F$ by subtracting the
+central lapse from the total return delay. Here $w_f=T+D-s$
+and $R_0$ is the source distance to the detector. Multiply by
+$4GE/c^4$ and sum over cells to get a delay length $D_o$.
+Our energy-preserving envelope convention is
+\[
+ \sqrt{1-D_o'}\,g(\ell-D_o)\exp(ikD_o).
+\]
+This assumption omits Doppler work. On $|\ell|\le.016$ and
+$|x|\le.012$ the delay is below $3$ micrometres in magnitude
+and $|D_o'|<10^{-6}$. Indeed the dimensionless delay is below
+32 and its time derivative below 1.1 per metre. Interpolation
+of the argument and change of variables bound the translation
+error by $\sup|D_o|\|g'\|_2/\sqrt{1-\sup|D_o'|}$. Including
+the square root costs less than .0004 in norm.
+
+\para{Aperture}
+Differentiating the axial formula on this box gives
+$|\partial_b F|<27$ per metre. Use $b\ge.988$, $a\ge89$
+and write the dominant displacement as
+$-(T+Z-s-b)/b+b/(R+a)$. The circular-source remainder
+is below .0023 by the annular calculation with upper radius
+4.012 and upper difference of squares 5300. Since $x$ has RMS
+$w/2$, the phase contribution to the field error modulo a common phase
+is bounded by
+\[
+ \frac{2.1(4\pi)}{3(16.62233878)}
+ [27(.0015)+1.1(.016)+.0023]<.033 .
+\]
+
+\newpage
+\section{Transfer the signed energy without classifying the bit}
+
+Route clipped and uncollected light into orthogonal auxiliary modes.
+For the nominal Gaussian each stop costs at most
+$\sqrt2\exp(-r_{\rm stop}^2/w(z)^2)$ in field norm, where
+$w(z)^2=w^2[1+(z\lambda/(\pi w^2))^2]$. Both stops together
+cost less than $10^{-6}$. Unitary propagation and the triangle
+inequality give a total error below .034 relative to the ideal
+arithmetic phases. This includes the discarded modes, which
+are dark in the ideal comparison.
+
+Use the three-port Fourier transform. Split every port equally
+between two children. Direct ports 0 and 1 to distinct positive
+force spots and port 2 to an opposing spot on each child. This
+keeps the two bright records separate. Normalize by half the
+supplied energy. For control errors up to .05 the error in the
+signed energy is lost energy plus twice the wrong energy, bounded by
+\[
+ .034^2+2\left(.034+\frac{2\pi}{3}(.1)\sqrt{2/3}\right)^2<.087.
+\]
+This contrast charges all losses before taking the difference.
+
+\para{Numerical check}
+A periodic transverse grid, refined from 32 to 256 points per
+side, agrees with an independent Gaussian quadrature for the
+matched projection to within $1.1\cdot10^{-8}$ across 24 samples.
+The full-plane to stopped projection estimate is
+$2.73\cdot10^{-7}$. A receiver stop of 1.5 mm instead leaves
+about 15\% of the incident power in the positive channels
+combined at count zero. For time integration we use axial relative
+phases, a 4 cm ring for the common term and the full-plane
+projection. The estimates above cover the two stops.
+
+\para{Mechanical memory}
+Use $\tau=\omega_m t$ with physical time $t$ in seconds.
+Normalize the energy of one link to
+\[
+ W=\frac{e c K X_0}{2\sqrt3\,\omega_m}, \qquad
+ H(d)=d e^{1-d}\quad(d\ge0),
+\]
+where $e$ is Euler's number. The signed power $v$ is in units
+of $W\omega_m$. Reflection gives force $2P/c$. Convolving with
+the critical mechanical Green function $d e^{-d}$ therefore gives
+a displacement in $X_0$ units of $H(d)/\sqrt3$ per unit signed
+impulse. For any waveform before the read, the two moments
+$\int e^t v(t)\,dt$ and $\int t e^t v(t)\,dt$ in dimensionless
+time determine the displacement and velocity exactly.
+
+A valid input has width at most .1, absolute integral at most
+1.001 and signed integral within .12 of its target $\pm1$.
+The read center follows the force center by $1\pm.01$ including
+propagation. Drive the first coordinate by a unit positive bias minus
+both inputs. Read with $2W$, send the entire output to the second
+coordinate and read again with $2W$. Split its two rails equally.
+The pulse schedule is fixed independently of the data.
+
+\newpage
+\section{Bounding drift and self-force during each read}
+
+On the read interval of length $h=.1$ take
+$s=\sqrt{2/h}\sin(\pi\tau/h)$, zero elsewhere.
+The amplitude decay ratio is $g=\gamma/\omega_m=2000$.
+Send fractions $(1\pm\epsilon)/4$ of $2W$ to the opposite cavities
+and the same fractions to their references, $|\epsilon|\le10^{-4}$.
+Conjugate the second field and reverse its measured sign.
+The oriented cavity fields obey
+\[
+ a_i'=g[s-(1-if_i)a_i],\quad f_i=x+\delta_i,\quad r_i=2a_i-s,
+\]
+with independent $|\delta_i|\le.005$, $|\delta_i'|\le.05$.
+Mixing with the quadrature references gives $v$ as the mean of
+$2s\operatorname{Im} a_i$ with weights $(1\pm\epsilon)/2$.
+Both references must vanish together. The signed output then
+vanishes even while stored light escapes. Since
+\[
+ |r_i|^2+(2/g)(|a_i|^2)'=s^2,
+\]
+Cauchy--Schwarz gives $\int|v|\le1$ for initially empty cavities.
+In units $KX_0$ the force from their stored energies [45] is
+\[
+ B[(1+\epsilon)|a_1|^2-(1-\epsilon)|a_2|^2],\qquad
+ B=\frac{e c}{2\sqrt3\,\gamma L}=37.4408 .
+\]
+
+\para{Independent drift}
+The empty-state solution is the expectation over a unit
+exponential lag $p$ of
+\[
+ s(\tau-p/g)\exp\left(ig\int_{\tau-p/g}^{\tau}f_i(t)\,dt\right).
+\]
+Use two independent lags $p,q$ to square the modulus. The
+difference of the phases inside the two cosines is bounded by
+$.01|p-q|$ since the mechanical motion is common.
+The two shifted envelopes have overlap at most one and
+$\mathbb E|p-q|=1$. The absolute self-force integral is at most
+$I=B(.01+2|\epsilon|)<.382$.
+
+The displacement matters during illumination. Bound twice
+the lagged envelope product by the sum of the two squares
+and the mechanical kernel by the positive part of its lag.
+Delaying either squared drive can only decrease this bound.
+Weight observation time by $s^2$. For independent $T,T'$ with
+density $s^2$ and distribution
+$C(t)=t/h-\sin(2\pi t/h)/(2\pi)$ on the pulse, the weighted
+absolute self-displacement is bounded by
+\[
+ I\,\mathbb E[(T-T')_+]= I\int C(1-C)\,dt
+   =Ih\left(\frac16-\frac{5}{8\pi^2}\right).
+\]
+This estimate permits a substantial impulse while keeping the
+displacement small at the times carrying most of the read energy.
+
+\newpage
+\section{A reusable pulse interval in the reduced model}
+
+For $.89\le d\le1.11$, $|1-H|<.007$ and $|H'|<.124$.
+Reserve .0001 for mechanical history. The speed of each detuning
+during the read is below $3.01(.124)/\sqrt3+.382+.0501<.65=V$.
+
+\para{Tracking}
+Extend the detuning constantly outside the pulse. In the
+integrated quadrature response, write twice the product of the
+envelope and its lagged copy as the sum of their squares minus
+the squared difference. For each square freeze the phase integral
+at its own endpoint. The phase error is at most $Vp^2/(2g)$
+at either endpoint. The squared difference integrates to at most
+$(p\pi/(gh))^2$. Since $\mathbb E p^2=2$ and
+$\mathbb E\sin(pf)=f/(1+f^2)$,
+\[
+ \left|\int 2s\operatorname{Im}a-\int s^2R(f)\right|
+ \le 2V/g+2[\pi/(gh)]^2 .
+\]
+Together with $|R'|\le2$ and the weighted self-displacement this
+costs less than .0092 per stage. No rectangular output or
+instantaneous optical response is required.
+
+\para{Induction}
+The absolute nominal bias sum $m$ is 1 or 3. Excluding the
+self-displacement just bounded, the first magnitude lies in
+\[
+ (m\pm[.24+3.01(.007)])/\sqrt3\ \pm .0051.
+\]
+These intervals lie on opposite sides of one. Bound $R$ by the
+two endpoints. Widen by .0092 and then .00701 for the internal
+timing. Multiply by $2/\sqrt3$ and widen by .0051. Apply the
+smaller endpoint response and subtract .0092. The correct
+signed integrals exceed .967 for $m=1$ and .988 for $m=3$.
+The signed drive is supported in the read window. Each split
+output is a valid input at any finite depth of a synchronized,
+acyclic network with at most two destinations per output.
+Uniform external link transmission of .97 for the probe or .92
+for the powered outputs still gives magnitude above .88 when
+both rails suffer the same attenuation and timing is preserved.
+
+\para{Repeated use}
+Start empty and repeat each stage every 24 time units.
+Amplitude is bounded by $\sqrt{20}$ and decays by
+$\exp(-23.9g)$ between reads. The corrections to tracking,
+absolute integral and imbalance are below $10^{-6}$.
+Even without cancellation, the sum of absolute cavity force
+integrals is below 76 by the convolution norm bound. Including
+incoming forces costs less than 80. Truncate each old force
+one time unit past its read with exponentially small residual.
+At the next read its lag is at least $22+24j$ for the $j$th
+earlier interval starting at $j=0$. Summing $80d e^{-d}$ at
+these lags bounds old position and speed by .00001 including
+the residuals. This closes the history allowance without clearing
+the oscillators. The optical dumps and mechanical baths remain
+part of the resource and information budget.
+
+\newpage
+\section{A tidal test of the receiver placement}
+
+The same source acts directly on the children. For local transverse
+separations of free particles with displacement vector $p$ from a
+source cell in the transverse plane, put $d=|p|$, $R^2=a^2+d^2$
+and $U=w^2-R^2$. Following the front the displacement per $A$ is
+\[
+ -(w-R)p/d^2+pU/(4R^3).
+\]
+Differentiate along the chosen separation and add $-1/(2R)$
+for the proper metric term. At $b=1$ m, $Z=10$ m and $T=14$ m
+one active 4 cm ring gives radial and tangential changes
+$+2.88588$ and $-2.88548$ in units of $X_0/L$. A radial
+instrument with this response violates the assumed drift.
+
+Even a local critical oscillator driven by the second derivative of
+free strain $u$ responds as $u$ plus convolution with
+$(\tau-2)e^{-\tau}$ on positive times. At observation the radial
+free strain divided by $A$ exceeds 23 per metre from the
+$(T+Z-s)/b^2$ term with smooth corrections below .05. From first
+arrival to observation it stays below 29 per metre in magnitude,
+using $d\ge.95$, $w-R<24.1$ and derivative norm $1/d^2$ of
+$p/d^2$. The elapsed mechanical time is below .026. Even
+subtracting $2(.026)(29)$ leaves more than 2.5 detuning units.
+
+\para{An alternative}
+The mean of two orthogonal proper strains per $A$ is
+\[
+ (U-d^2)/(4R^3)-3d^2U/(8R^5).
+\]
+The singular transverse term has zero divergence off the source.
+Differentiating $R$ cancels the metric trace. The computed mean
+is .000202 in detuning units. A mechanism selecting this mean,
+finite baselines and the later absorption field remain open.
+The calculation addresses arrival, well before the delayed read.
+
+\para{Resource test}
+At 1064 nm with $L=1$ cm, $\gamma/(2\pi)=100$ MHz,
+$\omega_m/(2\pi)=50$ kHz and $K=1$ N/m, $X_0=3.549$ nm,
+mass is 10.13 ng and $W=2.658$ microjoules. Each stage peaks
+at 33.4 W over a 318 ns pump. Two pumps and bias cost 13.29
+microjoules per gate, or 0.174 W at 13.1 kHz. The 100 ps probe
+peaks near 106 kW. Thermal RMS displacement in detuning units
+is .0181 at 300 K and .00209 at 4 K. Cooling, optical damage,
+alignment, feedback and quantum noise require engineering tests.
+
+\para{Checks}
+For eight counts and four companion pairs, two children drive
+four grandchildren. At .005 common shift, .0001 imbalance and
+lag .99 the largest errors are below .000813 and .000155.
+Doubling 1024 cells changes the integrals by less than
+$9\cdot10^{-9}$. Replay \code{aperture\_check.py} and
+\code{impulse.py} in \code{experiments/resonance}.
+The algebra in \code{Impulse.lean} does not formalize propagation.
 
 \newpage
 \section*{Reproducing the calculations}

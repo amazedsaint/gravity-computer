@@ -8,6 +8,14 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Can a short signal operate a slow gate?
+
+**In a powered optomechanical model, yes.** A short light pulse pushes a mirror. A timed cavity pulse reads the motion near its peak. The output drives two children, which drive four more gates. A bound on drift, force imbalance and residual motion gives a reusable operating interval without measuring the bit between stages.
+
+A proposed gravity input uses three finite Gaussian beams and a moving-mirror phase screen. It needs an extraordinary source and exposes the children to unwanted tidal motion. One radial placement fails. The output signals are optical and the pumps are external.
+
+[Explore the clock timing](examples/impulse.html) · [Read the derivation and bench test](docs/Impulse.md) · [Check finite apertures](results/aperture_check.txt) · [Inspect the pulse data](results/impulse.txt)
+
 ## Where does the restoration curve occur naturally?
 
 A nonrotating black hole gives the exact curve **2f/(1+f²)** in a relative phase of gravitational waves. Here f is scaled frequency. For equal in-phase incident parity pairs, getting at least 95% of the maximum quadrature returns less than 0.15% of the incident energy, even for a broad packet.
