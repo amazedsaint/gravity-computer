@@ -88,3 +88,14 @@ Two quadratures evaluate the overlap. The SDK doubles the node count from 24 up 
 Every experiment accepts `--json`. The record has four keys, `version`, `experiment`, `parameters` and `result`. The wave result includes resolved physical dimensions even when optional arguments are omitted. The addition record is a summary. Use the Python API for the full reversible trace. A completed experiment outside the signal band exits normally, so check `inputs_in_band` in automated work. Invalid requests exit with status 2.
 
 The [research repository](https://github.com/amazedsaint/gravity-computer) contains the physical derivations, paper, raw numerical records, hardware controls and full verification commands. The wheel contains the Python package. Use the source archive for the complete experiments and proofs.
+
+## Match a result to the research record
+
+Read the version in the JSON output or run the version command. The matching release supplies a source identifier and checksums alongside the wheel. Download all the named release assets together and run the following in their directory.
+
+~~~sh
+cat SOURCE.txt
+sha256sum -c SHA256SUMS.txt
+~~~
+
+The source identifier records the exact Git commit. Keep it with the JSON record if you change the hardware assumptions or compare trajectories across machines. The checksums cover the named files uploaded with the release. GitHub also creates source archives automatically, which can use a different directory layout.

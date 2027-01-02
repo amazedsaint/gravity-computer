@@ -1,0 +1,54 @@
+name: Stage research release
+'on':
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: research-release
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Require a verified main commit and its empty draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          test "$sha" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify.yml/runs?branch=main&event=push&head_sha=$sha&status=success" --jq .total_count)
+          test "$runs" -gt 0
+          tag=$(python3 -c 'from gravity_computer import __version__; print("v"+__version__)')
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$tag" = "$GITHUB_REF_NAME"; fi
+          gh release view "$tag" --json isDraft,targetCommitish,assets |
+            jq -e --arg sha "$sha" '.isDraft and .targetCommitish==$sha and (.assets|length)==0'
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Build and test the archived package
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build"
+          "$RUNNER_TEMP/build/bin/python" -m pip install --only-binary=:all: setuptools==80.9.0 wheel==0.45.1 numpy==2.4.1 scipy==1.17.1
+          "$RUNNER_TEMP/build/bin/python" tools/build_release.py "$RUNNER_TEMP/assets"
+      - name: Attach files to the draft and verify the downloaded copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --json isDraft,targetCommitish,assets |
+            jq -e --arg sha "$(git rev-parse HEAD)" '.isDraft and .targetCommitish==$sha and (.assets|length)==0'
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP"/assets/*
+          gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/downloads"
+          diff -qr "$RUNNER_TEMP/assets" "$RUNNER_TEMP/downloads"
+          cd "$RUNNER_TEMP/downloads"
+          sha256sum -c SHA256SUMS.txt
