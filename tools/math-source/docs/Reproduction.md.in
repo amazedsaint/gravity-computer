@@ -255,6 +255,10 @@ python3 experiments/shutter.py
 lean formal/Crossings.lean
 python3 experiments/resonance/two_crossings.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/speed.py
+lean formal/Transfer.lean
+python3 experiments/resonance/transfer.py
+python3 experiments/line_bounds.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/line.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
 python3 tools/shape_example.py
@@ -271,6 +275,8 @@ For the [loaded fork](Budget.md), check the two plane inventories, exact boundar
 For the [wave equation](Diffraction.md) compare the exact fractions, cone normalization and single Einstein term with the [wave record](../results/diffraction.txt). The simulation rows list mesh size, steps, side, strength, two links, four terminals, negative-sign norm on the first link and both relative charge errors. The [exposure calculation](Shutter.md) checks the optimum against extreme powers, then computes the [conditional noise bound](../results/shutter.txt). The [two controls](../examples/diffraction.html) work offline.
 
 For [two crossings](Crossings.md), verify both tables of tensor costs and the [exact coefficient](../results/two_crossings.txt). Each energy row gives fractional radius, number of time divisions on a path, coefficient, necessary combined energy for unity in joules and smaller gain bound at 2.862 × 10¹⁹ J. Compare the [moving mirror](Speed.md) calculation against the [speed record](../results/speed.txt). Its clocked rows give mechanical step, gravity multiplier, skew in µs, photon noise flag, sign errors, level misses, lowest signed voltage in latch units and largest sampled speed in µrad/s. The [offline experiment](../examples/crossings.html) varies pump allocation, skew and pointing.
+
+The [forward quartet](../results/transfer.txt) gives the frequency difference, half-normalized vertex and their product. Each bandwidth row gives the [energy and amplitude ceilings](Transfer.md) and necessary unity energy in joules. For the [moving line](Line.md) check the [rational bounds](../results/line_bounds.txt) and [two additions](../results/line.txt). Trial columns are time step, gravity multiplier, skew in µs, photon flag, two operands, incoming carry, missed writes, wrong final labels, display, lowest signed h, maximum written error in radians and residual wheel peak in µrad. Sample columns give operands, incoming carry, write number, target bit, voltage in units of 51.7 mV and angle in radians. The random seeds are fixed. Step comparisons use paired increments and mean photocurrents. The solver needs NumPy, SciPy and a C++17 compiler.
 
 ## Powered receivers
 
@@ -350,7 +356,7 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 578 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 589 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

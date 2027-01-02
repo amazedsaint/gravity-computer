@@ -75,8 +75,42 @@ def latch():
         print('skew us guaranteed h',skew,f'{read_margin(skew):.8f}')
 
 
-def trajectory():
+def expose(data, sites, size, dt, skew, rng):
+    """Integrate one final read window. Pass rng=None for mean currents."""
     from scipy.special import erf
+    from gravity_computer.balanced import TIME
+    counts = 8e-6*.002/1.602176634e-19
+    decay = np.exp(-.01/(.1*TIME))
+    holds = (1-decay)*decay**np.arange(4791,-1,-1)
+    # One 10 ms slot per hold. The last full exposure finishes 30 ms
+    # before the read ends. Include 20 ms of processing before the hold.
+    right_end = TIME-.03-.01*np.arange(len(holds)-1,-1,-1)
+    offset = skew*1e-6
+    def current(j, right, bright_first):
+        # Linear interpolation on the mechanical grid, midpoint
+        # evaluation separately on the common and exclusive pieces.
+        def light(times):
+            s = times/(TIME*dt)
+            i = s.astype(int)
+            t = (s-i)[:,None,None]
+            x = data[:,:,j]
+            angle = (1-t)*x[i]+t*x[i+1]
+            v = (50 if right else -50)*np.tan(2*angle)
+            b = np.sqrt(2.)
+            return .5*erf(3*b)*(erf(b*(3-v))-erf(b*(.01-v)))
+        common = light(right_end-.001-offset/2)
+        edge = light(right_end-offset/2-(0 if right else .002))
+        f = offset/.002
+        power = 1.02 if bright_first != right else .98
+        value = .98*(1-f)*common+power*f*edge
+        return rng.poisson(value*counts)/counts if rng is not None else value
+    r,l = (current(sites,flag,True) for flag in [True,False])
+    u,v = (current(np.add(sites,size),flag,False) for flag in [True,False])
+    drive = np.clip(25000*(r*v-l*u),-20,20)
+    return np.tensordot(holds,drive,axes=1)
+
+
+def trajectory():
     from gravity_computer.thermal import transition
     from gravity_computer.balanced import TIME
     from thermal import run, target, LEVEL, RATES
@@ -85,12 +119,6 @@ def trajectory():
     phi,s = transition(1/32,300.,RATES)
     start = rng.standard_normal((16,2*N))@np.linalg.cholesky(cov).T
     noise = rng.standard_normal((272*32,16,2*N))@s.T
-    counts = 8e-6*.002/1.602176634e-19
-    decay = np.exp(-.01/(.1*TIME))
-    holds = (1-decay)*decay**np.arange(4791,-1,-1)
-    # One 10 ms slot per hold. The last full exposure finishes 30 ms
-    # before the read ends. Include 20 ms of processing before the hold.
-    right_end = TIME-.03-.01*np.arange(len(holds)-1,-1,-1)
     signs = target()
 
     def trial(dt, coupling, skew, shot):
@@ -98,29 +126,7 @@ def trajectory():
         speed_seen = []
         def reader(data, sites):
             speed_seen.append(np.max(abs(data[:,:,np.r_[sites,np.add(sites,7)]+N]))*1e6/TIME)
-            offset = skew*1e-6
-            def current(j, right, bright_first):
-                # Linear interpolation on the mechanical grid, midpoint
-                # evaluation separately on the common and exclusive pieces.
-                def light(times):
-                    s = times/(TIME*dt)
-                    i = s.astype(int)
-                    t = (s-i)[:,None,None]
-                    x = data[:,:,j]
-                    angle = (1-t)*x[i]+t*x[i+1]
-                    v = (50 if right else -50)*np.tan(2*angle)
-                    b = np.sqrt(2.)
-                    return .5*erf(3*b)*(erf(b*(3-v))-erf(b*(.01-v)))
-                common = light(right_end-.001-offset/2)
-                edge = light(right_end-offset/2-(0 if right else .002))
-                f = offset/.002
-                power = 1.02 if bright_first != right else .98
-                value = .98*(1-f)*common+power*f*edge
-                return rng.poisson(value*counts)/counts if shot else value
-            r,l = (current(sites,flag,True) for flag in [True,False])
-            u,v = (current(np.add(sites,7),flag,False) for flag in [True,False])
-            drive = np.clip(25000*(r*v-l*u),-20,20)
-            return np.tensordot(holds,drive,axes=1)
+            return expose(data, sites, 7, dt, skew, rng if shot else None)
         _,voltage,angles = run(noise,start,dt,coupling,reader=reader)
         wrong = int(np.sum(angles*signs<0))
         misses = int(np.sum(abs(angles-LEVEL*signs)>.001))

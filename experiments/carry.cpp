@@ -103,6 +103,7 @@ struct Line {
         std::cout<<'\n';
     }
 };
+#ifndef LINE_FORCES
 int main() {
     std::cout<<std::setprecision(16);
     int n,count,steps,mode;
@@ -116,3 +117,4 @@ int main() {
         Line(n,mode,tau).run(bits,rows,steps);
     }
 }
+#endif

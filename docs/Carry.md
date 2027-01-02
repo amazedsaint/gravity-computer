@@ -4,6 +4,8 @@ To pass a carry, leave one torsion balance turned where it is. Start the next ad
 
 **The model adds two four-bit words and an incoming bit in 64 ticks.** All 512 trials passed every write. The final 35 wheel labels identify both operands and the incoming bit. Local optical sensors, powered electrical memory, electrostatic drives and a clock do substantial work. Gravity between the masses is the only intersite data channel in this simulation. No experiment establishes that isolation yet.
 
+These trials use fixed supports. The [moving line](Line.md) runs the same clock twice on a common yaw suspension with local references, thermal motion and shuttered detectors.
+
 [Run the adder](../examples/carry.html) · [SDK](../gravity_computer/carry.py) · [One record per trajectory](../results/carry.csv) · [Failures and refinements](../results/carry.txt) · [Lean](../formal/Carry.lean)
 
 ## Wiring by position

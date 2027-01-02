@@ -92,6 +92,24 @@ class PublicationTests(unittest.TestCase):
     def test_clocked_control(self):
         self.changed_text('examples/crossings.html','28 / 80','18 / 80',pub.evidence)
 
+    def test_line_record(self):
+        self.changed_text('results/line.txt','76 8 16','75 8 16',pub.evidence)
+
+    def test_line_voltage(self):
+        self.changed_text('examples/line.html','18.68497203','8.68497203',pub.evidence)
+
+    def test_line_risk(self):
+        self.changed_text('docs/Line.md','4.834','4.843',pub.evidence)
+
+    def test_transfer_norm(self):
+        self.changed_text('results/transfer.txt','124.27419224','125.27419224',pub.evidence)
+
+    def test_transfer_energy(self):
+        self.changed_text('docs/Transfer.md','1.447 × 10⁻³⁴','1.447 × 10⁻³³',pub.evidence)
+
+    def test_probe_difference(self):
+        self.changed_text('SDK.md','4.613 × 10⁻²⁹','4.613 × 10⁻²⁰',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

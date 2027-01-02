@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter, crossings, read_margin
+from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter, crossings, read_margin, line_budget, forward_bound
 
 run = add(5,3)
 print('SDK sum',run.bits(),len(run.trace.gates),len(run.trace.recover()),run.energy.residual)
@@ -24,3 +24,8 @@ print('SDK shutter ppm %.6f'%shutter())
 pair = crossings(2.862e19)
 print('SDK crossings %.6g %.6g'%(pair.smaller_gain,pair.unity_j))
 print('SDK read %.6f %.6f'%(read_margin(),read_margin(3)))
+
+line = line_budget()
+print('SDK line %d %d %.6f %.6g'%(line.wheels,line.writes,line.hours,line.guard_risk))
+forward = forward_bound()
+print('SDK forward %.6g %.6g'%(forward.relative_energy,forward.smaller_gain))

@@ -40,15 +40,15 @@ Can the object that senses a gravitational signal become a source
 for two more gates? We trace one bit from its inputs to two loaded
 receivers. In a numerical model of torsion balances, gravity carries
 the data and local electrical power restores the motion. A dedicated
-adder completes all 512 four-bit trials, but a separate electrical
-imitation shows why a truth table cannot identify the force.
+adder passes 512 fixed-support trials and two successive words on
+a yaw suspension. Electrical imitation can hide loss of gravity.
 For radiation in vacuum we separate a local nonlinear response from
 the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
 pumps can restore two magnitudes while transmitting phase errors.
 We bound both fifth-order responses in one geometry, including
-the driven intermediate field. In weak cubic wave networks the
-difference between symbols decays even with diffraction.
+the driven intermediate field. For nearly forward scattering
+we separate angular redistribution from lab energy transfer.
 Physical realization remains open.
 \end{abstract}
 
@@ -148,8 +148,7 @@ Sections & Question\\
 \hyperlink{section.136}{136--143} & How can a moving source drive two independent loads?\\
 \hyperlink{section.144}{144--153} & How do geometry and symmetry affect the measurement?\\
 \hyperlink{section.154}{154--157} & Can the carry persist and can the mirror follow a pulse?\\
-\hyperlink{section.158}{158--159} & Can a change of axis overcome the action budget?\\
-\hyperlink{section.160}{160--162} & Can a moving support write a false bit?\\
+\hyperlink{section.158}{158--162} & What do action and frame motion constrain?\\
 \hyperlink{section.163}{163--165} & What happens when two outputs share wave pumps?\\
 \hyperlink{section.166}{166--167} & How much thermal motion can a powered receiver tolerate?\\
 \hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
@@ -157,7 +156,8 @@ Sections & Question\\
 \hyperlink{section.175}{175--179} & How do finite windows and illumination affect a reading?\\
 \hyperlink{section.180}{180--189} & What limits pump overlap and optical sampling?\\
 \hyperlink{section.190}{190--197} & How much of a message survives two wave interactions?\\
-\hyperlink{section.198}{198--200} & Will a moving mirror spoil the read?\\
+\hyperlink{section.198}{198--204} & Can the moving line read and add again?\\
+\hyperlink{section.205}{205--207} & Does a forward interaction supply energy?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -229,8 +229,8 @@ limits (\hyperlink{section.161}{Sections 161--162} and
 pass the entire truth table without gravity. This is the reason
 for the blinded exchanges of internal masses in
 \hyperlink{section.151}{Section 151}. The dedicated adder exercises
-many more writes under fixed support assumptions. It does not
-extend the moving-frame calculation to a longer array.
+512 words with fixed supports. For two successive words with yaw,
+see \hyperlink{section.201}{Sections 201--204}.
 
 \newpage
 \section*{What changes if the signal is a gravitational wave?}
@@ -4683,7 +4683,7 @@ fixed positive gap. Sharpness need not isolate a dark output band.
 \newpage
 \section{A phase interaction and a spin-two propagation check}
 
-The near-forward response has the form of a phase modulation.
+Sections 205--207 test energy change in this forward interaction.
 In unitary transverse position variables its limiting mixed term is
 \[
  -16\pi^3 i\left[(-\Delta)^{-1}\int S(x,q)\overline{D(x,q)}\,dq\right]H(x,q_H).
@@ -9254,6 +9254,312 @@ can test the origin of the force.
 The script \code{experiments/speed.py} checks the rate bounds
 with rational arithmetic and runs the thermal and optical tests.
 \newpage
+\section{Does a carry survive a second addition?}
+
+Set a line of torsion balances to $15+0+1$. The carry has to
+travel through every digit. Record the labels, clear the drives,
+load $3+5$ with no carry and start again. The first display should
+read 16, the second 8. Both records pass in a simulation with a
+common turning support. If we remove gravity the first display
+still reads 16. Eight wheel labels expose that failure.
+
+\para{What moves between the two calculations?}
+At each site eight masses alternate 450 and 50 grams at a radius
+of 10 cm. The gravitational torque of a neighbor at $+\pi/8$ on
+a neutral wheel is about $-97.23$ pN m. The other level reverses
+that torque. At stiffness $K=10^{-5}$ N m/rad a positive bias
+$B=9.723$ microradians makes the signed response implement NAND.
+Apply Section 154's schedule, reversing the measured current
+combination for AND. The sensing bias always remains positive.
+Local feedback moves these same masses, and the shared carry
+wheel becomes an input to the next digit.
+
+A 2 kg spherical reference hangs 25 cm above each station. The
+two mirrors feed the shuttered detector of Sections 198--200.
+During sensing the active latch relaxes toward zero until the
+last read window. During a hold the target for voltage $h$ in
+units of 51.7 mV is $16\tanh(h+\delta)$, and the angle command
+is $(\pi/8)\tanh(h+\delta)$. Clear by grounding the targets and
+removing the drive. An external loader sets $h=\pm16$ at each
+preparation. All mechanical coordinates and velocities continue.
+The loader must obey the disturbance budget. Exporting the
+history before clearing needs a separate record.
+
+\para{How heavy is the support?}
+For $n$ bits use $N=8n+3$ stations at pitch 0.25 m. The tips and
+spheres contribute orbital inertia in kg m$^2$
+\[
+ J_o=4(0.25)^2\sum_{i=0}^{N-1}[i-(N-1)/2]^2=N(N^2-1)/48 .
+\]
+Choose frame inertia $J\ge(400/357)J_o$ including this orbit and
+excluding local spins. For $n\ge4$, $N/J\le0.035$ in SI units.
+At four bits $J_o=892.5$ and the nominal $J=1000$ leaves just
+107.5 for the support. With wheel inertia $I=0.023$ kg m$^2$
+the time unit is $\sqrt{I/K}=\sqrt{2300}$ seconds. Scale the yaw
+spring and drag as $0.01J/2300$ and $0.05J/\sqrt{2300}$ in SI.
+A massive rail can still flex. The following calculation assumes
+a rigid body and a single yaw mode.
+
+\newpage
+\section{How long does the support remember a write?}
+
+Write $D=(s+1)^2$, $E=s^2+0.05s+0.01$ in mechanical units.
+Forcing $u_i$ includes command, torque divided by $K$ and
+disturbance. Under matched damping the forced wheel angle is
+$v+u_i/D$ with $v$ the motion of a matched reference. Eliminate
+yaw from the angular momentum equation of Section 161 to obtain
+\[
+ v=(I/J)H\sum_i u_i,\quad H=\frac{H_0}{1+\alpha h_0 A},
+ \quad H_0=\frac{s^4}{D^2 E},\quad h_0=\frac{s^2}E,\quad A=\frac{2s+1}D.
+\]
+Since $\alpha=0.025N/J\le0.000875$, the series ratio in absolute
+impulse mass is at most $z=0.000875(5.14)(1.28)$. The polynomial
+impulse estimates in Sections 161 and 198 give masses below
+7.32 and 5.18 for $H,sH$. Removing feedback costs at most $z$
+times these bounds. The remaining partial fractions are
+\[
+ H_0=\frac{6100s+989}{9437184 E}+\sum_{j=1}^4\frac{c_j}{(s+1)^j},
+ \quad c=\left(-\frac{1525}{2359296},\frac{73675}{73728},
+ -\frac{525}{256},\frac{25}{24}\right).
+\]
+Integrate the sinusoidal envelope and the absolute coefficients
+of $e^{-t}t^{j-1}/(j-1)!$. Differentiate before integrating for
+velocity. Including the feedback cost, the tail masses are below
+0.072 after 17 units for position and 0.033 after 33 for rate.
+
+\para{The quiet part of each phase}
+Let $M,T$ be the corresponding mass and tail bounds. For independent
+constant reference rates $|\lambda_i-1|\le10^{-4}$ at critical
+damping the mismatch feedback mass is below
+$\epsilon=3\cdot10^{-7}$ by Section 161 with $0.002N/J\le0.000070$.
+The peak response $P$ and late response $L$ satisfy
+\[
+ P\le0.000805 M(0.394)/(1-\epsilon),\quad
+ L\le0.000805(0.786 T+0.00044 M)+\epsilon P.
+\]
+Both impulse integrals vanish. Subtract the current ideal commands
+over the whole past, allowing old changes of 0.786 and present
+errors of 0.00044 rad. This includes all preceding words.
+After 17 units $|v|<50$ microradians. Over the final unit use
+the last 16 units of this estimate and the older mismatch tail
+for $(D/(s+\lambda_i)^2-1)v$. Its magnitude is below 18 nrad.
+The fraction checks are in \code{experiments/line\_bounds.py}.
+
+\newpage
+\section{A voltage margin for every scheduled write}
+
+The foreign reference spheres have zero torque at neutral by
+reflection. At $j$ pitches their distance from any tip is at least
+$d_j=[(0.25j-0.1)^2+0.25^2]^{1/2}$ m. Bound their torque in pN m
+by $8(66.743)\sum_{j\ge1}0.1/d_j^2$ and include $0.02/d_j^3$
+inside the sum for its angular derivative. From $j=35$ use
+$d_j\ge0.24j$ and integrate the majorants from 34. With the tip
+sums, 1800 and 4800 bound total torque and slope per radian.
+
+Set $b=97.23$ in pN m. Allow $0.15b$ extra sensing torque and
+0.00025 rad equivalent extra drive otherwise. Saturation costs
+less than $10^{-8}$ rad once signed $h\ge10$, for $|\delta|\le0.1$
+and target error at most 0.2. The command budget closes since
+$0.00025001+1800/10^7<0.00044$. Start with forced mechanics at
+rest and free mechanics in the 300 K bath of Section 166.
+
+\para{Induction at the clock}
+Write $F(t)=(1+t)e^{-t}$. On the free wheel guard of 1 microradian,
+after 17 sense units the angle is bounded by
+\[
+ 0.000050+0.4F(17)+(1800+1.15b)/10^7+10^{-6}<0.0003.
+\]
+Both neighbors have held for at least 34 units at these times.
+Their level error is below $0.000050+0.8F(34)+0.00044+10^{-6}<
+0.0005$ rad. This applies also at write endpoints. Allow $0.02B$
+for mismatch and $0.075B$ for free differential motion. During
+the final unit the signed difference divided by $B$ exceeds
+\[
+ 1-\frac{1.87+0.27+4800(0.0003)+0.15b+
+ (1800+4b)F(16)+0.4\cdot10^7 F(33)}{b}-0.095>0.7181.
+\]
+For the forced wheel rate add to the late frame rate the response
+of $s/D$, with mass $2/e$ and tail $33e^{-33}$, using
+$(1800+0.15b)/10^7$ for recent deviations from bias.
+For the reference add 0.000348 times the global frame rate.
+Both forced rates are below 3.27 microradians per second. Both mirrors fit
+the 700 microradian aperture allowance.
+
+Use only $0.695B$ and 5 microradians per second, including thermal
+motion on its guard. With 97.23 nrad pointing error per spot,
+0.8 microseconds of skew and Section 200's photon and calibration
+assumptions the signed latch exceeds 10.41539. Reversal for AND
+reverses the desired sign too. The next hold therefore has the
+required saturation, completing the induction.
+
+\newpage
+\section{Run two words without restarting the mechanics}
+
+For the free bath put $Q=\mathrm{diag}(d)+m uu^T$ with $m=I/J$,
+$d=1,11.5,0$ on wheels, bobs and yaw and $u$ all ones except
+$-1$ for yaw. For diagonal $X$,
+\[
+ (QXQ)_{ii}=X_i d_i(d_i+2m)+m(m\sum_j X_j).
+\]
+For $QCQCQ$ use $X=C\,\mathrm{diag}(d) C$ and add
+$m(d_iC_i+m\sum_j C_j)^2$. Cancel the yaw inertia in these sums
+before bounding $m$ and $Nm$. The three variance ceilings of
+Section 199 follow. The velocity guard costs less than
+$1.28\cdot10^{-29}$ per read. At 10.13 standard deviations the
+differential crossing estimate costs below $2.270\cdot10^{-23}$
+and 4,792 ideal photon slots cost below $3.07\cdot10^{-26}$.
+
+For $W$ words let $U=34(32n+2)W$. Sum over $53nW$ writes and
+over the $N$ free wheels with the 30-standard-deviation guard.
+The union bound is
+\[
+ 53nW(2.28\cdot10^{-23})+N(1+U)10^{-120}.
+\]
+For one four-bit addition this is below $4.834\cdot10^{-21}$.
+It concerns the specified stationary bath and ideal counters.
+Vibration, frame flexure and drift need independent measurements.
+
+\para{Two sampled histories}
+The code in \code{experiments/line.py} advances 142 mechanical
+variables with a matrix exponential at predicted midpoint forces,
+Gaussian increments and the shutter integration of Section 200.
+The omitted initial voltage term is at most $21e^{-340}$.
+Each pair starts with the same thermal draw. The two central
+columns count writes outside 0.001 rad of the intended level.
+\begin{center}\small
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+Control & $15+0+1$ & $3+5+0$ & Displays & Wrong final labels\\
+\midrule
+Nominal & 0 & 0 & 16, 8 & 0, 0\\
+Remove gravity & 76 & 80 & 16, 16 & 8, 9\\
+Late shutter and bursts & 180 & 144 & 15, 15 & 31, 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+With mean photocurrents, halving the step from 1 to 0.5 changes
+the sampled voltage by less than 0.021113 units and the written
+angle by less than $3\cdot10^{-13}$ rad on the same thermal path.
+The 140 kg payload spans 8.5 m. Seventy continuous 10 microwatt
+beams would consume 148.38 J per addition. Test a short rail with
+equal-inertia loads at different positions to expose bending.
+Neither rigidity nor instantaneous gravity is uniform in length.
+
+\newpage
+\section{Did the probe gain energy or change direction?}
+
+In vacuum a beam can enter an empty receiving channel by turning
+slightly. To test energy transfer measure the whole beam too.
+Consider a single fixed pump $P$ about $+z$ and an opposing probe
+$h$ about $-z$. Put all positive spatial momenta in balls of
+radius $r\le0.002$ about those unit vectors. Write $\omega=|p|$,
+$n=p/\omega$, $N(h)=\|\omega h\|_2$ for the two polarizations.
+Use just the signed free cubic term $S+H-D=R$ with $P$ on $S,D$
+and probe on $H$. Compress the output to the probe ball.
+
+\para{Reverse the event}
+Put $s=-(S+H)^2$, $t=(S-D)^2$, $u=(H-D)^2$.
+First restrict to $t\ge\eta>0$. With $d\Gamma$ the four spatial
+measures times the four conservation deltas, the pairing is
+\[
+ \int\omega_R\overline{g_R}\cdot(Kh)_R\,d^3p_R
+ =-i\pi\int V(P_S,h_H,\overline{P_D},\overline{g_R})\,d\Gamma .
+\]
+The vertex includes the distinct signed leaves. Both directions
+of the pump beat occur in this one integral. Interchange
+$(S,H)$ and $(D,R)$. Measure and cutoff are unchanged. The
+contraction is conjugated with the test and probe exchanged.
+Indeed in the center of momentum the equal-helicity element is
+$s^3/(2tu)$ and the mixed block is real symmetric with entries
+$u^3/(2st),t^3/(2su)$ using the common scattering plane normal.
+Unitary screen changes preserve this relation.
+
+The cut operator is bounded by the angular estimate below away
+from zero transfer. It is skew-adjoint for action weighted by
+$\omega$. The energy cross term instead satisfies
+\[
+ \Delta=2\Re\int\omega^2\bar h\cdot Kh\,d^3p
+ =\pi\int(\omega_R-\omega_H)\Im V(P_S,h_H,\overline{P_D},\overline{h_R})\,d\Gamma .
+\]
+Let $a=1-r^2$, $b=n_S-n_D$, $m=(n_S+n_D)/2$ and
+$v=(p_H+p_R)/(\omega_H+\omega_R)$. Nullness and conservation give
+\[
+ (\omega_R-\omega_H)(1-v\cdot m)=(\omega_S+\omega_D)v\cdot b/2 .
+\]
+The caps have angular radii at most $\arcsin r$. Thus
+$1-v\cdot m\ge2a$ and $|v\cdot b|\le2r\sqrt a\,|b|$ since
+$m\perp b$. The frequency difference costs at most
+$(1+r)r|b|/\sqrt a$. This factor makes the energy pairing integrable.
+
+\newpage
+\section{Two measurements through zero transfer}
+
+Let $Q=\omega_S\omega_H\omega_D\omega_R$. Evaluating each invariant
+on both possible pairs gives $s\le4\sqrt Q$, $u\ge4a\sqrt Q$.
+The polarization norm of the vertex is at most $8Q/(at)$.
+Fix $n_S,n_D$ and use $\omega^2 P$ in $d\omega\,d\Omega$ for the
+pump data and $\omega h$ in $d^3p$ for the probes. The multiplier
+cost becomes $8/(a|b|^2)$ since $t=\omega_S\omega_D|b|^2$.
+
+Apply Cauchy--Schwarz on the deltas to $(S,H)$ against $(D,R)$.
+Eliminating $p_R$ then $\omega_D$ costs at most $1/(2a)$ by
+$1-n_D\cdot n_R\ge2a$ and monotonicity. Reverse the legs in
+the other square. Including $\pi$, the resulting angular bound
+is $4\pi(1+r)r/(a^{5/2}|b|)$. A disk of chord radius $x$ has
+area $\pi x^2$. The cap has area $2\pi(1-\sqrt a)$. Filling the
+nearest rings first bounds the integral of inverse chord by
+$2\pi\sqrt{2(1-\sqrt a)}$ in either variable. Schur's test yields
+\[
+ |\Delta|\le80 r^2 N(P)^2 N(h)^2.
+\]
+The omitted integral shrinks to zero with the chord cutoff. The
+field itself can still have a logarithmic phase ambiguity.
+
+\para{Two disjoint empty patches}
+Require a great circle separating the incident probe from both
+patches. Fix $n_H,n_R$ instead. Now $t=\omega_H\omega_R|n_H-n_R|^2$.
+For the output norm test the extra weight is $\omega_R\le1+r$.
+Stereographic projection maps the opposite hemispheres to
+half-planes and cancels the two area factors against squared
+chord distance. Integrating parallel to the boundary costs
+$\pi/(x+y)$ at normal distances $x,y$. The weight $x^{-1/2}$
+gives the second factor $\pi$ by Schur's test. Thus the joint gain
+is at most $4\pi^3(1+r)N(P)^2/a^2\le125N(P)^2$.
+This absolute pairing bound allows removal of the cutoff.
+Orthogonality divides the ceiling for the weaker gain by $\sqrt2$.
+
+At 900 Hz, $r=0.002$ and pump energy $2.862\cdot10^{19}$ J,
+using $E_0=\pi c^5/(2Gf_0)$, the energy interference fraction
+is below $1.447\cdot10^{-34}$ and the smaller cubic gain below
+$3.995\cdot10^{-29}$. Unity would require at least
+$7.164\cdot10^{47}$ J. No finite-amplitude extrapolation follows.
+The exact check in \code{experiments/resonance/transfer.py} uses
+scattering angle $2\arctan(1/2000)$ and transverse boost rapidity
+$2\operatorname{arctanh}(1/4000)$. All sixteen reversed contractions
+agree even though the probe frequency changes by about $-5\cdot10^{-7}$.
+
+\section{Can a weak bit steer a bright probe?}
+Let the bit change the pump. Keep the patches and separating
+circle fixed. Count both beams against energy $E$ per word,
+writing $U=E/E_0$. Join the incident states by a straight segment.
+By convexity $N(P)^2+N(h)^2\le U$ throughout. Section 206 bounds
+the joint output by $125N(P_1)N(P_2)N(h)$ even for distinct pump
+legs. Varying one slot at a time, including the conjugate, gives
+the derivative bound for differences $p,q$ in pump and probe
+\[
+ 125[2N(P)N(h)N(p)+N(P)^2N(q)] .
+\]
+For fixed probe the bracket is at most $U N(p)$. When both vary,
+put $x=N(P)^2/U$ for $U>0$. Cauchy--Schwarz gives at most
+$U\sqrt{4x-3x^2}\sqrt{N(p)^2+N(q)^2}$, with $4x-3x^2\le4/3$
+by completing the square. Integrate the derivative, then divide
+the joint bound by $\sqrt2$ for the weaker patch. At 900 Hz and
+$E=2.862\cdot10^{19}$ J the smaller separation relative to the
+joint incident difference is below $3.995\cdot10^{-29}$ for a fixed
+probe and $4.613\cdot10^{-29}$ if both vary. This leaves illuminated
+ports, other signed terms and nonlinear backreaction open.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -9263,11 +9569,11 @@ Moving masses can carry data between powered receivers under
 the stated torque, noise and retention assumptions. Each receiver
 has two roles, a weak sensor during the read and a strong source
 after the write. At four digits the 64 ticks contain 212 writes per
-input. Across all 512 inputs the time integrator passed 108,544
-writes. The modeled 58.88 hours include preparation and clearing.
-The 381 microjoules of mechanical work and 74.2 joules for continuous
-optical probes describe different parts of the energy ledger.
-Neither includes all electrical losses. A bench test can isolate
+input. With fixed supports all 108,544 writes pass. The 58.88
+hours include clearing. Mechanical work costs 381 microjoules
+and continuous probes 74.2 joules. With yaw and a second probe
+per site, all 424 writes in two successive additions pass.
+Removing gravity spoils 156 writes and late shutters spoil 324. A bench test can isolate
 one failure before hanging any masses. At a common tilt near 440
 microradians, opposite one percent gain errors reverse the sign
 of a 6.563025 microradian differential read. Exchange the optical
@@ -9335,9 +9641,9 @@ radius 3.79 million km both coherent readings lie in $[0.649,0.711]$.
 The local Gaussian pump interaction selects a different field.
 Repeated identical turns squeeze one axis indefinitely. Alternating
 turns preserve a range of widths yet still lose amplitude.
-Small local cubic waves lose symbol separation even with
-diffraction. Six pumps totaling $2.862\cdot10^{19}$ J give less
-than $2.357\cdot10^{-63}$ smaller fifth-order gain in Section 197.
+Six pumps totaling $2.862\cdot10^{19}$ J give smaller fifth-order
+gain below $2.357\cdot10^{-63}$ in Section 197. For overlapping
+pumps Section 206 separates angular transfer from energy gain.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
@@ -9355,13 +9661,14 @@ gravity-computer tree --json
 gravity-computer shutter
 gravity-computer crossings --json
 gravity-computer read
+gravity-computer line --words 2 --json
+gravity-computer forward
 \end{verbatim}
 
 \para{Where does the carry come from}
 Write the two inputs as 101 and 011. At the least significant
 position $1+1$ produces zero and carries one. The two remaining
-positions each receive that carry and pass it on. All three sum
-positions are zero, and the extra terminal supplies a one.
+positions pass it along, giving 1000.
 \begin{verbatim}
 from gravity_computer import add
 run = add(5, 3)
@@ -9395,8 +9702,8 @@ $1/\sqrt7$ with fixed rolls. Remove \code{--fixed} to alternate
 the rolls. Widths are in pump radii. The budget command uses the
 entrance ball of Section 185. The sample command shows the sign
 error of Section 187. Pair the exposures by omitting \code{--single}.
-Use tree for symbol separation, shutter for illumination, crossings
-for the six-pump budget and read for the moving mirror.
+Use tree for separation, shutter for timing, crossings for the pump
+budget, read for motion, line for run cost and forward for energy.
 
 Use \code{--json} to record the version, parameters and result.
 Keep \code{SOURCE.txt} for the commit matching the paper and wheel.
@@ -9506,7 +9813,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 578 standard-library reports across 52 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 589 standard-library reports across 53 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -9515,7 +9822,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 578 theorem reports across 52 Lean files. The Python suite runs 246 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 589 theorem reports across 53 Lean files. The Python suite runs 254 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

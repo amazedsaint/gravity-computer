@@ -71,6 +71,9 @@ python3 experiments/diffraction.py
 python3 experiments/shutter.py
 python3 experiments/resonance/two_crossings.py
 python3 experiments/speed.py
+python3 experiments/resonance/transfer.py
+python3 experiments/line_bounds.py
+python3 experiments/line.py
 python3 tools/sdk_examples.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py

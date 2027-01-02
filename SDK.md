@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree, shutter, crossings and read commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings, read, line and forward commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -236,6 +236,50 @@ print(read_margin(3))      # 9.869672, inconclusive
 ~~~
 
 The result is a lower bound in units of 51.7 mV. Ten is the threshold. The calculation assumes the seven-wheel model at 300 K, a mechanical speed guard of 5 µrad/s, synchronized 2 ms exposures, arbitrary ±2% flicker and the ideal counting and electronics allowances. The default pointing tolerance is 97.23 nrad per spot. Each may move anywhere within its own allowance. Use absolute skew up to 100 µs and pointing between zero and 3000 nrad. A low bound leaves the actual outcome unknown. The simulation of timed bursts at 100 µs misses 28 of 80 writes.
+
+## Plan repeated additions
+
+~~~sh
+gravity-computer line --words 2 --json
+gravity-computer line --width 8 --skew-us 3
+~~~
+
+~~~python
+from gravity_computer import line_budget
+
+run = line_budget(width=4, words=2)
+print(run.wheels, run.writes, run.slots)    # 35 424 2031808
+print(round(run.hours, 3), run.sufficient)  # 117.764 True
+~~~
+
+Each digit uses 53 writes. Each write needs 4,792 timed exposures per channel. The [line model](docs/Line.md) includes a spherical reference above each wheel, simultaneous yaw, one equilibrium start at 300 K and externally loaded operands. At four bits the frame inertia including orbital motion is 1000 kg m². The continuous light estimate assumes two 10 µW probes per site. The signed level uses the same parameters as read. A sufficient level means the voltage bound reaches ten on the specified events. The guard risk bounds only thermal and counting excursions under the model assumptions. At 3 µs skew the level is inconclusive even if that probability is tiny.
+
+Use 4 to 10⁶ bits and 1 to 10¹² words for arithmetic estimates. Large values illustrate scaling of the formulas. Rigidity, Newtonian propagation, retention and control of drift need physical justification even at four bits. To inspect a computed sum and its history use the [recorded trials](results/line.txt) in the source archive.
+
+## Distinguish deflection from energy transfer
+
+~~~sh
+gravity-computer forward
+gravity-computer forward --radius 0.001 --pump-j 2.862e19 --json
+~~~
+
+~~~python
+from gravity_computer import forward_bound
+
+b = forward_bound()
+print(b.relative_energy, b.smaller_gain, b.unity_j)
+~~~
+
+The [forward estimate](docs/Transfer.md) uses one pump and one counterpropagating probe. At 900 Hz and fractional wavevector radius 0.002 the pump budget of 2.862 × 10¹⁹ J gives an interference ceiling of 1.447 × 10⁻³⁴ of incident probe energy. The smaller amplitude gain into two disjoint empty channels is below 3.995 × 10⁻²⁹. A great circle must separate both patches from the probe. Halving the radius divides the energy ceiling by four. The unity threshold of at least 7.164 × 10⁴⁷ J is necessary for both selected cubic responses to reach the incident norm. It gives no operating point. Use nonnegative pump joules, positive frequency in Hz and a radius in (0, 0.002] within floating-point range.
+
+The input can also modulate the pump. In that case count **both beams** in the energy ceiling for each word. The following ratios compare the smaller output difference with the combined input difference, measured in the square root of free energy. Use the same empty patches and separating circle for both words.
+
+~~~python
+from gravity_computer import forward_symbols
+
+print(forward_symbols(2.862e19))             # fixed probe, below 3.995 × 10⁻²⁹
+print(forward_symbols(2.862e19, both=True))  # both vary, below 4.613 × 10⁻²⁹
+~~~
 
 ## Save a reproducible measurement
 

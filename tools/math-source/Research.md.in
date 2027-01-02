@@ -149,9 +149,15 @@ An [electrical imitation](docs/Controls.md) gives every correct write with gravi
 
 ### From five writes to a carry
 
-The [nine-wheel half-adder](examples/balanced.html) has to output both sum and carry under load. The [35-wheel adder](docs/Carry.md) goes further. The carry wheel that finishes one digit stays in place and becomes an input to the next. This dedicated schedule assumes fixed supports. The moving-frame bound for seven sites does not establish stability of 35 sites.
+The [nine-wheel half-adder](examples/balanced.html) has to output both sum and carry under load. The [35-wheel adder](docs/Carry.md) goes further. The carry wheel that finishes one digit stays in place and becomes an input to the next. The 512 trials of this schedule assume fixed supports.
 
 All 512 combinations of two four-bit operands and an incoming carry pass the coupled equations through 108,544 writes. Each [final record](results/carry.csv) identifies the input before clearing. At 58.88 hours per addition, a small leakage current matters throughout the run. The 381 µJ of net mechanical work is only one cost. Continuous optical probes would consume 74.2 J before electrical conversion losses. The [control table](results/carry.txt) shows why the displayed sum alone can be misleading. [Break a single carry link](examples/carry.html).
+
+### Can the support keep moving between calculations?
+
+The [moving line](docs/Line.md) has 35 wheels, 35 spherical references and one yaw mode. Their orbital inertia alone is 892.5 kg m². The reaction at a hub depends on the ratio of total spin inertia to the frame inertia. Bounding that ratio and the tails of the mechanical response gives one set of margins for every width from four bits upward under the rigid model. The [rational checks](results/line_bounds.txt) give a signed gap above 0.7181B before pointing errors. The conditional thermal and counting risk per four-bit addition is below 4.834 × 10⁻²¹.
+
+[Two successive additions](results/line.txt) give 16 and 8 without restarting the mechanics. All 424 writes pass. Removing gravity spoils 156 writes and an adverse shutter delay spoils 324. The [resource calculation](examples/line.html) includes 148.38 J per word for continuous probes at four bits. The rail must keep local bending and its own gravitational pull within the torque budget.
 
 The [185-site register program](docs/Torsion.md#programming-routing-and-an-obstruction) answers a different question. Its general routing schedule can express circuits beyond this adder. The 256 operand pairs there use zero incoming carry and discrete updates. A long analog run needs separate retention, power and stray-force measurements.
 
@@ -497,6 +503,10 @@ The [cubic vacuum calculation](docs/Cubic.md) carries a shared field to two spac
 
 The [near-forward calculation](docs/Forward.md) keeps the principal value and regular pieces of the retarded field together. The [finite-delay data](results/retarded.txt) separate a forward response from residual overlap. These estimates concern selected perturbative terms. They do not bound every term in a nonlinear spacetime.
 
+### What if the pump overlaps itself?
+
+Measure the energy of the entire probe and separately collect radiation in two disjoint patches across a great circle from the incident probe. The [forward energy argument](docs/Transfer.md) reverses all four legs of the Einstein interaction. That cancels the action interference and leaves a small frequency difference in the energy. The [exact unequal-frequency example](results/transfer.txt) shows why the lab energy term can survive. At 900 Hz, radius 0.002 and pump energy 2.862 × 10¹⁹ J the interference is below 1.447 × 10⁻³⁴ of probe energy. The smaller cubic gain in the two patches is below 3.995 × 10⁻²⁹. [Change the radius](examples/line.html) to see which bound improves. If the bit modulates both beams, count both in the same energy budget. The [weaker output difference](docs/Transfer.md#could-a-weak-signal-steer-a-stronger-probe) is below 4.613 × 10⁻²⁹ times the joint input difference in the selected channel. The full field at zero momentum transfer still needs a treatment of its long-range phase.
+
 ## Reading the field with matter
 
 If the gravitational output is too weak to drive a second vacuum interaction, could it steer a powered receiver? Send light down two paths, let the gravitational field change their relative travel time, then interfere them. A [three-path model](docs/PhaseReadout.md) uses specified null matter to separate the input counts. [Vary the input levels](examples/phase.html) and inspect the [path data](results/paths.txt). Real mirrors, sources and clocks move too.
@@ -591,7 +601,7 @@ The four inputs are 0, 1, 1, 0. We have deliberately weakened the first pulse an
 
 ### Run the research SDK
 
-Start with the [installed package](SDK.md). Ten calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Use crossings to divide one energy budget across six pumps and read to check a moving mirror against the latch threshold. Only the addition executes an arithmetic circuit.
+Start with the [installed package](SDK.md). Twelve calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Use crossings to divide one energy budget across six pumps and read to check a moving mirror against the latch threshold. Use line for the cost of a sequence of additions and forward for energy flow into a probe. Only the addition executes an arithmetic circuit.
 
 Use Python 3.10 or later. The following examples run from this checkout with the standard library. Install the package for other projects with `python3 -m pip install .`. For the spectral relay, install NumPy as well with `python3 -m pip install '.[relay]'`.
 
@@ -620,6 +630,8 @@ python3 -m examples.screen
 | [gravity_computer.budget](docs/Budget.md) | Bound a loaded sixteen-wave system from an energy and bandwidth limit, or evolve Gaussian pulses |
 | [gravity_computer.diffraction](docs/Diffraction.md) | Bound the separation of two symbols at arbitrary distance and simulate the loaded wave equation |
 | [gravity_computer.retarded_budget](docs/Crossings.md) | Bound two fifth-order output bands including the driven intermediate field |
+| [gravity_computer.transfer](docs/Transfer.md) | Separate total probe energy and deflection into two angular patches |
+| [gravity_computer.line](docs/Line.md) | Count stations, exposures, hours and thermal and photon allowances |
 | [gravity_computer.sampling](docs/Sampling.md) | Test paired exposures, [arbitrary flicker](docs/Shutter.md) and the [powered read](docs/Speed.md) |
 | [gravity_computer.handoff.cross_drive](docs/CrossRead.md) | Compare four simultaneous diode currents under independent illumination and gain errors |
 | [gravity_computer.beam_swap](docs/BeamSwap.md) | Compare two mirrors through alternating detector paths |
@@ -685,6 +697,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Budget.lean](formal/Budget.lean) | 8 | Feedback elimination, scaled terminal ceilings, empty seed and sampling identities |
 | [Diffraction.lean](formal/Diffraction.lean) | 9 | Frequency signs, cubic differences, scaled feedback, branch decay and detector products |
 | [Crossings.lean](formal/Crossings.lean) | 9 | Pump division, time partitions, triple products, speed and pointing allowances |
+| [Transfer.lean](formal/Transfer.lean) | 11 | Frequency exchange, projection, orbital inertia, polarity and clock counts |
 | [Reference.lean](formal/Reference.lean) | 7 | Frame reaction and common-mode subtraction, forced exchange, action balances and characteristic determinant |
 | [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
 | [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
@@ -704,7 +717,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 578 statements across 52 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **607** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 246 unit tests run in the CPU suite.
+The standard-library suite checks 589 statements across 53 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **618** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 254 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `python3 tools/publication.py --build` from the repository root. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

@@ -31,6 +31,7 @@ def check(wheel, numerical):
         assert run(cli,'--version')==version
         run(python,'-I','-c','from pathlib import Path; import sys, gravity_computer as g; '
             'assert Path(g.__file__).is_relative_to(sys.prefix); '
+            'assert 4.61e-29 < g.forward_symbols(2.862e19,both=True) < 4.62e-29; '
             'assert len(g.add(5,3).trace.recover())==42')
         assert run(python,'-I','-m','gravity_computer','--version')==version
         result = json.loads(run(cli,'add','5','3','--json'))
@@ -42,6 +43,9 @@ def check(wheel, numerical):
         assert '2.3569e-63' in run(cli,'crossings')
         assert '10.415396' in run(cli,'read')
         assert 'inconclusive' in run(cli,'read','--skew-us','3')
+        assert '212 writes' in run(cli,'line')
+        assert 'inconclusive' in run(cli,'line','--skew-us','3')
+        assert '3.99475e-29' in run(cli,'forward')
         if numerical:
             # An outer virtualenv may hold the dependencies. Expose its
             # library directories after the installed wheel, never the checkout.
