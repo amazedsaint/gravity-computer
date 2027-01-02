@@ -10,16 +10,20 @@ from gravity_computer.radar import radar, paired_arm
 from gravity_computer.recoil import KAPPA, GAIN, response
 
 
-def direct(time, source, mode=4, epsilon=0., orientation=0., n=64):
-    """Fixed 1 cm arm inside a 4 cm ring, away from fronts."""
+def direct(time, source, mode=4, epsilon=0., orientation=0., n=64, radius=.04, copies=None):
+    """Fixed 1 cm arm inside a ring, away from fronts."""
     h, wt = roots_legendre(n)
     theta = np.arange(n)*(2*np.pi/n)
-    along = .04*np.cos(theta)
-    weight = (1+epsilon*np.cos(mode*(theta+orientation)))/n
+    if copies is None:
+        weight = (1+epsilon*np.cos(mode*(theta+orientation)))/n
+    else:
+        theta = np.arange(copies)*(2*np.pi/copies)-orientation
+        weight = np.full(copies,1./copies)
+    along = radius*np.cos(theta)
     length = .01
     x = (h[:,None]+1)*length/2
     p = length-along
-    d2 = p*p+(.04*np.sin(theta))**2
+    d2 = p*p+(radius*np.sin(theta))**2
     total = 0.
     for b,end,segments in [
             (source-10,time+source,[(-2.,0.),(1.,-1.),(1.,1.)]),
@@ -27,7 +31,7 @@ def direct(time, source, mode=4, epsilon=0., orientation=0., n=64):
             (3*source-10,time-source,[(2.,.5),(-1.,0.),(-1.,1.)])]:
         if end<b:
             continue
-        assert end-2*length > np.hypot(b,.05)
+        assert end-2*length > np.hypot(b,radius+length)
         r = np.sqrt(b*b+d2)
         delta = end-length-r
         for k,v in segments:
@@ -41,8 +45,8 @@ def direct(time, source, mode=4, epsilon=0., orientation=0., n=64):
             interior = q*delta/2*(wt @ ((end-length-t)*inv(t,d2)**3))
             total -= k*(1+v*v)/4*(weight @ (p*(impulse+interior)))
             for u in (end-x,end-2*length+x):
-                ray = inv(u,.04**2+x*x-2*x*along)
-                clock = (1+v*v)*inv(u,.04**2)/2
+                ray = inv(u,radius**2+x*x-2*x*along)
+                clock = (1+v*v)*inv(u,radius**2)/2
                 total += k*length/8*(wt @ ((ray-clock) @ weight))
     return GAIN*total/length
 

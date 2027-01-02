@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine wheels add two bits</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0e8;color:#12343c;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:34px 18px}h1{font:normal clamp(36px,5vw,58px)/1 Georgia,serif;letter-spacing:-.045em;margin:14px 0}
+h2{font:normal 26px Georgia,serif;margin:0 0 14px}p{margin:.6em 0 1em}
+small{font-weight:650;color:#11635d;letter-spacing:.12em;text-transform:uppercase}
+section{background:white;border:1px solid #d2d9ce;border-radius:16px;padding:21px;margin:14px 0}
+button,select{font:inherit;color:inherit;background:#fff;border-radius:8px;border:1px solid #8fa7a3;padding:7px 13px;cursor:pointer}
+button[aria-pressed=true],#play{background:#12645e;color:white}
+#bits button{min-width:64px;font-weight:650}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:#127167}
+#time{font-variant-numeric:tabular-nums;margin-left:auto;color:#28655d}
+#rig{width:100%;display:grid;grid-template-columns:repeat(9,1fr);margin:16px 0;text-align:center}
+svg{width:100%;display:block} .tag{font-weight:650;font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:14px}.grid section{margin:0}
+#answer{display:flex;gap:10px;margin:12px 0}
+#answer span{flex:1;text-align:center;border-radius:9px;padding:10px 2px;line-height:1.25;background:#e6f3ed}
+#answer strong{font:normal 38px Georgia,serif;display:block}#answer .bad{background:#fce4d9}
+#answer .busy{background:#efeee9;color:#68787b}.hint{font-size:14px;color:#486265}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 3px;border-bottom:1px solid #d8e2db}th{font-weight:600;font-size:13px}
+td:first-child,th:first-child{text-align:left}.bad{color:#aa391c}.ok{color:#16625b}
+@media(max-width:710px){main{padding:22px 12px}section{padding:12px}.grid{grid-template-columns:1fr}#time{margin-left:0}#rig{grid-template-columns:repeat(5,1fr);row-gap:8px}.tag{font-size:12px}select{max-width:100%}.row{gap:7px}}
+</style>
+<main>
+<small>Gravity Computer · A clocked half-adder</small>
+<h1>Nine wheels add two bits</h1>
+<p>Each wheel carries four heavy cores and four light ones. A neighboring wheel senses their gravitational pull. Local power turns its own cores into the next source. Follow the four ticks that write two copies each of the sum and carry.</p>
+<section>
+<div class="row" id="bits"><button id="a"></button><button id="b"></button>
+<select id="mode" aria-label="Experiment"><option value="normal">Gravity on</option><option value="off">Gravity off</option><option value="equal">Equal masses</option><option value="short">Short settling time</option></select>
+<span id="time"></span></div>
+<div id="rig"></div>
+<div class="hint">Wheels in site order from −4 to +4. Dark circles show heavy cores under the shells. Orange hubs are active. Numbers give angles in degrees.</div>
+<p><input id="track" type="range" min="0" max="306" aria-label="Time in simulation"></p>
+<div class="row"><button id="play">Replay</button><button id="end">Last tick</button><b id="stage"></b></div>
+</section>
+<div class="grid">
+<section><h2>Outputs at sites −3, −1, 1, 3</h2>
+<div id="answer"></div><div id="check" aria-live="polite"></div>
+<p id="expected" class="hint"></p>
+</section>
+<section><h2>Receiver readings</h2>
+<table><thead><tr><th>Site</th><th>Operation</th><th>Sense (µrad)</th><th>Write (rad)</th></tr></thead><tbody id="samples"></tbody></table>
+<p class="hint">Both operations sense the same signed torque. AND reverses the local drive after sampling. The table shows the latest completed tick.</p>
+</section></div>
+<section><h2>What carries the bit?</h2>
+<p>The outer shells occupy the same eight positions for either stored value. Equal masses remove the intended contrast. Try that control on all four words. A correct answer on one word can be accidental.</p>
+<p class="hint">Numerical model with all Newtonian tip pairs, critical damping and clocked optical and electrostatic gain. Each phase lasts 34 mechanical units, or two in the short test. Logic checks run only after the dynamics. This simulation omits stray forces, feedback delay, electronics losses and structural motion.</p>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id),N=9,level=Math.PI/8,bias=9.723e-6,unit=Math.sqrt(.023/1e-5),G=6.67430e-11;
+let bits=[1,0],frames=[],writes=[],timer;
+const plan=[[[2,4,6],[-1,1,-1]],[[1,3,5,7],[-1,1,1,-1]],[[2,4,6],[1,1,1]],[[1,3,5,7],[1,-1,-1,1]]];
+const indices=Array.from({length:72},(_,i)=>Math.floor(i/8));
+function field(x,m,off){
+ let f=Array(N).fill(0);
+ if(off)return f;
+ let u=indices.map((j,i)=>x[j]+(i%8)*Math.PI/4);
+ let px=u.map(t=>.1*Math.sin(t)),py=u.map(t=>.1*Math.cos(t));
+ for(let i=0;i<72;i++){
+  const a=indices[i];
+  for(let j=(a+1)*8;j<72;j++){
+   const b=indices[j],dx=.25*(b-a)+px[j]-px[i],dy=py[j]-py[i],r2=dx*dx+dy*dy;
+   const c=G*m[i]*m[j]/(1e-5*r2*Math.sqrt(r2));
+   f[a]+=c*(py[i]*dx-px[i]*dy);
+   f[b]-=c*(py[j]*dx-px[j]*dy);
+  }
+ }
+ return f
+}
+function erf(x){
+ if(Math.abs(x)>3)return Math.sign(x);
+ let term=x,s=x;
+ for(let i=1;i<44;i++){term*=-x*x/i;s+=term/(2*i+1)}
+ return 2*s/Math.sqrt(Math.PI)
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Replay'}
+function run(){
+ stop();writes=[];frames=[];
+ const mode=el('mode').value,short=mode==='short',h=short?.1:1,steps=short?20:34;
+ const m=indices.map((j,i)=>mode==='equal'?.25:i%2?.05:.45);
+ ['a','b'].forEach((id,i)=>{el(id).textContent=id.toUpperCase()+' '+bits[i];el(id).setAttribute('aria-pressed',!!bits[i])});
+ const cmd=Array(N).fill(level);cmd[3]=level*(2*bits[0]-1);cmd[5]=level*(2*bits[1]-1);
+ let x=Array(N).fill(0),v=x.slice();
+ function flow(at,t){
+  let f=field(at,m,mode==='off'),e=Math.exp(-t),q=[],w=[];
+  for(let i=0;i<N;i++){
+   let target=cmd[i]+f[i],r=x[i]-target,b=t*(r+v[i]);
+   q.push(target+(r+b)*e);w.push((v[i]-b)*e)
+  }
+  return [q,w]
+ }
+ function phase(label,sites){
+  for(let j=0;j<steps;j++){
+   [x,v]=flow(flow(x,h/2)[0],h);
+   frames.push({x,label,sites,t:(frames.length+1)*h})
+  }
+ }
+ phase('Prepare the inputs',[]);
+ plan.forEach(([sites,ops],k)=>{
+  sites.forEach(i=>cmd[i]=bias);
+  phase('Tick '+(k+1)+' · Sense',sites);
+  const raw=sites.map(i=>x[i]);
+  sites.forEach((i,j)=>cmd[i]=ops[j]*level*Math.tanh(500*erf(1000*Math.SQRT2*Math.tan(2*x[i]))));
+  phase('Tick '+(k+1)+' · Write',sites);
+  writes.push({at:frames.length-1,sites,ops,raw,output:sites.map(i=>x[i])})
+ });
+ el('track').max=frames.length-1;el('track').value=frames.length-1;draw()
+}
+function draw(){
+ let pos=+el('track').value,{x,label,sites,t}=frames[pos],equal=el('mode').value==='equal';
+ el('stage').textContent=label;el('time').textContent=(t*unit/60).toFixed(1)+' simulated minutes';
+ el('rig').innerHTML=x.map((a,i)=>{
+  let svg='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" stroke="#acbdb5" fill="#eff4f0"/>';
+  for(let j=0;j<8;j++){
+   const r=a+j*Math.PI/4,dx=50+37*Math.sin(r),dy=50-37*Math.cos(r),c=equal?'#75a39c':j%2?'#d1e3d9':'#135459';
+   svg+='<path d="M50 50 L'+dx+' '+dy+'" stroke="#8ba09d" stroke-width="2"/><circle cx="'+dx+'" cy="'+dy+'" r="8" fill="'+c+'" stroke="#22474c"/>'
+  }
+  return '<div><b>'+(i-4)+'</b>'+svg+'<circle cx="50" cy="50" r="8" fill="'+(sites.includes(i)?'#dd6c32':'#566e75')+'"/></svg><div class="tag">'+(a*180/Math.PI).toFixed(2)+'°</div></div>'
+ }).join('');
+ let last=writes.filter(row=>row.at<=pos).pop(),done=pos===frames.length-1;
+ el('samples').innerHTML=last?last.sites.map((i,j)=>'<tr><td>'+(i-4)+'</td><td>'+(last.ops[j]>0?'NAND':'AND')+'</td><td>'+(1e6*last.raw[j]).toFixed(2)+'</td><td>'+last.output[j].toFixed(5)+'</td></tr>').join(''):'<tr><td colspan="4">Waiting for a completed write</td></tr>';
+ let [a,b]=bits,goal=[a&b,a^b,a^b,a&b],good=0;
+ el('answer').innerHTML=goal.map((g,j)=>{
+  let angle=writes[3].output[j],ok=Math.abs(angle-(2*g-1)*level)<.001;
+  if(ok)good++;
+  return '<span class="'+(!done?'busy':ok?'ok':'bad')+'"><strong>'+(done?+(angle>0):'·')+'</strong>'+(['Carry','Sum','Sum','Carry'][j])+'</span>'
+ }).join('');
+ el('check').textContent=done?good+' of 4 outputs within 0.001 rad of target':'Outputs available after tick four';
+ el('expected').textContent='Expected for '+a+' + '+b+' in binary · carry '+goal[0]+', sum '+goal[1]+'.'
+}
+['a','b'].forEach((id,i)=>el(id).onclick=()=>{bits[i]^=1;run()});
+el('mode').onchange=run;
+el('track').oninput=()=>{stop();draw()};
+el('end').onclick=()=>{stop();el('track').value=frames.length-1;draw()};
+el('play').onclick=()=>{
+ if(timer)return stop();
+ if(+el('track').value===frames.length-1)el('track').value=0;
+ el('play').textContent='Pause';
+ timer=setInterval(()=>{el('track').value=+el('track').value+1;draw();if(+el('track').value===frames.length-1)stop()},38)
+};
+run()
+</script>
+</html>

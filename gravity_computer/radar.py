@@ -11,15 +11,24 @@ from .recoil import GAIN
 
 
 def radar(time, source=100., z=10., arm=.01, radius=.04,
-          mode=4, epsilon=0., orientation=0., nodes=96):
+          mode=4, epsilon=0., orientation=0., nodes=96, directions=None):
     """Use the clock at the center. Reject windows straddling any front."""
     if (not all(map(isfinite,(time,source,z,arm,radius,epsilon,orientation)))
             or not -source < z < source or not 0 < arm < radius
             or abs(epsilon)>1 or not isinstance(mode,int) or mode<2 or mode%2
             or not isinstance(nodes,int) or nodes < 4*mode):
         raise ValueError("require a hollow ring, an even mode and resolved quadrature")
-    angle = np.arange(nodes)*(2*pi/nodes)
-    weight = 1+epsilon*np.cos(mode*(angle+orientation))
+    if directions is None:
+        angle = np.arange(nodes)*(2*pi/nodes)
+        weight = 1+epsilon*np.cos(mode*(angle+orientation))
+    else:
+        # Exact angular sum for equally weighted antipodal pairs.
+        axes = np.asarray(directions, float)
+        if (axes.ndim != 1 or not axes.size or not np.isfinite(axes).all()
+                or epsilon != 0):
+            raise ValueError("use a finite list of pair axes without a density ripple")
+        angle = np.concatenate((axes,axes+pi))-orientation
+        weight = np.ones_like(angle)
     along = radius*np.cos(angle)
     p = arm-along
     d2 = arm**2+radius**2-2*arm*along
@@ -41,6 +50,8 @@ def radar(time, source=100., z=10., arm=.01, radius=.04,
     r = np.sqrt(a*a+d2)
     transverse = np.sqrt(a*a+radius**2-along**2)
     inverse = -epsilon*np.cos(mode*orientation)*(arm/radius)**mode/(2*arm)
+    if directions is not None:
+        inverse = avg(p/d2)
     value = -(u-arm-a)*inverse
     value += avg(p/(r+a)+p*((u-arm)**2-r*r)/(4*r**3))
     value += arm/(2*np.hypot(a,radius))

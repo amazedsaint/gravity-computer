@@ -25,6 +25,8 @@ Error bounds and resource scaling ───────────────�
 
 | Stage | Evidence now | Missing test |
 |---|---|---|
+| Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
+| Source shaping | [Twelve copies suppress the error at each free arm](Bundle.md) with ideal folded rays | Bound source-generation errors, follow the transient through a supported mirror, test optical collection and nonlinear corrections |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Finite receiver | [Free radar length and optimal angular sampling](Radar.md) | Resolve partial wavefronts and bound nonlinear and elastic transfer before combining actual optical signals |
 | Gravitational links | [Powered torsion line](Torsion.md), analytic bounds, 80 simulated writes and a continuous register exchange | Isolate a two-site signal, measure the loaded response, then test two children and downstream loads |
@@ -79,6 +81,9 @@ Error bounds and resource scaling ───────────────�
 
 21. Alternating electric charges can pass the full line test even with gravitational coupling removed. Exchange hidden masses with the same clock and outer surfaces. A [synthetic correlated force](../results/controls.txt) defeats this statistic too. Calibrate charge and load dependence, then repeat at changed pitch before assigning a gravitational origin.
 22. Include the free arm, clock and returning light for a finite hollow source. The fourth angular harmonic survives an orthogonal pair. A [minimax calculation](Radar.md) gives an exact worst kick for positive weighted combinations. The two-control case requires eight directions in the stated class. A weight error defeats a seven-arm nominal example. Next bound local fields and large individual mirror motion before cancellation and derive a supported detector with a measured transfer function.
+
+23. Alternating hidden cores on two squares preserve the inertia tensor. Both loaded outputs for sum and carry work in a [nine-rotor mechanical model](../results/balanced.txt). Equal tip masses can still torque a receiver during motion. Run a settled triple reversal with blinded source and receiver contrasts and an independent tilt and charge budget. Compare against a support model before extending the powered circuit.
+24. Share the emitted energy among twelve copies. This [protects individual free arms](Bundle.md) under antipodal symmetry and a bound on angular weight error, and retains the ideal folded phases after retuning. One part per million moved to a single pair fails a late read. The next decisive calculation should propagate the local tidal drive through the front crossing with a finite elastic mode and an actual optical force distribution.
 
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 
