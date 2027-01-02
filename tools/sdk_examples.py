@@ -41,3 +41,8 @@ swing = suspension()
 print('SDK suspension %.9g %.9g %.9g'%(swing.low_hz,swing.high_hz,swing.hub_nm))
 clock = pilot_clock()
 print('SDK pilots %.9g %.9g'%(clock.gain,clock.delay([1,2,3,4])))
+
+from gravity_computer import spot, collector
+print('SDK spot %.9g %.9g'%(spot().error_nm,spot(incidence_deg=0).error_nm))
+disk=collector()
+print('SDK collector %.9g %.9g'%(disk.fraction_upper,disk.required_radius_km))

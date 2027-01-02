@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension and pilots commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension, pilots, spot and collector commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -413,3 +413,44 @@ assert abs(c.delay([5]*4) - 5) < 1e-12
 ~~~
 
 Python returns the shift in the units supplied. Here it is 1.99 ns. The sum of absolute weights bounds the error multiplier by 1.671 throughout the field. Use target radius 0–1 mrad, any finite azimuth in degrees and patch radius 0–0.1 mrad. Zero patch size is a limiting ray. Geometrical interpolation also works within a pilot disk, where the separate energy calculation requires an unoccupied target direction. The command estimates a delay from readings. It assumes the detector can obtain them in time.
+
+## Move a mirror
+
+Keep the angle fixed and move the reflecting plane. The [ray calculation](docs/Moving.md) returns two detector coordinates and the signed horizontal error relative to pure yaw.
+
+~~~sh
+gravity-computer spot
+gravity-computer spot --incidence-deg 0
+gravity-computer spot --incidence-deg .004 --aim-y-mm 4 --aim-z-mm 30 --tilt-x-urad 2 --json
+~~~
+
+~~~python
+from gravity_computer import spot
+
+p = spot(yaw_urad=9.723, x_um=1, y_um=0,
+         tilt_x_urad=0, tilt_y_urad=0, incidence_deg=45)
+print(p.horizontal_nm, p.vertical_nm, p.error_nm)
+assert spot(yaw_urad=0, incidence_deg=0).translation_nm == 0
+~~~
+
+The horizontal error is +1414.2 nm at 45° and −0.019446 nm at normal incidence for this 1 µm offset. Translation alone is measured against a rocked mirror at zero displacement. All axes are fixed to the mount. Positive yaw is clockwise. Tilt gives the horizontal components of the downward spindle in microradians to first order. Limits are ±1,000 µrad for each angle except incidence (±60°), and ±100 µm for each displacement. The model assumes an unobstructed plane through the hub and a 50 mm path. Specify the nominal hit relative to the hub with `aim_y_mm` (±10 mm) and `aim_z_mm` (±50 mm). Aiming 4 mm to the side and 30 mm above the hub at 0.004° with 2 µrad of x tilt gives +0.11764 nm of total horizontal error. Moving the aim changes which parts of the mirror and supports need to be clear. It traces a central ray. Use the full experiment to see the timed currents and both loaded children.
+
+## Size a wave collector
+
+For an angular cap, choose an array radius and the fraction of one pilot you want to collect. The [planar calculation](docs/Collector.md) bounds the spatial squared norm. It assumes a flat incident plane and integrates over the full record.
+
+~~~sh
+gravity-computer collector --json
+gravity-computer collector --radius-km 100000 --patch-mrad .05 --fraction .01
+~~~
+
+~~~python
+from gravity_computer import collector
+
+q = collector(radius_km=83000, patch_mrad=.1, max_hz=900.9, fraction=.5)
+print(q.fraction_upper, q.required_radius_km, q.light_time_s)
+~~~
+
+The default disk collects at most 0.614% in this model. For half the norm squared the necessary radius exceeds 883,338.61 km. The light time uses that required radius. The fraction ceiling uses the elementary area bound. The radius combines it with the sharper disk threshold at requested fractions of at least one half. These two reported bounds need not be inverses. Neither predicts detector efficiency.
+
+Use radii from 0 through 10¹² km, angular radii from 10⁻⁶ through 10 mrad, maximum frequencies from 10⁻⁶ through 10¹² Hz and fractions from 10⁻¹² through 1. At unity the reported radius is only a lower bound. An exactly band-limited nonzero field cannot fit on a finite disk.
