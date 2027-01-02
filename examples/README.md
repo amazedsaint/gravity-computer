@@ -21,6 +21,7 @@ For the wave experiments, start by assuming that the paths supply exactly what a
 | [Can both receivers use the signal?](crossings.html) | Divide the pump budget and vary mirror alignment | The weakest channel limits reuse. The latch needs a quiet measurement window. |
 | [Two additions on one rail](line.html) | Size the support, compare false positives and narrow the probe spectrum | A correct display can hide failed writes. A bright patch can hide tiny energy transfer. |
 | [What reaches the neighbor?](mounts.html) | Sweep a mount resonance and displace a wave pump | Verify a differential twist against a mechanical control and compare two illuminated fields |
+| [How much room for error?](leveling.html) | Tilt a wheel, balance its tips and narrow a frequency band | Compare the sensing reserve with sampled settings and the filter slope with its total variation |
 | [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
 
 [Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)

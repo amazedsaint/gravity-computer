@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import dither, bright, line_budget, forward_bound
+from . import leveling, passband, dither, bright, line_budget, forward_bound
 from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
@@ -80,8 +80,20 @@ def main(argv=None):
     lit.add_argument('--probe-j', type=float, default=1.431e19)
     lit.add_argument('--frequency-hz', type=float, default=900.)
     lit.add_argument('--radius', type=float, default=.002)
+    stage = cmds.add_parser('leveling', help='budget static misalignment of seven torsion stations')
+    stage.add_argument('--shift-um', type=float, default=2.)
+    stage.add_argument('--tilt-urad', type=float, default=3.)
+    stage.add_argument('--swap-mg', type=float, default=1.)
+    stage.add_argument('--common-trim', action='store_true',
+                       help='common rail tilt and fixed neutral spring compensation')
+    band = cmds.add_parser('passband', help='bound energy interference after carrier averaging')
+    band.add_argument('--seconds', type=float, default=1.)
+    band.add_argument('--pump-j', type=float, default=1.431e19)
+    band.add_argument('--probe-j', type=float, default=1.431e19)
+    band.add_argument('--frequency-hz', type=float, default=900.)
+    band.add_argument('--radius', type=float, default=.002)
     for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe,
-                mount, lit):
+                mount, lit, stage, band):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -94,6 +106,17 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'leveling':
+            guard = leveling(**args)
+            data = asdict(guard)
+            status = 'within allowance' if guard.within_allowance else 'inconclusive'
+            summary = (f"Reserved {guard.reserved_pnm:g} pN m, remaining "
+                       f"{guard.remaining_pnm:g} pN m ({status})")
+        elif mode == 'passband':
+            limits = passband(**args)
+            data = asdict(limits)
+            summary = (f"Filtered cubic interference at most {limits.relative_energy:.6g} "
+                       f"of incident probe energy ({limits.energy_j:.6g} J)")
         elif mode == 'dither':
             response = dither(**args)
             data = asdict(response)

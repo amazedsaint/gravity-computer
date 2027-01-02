@@ -16,9 +16,13 @@ from .transfer import Forward, forward_bound, forward_symbols
 from .dither import Dither, dither
 from .bright import Bright, bright
 
-__version__ = "0.18.0"
+from .leveling import Leveling, leveling
+from .passband import Passband, passband
+
+__version__ = "0.19.0"
 
 __all__ = [
+    "Leveling", "leveling", "Passband", "passband",
     "Dither", "dither", "Bright", "bright",
     "LineBudget", "line_budget", "Forward", "forward_bound", "forward_symbols",
     "Crossings", "crossings", "read_margin",

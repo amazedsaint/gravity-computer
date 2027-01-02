@@ -257,6 +257,16 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Interface.trigBounds' does not depend on any axioms
 'Interface.barrierNumbers' does not depend on any axioms
 'Interface.shortfall' depends on axioms: [propext, Quot.sound]
+'Leveling.inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.reserve' depends on axioms: [propext, Quot.sound]
+'Leveling.productVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leveling.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Localized.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Localized.crossDot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Localized.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -599,7 +609,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 599 theorem reports across 54 Lean files.
+Verified 609 theorem reports across 55 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -2593,6 +2603,48 @@ bright SI 3000000.0 0.1131756312 1.433613685e-30 1.24769494e-28
 bright SI 30000000.0 1.131756312 1.433613685e-29 1.24769494e-28
 bright SI 300000000.0 11.31756312 6.915617011e-29 1.746988381e-28
 bright SI 30000000000.0 1131.756312 1.855918506e-28 2.911340528e-28
+level preload urad 2.2025646260
+level fiber m MPa s drift_um 2.52898209 776.11689 3.19074728 7.58694626
+level translation um/s2 um_at_1Hz 19.8625 0.503123
+level budget 0 3.48 0.047 0.0 4.127 10.4575
+level budget 3 4.081 0.047 5.884 10.612 3.9725
+level budget 5 4.483 0.047 9.807 14.937 -0.3525
+level budget 6 4.683 0.047 11.768 17.098 -2.5135
+level budget 60 15.523 0.047 117.68 133.85 -119.2655
+level gradient pNm 2.56e-12
+level trial 3 1 1 0.125 0 0 16.992745 2.2961616e-05 3.1675367e-05 0.0049014141
+level trial 3 1 1 0.25 0 0 16.994583 2.2961616e-05 2.4052187e-05 0.0049014141
+level refinement 3 0.25 0.00469789 1.448841e-14
+level trial 3 1 0 0.125 36 36 -19.681672 0.78539876 3.1675694e-05 0.0049014141
+level trial 60 1 1 0.125 36 36 -4.0781474 0.7853974 3.1676033e-05 0.0049014141
+level trial 60 1 1 0.25 36 36 -4.076309 0.7853974 2.4052643e-05 0.0049014141
+level refinement 60 0.25 0.003726042 1.459943e-14
+level trial -60 1 1 0.125 28 28 -4.305697 0.78539214 3.1675606e-05 0.0049014141
+level trial 60 0 1 0.125 0 0 17.834938 2.2418033e-05 3.1675379e-05 0.0049014141
+level extended guard 0.0006259576997 0.7086666486 4.054163928
+level spring pNm 117.6798 9.180495397 13.3058559 121.8051605
+level common 60 0 1 36 36 -4.0755896 0.7853974 3.1676033e-05 0.0049014141
+level common 60 1 1 0 0 17.83384 2.3312317e-05 3.1674202e-05 0.0049014141
+level common -60 1 1 0 0 17.836228 2.3312482e-05 3.1676556e-05 0.0049014141
+level common 60 1 0 36 36 -18.575011 0.78539732 3.1676727e-05 0.0049014141
+level common 60 -1 1 36 36 -19.999085 0.78540917 3.16761e-05 0.0049014141
+band variation 2.38905609893065 2.38905609893066
+band lobes 16 2.36521990444 0.02533029591
+band lobes 256 2.38747911671 0.00158314349
+band lobes 4096 2.38895717661 0.00009894647
+band circle 4 4.9630403104
+band circle 16 8.4313359537
+band circle 64 9.5099055534
+band circle 256 9.7796796892
+band circle 1024 9.8471232231
+band finite record residual 7.11e-15
+band clock slope 0.001000000
+band complementary 3.615633968e-35 5.173972208e-16
+band SI 0.001 1000 2.088914811e-34 6.720397692e-29 2.088914811e-34 2.989237094e-15
+band SI 1 1 1.366511144e-31 6.720397692e-29 1.366511144e-31 1.955477447e-12
+band SI 100 0.01 1.365795249e-29 6.720397692e-29 1.365795249e-29 1.954453001e-10
+band SI 500 0.002 6.828947318e-29 6.720397692e-29 6.720397692e-29 9.616889097e-10
+band SI 3600 0.0002777777778 4.916837585e-28 6.720397692e-29 6.720397692e-29 9.616889097e-10
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2611,6 +2663,9 @@ SDK line 35 212 58.882154 4.8336e-21
 SDK forward 1.44625e-34 3.99475e-29
 SDK dither 0.087021707 90.877432
 SDK bright 1.4336137e-29 1.2476949e-28
+SDK leveling 3.9725 -2.5135
+SDK passband 1.3665111e-31 6.7203977e-29
+SDK trim 1.2765
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -3503,6 +3558,15 @@ test_impulse_state (test_impulse.Impulse.test_impulse_state) ... ok
 test_independent_solver (test_impulse.Impulse.test_independent_solver) ... ok
 test_trace (test_impulse.Impulse.test_trace) ... ok
 test_tree (test_impulse.Impulse.test_tree) ... ok
+test_budget (test_leveling.Installation.test_budget) ... ok
+test_cli_json (test_leveling.Installation.test_cli_json) ... ok
+test_imbalance (test_leveling.Installation.test_imbalance) ... ok
+test_interference (test_leveling.Installation.test_interference) ... ok
+test_monotone (test_leveling.Installation.test_monotone) ... ok
+test_phase_counterexample (test_leveling.Installation.test_phase_counterexample) ... ok
+test_trim (test_leveling.Installation.test_trim) ... ok
+test_units (test_leveling.Installation.test_units) ... ok
+test_variation (test_leveling.Installation.test_variation) ... ok
 test_at_strict_margins (test_newtonian.NewtonianTests.test_at_strict_margins) ... ok
 test_boundary_round_trips (test_newtonian.NewtonianTests.test_boundary_round_trips) ... ok
 test_domain (test_newtonian.NewtonianTests.test_domain) ... ok
@@ -3640,7 +3704,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 263 tests in 7.850s
+Ran 272 tests in 8.290s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

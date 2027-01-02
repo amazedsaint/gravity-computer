@@ -128,6 +128,27 @@ class PublicationTests(unittest.TestCase):
     def test_illuminated_port(self):
         self.changed_text('SDK.md','1.248 × 10⁻²⁸','1.248 × 10⁻²⁶',pub.evidence)
 
+    def test_reversed_tilt(self):
+        self.changed_text('results/leveling.txt','0.125 28 28','0.125 28 27',pub.evidence)
+
+    def test_trim_control(self):
+        self.changed_text('examples/leveling.html','<td>0 mg</td>','<td>1 mg</td>',pub.evidence)
+
+    def test_drift_budget(self):
+        self.changed_text('docs/Leveling.md','19.8625','198.625',pub.evidence)
+
+    def test_peak_sum(self):
+        self.changed_text('results/passband.txt','2.38895717661','2.38995717661',pub.evidence)
+
+    def test_complementary_energy(self):
+        self.changed_text('docs/Passband.md','5.174 × 10⁻¹⁶','5.174 × 10⁻¹⁵',pub.evidence)
+
+    def test_narrow_filter(self):
+        self.changed_text('SDK.md','6.721 × 10⁻²⁹','6.721 × 10⁻³⁰',pub.evidence)
+
+    def test_spring_control(self):
+        self.changed_text('results/leveling.txt','common 60 1 0 36','common 60 1 0 0',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

@@ -17,7 +17,7 @@ SIGNS = target()
 RATES = np.linspace(.9999,1.0001,N)
 
 
-def grades(load, omega, damping, steps, coupling=True, shot=True, raw=False):
+def grades(load, omega, damping, steps, coupling=True, shot=True, raw=False, spring=0.):
     link = omega**2/20
     a,c,d,f = mounted_bath(N,omega,link,damping,RATES)
     assert np.linalg.norm(a@c+c@a.T+d)<1e-24
@@ -48,6 +48,7 @@ def grades(load, omega, damping, steps, coupling=True, shot=True, raw=False):
                         z.fill(0.)
                     cmd,ref = LEVEL*z,16*z
                     cmd[:,ids],ref[:,ids] = BIAS,0.
+                    cmd += spring
                     g = np.zeros_like(cmd)
                     if coupling:
                         load(N,len(y),6*N,y,SHELL_KG,g)

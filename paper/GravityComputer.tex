@@ -42,6 +42,8 @@ receivers. In a numerical model of torsion balances, gravity carries
 the data and local electrical power restores the motion. A dedicated
 adder passes 512 fixed-support trials and two successive words on
 a yaw suspension. Soft mounts can preserve signs but lose levels.
+On a tilted wheel a milligram of imbalance can reverse the bit.
+A fixed spring adjustment works for a common rail tilt.
 For radiation in vacuum we separate a local nonlinear response from
 the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
@@ -49,7 +51,8 @@ pumps can restore two magnitudes while transmitting phase errors.
 We bound both fifth-order responses in one geometry, including
 the driven intermediate field. A translated pump gives a finite
 change even at illuminated ports, too weak for copying in our
-cubic example. Physical realization remains open.
+cubic example. A bound on filtered energy holds even for narrow
+frequency bands. Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -149,15 +152,15 @@ Sections & Question\\
 \hyperlink{section.144}{144--153} & How do geometry and symmetry affect the measurement?\\
 \hyperlink{section.154}{154--157} & Can the carry persist and can the mirror follow a pulse?\\
 \hyperlink{section.158}{158--162} & What do action and frame motion constrain?\\
-\hyperlink{section.163}{163--167} & What do pump sharing and thermal motion cost?\\
-\hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
-\hyperlink{section.171}{171--179} & How do finite windows and illumination affect a reading?\\
-\hyperlink{section.180}{180--189} & What limits pump overlap and optical sampling?\\
+\hyperlink{section.163}{163--170} & What do shared pumps, thermal motion and offsets cost?\\
+\hyperlink{section.171}{171--189} & What limits pump overlap, illumination and sampling?\\
 \hyperlink{section.190}{190--197} & How much of a message survives two wave interactions?\\
 \hyperlink{section.198}{198--204} & Can the moving line read and add again?\\
 \hyperlink{section.205}{205--207} & Does a forward interaction supply energy?\\
 \hyperlink{section.208}{208--211} & Can a flexible support spoil a correct bit?\\
 \hyperlink{section.212}{212--214} & Can a moving pump steer two illuminated ports?\\
+\hyperlink{section.215}{215--218} & Can a tilt turn a balanced reading into a false bit?\\
+\hyperlink{section.219}{219--221} & What does a narrow receiver measure?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -9913,6 +9916,373 @@ A single total momentum tests the kernel. Building the source,
 phase reference and two loaded children remains open.
 
 \newpage
+\section{A milligram on the wrong side}
+
+Place one milligram more in a heavy tip and one milligram less
+in the heavy tip opposite. A scale sees the same weight. A spin
+test sees the same inertia. Now lean the wheel axis by 60
+microradians. The new torque from Earth can exceed the signal from
+another wheel. A centered reference sphere has no such torque to
+subtract.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\draw[dashed] (0,-.6)--(0,1.6) node[above]{Vertical};
+\draw[sea,thick] (-.24,-.64)--(.6,1.6) node[right]{Wheel axis};
+\draw[ink,very thick] (-2.4,.9)--(2.4,-.9);
+\fill[ink] (0,0) circle (.08);
+\fill[sea] (-2.4,.9) circle (.13) node[above=5pt]{$-1$ mg};
+\fill[clay] (2.4,-.9) circle (.18) node[right=7pt]{$+1$ mg};
+\draw[clay,thick,->] (2.4,-1.1)--(2.4,-1.9) node[right]{Extra weight};
+\node[align=left] at (-1.7,-1.25) {Tilt exaggerated\\for clarity};
+\end{tikzpicture}
+\end{center}
+
+Use the seven supports of Section 208. Write $w$ for local
+wheel angle, $a=0.10$ m for tip radius, $m$ for transferred
+mass in kg and $g_\oplus=9.80665$ m/s$^2$ for uniform terrestrial
+gravity. Let the overweight tip start on $+y$ and turn toward
+$+x$. Tilt around $y$ by $t$ so that $+x$ slopes down.
+The redistribution contributes potential
+$-2amg_\oplus\sin t\sin w$ and torque
+\[
+ \tau=2amg_\oplus\sin t\cos w.
+\]
+The bound $2amg_\oplus|t|$ holds for any tilt direction.
+With $m=10^{-6}$ kg the maximum magnitude at $60$ microradians
+is about $117.68$ pN m. A neighboring input supplies about
+$97.23$ pN m. The energy of the drive and the signs of all
+optical connections can be correct yet the bit can fail.
+
+\para{The first measurement}
+Reverse the tilt and independently reverse the trim. Hold near
+neutral and take one quarter of the signed double difference.
+At three microradians the predicted magnitude is 5.884 pN m.
+This corresponds to a free static twist of 0.5884 microradians,
+or roughly 118 nm of reflected spot displacement at 10 cm.
+Calibrate with the base fixed. Try a centered dummy and sham
+exchanges. A residual must fit the remaining budget below before
+attempting to isolate mutual gravity with two such wheels.
+
+\newpage
+\section{A survey tolerance for all five writes}
+
+Keep each station fixed after installation. Bound the norm of
+its center displacement by $u$ and its entire rigid rotation
+including yaw by $t$. The local springs, reaction laws and optics
+are calibrated in each installed frame. Use the reference,
+mount shell and lower ballast of Sections 208--209.
+
+For a body at radius $b$ from its pin and a target tip, the
+relative displacement is at most $\delta=2u+(a+b)t$. At nominal
+separation at least $d$ the straight interpolation stays at
+distance at least $D=d-\delta$. For the inverse-square vector
+the derivative is $(I-3nn^T)/R^3$ with unit separation $n$ and
+distance $R$. Its norm is $2/R^3$. The unit torque tangent also
+moves by at most $t$. For a source group of mass $M$, using
+2 kg of target tips, the installation cost in pN m is at most
+\[
+ 66.743a(2M)(t/D^2+2\delta/D^3).
+\]
+At the perturbed geometry expand the change of the product of
+the masses, keeping one old and one new factor in the two terms.
+The sum of absolute mass changes is $2m$ on each wheel. This costs
+at most $66.743a(2mM+4m\,{\bf1}_{\rm wheel})/D^2$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Group & $M$ (kg) & $b$ (m) & $d$ (m), $x=0.25j-a$\\
+\midrule
+Tips & 2 & 0.10 & $x-a$\\
+Reference & 2 & 0.25 & $\max(x,0.25)$\\
+Mount & 4.174 & 0.75 & $\max(x,0.75)$\\
+Ballast & 0.5 & 0.75 & $\max(x,0.75)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sum twice over $j=1,2,3$. There are at most two stations at each
+pitch distance and costs decrease, so the middle position bounds
+any of the seven. Local coaxial bodies have zero torque.
+
+For $u=2$ micrometres, $t=3$ microradians and $m=1$ mg, sum each
+column using rational arithmetic. Rounding upward to the nearest
+0.001 pN m as in \code{leveling.py} gives
+\[
+ \underbrace{4.081}_{\rm geometry}+
+ \underbrace{0.047}_{\rm trim}+
+ \underbrace{5.884}_{\rm weight}+
+ \underbrace{0.600}_{\rm nominal\ ballast}=10.612\ {\rm pN\,m}.
+\]
+Charge this to both $c$ and $e$ as in Section 209. That leaves
+$0.15(97.23)-10.612=3.9725$ pN m for other sensing errors and
+$89.388$ pN m for other mount torques. Reserve it throughout
+the cycle. The gap above $0.7086$ bias units and the conditional
+thermal and photon guards of Section 210 then apply unchanged.
+At five microradians the budget is overdrawn by $0.3525$ pN m.
+Exceeding this sufficient bound does not establish failure.
+
+\newpage
+\section{Where to put zero and how to find a failure}
+
+With the nominal ground spring, a three microradian offset
+exerts 300,000 pN m at the original zero. Survey after settling.
+For neighbor difference matrix $E$ and ground and link rest
+offsets $h,l$, solve the unloaded linear equilibrium
+\[
+ (I+0.05E^TE)\psi_0=h+0.05E^Tl .
+\]
+At the maximum absolute component the Laplacian has the same
+weak sign. Thus $\|\psi_0\|_\infty\le\|h\|_\infty+0.1\|l\|_\infty$.
+Count this rotation in the survey. In shifted coordinates the
+constant preload cancels, assuming wheel and reference zeros
+follow the installed frame. Drift remains. Spending all remaining
+mount allowance on one ground spring allows just 0.894 nrad of
+drift, rounded to the nearest picoradian.
+
+\begin{center}\small
+\begin{tabular}{@{}rrlrrr@{}}
+\toprule
+Tilt & Trim & Mutual gravity & Wrong signs & Missed levels & Min.\ latch\\
+\midrule
+3 & 1 & On & 0 & 0 & 16.993\\
+3 & 1 & Off & 36 & 36 & $-19.682$\\
+60 & 1 & On & 36 & 36 & $-4.078$\\
+$-60$ & 1 & On & 28 & 28 & $-4.306$\\
+60 & 0 & On & 0 & 0 & 17.835\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row gives 80 simulated writes, with common tilt in
+microradians, transfer in mg and alternating two micrometre
+pin offsets along the row. Earth weight remains in every run.
+The 300 K bath and timed mean currents use Section 211's clock.
+The force solver includes all spherical groups in three dimensions.
+A complex-step gradient of the potential agrees within
+$10^{-9}$ pN m at 70 coordinates. For positive 3 and 60,
+steps $1/4$ and $1/8$ give identical counts with largest voltage
+changes below $0.004698$ and $0.003727$ respectively. Fast
+transients still require the separate analytic bounds.
+
+\para{A suspension problem}
+A circular fiber of diameter $d=0.20$ mm with assumed shear
+modulus $G_s=161$ GPa needs length $\pi G_s d^4/(32K)=2.529$ m.
+Tips and ballast alone give 776 MPa axial stress. Three microradians
+over that length spans $7.59$ micrometres. A free suspension
+follows gravity. The prescribed tilted pin would need guidance.
+Even the direct inertial torque on the dipole would consume the
+remaining sensing allowance at $19.8625$ micrometres per second
+squared, about $0.5031$ micrometres at 1 Hz. A guided device
+must demonstrate centering, drag and optical stability together.
+
+\newpage
+\section{A passive correction that stays through reset}
+
+Can an installer remove the effect of a large common tilt without
+knowing the next word? Rotate the whole nominal rail including
+centers about $y$. Align the mass dipole along $y$ at neutral.
+Allow the same independent two micrometre center errors measured
+from that inclined line. In a frame rotating with the installation
+all mutual distances and torque projections are unchanged. Apply
+the geometric bound of Section 216 with zero relative tilt.
+
+Set the existing wheel spring's rest angle to $-\tau_0/K$,
+where $\tau_0=2amg_\oplus\sin t$. At $+60$ microradians and 1 mg
+the shift is $-11.768$ microradians to displayed accuracy.
+Keep this adjustment through clearing. With extra external
+torque $\delta$ including terrestrial weight the charges to the
+equations of Section 208 are
+\[
+ c_{\rm eff}=c+(\delta-\tau_0)/K,\qquad
+ e_{\rm eff}=e+\delta/K .
+\]
+The spring is internal. It cannot remove the external moment
+on the whole assembly. Admit 200 pN m on the mount, replacing
+$0.000232$ by $0.000242$ in Section 210. The rational evaluation
+still gives forced mount angle below 120 microradians, held
+error below 0.00065 rad, gap above 0.7086 and forced speed
+below 4.055 microradians per second.
+
+\para{Bound the residual without assuming a correct bit}
+Up to a first exit from $|w|\le0.395$, residual weight torque
+$|\tau_0(\cos w-1)|$ costs at most $117.6798(0.395)^2/2$ pN m.
+Geometry, mass transfer and ballast take $3.480+0.047+0.600$
+pN m. With the residual rounded up to 9.181 this leaves 1.2765
+pN m for other wheel errors. The full 117.680 leaves 78.193
+pN m of mount allowance. Under these budgets the unit impulse
+mass of $(s+1)^{-2}$ gives
+\[
+ |w|<0.394+1.28(0.000120)+0.000001<0.395 .
+\]
+Continuity excludes the exit. Even with no other wheel error the
+setting must be accurate within 0.12765 microradians.
+
+At zero relative angle the spring preload costs
+$\tau_0^2/(2K)<6.93\cdot10^{-16}$ J. Apart from that constant
+the change of potential is $\tau_0(w-\psi-\sin w)$, bounded by
+$1.23\cdot10^{-12}$ J per wheel using $|\psi|\le122$ microradians
+on the free and forced guards. Restoration still needs motor work.
+
+With sampled photon counts the correct static adjustment gives
+zero misses in 80 writes at each tilt sign, reversing the setting
+when the rail is reversed. At positive tilt no compensation,
+wrong polarity and deletion of mutual gravity with correct
+compensation each give 36 misses. These are separate installations.
+A spring fixed before a run cannot follow a moving base.
+
+\newpage
+\section{What a finite-memory receiver measures}
+
+Consider a gravitational wave detector meant to catch a narrow
+line in an illuminated angular patch. A sharper spectral edge
+could expose a very small frequency shift. Can the response
+grow without bound as we narrow the filter?
+
+Use the opposite pump and probe balls of Section 212. Keep
+outgoing spatial directions and both polarizations separate.
+Assume complex quadratures. Mix down at the carrier $f_0$ in Hz.
+Average the past $T$ seconds with weight $1/T$ and integrate the
+resulting flux over the whole outgoing pulse, including the
+filter tail. This is a causal operation on the supplied envelope.
+The observation time can be much longer than $T$.
+
+For $\omega$ in units of $f_0$, a single sinusoid gives the power
+response
+\[
+ W(\omega)=\left(\frac{\sin x}{x}\right)^2,\qquad
+ x=\pi f_0 T(\omega-1).
+\]
+The first zero lies $1/T$ Hz from center. By Parseval the
+filtered free energy is $E_0\int\omega^2W|h|^2\,d^3p$ with
+$E_0=\pi c^5/(2Gf_0)$. A common change of timing cancels from
+the full flux. We do not integrate the energy of a free pulse
+over all space repeatedly.
+
+\para{Pair reciprocal events}
+Let $M=\omega W$, $A=N(P)$, $B=N(h)$ and $a=1-r^2$.
+Exchange incoming and outgoing pairs as in Section 205 at
+$t\ge\eta>0$. The signed cubic interference in units of $E_0$ is
+\begin{align*}
+ \Delta&=2\,\mathrm{Re}\int\omega^2W\overline h\cdot Kh\,d^3p\\
+ &=\pi\int (M_R-M_H)\,\mathrm{Im}\,
+ V(P_S,h_H,\overline{P_D},\overline{h_R})\,d\Gamma .
+\end{align*}
+The conjugate pairing supplies the difference of the two
+weights. This omits the square of the cubic response and other
+orders. For any Lipschitz weight, the frequency exchange
+argument of Section 206 gives
+\[
+ |\Delta|\le80r^2\,\mathrm{Lip}(M)A^2B^2.
+\]
+The power response is the characteristic function of the
+difference of two independent times uniform on $[0,T]$ evaluated
+at angular detuning $2\pi f_0(\omega-1)$. The mean absolute
+difference is $T/3$. Differentiation gives
+$\mathrm{Lip}(M)\le1+(1+r)2\pi f_0 T/3$.
+This estimate grows with the averaging time. Another estimate
+survives even a sharp step.
+
+\newpage
+\section{Every frequency edge is a circle}
+
+For real $M$ of bounded variation on $[1-r,1+r]$,
+\[
+ |\Delta|\le(4\pi^3/a)\,\mathrm{TV}(M) A^2 B^2 .
+\]
+Start with a unit jump at one frequency. Hold total four-momentum
+fixed. In its center of momentum denote the incoming and outgoing
+pump directions by $\theta,\phi$. Each probe travels opposite
+its partner. The boost to the lab is linear, so the same affine
+function of direction gives each probe frequency. A threshold
+cuts the sphere along a circle. If the frequency is constant the
+weight difference vanishes.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[ink,thick] (0,0) circle (1.16);
+\draw[sea,thick] (0,.42) ellipse (1.08 and .25);
+\fill[ink] (0.19,.88) circle (.05) node[right]{$\theta$};
+\fill[ink] (-.28,-.55) circle (.05) node[right]{$\phi$};
+\draw[->,clay] (1.52,0)--(4.75,0) node[above,midway]{Project from edge};
+\fill[sea!12] (6,-1.1) rectangle (7.52,1.1);
+\draw[sea,thick] (6,-1.1)--(6,1.1);
+\fill[ink] (6.7,.5) circle (.05) node[right]{$x,v$};
+\fill[ink] (5.5,-.44) circle (.05) node[left]{$-y,w$};
+\end{tikzpicture}
+\end{center}
+
+Use the two normalized pair functions of Section 213, both of
+norm $AB$ including integration over total momentum. Here we
+test an energy pairing with $M_R-M_H$ already displayed.
+For $Q=\omega_S\omega_H\omega_D\omega_R$ the remaining multiplier
+is bounded by
+\[
+ \pi s^3/(4tu\sqrt Q)\le 4\pi/(a|\theta-\phi|^2).
+\]
+Project from a point of the separating circle onto a plane.
+The two square roots of the area Jacobians cancel the chord
+factors. Between the half-planes the kernel becomes
+$1/[(x+y)^2+(v-w)^2]$, $x,y>0$. Tangential convolution costs
+$\pi/(x+y)$ and the weight $x^{-1/2}$ gives another $\pi$ by
+Schur's test. The two directions occupy disjoint input and output
+blocks. Their joint cost is $\pi^2$ by squared Cauchy.
+
+Superpose the thresholds with the signed variation measure of
+$M$. Constants drop out. Take absolute values against that
+measure and integrate over total momentum by Cauchy--Schwarz.
+The same integrable majorant works at zero cutoff. This proves
+convergence for square-integrable data. For a fixed probe and
+two arbitrary pump symbols of norms $A_0,A_1$ separated by $D$
+in $N$, expanding their product difference replaces $A^2$ by
+$(A_0+A_1)D$ in the bound on the difference of readings.
+
+\newpage
+\section{Counting every sidelobe}
+
+The total variation of $(\sin x/x)^2$ on the real line is
+$e^2-5$. Each positive sidelobe peaks at the unique root
+$x_j\in(j\pi,j\pi+\pi/2)$ of $\tan x=x$, $j\ge1$. Its height is
+$1/(1+x_j^2)$. The central lobe contributes two and each pair
+of sidelobes contributes four times its height.
+
+The nonzero roots of $\sin x-x\cos x$ are real. Indeed
+$y(v)=\sin(xv)$ has $y(0)=0$, $y'(1)=y(1)$. Integration by parts
+and Cauchy--Schwarz give
+$x^2\int_0^1|y|^2=\int_0^1|y'|^2-|y(1)|^2\ge0$.
+The derivative $x\sin x$ shows simplicity. Hadamard factorization
+of the even entire function of order one, pairing opposite zeros
+and using evenness to remove the linear exponential, gives
+\[
+ F(z)=\frac{z\cosh z-\sinh z}{z^3}
+ =\frac13\prod_{j\ge1}(1+z^2/x_j^2),\qquad
+ \frac{F'(1)}{F(1)}=2\sum_{j\ge1}\frac1{1+x_j^2}=\frac{e^2-7}{2}.
+\]
+Thus $\mathrm{TV}(M)\le2r+(1+r)(e^2-5)$. The exponential series
+encloses the whole-line variation between $2.38905609893065$ and
+$2.38905609893066$. Directly summing 4096 maxima gives
+$2.38895717661$ including the central lobe, with tail below
+$4/(4096\pi^2)$.
+
+At 900 Hz, $r=0.002$ and $1.431\cdot10^{19}$ J per beam, the
+cross term is below $1.367\cdot10^{-31}$ of incident probe energy
+for a one-second average and below $6.721\cdot10^{-29}$ for every
+duration. For two complementary scores $W,1-W$ the sum is the
+whole-beam interference. If both gains are positive the smaller
+is at most $40r^2 A^2 B^2 E_0$, below $5.174\cdot10^{-16}$ J.
+The partition supplies no physical splitter.
+
+\para{A clock can retain the singular phase}
+Take disjoint smooth packets $h_1,h_2$ orthonormal in action.
+Launch $(h_1+i h_2)/\sqrt2$ and project onto $(h_1+h_2)/\sqrt2$
+at a fixed origin. Write $\ell_j$ for each packet's mean of
+the translation generator $\omega U-p\cdot M_{\rm pump}$ of
+Section 212. The projected intensity cross term contains
+$\pi^2(\ell_2-\ell_1)\log(1/\eta)$. A fixed coherent projection
+need not commute with translation. This perturbative coefficient
+does not imply infinite energy. The receiver's clock and the
+source still need to be evolved in the same geometry.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -9971,9 +10341,9 @@ disturbs delivery to the next digit. Its numerical intervention
 cannot be implemented by shielding gravity.
 
 \para{What to build first}
-Drive one mount and measure the next as in Section 211.
-Soft mounts can miss 80 levels with all signs correct. Check the thermal correlation and drift
-under power before relying on the Gaussian estimate of Section 167.
+Reverse tilt and trim as in Section 215. Survey the settled
+mounts. Test the common tilt correction of Section 218 and
+measure motion at the next station as in Section 211.
 Then use two shielded balances. Reverse the
 source angle and independently exchange heavy and light cores in
 each wheel. The torque component odd under all three reversals
@@ -9998,8 +10368,9 @@ Six pumps totaling $2.862\cdot10^{19}$ J give smaller fifth-order
 gain below $2.357\cdot10^{-63}$ in Section 197. For overlapping
 pumps Section 206 separates angular transfer from energy gain.
 Even with a probe in both ports a translated pump gives weaker
-gain below $1.248\cdot10^{-28}$ in Section 214. Other channels
-and nonlinear backreaction remain open.
+gain below $1.248\cdot10^{-28}$ in Section 214. For complementary
+bands Section 221 bounds the weaker positive energy gain. A
+physical clock and nonlinear backreaction remain open.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
@@ -10021,6 +10392,8 @@ gravity-computer line --words 2 --json
 gravity-computer forward
 gravity-computer dither --json
 gravity-computer bright
+gravity-computer leveling --json
+gravity-computer passband --seconds 3600
 \end{verbatim}
 
 \para{Where does the carry come from}
@@ -10062,12 +10435,11 @@ entrance ball of Section 185. The sample command shows the sign
 error of Section 187. Pair the exposures by omitting \code{--single}.
 Use tree for separation, shutter for timing, crossings for the pump
 budget, read for motion, line for run cost and forward for energy.
-Use dither for mechanical leakage and bright for a moving pump.
+Use dither and leveling for leakage and tilt, bright and passband
+for a moving pump and a narrow receiver.
 
-Use \code{--json} to record the version, parameters and result.
-Keep \code{SOURCE.txt} for the commit matching the paper and wheel.
-Run \code{sha256sum -c SHA256SUMS.txt} with the assets together.
-See \code{SDK.md} for controls and \code{results/sdk.txt} for values.
+Use \code{--json} for the inputs and result. See \code{SDK.md}
+for controls and \code{results/sdk.txt} for values.
 \newpage
 \section*{Reproducing the calculations}
 \begingroup\small
@@ -10172,7 +10544,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 599 standard-library reports across 54 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 609 standard-library reports across 55 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -10181,7 +10553,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 599 theorem reports across 54 Lean files. The Python suite runs 263 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 609 theorem reports across 55 Lean files. The Python suite runs 272 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

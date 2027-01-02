@@ -107,3 +107,5 @@ Here J₀ is the azimuthal average of the cosine. In its series, term k≥1 uses
 Doubling y from 2048 gives an increment of 0.6931425, close to log 2. Indeed changing variable to u√s replaces the measure by inverse radius plus an integrable correction. The large-argument decay J₀(x)=O(x⁻¹ᐟ²) then gives I(y)=log y plus a constant and a vanishing error. A single total momentum is a test of the kernel. It does not by itself prove sharpness for finite packets.
 
 The experiment concerns differences of actual gravitational probe fields. A phase reference, the source of the displacement, other interaction channels, propagation to separate children and the nonlinear remainder still need a common spacetime model.
+
+The [frequency receiver](Passband.md) asks what survives when the instrument averages a complex wave for a finite time and collects all the resulting flux. This observable can compare pumps with different energies even when their unreferenced fields have no common limit.

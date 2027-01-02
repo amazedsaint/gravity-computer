@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much room for error?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f1e9;color:#143b44;font:16px/1.5 system-ui,sans-serif;max-width:1140px;padding:clamp(16px,4vw,52px)}
+header p{max-width:760px}
+h1,h2{margin:10px 0;font:normal clamp(32px,4.1vw,52px)/1.08 Georgia,serif;letter-spacing:-.027em}
+h2{font-size:30px}p{margin:9px 0 16px}
+small{letter-spacing:.12em;font-size:13px;color:#006e70;font-weight:700;text-transform:uppercase}
+article{min-width:0;background:#fffef9;padding:clamp(16px,2vw,25px);border-top:4px solid #007375}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article+article{border-color:#b94b26}label,aside{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+input{width:100%;margin:8px 0 16px;accent-color:#007375}
+article+article input{accent-color:#b94b26}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a2afac;background:transparent;color:#143b44;border-radius:22px;padding:6px 12px;margin:2px}
+button:hover{background:#e4efea}
+output{font:600 15px ui-monospace,monospace}
+svg{width:100%;display:block;margin:10px 0;font:15px system-ui;fill:#143b44}
+aside{border-top:1px solid #d8dfd8;padding:12px 0}
+aside output{font-size:19px;color:#006c6c}
+#verdict,#meaning{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #d8dfd8}td:last-child,th:last-child{text-align:right}
+footer{max-width:840px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside output{font-size:16px}}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; Receiver experiments</small>
+<h1>How much room for error?</h1>
+<p>One receiver turns under gravity. Another measures energy in a band of gravitational waves. Change an installation tolerance or a listening time to see which conclusions still hold.</p></header>
+<section>
+<article>
+<small>01 &nbsp; Seven torsion balances</small>
+<h2>Level the apparatus</h2>
+<p>Move a milligram between opposite tips. This keeps the spin inertia fixed but lets the heavy side turn downhill. Each wheel has a sensing allowance of 14.5845 pN m for all disturbances.</p>
+<button id="design">Design</button><button id="lean">Tilt 60 µrad</button><button id="balance">Balance tips</button>
+<p><label><input id="trim" style="width:auto" type="checkbox"> Tilt the whole rail and trim the spring at neutral</label></p>
+<svg viewBox="0 0 400 88" role="img" aria-label="Torque budget. Green shows installation and ballast. Orange shows weight. A vertical line marks the allowance.">
+<rect width="395" height="24" y="29" fill="#e3e6de"/><rect id="geometry" height="24" y="29" fill="#007375"/>
+<rect id="weight" height="24" y="29" fill="#bd4d26"/><path id="tick" stroke="#143b44" stroke-width="3"/>
+<text x="0" y="19">0</text><text id="threshold" y="19">Limit</text>
+<text x="0" y="76" style="fill:#006c6c">Geometry, trim and ballast</text><text x="395" y="76" text-anchor="end" style="fill:#a23c16">Weight</text>
+</svg>
+<label for="tilt">Installation angle <output id="angle"></output></label>
+<input id="tilt" type="range" min="0" max="60" step="1" value="3">
+<label for="shift">Pin displacement <output id="pin"></output></label>
+<input id="shift" type="range" min="0" max="10" value="2">
+<label for="mass">Mass transferred <output id="swap"></output></label>
+<input id="mass" type="range" min="0" max="5" step="0.1" value="1">
+<aside>Weight after trim <output id="earth"></output></aside>
+<aside>Total reserved <output id="cost"></output></aside>
+<aside>Wheel margin <output id="margin"></output></aside>
+<aside>Mount margin <output id="frame"></output></aside>
+<p id="verdict"></p>
+<small>Recorded simulation &nbsp; / &nbsp; 80 writes</small>
+<table><thead><tr><th>Tilt</th><th>Transfer</th><th>Missed levels</th></tr></thead>
+<tbody><tr><td>3 µrad</td><td>1 mg</td><td>0</td></tr>
+<tr><td>60 µrad</td><td>1 mg</td><td>36</td></tr>
+<tr><td>−60 µrad</td><td>1 mg</td><td>28</td></tr>
+<tr><td>60 µrad</td><td>0 mg</td><td>0</td></tr></tbody></table>
+<p>Each run uses alternating 2 µm offsets along the row. The table uses tilted axes on a horizontal line. Check the box to rotate the whole rail instead. Align the dipole with the tilt axis at neutral and add a fixed opposing spring torque. The mount still feels the reaction. At 60 µrad this arrangement passes all 80 simulated writes, and removing mutual gravity spoils 36.</p>
+</article>
+<article>
+<small style="color:#a13b15">02 &nbsp; Gravitational radiation</small>
+<h2>Narrow the receiver</h2>
+<p>Mix a 900 Hz wave down to its envelope. Average the past T seconds and count the outgoing energy over the whole record. Each beam carries 1.431 × 10¹⁹ J.</p>
+<button id="second">One second</button><button id="hour">One hour</button>
+<svg viewBox="0 0 400 146" role="img" aria-label="Two bounds on the energy interference. The smaller one applies. Both axes are logarithmic.">
+<path stroke="#ccd4ca" d="M55 10v105h333M55 31h333M55 73h333" fill="none"/>
+<g font-size="12"><text x="0" y="35">10⁻²⁹</text><text x="0" y="77">10⁻³³</text><text x="0" y="118">10⁻³⁷</text></g><path id="slope" stroke="#007375" stroke-width="3" fill="none"/>
+<path id="constant" stroke="#bd4d26" stroke-width="3"/>
+<path id="marker" stroke="#143b44" stroke-dasharray="4 4"/>
+<circle id="point" r="5" fill="#143b44"/>
+<text x="51" y="139">1 ms</text><text x="196" y="139">1 s</text><text x="392" text-anchor="end" y="139">1 h</text>
+</svg>
+<label for="seconds">Averaging time <output id="time"></output></label>
+<input id="seconds" type="range" min="-3" max="3.5563025007672873" step="any" value="0">
+<label for="width">Fractional radius <output id="radius"></output></label>
+<input id="width" type="range" min="1" max="20" value="20">
+<aside>First null offset <output id="null"></output></aside>
+<aside>From slope <output id="smooth"></output></aside>
+<aside>From variation <output id="variation" style="color:#a13b15"></output></aside>
+<aside>Smaller bound in joules <output id="energy"></output></aside>
+<p id="meaning"></p>
+<small style="color:#a13b15">Where did the energy go?</small>
+<p>The green line uses the steepest possible filter slope. The orange line counts all the rises and falls in the response. Narrowing the filter makes its edges steeper, but compresses the same pattern of peaks.</p>
+<p>The graph shows upper bounds relative to the full incident probe energy. Even a large increase in one band can be paid for by a decrease elsewhere. For two complementary bands that both gain, the weaker gain has its own ceiling.</p>
+<aside>Weaker positive gain <output id="both"></output></aside>
+</article>
+</section>
+<footer>These are model calculations. The mechanical budget assumes surveyed, fixed axes and calibrated springs. The wave calculation covers the interference term of one cubic interaction and assumes access to both field quadratures.</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),show=(id,v)=>el(id).textContent=v;
+const {PI,exp,log10,max,ceil,min}=Math;
+function level(){
+ const T=+el('tilt').value,U=+el('shift').value,M=+el('mass').value;
+ const trimSpring=el("trim").checked;
+ const t=trimSpring?0:T*1e-6,u=U*1e-6,m=M*1e-6,up=x=>ceil(1000*x)/1000;
+ let pos=0,trim=0;
+ for(let j=1;j<=3;j++){
+  const d=.25*j-.1;
+  for(const [m0,b,r,tip] of [[2,.1,d-.1,1],[2,.25,max(d,.25),0],[4.174,.75,max(d,.75),0],[.5,.75,max(d,.75),0]]){
+   const step=2*u+(.1+b)*t,D=r-step;
+   pos+=4*m0*(t/D**2+2*step/D**3);
+   trim+=2*(2*m*m0+4*m*tip)/D**2;
+  }
+ }
+ const raw=196133*Math.round(M*10)*T;
+ const weight=ceil(trimSpring?raw*156025/2e9:raw/1000)/1000,base=up(6.6743*pos)+up(6.6743*trim)+.6;
+ const total=base+weight,limit=14.5845,margin=limit-total,x=v=>395*v/max(17,total);
+ show('angle',T+' µrad');show('pin',U+' µm');show('swap',M+' mg');
+ show('earth',weight.toFixed(3)+' pN m');show('cost',total.toFixed(3)+' pN m');
+ show('margin',margin.toFixed(4)+' pN m');
+ const frame=(trimSpring?200:100)-base-ceil(raw/1000)/1000;
+ show('frame',frame.toFixed(3)+' pN m');
+ show('verdict',min(margin,frame)>=0?'Within the allowance. The remaining torque must cover all other wheel errors.':'The allowance is exceeded. This bound alone cannot predict a wrong bit.');
+ el('geometry').setAttribute('width',x(base));el('weight').setAttribute('x',x(base));el('weight').setAttribute('width',x(weight));
+ el('tick').setAttribute('d','M'+x(limit)+' 23v37');el('threshold').setAttribute('x',max(18,x(limit)-14));
+}
+function listen(){
+ const f=900,E=1.431e19,r=+el('width').value/10000,T=10**(+el('seconds').value);
+ const a=1-r*r,p=E*2*6.6743e-11*f/(PI*299792458**5);
+ const smooth=t=>80*r*r*(1+(1+r)*2*PI*f*t/3)*p;
+ const cap=4*PI**3/a*(2*r+(1+r)*(exp(2)-5))*p;
+ const x=t=>55+333*(log10(t)+3)/(log10(3600)+3), y=v=>115-10.5*(log10(v)+37);
+ let path='';
+ for(let j=0;j<=140;j++){
+  const t=.001*(3600000**(j/140));
+  path+=(j?'L':'M')+x(t)+' '+y(smooth(t));
+ }
+ el('slope').setAttribute('d',path);el('constant').setAttribute('d','M55 '+y(cap)+'h333');
+ el('marker').setAttribute('d','M'+x(T)+' 10v105');
+ const best=min(smooth(T),cap);
+ el('point').setAttribute('cx',x(T));el('point').setAttribute('cy',y(best));
+ show('time',T.toPrecision(5)+' s');show('radius',r.toFixed(4));
+ show('null',(1/T).toPrecision(5)+' Hz');show('smooth',smooth(T).toExponential(5));
+ show('variation',cap.toExponential(5));show('energy',(E*best).toExponential(5)+' J');
+ show('both',(40*r*r*p*E).toExponential(5)+' J');
+ show('meaning',smooth(T)<cap?'The filter slope gives the tighter bound.':'Total variation gives the tighter bound even as the band narrows.');
+}
+el('design').onclick=()=>{el('trim').checked=false;el('shift').value=2;el('tilt').value=3;el('mass').value=1;level()};
+el('lean').onclick=()=>{el('trim').checked=false;el('tilt').value=60;el('mass').value=1;level()};
+el('balance').onclick=()=>{el('mass').value=0;level()};
+el('second').onclick=()=>{el('seconds').value=0;listen()};
+el('hour').onclick=()=>{el('seconds').value=log10(3600);listen()};
+el('seconds').oninput=el('width').oninput=listen;
+el('trim').onchange=level;el('mass').oninput=el('tilt').oninput=el('shift').oninput=level;
+level();listen();
+</script>
+</html>
