@@ -72,6 +72,17 @@ def margin():
     print('Residual at phase midpoint (rad), signed sample / B lower, write error upper (rad)')
     print(*(f'{float(v):.10f}' for v in (residual,sample,write)))
 
+    # Uniform last-unit margin and signed voltage after tracking, tau <= 0.2.
+    sample = 1-(mass*cost+(532+4*b)*tail(16)+F('.4')*k*tail(33))/b-F('.04')
+    assert sample>F('.783')
+    drive = 500*F('1.128')*(u-u**3/3)-F('.2')
+    assert F('11.73')<drive<20
+    voltage = drive-(21+drive)/exp_lo(F(5))
+    assert voltage>F('11.5')
+    assert 16*(1-2/exp_lo(F('22.8')))-F('.2')>F('11.5')
+    print('Final sensing unit signed sample / B, tracked voltage / (2 thermal volts) lower')
+    print(*(f'{float(v):.10f}' for v in (sample,voltage)))
+
 
 if __name__ == '__main__':
     bounds()

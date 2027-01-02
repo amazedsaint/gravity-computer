@@ -1,0 +1,42 @@
+12 ticks, 34 writes, retained patterns 4
+0 0 0 100010101
+0 0 1 111110101
+0 1 0 111110101
+0 1 1 100001111
+1 0 0 111110101
+1 0 1 100001111
+1 1 0 100001111
+1 1 1 111001111
+16 ticks, 53 writes, retained patterns 8
+0 0 0 10010110101
+0 0 1 11111110101
+0 1 0 11110110101
+0 1 1 10011101111
+1 0 0 11101110101
+1 0 1 10011001111
+1 1 0 10010101111
+1 1 1 11111101111
+bits words steps control RC writes badWrites badRecords badSums minRead/B maxWriteRad
+0 steps = settled estimate. Controls 1 no gravity, 2 uniform, 3 delete pair 9-10 only after tick 16
+1   8   0 0   0.1    424     0   0   0   0.997751 2.1918e-05
+4 512   0 0   0.1 108544     0   0   0   0.997748 2.1920e-05
+4 512   0 1   0.1 108544 44800 512 481  -1.000000 7.8540e-01
+4 512   0 2   0.1 108544 44800 512 481  -1.000022 7.8540e-01
+4 512   0 3   0.1 108544 10992 512 256  -3.001053 7.8539e-01
+2  32  34 0   0.1   3392     0   0   0   0.997765 2.1920e-05
+  work before clear, through clear, heat (uJ ranges) 192.7557..192.7569 192.7557..192.7569 192.7558..192.7569 reset peak rad 2.328e-14
+2  32  34 1   0.1   3392  1400  32  25  -1.000000 7.8540e-01
+2  32  34 2   0.1   3392  1400  32  25  -1.000022 7.8540e-01
+2  32  34 3   0.1   3392   404  32  16  -3.001175 7.8539e-01
+2  32  34 0 100.0   3392  1412  32  24  -1.002393 7.8539e-01
+4   4   0 0   0.1    848     0   0   0   0.997748 2.1920e-05
+4   4  34 0   0.1    848     0   0   0   0.997765 2.1920e-05
+  work before clear, through clear, heat (uJ ranges) 380.8857..380.8875 380.8857..380.8875 380.8858..380.8876 reset peak rad 2.328e-14
+  max sample and final angle differences (rad) 1.534e-09 9.511e-10 9.508e-10
+4   4  68 0   0.1    848     0   0   0   0.997765 2.1920e-05
+  work before clear, through clear, heat (uJ ranges) 380.8857..380.8875 380.8857..380.8875 380.8857..380.8875 reset peak rad 2.329e-14
+  max sample and final angle differences (rad) 4.195e-18 2.220e-16 1.110e-16
+4   4 136 0   0.1    848     0   0   0   0.997765 2.1920e-05
+  work before clear, through clear, heat (uJ ranges) 380.8857..380.8875 380.8857..380.8875 380.8857..380.8875 reset peak rad 2.329e-14
+  max sample and final angle differences (rad) 1.057e-18 2.220e-16 2.220e-16
+4-bit hours with preparation and clear 58.8822

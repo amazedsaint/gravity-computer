@@ -5,3 +5,5 @@ One side beyond nearest, same first three, then zero-receiver bound
 Each truncation error at most 0.0001569659
 Residual at phase midpoint (rad), signed sample / B lower, write error upper (rad)
 0.0000923372 0.7842592453 0.0003032255
+Final sensing unit signed sample / B, tracked voltage / (2 thermal volts) lower
+0.7835689955 11.5188615168

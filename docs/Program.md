@@ -25,6 +25,9 @@ Error bounds and resource scaling ───────────────�
 
 | Stage | Evidence now | Missing test |
 |---|---|---|
+| Carry and memory | [Live ripple and recoverable operands](Carry.md) with numerical controls and discrete Lean proofs | Test the gravitating pair under a 59-hour powered hold and both loads, measure clearing and support reaction |
+| Elastic receiver | [Retarded bar response](Bar.md) and optical sign reversal | Measure damped, finite-area, finite-end-mass transfer during repeated excitation |
+| Changing pump axes | [Positive-action obstruction](Action.md) for linear intertwiners | Derive and measure conjugate mixing on a complete localized scattering solution |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
 | Source shaping | [Twelve copies suppress the error at each free arm](Bundle.md) with ideal folded rays | Bound source-generation errors, follow the transient through a supported mirror, test optical collection and nonlinear corrections |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
@@ -84,6 +87,10 @@ Error bounds and resource scaling ───────────────�
 
 23. Alternating hidden cores on two squares preserve the inertia tensor. Both loaded outputs for sum and carry work in a [nine-rotor mechanical model](../results/balanced.txt). Equal tip masses can still torque a receiver during motion. Run a settled triple reversal with blinded source and receiver contrasts and an independent tilt and charge budget. Compare against a support model before extending the powered circuit.
 24. Share the emitted energy among twelve copies. This [protects individual free arms](Bundle.md) under antipodal symmetry and a bound on angular weight error, and retains the ideal folded phases after retuning. One part per million moved to a single pair fails a late read. The next decisive calculation should propagate the local tidal drive through the front crossing with a finite elastic mode and an actual optical force distribution.
+
+25. [Four-digit trajectories](../results/carry.csv) pass all 512 input words with electrically powered retention. Independent review matched all 144 row entries to Lean and checked the final-unit voltage bound. Cutting the first carry interaction throughout would also disturb its formation. The [delayed cut](../results/carry.txt) preserves all first-digit writes. Test the real front end with sham exchanges and loaded endpoints before building a line.
+26. The [bar experiment](../results/bar.txt) uses a separately derived Laplace solution and checks free light time and the pressure response independently. A quiet support can reverse the intended signal. Measure the actual elastic modes, then include backreaction during readout.
+27. A fixed-pump sequence preserving positive wave action cannot feed two disjoint modes at 96% of input difference. [Symplectic examples](../results/action.txt) attain the required conjugate amplitudes abstractly. The analytic proof requires complete matching surfaces, excludes zero null momentum and does not apply to finite-amplitude nonlinear logic. Test both input phases and all scattered flux with a localized pump.
 
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 

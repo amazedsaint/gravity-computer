@@ -6,6 +6,18 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can the carry travel without a wire?
+
+**A simulated line of 35 wheels added two four-bit numbers and an incoming carry.** Each stage uses the last moving mass of its neighbor as its input. The final positions also identify the original operands. In the settled model, removing one gravitational interaction spoiled 256 of 512 sums. Local electrical supplies, optical sensing and a fixed clock are essential. The physical apparatus remains unbuilt.
+
+[Run the four-bit adder](examples/carry.html) · [Derive the circuit and its power requirements](docs/Carry.md) · [Inspect every input](results/carry.csv) · [Check the discrete proofs](formal/Carry.lean)
+
+A [supported optical mirror](docs/Bar.md) can reduce the disturbance from a pulsed gravitational source. The same elastic support reverses the response to a light pulse after ten microseconds in the modeled device. This limits its use as a receiver.
+
+## Can turning a wave make two copies?
+
+A series of [differently oriented gravitational converters](docs/Action.md) can change frequency and concentrate a beam. In a linear, lossless model with positive wave action and fixed pumps, each converter preserves the total distinguishability measured in that norm. Two independent receivers can each get at most 70.71% of the incident difference if they share it equally. The [gain calculation](results/action.txt) quantifies what a phase-sensitive interaction would have to add.
+
 ## Can moving masses add two bits?
 
 **Nine simulated balances produced two copies each of the sum and carry.** Each rotor carries eight identical outer shells with alternating heavy and light cores. Both stored values put the shells in the same places. Gravity transmits the data in this model. Local optical and electrical components supply the gain. The four input words required 56 writes. All passed in two mechanical solvers. Removing gravity or equalizing the masses caused 25 wrong writes in each case.
