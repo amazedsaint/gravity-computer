@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the power goes · Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#173940;font:16px/1.5 system-ui}main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,46px)}h1,h2{font:normal clamp(32px,5vw,56px)/1.08 Georgia,serif;margin:16px 0}h2{font-size:28px}p{max-width:70ch}header,section{padding-bottom:22px}small,strong{font-weight:650}small{letter-spacing:.1em;text-transform:uppercase;color:#006764}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}section{background:white;border:1px solid #dbddd2;border-radius:16px;padding:20px;min-width:0}label,.pair{display:flex;align-items:center;justify-content:space-between;gap:8px}input{accent-color:#007571;width:100%;min-height:30px}button{cursor:pointer;font:inherit;border:1px solid #9cafa8;border-radius:7px;color:inherit;background:white;padding:7px 12px;margin:3px}button[aria-pressed=true]{background:#13414a;color:white}output,b{font-variant-numeric:tabular-nums;font-weight:650}svg{display:block;width:100%;margin:12px 0}svg text{fill:#455856;font:14px system-ui}.value{font-size:26px;line-height:1.25;display:block}.teal{color:#006764}.rust{color:#a2411d}.rule{height:1px;background:#ddd;margin:16px 0}.note{font-size:14px;color:#485c60}.wires{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px}.wires div{padding:12px 2px;background:#edf4ef;border-radius:8px}.wires .parent{grid-column:1/-1;background:#153942;color:white}.out{padding-top:12px}a{color:#096563}footer{font-size:14px;margin-top:20px}@media(max-width:750px){.grid{grid-template-columns:1fr}section{padding:16px}.value{font-size:23px}}
+</style>
+<main>
+<header><small>Gravity computer &nbsp; / &nbsp; interactive experiment</small>
+<h1>Where does the power go?</h1>
+<p>The same curve R(f) = 2f/(1+f²) appears in two systems. Try the Schwarzschild frequency that maximizes the phase response. Then drive a pair of optical gates with one powered parent.</p></header>
+<div class="grid">
+<section><small>01 &nbsp; Gravitational scattering</small>
+<h2>Phase and return</h2>
+<label for="freq">Scaled frequency f <output id="fo"></output></label><input id="freq" type="range" min=".01" max="2" value="1" step=".01">
+<div class="pair note"><span>ℓ = 2 · ten solar masses</span><b id="hz"></b></div>
+<svg viewBox="0 0 380 214" role="img" aria-label="Linear plot of normalized quadrature in teal and upper bound on reflected fraction in rust">
+<path d="M35 12H365M35 97H365M35 182H365M35 12V182" fill="none" stroke="#d5dcd9"/>
+<text x="13" y="17">1</text><text x="2" y="102">0.5</text><text x="13" y="186">0</text><text x="30" y="204">0</text><text x="196" y="204">1</text><text x="360" y="204">2</text>
+<path id="p1" fill="none" stroke="#007571" stroke-width="3"/><path id="p2" fill="none" stroke="#b04b23" stroke-width="3"/>
+<path id="line" stroke="#153942" stroke-dasharray="3 3"/><circle id="q" r="5" fill="#007571"/><circle id="power" r="5" fill="#b04b23"/></svg>
+<div class="pair teal">Normalized phase signal<output id="qo"></output></div>
+<div class="pair rust">Return ceiling<output id="ceiling"></output></div>
+<p class="note">The ceiling is an analytic upper bound for one frequency. At f = 1 a numerical integration estimates only about 1.1 × 10⁻²⁰ of the power returns. Equal, in-phase parity inputs and no radiation from the past horizon are assumed.</p>
+</section>
+<section><small>02 &nbsp; Powered optical analog</small>
+<h2>One parent, two children</h2>
+<div id="words"><button>00</button><button>01</button><button>10</button><button>11</button></div>
+<label for="a">Input a <output id="av"></output></label><input type="range" min="-1.1" max="1.1" step=".01" id="a" value="-1">
+<label for="b">Input b <output id="bv"></output></label><input type="range" min="-1.1" max="1.1" step=".01" id="b" value="1">
+<div class="pair note"><span>First detuning</span><b id="x"></b></div>
+<div class="pair note"><span>Second detuning</span><b id="y"></b></div><div class="rule"></div>
+<div class="wires"><div class="parent">Parent signed output<output id="parent" class="value"></output></div><div>Child + bit 0<output id="left" class="value"></output></div><div>Child + bit 1<output id="right" class="value"></output></div></div>
+<p class="note">Bit 0 is −1 and bit 1 is +1. Both children receive the continuous parent signal. Each gate needs two powered transducers and a bias. This static, noise-free model omits settling and imbalance.</p></section>
+</div>
+<footer><a href="../docs/Parity.md">Derive the gravity bound</a> &nbsp; · &nbsp; <a href="../docs/Resonator.md">Check the engineering budget</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), put=(id,x)=>el(id).textContent=x, R=x=>2*x/(1+x*x), bound=x=>1/Math.max(1,52*x*x-1)**2, root=Math.sqrt(3);
+const gate=(a,b)=>R(2*R((1-a-b)/root)/root),fmt=x=>(x>=0?'+':'')+x.toFixed(5);
+function path(fn){return Array.from({length:601},(_,i)=>(i?'L':'M')+(35+330*i/600)+' '+(182-170*fn(i/300))).join(' ')}
+el('p1').setAttribute('d',path(R));el('p2').setAttribute('d',path(bound));
+const buttons=[...document.querySelectorAll('button')];
+function update(){
+const f=+el('freq').value, a=+el('a').value,b=+el('b').value, pos=35+165*f;
+put('fo',f.toFixed(2));put('hz',(6.46230526*f).toFixed(3)+' kHz');put('qo',R(f).toFixed(5));put('ceiling',(100*bound(f)).toPrecision(4)+'%');
+el('line').setAttribute('d','M'+pos+' 12V182');
+for (const [id,value] of [['q',R(f)],['power',bound(f)]]){el(id).setAttribute('cx',pos);el(id).setAttribute('cy',182-170*value)}
+buttons.forEach((w,i)=>w.setAttribute('aria-pressed',a===2*Math.floor(i/2)-1&&b===2*(i%2)-1));
+const x=(1-a-b)/root,p=gate(a,b);
+for(const [id,v] of Object.entries({av:a,bv:b,x:x,y:2*R(x)/root,parent:p,left:gate(p,-1),right:gate(p,1)}))put(id,fmt(v));
+}
+buttons.forEach((w,i)=>w.onclick=()=>{el('a').value=2*Math.floor(i/2)-1;el('b').value=2*(i%2)-1;update()});
+document.addEventListener('input',update);update();
+</script></html>

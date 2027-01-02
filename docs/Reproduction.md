@@ -8,6 +8,19 @@ python3 -m examples.add 5 3
 
 Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks the circuit under its specified interaction rule. Whether gravity supplies that interaction is a separate question.
 
+## Compare gravitational parity and powered resonators
+
+[Schwarzschild scattering](Parity.md) has a frequency response. The [moving mirrors](Resonator.md) turn a signed input power into a change of detuning. The [parity record](../results/parity_scatter.txt) distinguishes rational bounds from finite-domain radial integration. The [resonator record](../results/resonator_gate.txt) distinguishes the steady error enclosure from a time evolution and hardware estimates.
+
+~~~sh
+python3 experiments/resonance/parity_scatter.py
+python3 experiments/resonance/resonator_gate.py
+python3 -m unittest discover -s tests -p test_resonator.py
+lean formal/Resonator.lean
+~~~
+
+Open [the offline controls](../examples/resonator.html) to change the scaled frequency and the two gate inputs independently.
+
 ## Verify the finite emitter and balanced optical outputs
 
 The [source calculation](Emission.md) uses two independent clock integrals. The [clock record](../results/clock_check.txt) uses GE/c⁴ and reports incident phase. The [folded-path record](../results/emission.txt) uses four times that unit and reports delay. Its first two lines are rational bounds. The angular samples and mirror impulse quadrature are numerical controls. Open [the readout](../examples/emission.html) locally to test timing or bypass the phase shift.

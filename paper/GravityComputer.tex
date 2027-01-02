@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. A conserved finite emitter cancels the logarithmic signal at a free clock. Folded optical paths retain a mirror response that gives two NAND power readings in linear geometric optics. Amplification, control generation and autonomous reuse remain open.
+Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. A conserved finite emitter cancels the logarithmic signal at a free clock. Folded optical paths retain a mirror response that gives two NAND power readings in linear geometric optics. Schwarzschild parity scattering gives an exact rational phase response with a reflected energy bound. A powered optomechanical model drives two children under ideal force balance. Gravitational amplification and autonomous reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -4852,6 +4852,209 @@ checks algebraic identities, leaving the optical and gravitational
 hypotheses explicit.
 
 \newpage
+\section{The restoration curve in Schwarzschild scattering}
+
+The same rational function can describe two very different experiments.
+In the gravitational case its argument is frequency. In a powered
+optical system the preceding stage can set the argument by exerting
+a force. We examine the energy returned in both experiments.
+
+\para{Gravitational parity}
+Use $G=c=M=1$, time dependence $e^{-i\omega t}$, $F=1-2/r$,
+$x=r+2\log(r/2-1)$, $L=\ell(\ell+1)$, $n=(L-2)/2$ and
+$p=n(n+1)/3$ with $\ell\ge2$. The odd and even master fields
+satisfy $(-\partial_x^2+V_\pm)\psi_\pm=\omega^2\psi_\pm$,
+with the Schwarzschild potentials [42,43]
+\begin{align*}
+ V_-&=F(L/r^2-6/r^3),\\
+ V_+&=\frac{2F[n^2(n+1)r^3+3n^2r^2+9nr+9]}{r^3(nr+3)^2}.
+\end{align*}
+Take equal unit-flux conventions for the two parity channels. There
+is only an ingoing wave at the horizon. At infinity the incident
+and reflected factors are $e^{-i\omega x}$ and $e^{i\omega x}$.
+
+\para{An exact phase}
+Set $W=p+3(r-2)/[r^2(nr+3)]$. Expansion gives
+$V_\pm=W^2\pm\partial_xW-p^2$. Thus $\partial_x+W$ maps an odd
+solution to an even one, by reversing the order of the factors
+$\partial_x+W$ and $-\partial_x+W$. Since $W$ tends to $p$ at both
+ends, dividing by $p-i\omega$ preserves the incoming and transmitted
+amplitudes. With $r_\pm$ the reflection coefficients this gives
+\[
+ r_+=\frac{p+i\omega}{p-i\omega}r_-,\qquad
+ \frac{2\operatorname{Im}(r_+\overline{r_-})}{|r_+|^2+|r_-|^2}
+ =R(f)=\frac{2f}{1+f^2},\qquad f=\omega/p.
+\]
+The ratio of fields agrees with [42, Eq.\ 9]. The normalized
+quadrature assumes equal, in-phase incident amplitudes and nonzero
+return. The basis and its relative phase are part of the observable.
+
+\para{Interpretation}
+At $f=1$ the curve has zero slope. Multiplying the incident strain
+changes neither $f$ nor the quadrature. To use this identity for
+computation, an independent process would have to set a frequency
+from a signal, combine the two returned modes, and deliver the result
+to the next stage. The linear exterior equations leave all frequencies
+unchanged. They also allow energy to enter the horizon.
+
+\newpage
+\section{How much of a gravitational packet can return?}
+
+\para{A single barrier}
+The exterior derivative of $V_-$ has the sign of
+$-2Lr^2+(6L+18)r-48$. It is positive at 2 and changes sign once
+outside. Let $V_0$ be the peak. For $\omega^2>V_0$ put
+$k=\sqrt{\omega^2-V_-}$ and $\theta'=k$. Use the decomposition [44]
+\[
+ \sqrt k\,\psi=a e^{-i\theta}+b e^{i\theta},\qquad
+ \psi'=i\sqrt k(-a e^{-i\theta}+b e^{i\theta}).
+\]
+Starting at the horizon with unit flux gives $|a|^2-|b|^2=1$.
+Differentiation gives $b'=(k'/2k)a e^{-2i\theta}$, hence
+$\operatorname{arsinh}|b|$ grows at most at rate $|k'|/(2k)$.
+The integral is $\log(\omega/\sqrt{\omega^2-V_0})$. The squared
+hyperbolic tangent bounds the reflected fraction $B$ by
+$[V_0/(2\omega^2-V_0)]^2$. Elsewhere use $B\le1$.
+
+At each $r$ the logarithmic derivative of $V_-/p^2$ in $L$ is
+$1/(L-6/r)-2/L-2/(L-2)<0$. For $\ell=2$ the maximum at
+$(9+\sqrt{17})/4$ has $V_0<2/13$ and $p=2$. Consequently
+$V_0/p^2<1/26$ uniformly, so $B\le1/\max(1,52f^2-1)^2$.
+
+\para{Broadband signals}
+For $0\le q\le1$ let $g(q)=q/(1+\sqrt{1-q^2})$, the inverse of
+the increasing branch of $R$. This branch is concave. Thus $g$ is
+increasing and convex, as is $H(q)=\max(1,52g(q)^2-1)^2$.
+For equal in-phase parity inputs per mode at positive frequencies
+write $dI$ for incoming energy, $dJ=B\,dI$ for returned energy.
+Then $H(R(f))dJ\le dI$. For nonzero return, integrate over
+all times and angles, taking the quadrature $Q$ as the average
+of $R(f)$ weighted by $dJ$. Jensen's inequality gives
+\[
+ \frac{\int dJ}{\int dI}\le\frac1{H(Q)}.
+ \qquad Q\ge.95\quad\Longrightarrow\quad
+ \frac{\int dJ}{\int dI}<.0015 .
+\]
+This excludes independently phased inputs and wave incidence
+from a past horizon. The unit-response monochromatic bound is $1/2601$.
+
+\para{Numerical check}
+Integrate both potentials independently from the horizon side,
+matching to $e^{i\omega x}$ times an inverse-radius series and its
+conjugate. At $\ell=2$ the return at $\omega=.4$ is about .31018.
+At $\omega=2$ it is near $1.1\cdot10^{-20}$ using amplitude matching,
+with inner boundary $-75$, outer radius 110 and order 12.
+This tiny numerical estimate has no certified error. The proof uses
+only the analytic ceiling. For ten solar masses the latter frequency
+corresponds to about 6.46 kHz.
+
+\newpage
+\section{A powered resonator that can set another detuning}
+
+A phase can control power if it interferes with a supplied reference.
+That power can exert a force. We test this path in an optomechanical
+analog. It has no gravitational input.
+
+\para{Reflection and force}
+For a lossless single-ended cavity take the standard single-mode
+equations [45, Eqs.\ 5--9], normalized with a constant $\pi$ trim
+on the reflected field. With amplitude decay rate $\gamma$ and
+detuning $f=\Delta/\gamma$,
+\[
+ \dot a=\gamma[1-(1-if)a],\qquad r=2a-1,
+ \qquad r_{\rm steady}=\frac{1+if}{1-if}.
+\]
+A fixed reference in quadrature and a balanced coupler give powers
+$|r\pm i|^2/4$ as fractions of incident signal plus reference.
+Their difference is $\operatorname{Im}r$, equal to $R(f)$ at equilibrium.
+
+A mirror with displacement $X$ changes detuning by $\Omega X/L$
+in the small-motion model. Use unit $X_0=L\gamma/\Omega$ and
+spring constant $K$. Fit two matched cavities to opposite sides
+with detunings $\pm X/X_0$. Equal real drives and conjugate initial
+states keep their fields conjugate. The internal forces cancel
+for equal and opposite frequency pulls. Each cavity and reference
+uses $P/4$. Reverse the second pair of output rails to add the
+power differences. External reflection from opposite sides of the
+next force sensor transfers $2P\operatorname{Im}r/c$ by momentum
+balance. Use separate spots with equal mechanical leverage.
+
+\para{Two stages}
+Choose $P=cKX_0/\sqrt3$ per transducer. Use signed differential
+power, with true $+1$. Split each rail equally between children.
+Each child gets $P/2$ at equilibrium. Reverse input orientations
+for subtraction. A constant beam $P/2$ supplies bias. Send the
+first stage's whole output to the second. In displacement units,
+\[
+ x=(1-u-v)/\sqrt3,\qquad y=2R(x)/\sqrt3,
+ \qquad z=R(y).
+\]
+The inputs are $\sqrt3,1/\sqrt3,1/\sqrt3,-1/\sqrt3$ in
+word order. Hence $y=+1,+1,+1,-1$.
+Since $R'(\pm1)=0$, both first derivatives of $z$ vanish.
+
+\para{Static margin}
+With .05 input errors and .01 additive errors at each of $x,y,z$,
+enclose $|x|$ between $(m-.1)/\sqrt3-.01$ and $(m+.1)/\sqrt3+.01$
+for $m=1,3$. Neither interval crosses one. Propagate both endpoints,
+widening $|y|$ by .01. Its minimum response is at an endpoint.
+Rational bounds give final error below .014, closing the induction
+for settled finite acyclic circuits under the stated disturbances.
+
+\newpage
+\section{Testing a parent and two mechanical children}
+
+\para{Continuous evolution}
+Use $\tau=\omega_m t$ for mechanical angular frequency $\omega_m$.
+Each displacement solves $x''+2x'+x=\text{drive}$ in these units.
+Use the time-dependent cavity amplitudes directly. The second
+mechanical drive is $4\operatorname{Im}a_1/\sqrt3$ and each child
+receives $2\operatorname{Im}a_2$ as its parent input with the
+specified sign and scale. This allows optical ring-up and mechanical
+lag. Assume negligible propagation time and speed corrections,
+perfect isolation and exact force symmetry.
+
+Start the six coordinates and their velocities and optical fields
+from zero. With $\gamma/\omega_m=10$ the 16 input combinations
+yield the following numerical maxima over both children.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\tau$ & Relative solver tolerance & Maximum absolute error\\
+\midrule
+6 & $10^{-8}$ & .20628\\
+16 & $10^{-8}$ & $2.58\cdot10^{-5}$ or less\\
+32 & $10^{-8}$ & $1.78\cdot10^{-9}$ or less\\
+32 & $10^{-10}$ & $5.08\cdot10^{-11}$ or less\\
+\bottomrule
+\end{tabular}
+\end{center}
+The early sample fails. The equilibrium margin gives no general
+clock rate or noise guarantee.
+
+\para{A hardware test that fails}
+For $L=1$ cm, wavelength 1064 nm, $\gamma/(2\pi)=1$ MHz,
+$\omega_m/(2\pi)=100$ kHz and $K=1$ N/m, the displacement unit
+is 35.49 pm. Each transducer requires 6.14 mW. The three gates
+use $7.5P$ including biases, about $2.35\,\mu$J in $50.9\,\mu$s
+excluding inputs, routing losses and cooling. Equipartition gives
+$\sqrt{k_BT/K}/X_0=1.81$ at 300 K. This exceeds the full detuning
+unit. Even at 4 K it is .209. The intracavity force on one side
+at resonance is $P/(2\gamma L)$, about 1377 force units. A .01
+residual allowance at resonance permits only about seven parts
+per million of uncompensated imbalance. Thermal and quantum noise,
+heating, optical feedback, discarded fields and damping baths
+require separate accounting. The simplified circuit provides no
+demonstrated gravitational trigger or recovery of the full history.
+
+\para{Reproduction}
+Under \code{experiments/resonance} run \code{parity\_scatter.py}
+and \code{resonator\_gate.py}. The polynomial identities in
+\code{formal/Resonator.lean} cover the potential and optical algebra.
+The packet estimate is analytic. The radial and mechanical evolutions
+are numerical observations.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -5097,5 +5300,12 @@ The Lean files \code{Conversion.lean} and \code{Pulse.lean} check 22 algebraic s
 [40] T. Adamo, E. Casali, L. Mason and S. Nekovar. Scattering on plane waves and the double copy. \emph{Classical and Quantum Gravity} 35 (2018), 015004. \arx{1706.08925}, equations (3.2), (3.4) and (3.27).
 
 [41] D. R\"atzel, M. Wilkens and R. Menzel. The gravitational field of a laser pulse. \arx{1511.01023}, Eqs.\ (29)--(34).
+[42] S. R. Dolan. Scattering of long-wavelength gravitational waves. \arx{0710.4252}, Eqs.\ 6--9.
+
+[43] E. Berti, V. Cardoso and A. O. Starinets. Quasinormal modes of black holes and black branes. \arx{0905.2975}, Eqs.\ 14--15 and Appendix A.
+
+[44] M. Visser. Some general bounds for 1-D scattering. \arx{quant-ph/9901030}, single-extremum bounds.
+
+[45] M. Aspelmeyer, T. J. Kippenberg and F. Marquardt. Cavity optomechanics. \arx{1303.0733}, Eqs.\ 5--9 and Sec.\ III A.
 }
 \end{document}
