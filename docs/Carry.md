@@ -46,6 +46,19 @@ The schedule came from a finite Boolean search. Choose a hold or operation at ea
 
 **Cost of discarding history.** A [12-tick circuit](../gravity_computer/carry.py) uses 6n+3 wheels. Its retained tuple is (s,s, population equals one, complement of c,c,1). It determines the population exactly. For population one or two at the lowest digit three triples coincide. At higher digits the incoming carry is known, leaving at most two input pairs. The product 3 × 2ⁿ⁻¹ is attained with population one at every digit. Recovering arbitrary inputs would need at least n+1 extra binary labels in the worst case. This count concerns final labels only. The 16-tick construction trades two more wheels and four ticks per digit for an explicit record. There is no claim of minimality, microscopically reversible dynamics or history carried by gravitational radiation.
 
+## Why an incorrect machine can show the right answer
+
+The settled gravity-off control sets the sensed angle to the positive bias B at every write. An N operation therefore writes one and an & operation writes zero, independent of the operands. Read the last operation on each column of the 16 rows. At the end of each digit the nine local labels are `011110111`. The first eight survive. The ninth becomes the next input and can be overwritten, except at the high end of the line. The first two disagree, which immediately rules out a valid record. Site 1, the sum copy used by the display, is always zero. Site 9 is always one.
+
+For n digits, let M = 2ⁿ. The display therefore returns M for every choice of A, B and incoming carry p. Each operand ranges from 0 to M−1.
+
+| Carry in | Condition for accidental success | Number of ordered pairs |
+|---:|---|---:|
+| 0 | A + B = M | M−1 |
+| 1 | A + B = M−1 | M |
+
+Exactly 2M−1 of the 2M² trials pass a sum-only test. With four digits that is 31 of 512. Requiring agreement between the duplicate sum labels catches every trial in this control. This is an exact property of the positive-bias settled model. It cannot establish force attribution in hardware. The [charge-only counterexample](Controls.md) illustrates why a separate blinded mass test is necessary.
+
 ## What moves the mass?
 
 Use the [eight-tip geometry and force certificate](Balanced.md). Centers are 0.25 m apart. Tips at radius 0.10 m alternate 0.45 and 0.05 kg. Store true at +π/8 and false at −π/8. Each wheel has inertia 0.023 kg m² and stiffness K = 10⁻⁵ N m/rad. With time scaled by 47.9583 s the equation is

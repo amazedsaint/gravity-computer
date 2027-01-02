@@ -4,13 +4,26 @@
 
 **Can one gravitational source drive two gates that become the same kind of source?** A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. To build a computer, each answer must arrive at two more gates as a reusable physical signal. Reading a bit on an instrument only tests part of that requirement.
 
-The vacuum Einstein equations give a local interaction that can preserve a wave's polarization. With specified paths and amplification, the simulated circuit passes all 4,096 input patterns. **A finite-energy network driven by gravity alone remains unproved.** For a radiative computer we still need to show how spacetime could deliver the right frequencies, amplitudes and timing to both receivers.
+In a clocked hybrid simulation, intersite gravity carries signals between moving masses. Local optical sensing and electrical power restore the output. All 512 four-bit trials returned the correct sum and a distinct input record. The hardware remains untested. **A finite-energy network driven by gravity alone remains unproved.**
 
-[Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
+[Worked example](docs/Guide.md) · [Paper](paper/GravityComputer.pdf) · [Research dependencies](docs/Program.md) · [Reproduction commands](docs/Reproduction.md)
+
+## Choose a result by what was simulated
+
+| Question | Model and scope | Evidence |
+|---|---|---|
+| Do both children work with independent inputs? | Seven moving balances, 16 input words, 80 writes. The data path is gravitational by construction. | [Model](docs/Torsion.md) · [Direct integration](results/torsion_check.txt) · [Stray-force control](docs/Controls.md) |
+| Can a clock program implement general circuits? | Register exchange with coupled dynamics, then discrete replay of compiled circuits. The 185-site example tests 256 four-bit operand pairs with carry in fixed to zero. | [Compiler](docs/Torsion.md#programming-routing-and-an-obstruction) · [Counts](results/torsion.txt) |
+| Can the carry move in a dynamical calculation? | A dedicated 35-wheel schedule integrates all tip forces, powered holds and an independently varied carry in. | [Circuit](docs/Carry.md) · [Trajectories](results/carry.csv) · [Control runs](results/carry.txt) |
+| Can a wave circuit restore and branch? | Specified transport and fresh references in a spectral relay. A separate optical model has finite-duration pulses. | [4,096 relay patterns](docs/RelayTest.md) · [Pulse arithmetic](docs/WaveArithmetic.md) |
+| Does a gravitational background supply a reusable signal? | Aligned, tilted and reversing wave regions, finite sources and elastic readout. The positive-action bound requires complete linear scattering and fixed pumps. | [Geometry](docs/Reversal.md) · [Gain](docs/Action.md) · [Receiver](docs/Bar.md) |
+| What can be tested in the lab? | Blinded mass exchanges can test force attribution. The multiplier circuit tests an analog restoring law. | [Mass calibration](docs/Balanced.md#what-to-measure-first) · [Electronic prototype](docs/Tabletop.md) |
+
+For independent checks, use the [CPU conversion sweep](docs/Conversion.md#with-a-cpu), [finite-packet data](results/packet.txt), [energy bounds](results/energy.txt), [competing channels](docs/EnergyBounds.md#where-does-a-competing-route-open), [tensor calculation](experiments/resonance/spin_pp.py) and [optical proof reports](results/optical_proof.txt).
 
 ## Can the carry travel without a wire?
 
-**A simulated line of 35 wheels added two four-bit numbers and an incoming carry.** Each stage uses the last moving mass of its neighbor as its input. The final positions also identify the original operands. In the settled model, removing one gravitational interaction spoiled 256 of 512 sums. Local electrical supplies, optical sensing and a fixed clock are essential. The physical apparatus remains unbuilt.
+**A simulated line of 35 wheels added two four-bit numbers and an incoming carry.** At the digit boundary, the wheel holding the outgoing carry becomes the next input. The final positions also identify the original operands. In the settled model, removing one gravitational interaction spoiled 256 of 512 sums. Local electrical supplies, optical sensing and a fixed clock are essential. The physical apparatus remains unbuilt.
 
 [Run the four-bit adder](examples/carry.html) · [Derive the circuit and its power requirements](docs/Carry.md) · [Inspect every input](results/carry.csv) · [Check the discrete proofs](formal/Carry.lean)
 
@@ -18,7 +31,7 @@ A [supported optical mirror](docs/Bar.md) can reduce the disturbance from a puls
 
 ## Can turning a wave make two copies?
 
-A series of [differently oriented gravitational converters](docs/Action.md) can change frequency and concentrate a beam. In a linear, lossless model with positive wave action and fixed pumps, each converter preserves the total distinguishability measured in that norm. Two independent receivers can each get at most 70.71% of the incident difference if they share it equally. The [gain calculation](results/action.txt) quantifies what a phase-sensitive interaction would have to add.
+A series of [differently oriented gravitational converters](docs/Action.md) can change frequency and concentrate a beam. For complete linear scattering with fixed pumps and positive-frequency preservation, the wave-action norm of the difference between two symbols stays constant. Two equally served orthogonal modes each receive at most 1/√2 of that difference in normalized amplitude. The [gain calculation](results/action.txt) quantifies what a phase-sensitive interaction would have to add.
 
 ## Can moving masses add two bits?
 
@@ -40,7 +53,7 @@ A separate [finite optical arm calculation](docs/Radar.md) finds a fourfold sour
 
 **Yes, in a clocked hybrid model.** Two neighboring torsion balances pull on a third. Its twist sets a local optical and electrostatic drive. The same masses turn far enough to drive two more balances by gravity. Local power supplies the gain. Gravity carries the data between cells.
 
-Seven simulated balances made 80 correct writes across all 16 input words. Removing all intersite forces caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The four-bit adder is a Boolean replay of the schedule.
+Seven simulated balances made 80 correct writes across all 16 input words. Removing all intersite forces caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The general compiler uses Boolean replay for its 185-site adder. The [35-wheel design](docs/Carry.md) integrates the coupled dynamics for a dedicated program.
 
 A [damping calculation](docs/Torsion.md#how-closely-must-the-damping-be-tuned) gives a 52.55 minute tick for balances within 4% of critical damping. At twice critical damping, [320 of 1,280 writes fail](results/damping.txt) under the same clock and error test.
 

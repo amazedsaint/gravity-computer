@@ -1,16 +1,36 @@
-# Can a wave do the next calculation?
+# Can the answer drive the next calculation?
 
-Imagine sending a pair of waves into a junction. Each carries a bit. A detector correctly reads the answer. Could we remove the detector and use the outgoing wave itself to operate two more junctions?
+A NAND gate returns zero for two ones and one for every other pair. Any Boolean circuit can be built from NAND gates. To use gravity as a circuit, the answer must arrive at two independently loaded receivers, and each receiver must be able to emit a signal of the same kind.
 
-That is the test in this project. A **NAND gate** gives 0 for two ones and 1 for the other three input combinations. NAND gates can implement any Boolean circuit. The engineering challenge is to make the output good enough to use again.
+Two experiments make different parts of this question visible. Both run offline in a browser. Both are simulations.
 
-## Follow a single answer
+## First experiment — a moving carry
+
+Download the [four-bit adder](../examples/carry.html). A wheel stores a bit by turning clockwise or counterclockwise. Its heavy tips attract the tips of nearby wheels. Each receiving wheel first turns slightly toward the masses around it. A local optical sensor and an electrical drive then turn that same wheel far enough for its neighbors to feel the new pattern.
+
+~~~text
+First digit      sites 0 ───────────── 8  9 10
+                                       │  │  │
+Second digit                  guard ───┘  │  └── receiver
+                                carry ────┘
+~~~
+
+1. Choose **All wheels** with 15, 0 and an incoming 1. At tick 16, site 9 is one of the two carry copies. Advance one tick. The display moves along the line. Site 9 is still the same wheel, now pulling on site 10.
+2. Choose **Finish**. Each group of eight retained labels reads `00110011`. Its first two labels are duplicate sum bits. The last carry, at site 33, is 1. Read the four zero sum bits with this high bit to get binary 10000, or 16.
+3. Choose **Cut 9 ↔ 10 after tick 16**. The calculation completes the first digit normally and then deletes just that pair of forces. This example gives 18. The intervention is numerical. A real test would vary the hidden masses and their spacing.
+4. Choose **Gravity off**. The sum appears correct again. Look at each pair of sum labels. They disagree. Change the operands and the displayed sum stays at 16.
+
+The [512 time-dependent trials](../results/carry.csv) use all forces and powered feedback. The browser estimates the settled angle of each written wheel. The [solver comparison](Carry.md#what-was-tested) explains the difference. The demonstration needs external energy. The most important bench question is whether gravity carries the data when motion, electrical pickup and support forces are included. [Test a competing force](../examples/controls.html).
+
+## Second experiment — a wave driving two receivers
+
+### Follow a single answer
 
 Choose inputs 1 and 0. Their NAND is 1. Send that answer to two gates. Give the left gate a second input of 1 and the right gate a second input of 0. The left gate should return 0. The right gate should return 1.
 
-Now imagine doing this at three distinct frequencies at once. Each frequency has four independent input bits, giving 16 possibilities. The three sites together have 16 × 16 × 16 = 4,096 patterns. The [relay experiment](RelayTest.md) tries all of them. The child gates receive the parent’s complex field directly. Only the final comparison uses the expected bit pattern.
+Now imagine doing this at three distinct frequencies at once. Each frequency has four independent input bits, giving 16 possibilities. The three sites together have 16 × 16 × 16 = 4,096 patterns. The [relay experiment](RelayTest.md) tries all of them. Both child gates receive the parent’s propagated complex field. The model specifies the routes, gains and reference fields. Only the final comparison uses the expected bit pattern.
 
-## Try it without installing anything
+### Set the path gain and phase
 
 Download the [relay laboratory](../examples/relay_lab.html) and open it in a browser. The calculation runs locally.
 
@@ -26,6 +46,8 @@ The [converter lab](../examples/conversion_lab.html) starts with four separately
 
 Can we replace the four sources with an output from the gate? A symmetry of this wave preserves one combination of frequency and direction. The gate output carries the wrong value for every input path. [See the experiment](Conversion.md) for the test, the result and the physical limits.
 
+Tilting the axes can [match one frequency slot](Reversal.md). There is another constraint. In the [positive-action model](Action.md), focusing a wave can increase its local amplitude while leaving the total action unchanged. Two disjoint receivers cannot both receive a full copy of the incident difference under those assumptions. The test of an active pump is whether it supplies the missing gain while preserving the signal and respecting energy conservation.
+
 ## Four terms worth knowing
 
 | Term | Meaning in this experiment |
@@ -39,6 +61,8 @@ Can we replace the four sources with an output from the gate? A symmetry of this
 
 | Question | Finding | How to check it |
 |---|---|---|
+| Can a carry physically serve as the next input in a model? | Yes. The 35-wheel dynamics pass all 512 four-bit trials, including both possible incoming carries. | [Program and limits](Carry.md) and [control table](../results/carry.txt) |
+| What is the smallest test of real gravity? | Measure a pair of shielded balances while changing hidden masses. Test the sign, distance dependence and unwanted coupling. | [Calibration](Balanced.md#what-to-measure-first) and [sham exchanges](Controls.md) |
 | Is there a local interaction in the vacuum equations? | Yes. A fourth-order calculation preserves a particular polarization at a chosen crossing. | [Derivation](Resonance.md) and [interactive polarization test](../examples/polarization.html) |
 | Can a circuit with specified transport work? | Yes. The sampled two-child experiment passes. A separate mathematical bound covers an ideal line of frequencies under stronger assumptions. | [Numerical tests](RelayTest.md) and [whole-line bound](Relay.md) |
 | Can a fixed set of carriers circulate through those crossings unchanged? | No, for the selected geometry with a common clock and frequency-preserving paths. | [Frequency proof](Carrier.md) |

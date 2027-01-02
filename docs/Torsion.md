@@ -137,6 +137,8 @@ After tick 4 the three values are A, A XOR B, B. Two parallel XORs finish the ex
 
 With enough blank registers, move the first operand to the end by exchanges, copy it into a blank, bring the second original next to this copy and replace the copy by NAND. Repeating compiles a finite Boolean circuit. The adder uses nine NAND operations per bit including carry. For X = A XOR B and carry C, the sum is X XOR C and carry out is NAND(NAND(A,B), NAND(X,C)). The [Lean identities](../formal/Torsion.lean) check exchange, full-adder arithmetic, the torque geometry, voltage identity and arithmetic margin. The analytic kernel and error arguments are separate.
 
+The time column uses critical damping and 24 mechanical units per phase, about 37.09 minutes per tick. The 34-unit damping allowance gives a longer tick of 52.55 minutes.
+
 | Operand bits | Input pairs tested | Sites | Clock ticks | Sensed writes | Ideal time excluding setup |
 |---:|---:|---:|---:|---:|---:|
 | 1, carry in zero | 4 | 53 | 440 | 5,795 | 11.33 days |
@@ -144,7 +146,7 @@ With enough blank registers, move the first operand to the end by exchanges, cop
 | 3 | 64 | 141 | 1,944 | 68,499 | 50.08 days |
 | 4 | 256 | 185 | 3,008 | 139,136 | 77.49 days |
 
-These are **Boolean replays of individual site updates** under the interval result. The full adders were neither integrated as coupled analog systems nor built. The four-bit row spans 36.8 m between end sites and uses 370 kg of spheres. The slow compiler keeps all intermediate results. It demonstrates reachability, not competitive performance. A scalable laboratory design would need both error control and more economical routing.
+These are **Boolean replays of individual site updates** under the interval result. The exchange operation has a separate dynamical test. The table counts discrete updates in the compiled programs. The [dedicated eight-tip adder](Carry.md) uses a different schedule, geometry and powered hold. Its 35-wheel time integration includes all four digits and both incoming carry values. The four-bit row spans 36.8 m between end sites and uses 370 kg of spheres. The compiler keeps all intermediate results and demonstrates reachability. A scalable laboratory design would need both error control and more economical routing.
 
 ## First laboratory test
 
