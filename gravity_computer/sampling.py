@@ -45,3 +45,27 @@ def sample(wheel_urad=440., reference_urad=433.436975, *, frequency_hz=100.,
     r,l = (half(wheel_urad,1,i) for i in [1,-1])
     s,t = (half(reference_urad,-1,i) for i in [1,-1])
     return float(np.clip(25000*(r*t-l*s),-20,20))
+
+
+def shutter(skew_us: float = .8, *, width_us: float = 2000., ripple: float = .02,
+            extra_tv: float = 0.) -> float:
+    """Relative half-power mismatch ceiling in ppm for arbitrary bounded flicker.
+
+    Compare two equal rectangular exposures. extra_tv is a measured allowance
+    on their total variation distance beyond the geometric mismatch.
+    """
+    values = (skew_us, width_us, ripple, extra_tv)
+    if (any(isinstance(x, bool) or not isfinite(x) for x in values)
+            or width_us <= 0 or not 0 <= ripple < 1 or not 0 <= extra_tv <= 1):
+        raise ValueError("need positive width, 0 <= ripple < 1 and 0 <= extra_tv <= 1")
+    d = min(1., abs(skew_us)/width_us+extra_tv)
+    return 1e6*ripple*d/(1-ripple+ripple*d)
+
+
+def optimal_mismatch(bins: int, ripple: float = .02) -> float:
+    """Best worst-case ppm for an even number of maximum delays per exposure."""
+    from math import log1p, tanh
+    if (type(bins) is not int or not 2 <= bins <= 10**9 or bins % 2
+            or isinstance(ripple, bool) or not 0 <= ripple < 1):
+        raise ValueError("require an even bin count from 2 to 10^9 and 0 <= ripple < 1")
+    return 1e6*tanh(-log1p(-ripple)/bins)

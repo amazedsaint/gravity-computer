@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from gravity_computer import add, balance, wave, packet
+from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter
 
 run = add(5,3)
 print('SDK sum',run.bits(),len(run.trace.gates),len(run.trace.recover()),run.energy.residual)
@@ -16,3 +16,7 @@ for label,length in [('nominal',3e10),('far',1e13)]:
 for alternate in (False,True):
     p = packet('1'*64,alternate=alternate)
     print('SDK packet alternate',alternate,'%.6f %.6f'%(p.widths[-1],p.log_norm_ratio))
+print('SDK budget terminal %.6g'%from_energy(4.77e18,900,1e9).terminal)
+print('SDK sample single paired %.6f %.6f'%(sample(paired=False),sample()))
+print('SDK tree terminal %.6g'%wave_tree(4.77e18,900,.001).per_channel)
+print('SDK shutter ppm %.6f'%shutter())

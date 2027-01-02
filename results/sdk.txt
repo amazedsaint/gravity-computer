@@ -6,3 +6,7 @@ SDK wave nominal 0.999820 0.678880 0.679592 True
 SDK wave far 0.233596 0.158612 0.158779 False
 SDK packet alternate False 0.088045 -17.024595
 SDK packet alternate True 0.343393 -25.680245
+SDK budget terminal 7.84434e-74
+SDK sample single paired -2.303923 12.830070
+SDK tree terminal 2.4378e-55
+SDK shutter ppm 8.163199

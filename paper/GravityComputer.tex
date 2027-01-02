@@ -47,8 +47,8 @@ the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
 pumps can restore two magnitudes while transmitting phase errors.
 We bound the signal and interference at two finite receivers for
-specified packets. For sixteen coupled waves in straight-ray
-transport we bound all four child outputs even with pump depletion.
+specified packets. In weak cubic wave networks the difference
+between symbols decays with distance even with diffraction.
 Physical realization remains open.
 \end{abstract}
 
@@ -155,9 +155,9 @@ Sections & Question\\
 \hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
 \hyperlink{section.171}{171--174} & Can finite detectors and rotated children accept the signal?\\
 \hyperlink{section.175}{175--179} & How do finite windows and illumination affect a reading?\\
-\hyperlink{section.180}{180--182} & Which wave shapes survive repeated pumping?\\
-\hyperlink{section.183}{183--186} & Can the pumps supply two loaded children?\\
-\hyperlink{section.187}{187} & How can flicker reverse a stationary reading?\\
+\hyperlink{section.180}{180--186} & Can finite pump fields supply two loaded children?\\
+\hyperlink{section.187}{187--189} & How closely must the shutters agree?\\
+\hyperlink{section.190}{190--193} & Can diffraction rescue the message?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -289,7 +289,7 @@ correction can restore both magnitudes for a specified test law
 spread beyond the receiving window
 (\hyperlink{section.175}{Sections 175--177}). Phase errors survive.
 In \hyperlink{section.183}{Sections 183--186} one field supplies
-each child. Under a smallness condition both loads fall short.
+each child. In \hyperlink{section.190}{Sections 190--193} we test two distinct inputs.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -8569,6 +8569,319 @@ control and drift on a tilt stage. The script
 Arbitrary flicker and independent filter errors require other bounds.
 
 \newpage
+\section{A shutter for unknown illumination histories}
+
+Suppose the beam has no stable flicker frequency. Light that arrives
+while both halves are active affects them equally at a fixed angle.
+How much light can reach just one half?
+
+Let the two temporal sensitivities be nonnegative densities of
+unit integral with total variation distance $D$, half their $L^1$
+distance. The common part has mass $1-D$. Each remainder has
+mass $D$. For relative illumination between $1-e$ and $1+e$,
+the integrated powers $a,b$ satisfy
+\[
+ \frac{|a-b|}{a+b}\leq\frac{eD}{1-e+eD}.
+\]
+Dim the common and losing parts and brighten the winning part
+to bound the ratio. Equal boxes of duration $T$ separated by
+$\delta$ attain the bound with $D=\min(1,|\delta|/T)$.
+For $\delta=T/N$, any density supported in $[0,T]$ has distance
+at least $1/N$ from its translate. By the triangle inequality,
+$N$ successive translations must cover distance one.
+
+\para{Optimizing the ratio itself}
+Take even $N$ and a common shutter shape. A fractional tolerance
+$q$ requires both power ratios to be at most $R=(1+q)/(1-q)$.
+Write $p_i$ for the masses in $N$ equal bins starting at $i=0$,
+extended by zero. Test the delay of one bin. Choose the brightest
+power wherever the coefficient of a bin is positive and the dimmest
+elsewhere. Applying the test in both directions gives
+\[
+ F=\sum_i(p_i-Rp_{i-1})_+,\qquad G=\sum_i(p_{i-1}-Rp_i)_+,
+ \qquad \max(F,G)\leq\frac{(1-e)(R-1)}{2e}.
+\]
+Iteration from either end gives $p_i\leq\min(R^i F,R^{N-1-i}G)$.
+Summing over the two halves gives
+\[
+ 1\leq(1-e)(R^{N/2}-1)/e,\qquad
+ q\geq\tanh[-\log(1-e)/N].
+\]
+At equality use a constant height on each bin proportional to
+$R^{\min(i,N-1-i)}$. Adjacent heights differ by at most a factor
+$R$. Only the outer edge contributes positive excess and a smaller
+delay reduces that contribution. This proves optimality for all
+shifts up to one bin. With $T=2$ ms, $N=2500$ and $e=0.02$,
+the best mismatch is 8.081083 ppm. A box gives 8.163199 ppm.
+
+\para{A test with fixed mirrors}
+Use the angles of Section 187. Open the right halves $100$
+microseconds late. Set both powers to 0.98 except for wheel
+power 1.02 over the left-only interval and reference power 1.02
+over the right-only interval. The positive product receives a
+factor $0.98^2$, the negative one $0.982^2$. The target is
+$-11.285577$. Shorten both the delay and bursts to $0.8$
+microseconds and it becomes $+12.133330$.
+
+\newpage
+\section{How much room is left for photon noise?}
+
+Use one box every 10 ms. Allow $0.00008$ additional distance
+between the normalized shutters, so $D\leq0.00048$. With 20 ppm
+residual gain, the combined error on each half is below
+$\epsilon=31$ ppm. Keep the angle and speed assumptions of
+Section 187 and limit the time span to 2.1 ms. The smallest
+cross-time gap is $g=6.353025$ microradians. Positive averaging
+allows the closest pair of angles to be used in the lower bound.
+
+Let $S_i,C_i$ denote the sum and difference of the ideal half
+currents. Twice the determinant is $C_1 S_2-S_1 C_2$. Worst
+gains multiply the positive product by $(1-\epsilon)^2$ and the
+negative one by $(1+\epsilon)^2$. The quadratic correction helps.
+The loss in the doubled determinant is bounded by
+$2\epsilon(S_1 S_2-C_1 C_2)$. By Section 179 the signed target
+including additive error is bounded below by
+\[
+ 12500(0.98)^2[(157\cdot0.983-0.112)g
+ -2\epsilon(1+0.112^2)]-0.2 > 10.808338
+\]
+with $g$ in radians. The first factor uses the two dimmest beams.
+
+\para{A conditional count model}
+Assume independent Poisson counts conditional on prescribed
+intensities in each ideal exposure, with no intra-slot feedback.
+The unit count $N_0=(8\,\mu{\rm A})(2\,{\rm ms})/e_{\rm charge}$
+exceeds $9.98\cdot10^{10}$. Each normalized mean before gain is
+at most $0.556\cdot1.02$. Each linear coefficient of the determinant
+including gains is bounded by $b=0.568$. For $t=0.79/25000$ the
+linear error exceeds $t$ in absolute value with probability at most
+\[
+ 2\exp\left[-\frac{N_0t^2}{2(4b^3+bt/3)}\right].
+\]
+Multiply the centered generating functions and use
+$\exp(x)-1-x\leq x^2/[2(1-|x|/3)]$ for $|x|<3$.
+For each half use $t=50\cdot10^{-6}$, variance factor $b$ and
+coefficient one. A union over 25,000 slots costs less than
+$1.6\cdot10^{-25}$. Outside those tails the quadratic remainder
+costs at most $50000(1.00002)^2(50\cdot10^{-6})^2<0.000126$.
+
+Hold synchronously without gaps, limiting after subtraction.
+With the processing and wait allowances of Section 187 at least
+9.99 time constants remain. From $-21$ tracking a target above
+$10.808338-0.790126$ gives a final value above 10.0167.
+This leaves less than a millivolt of guaranteed margin. Measure
+mirror speed, current noise and the exposure kernels independently.
+Even perfectly matched short shutters can collect too few photons.
+The calculation in \code{experiments/shutter.py} gives no failure
+rate for a real suspension.
+
+\newpage
+\section{Does diffraction let the message survive?}
+
+A pumped output can carry a large field and very little information
+about its input. Run two experiments with identical pumps, changing
+only the data. We seek an upper bound on the difference of the
+two outgoing fields, including their time derivatives.
+
+Use $s=ct$ in metres. For a finite set of complex fields on
+$\mathbb R^3$ consider the causal system
+\[
+ (\partial_s^2-\Delta)u_j=k^2 N_j(s,x,u).
+\]
+Each source is a sum of cubic products of fields or conjugates.
+The sum of the coefficient sup norms is at most 14 in each row,
+at most 6 for the data row. Its own field cannot occur in the
+data row. Use the same measurable coefficients in both trials.
+The quartets of Section 183 fit these limits. The leading operator
+on a slowly modulated carrier $\exp[ik(n\cdot x-s)]$ is
+$-2ik(\partial_s+n\cdot\nabla)$. Thus the local model gives the
+desired transport interaction at the carriers. It freezes the
+couplings away from them while retaining flat diffraction.
+
+\para{Free propagation}
+Put $A=|\nabla|$, $u_\pm=(u\pm iA^{-1}\partial_s u)/2$ and
+$B^2=\sum_\pm\norm{A^{1/2}u_\pm}_2^2$. For dimensionless fields
+$B$ has units of length. Free evolution $E$ multiplies the two
+signs by $\exp(\mp iAs)$. For one sign the spacetime fourth power
+is at most $B^4/(2\pi)$. Here is the normalization, following
+Foschi, \emph{Maximizers for the Strichartz inequality},
+\arx{math/0404011}, Section 5.
+
+Square a free wave. Its unitary spacetime transform is $1/(2\pi)$
+times the convolution of its two cone densities. In the
+Cauchy--Schwarz inequality use weight $|p||\xi-p|$. For
+$\tau>|\xi|$ the reciprocal integral is
+\[
+ \int\frac{\delta(\tau-|p|-|\xi-p|)}{|p||\xi-p|}\,d^3p=2\pi.
+\]
+Polar integration about $\xi$ leaves $2\pi/|\xi|$ on a radial
+interval of length $|\xi|$. Integrating the weighted square over
+all totals gives $B^4$. For both signs the square has three terms
+in disjoint interiors, future timelike, spacelike and past timelike.
+If $a,b$ are the squared norms of the two parts, H\"older bounds
+the fourth power by $(a^2+4ab+b^2)/(2\pi)$. Since
+$3(a+b)^2-2(a^2+4ab+b^2)=(a-b)^2$, we have
+\[
+ \norm{E(\mathrm{data})}_{L^4_{s,x}}\leq C B,\qquad C^4=3/(4\pi).
+\]
+This bound charges the whole lifetime of a pulse at once.
+
+\newpage
+\section{A bound at every distance in the network}
+
+The source contribution is $\int_0^s A^{-1}\sin(A(s-r))F(r)\,dr$.
+Remove the free phases at $s$. The resulting state is the adjoint
+of $E$ on the truncated source, times opposite unit phases and
+$1/2$. The weight in $B$ supplies the inverse frequency. Thus
+$\sup_s B\leq(C/2)\norm F_{4/3}$. Without time ordering the full
+integral also obeys the spacetime bound $(C^2/2)\norm F_{4/3}$.
+
+Bisect time repeatedly by the mass of $|F|^{4/3}$, adding an
+arbitrarily small positive integrable density for gaps. Send each
+left interval to its right sibling. Almost every ordered pair is
+covered once. At level $j$ the $2^j$ targets are disjoint. Each
+source has at most $2^{-j-1}$ of the augmented mass. Summing
+fourth powers at each level and then norms over levels and taking
+the density to zero gives the Christ--Kiselev factor
+\[
+ R=\sum_{j\geq0}2^{j/4}2^{-3(j+1)/4}
+ =2^{-3/4}/(1-2^{-1/2})<2.04.
+\]
+Use $X=\max(\sup_s B,\norm u_4/C)$. A product source costs at
+most $RC^4/2<1/4$ times the product of three $X$ norms by
+H\"older. For a fixed-time $B$ use $C^4/2<1/8$.
+
+Let $M>0$ bound each initial $B$ in both trials and set
+$\lambda=k^2M^2/4\leq1/112$. The integral map preserves the ball
+$\max_j X_j\leq4M/3$ since $1+14\lambda(4/3)^3\leq35/27$.
+Subtract two products one factor at a time. The map contracts by
+$q=3\cdot14\lambda(4/3)^2=224\lambda/3\leq2/3$. This gives a
+unique global mild solution in the ball. The source tails tend to
+zero in $L^{4/3}$, so each field scatters. Zero data give zero.
+
+Draw an edge from every factor to the field it drives. Every
+nonroot $X$ difference is at most $q$ times the largest predecessor
+difference. Thus the largest difference $x$ occurs at the root.
+With initial separation $m$ there, $x\leq m+(3/7)q^2 x$ since
+its predecessors are nonroot fields. Induct on shortest distance
+$d\geq1$ and use the cheaper fixed-time estimate at the last step.
+\[
+ B(\Delta u_j)\leq\frac{q^d m}{2(1-3q^2/7)}
+ \leq\frac{21}{34}(2/3)^d m.
+\]
+At distances one and two the ratios are $7/17$ and $14/51$ at
+most. Even the joint norm over $2^d$ channels is bounded by
+$(21/34)(2\sqrt2/3)^d m$. Background fields are allowed. A
+shortcut through a pump counts as a shorter path. The result
+requires the stated local coefficients and fixed field norm.
+
+\newpage
+\section{A separate estimate for one Einstein scattering term}
+
+In the weak-wave energy convention with unit tensor norm and
+the conjugate added, a positive-frequency packet obeys
+\[
+ E=\frac{c^4}{16\pi G}\int |p|^2|\widehat u(p)|^2\,d^3p.
+\]
+If initial spectra lie in balls of radius $\rho k$ about carriers of
+length $k$, equal energy ceilings $E$ give
+$M^2\leq16\pi GE/[c^4(1-\rho)k]$. The sufficient ceiling for
+Section 191 is $c^4(1-\rho)/(448\pi G k)$. At 900 Hz with
+$\rho=0.001$ this is $4.5542\cdot10^{45}$ J per channel.
+At $4.77\cdot10^{18}$ J the depth-two ratio is bounded by about
+$2.4378\cdot10^{-55}$. The threshold concerns a flat model.
+It cannot justify neglecting pump curvature.
+
+\para{Where the actual gravitational interaction enters}
+Consider only the full-time signed cubic term $S+H-D$ into
+the positive-frequency $R$ ball. Take central directions
+$(3,4,0),(-3,0,4),(3,0,4),(-3,4,0)$ divided by five in that
+order. Use unit Frobenius circular tensors. The on-shell contraction
+has magnitude $s^3/(4tu)$ with scattering invariants divided by
+$k^2$ centered at $68/25,32/25,36/25$. Each invariant is twice
+a frequency product minus twice a dot product. Its scaled change
+is at most $e=8\rho+4\rho^2$. Thus the multiplier is bounded by
+$k^2 V$ with
+\[
+ V=\frac{(68/25+e)^3}{4(32/25-e)(36/25-e)}<2.787.
+\]
+Pair the output with a unit test wave in the same ball using the
+$B$ inner product. Its frequency weight cancels the inverse in
+the outgoing sine. The fourfold integral has factor
+$1/[2(2\pi)^2]$ in modulus with delta functions of total momentum
+and frequency. Take absolute values and group $S,H$ and $D,R$.
+
+For each pair restrict the cone integral of Section 190 to the
+balls. Project perpendicular to the central direction difference.
+The area is at most $\pi\rho^2k^2$. Along the normal the derivative
+of $|p|+|\xi-p|$ is at least $L=\sqrt{68/25}-4\rho$, since each
+direction moves by at most $2\rho$. The intersection is convex,
+so there is at most one root per line. The reciprocal integral
+is at most $\pi\rho^2/[(1-\rho)^2L]$. Cauchy--Schwarz on each
+pair and then on the totals bounds the ratio to $m$ by
+\[
+ \frac{k^2M^2 V\rho^2}{8\pi(1-\rho)^2 L}<2.526\cdot10^{-36}
+\]
+at the smaller energy above. This retains the varying vertex.
+Intermediate off-shell fields prevent iterating this estimate
+without further analysis.
+
+\newpage
+\section{Following both signs through the loaded fork}
+
+First test the constants independently. The free wave
+$u_+=[|x|^2+(1+is)^2]^{-1}$ has initial transform
+$\sqrt{\pi/2}\exp(-|p|)/|p|$ and $B^2=\pi^2/2$.
+The sum $2\operatorname{Re}u_+$ has $B^2=\pi^2$. Use signed
+radius $r$ and $r\pm s=\tan(a),\tan(b)$. The one-sign fourth
+power integrates $(\pi/4)\sin^2(a+b)$ over
+$(-\pi/2,\pi/2)^2$. For the sum multiply by $16\cos^4(a-b)$.
+Gauss rules of orders 16 and 32 give normalized fourth powers
+0.159154943092 and 0.238732414638, saturating the two estimates.
+
+\para{A numerical crossing}
+Use the sixteen directions of Section 183, rolls with half-angle
+tangents $-1,-5/3$, and the nine quartets. Set $kW=6$, Gaussian
+peak $h=0.004$ and measure time in $W/c$. Focus the parent at
+zero and the child pumps at time three on the two central rays.
+Start at $-2$ by free evolution backwards and end at five.
+Factoring out each spatial carrier cancels the fast phases at
+each momentum-matched product. Between midpoint kicks to the
+velocity, evolve the oscillator at envelope wavevector $p$ with
+exact frequency $|6n+p|$.
+
+The signed charge $-\operatorname{Im}\int\bar u\,\partial_s u$
+is the difference of the two sign actions. Its total and the
+data minus links plus terminals combination are conserved.
+The norm $B$ uses the sum. The following ratios use the initial
+shared pump as unit. Both charge errors stayed below $10^{-10}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Side & Sites per axis & Steps & First link & Least terminal & Greatest\\
+ & & & $10^{-5}$ & $10^{-9}$ & $10^{-9}$\\
+\midrule
+14&16&96&8.2443&6.0976&6.7609\\
+14&24&96&8.1407&5.9506&6.6007\\
+14&24&192&8.1407&5.9506&6.6006\\
+18&32&192&8.1406&5.9507&6.6007\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first link's negative-sign norm is $1.4664\cdot10^{-7}$ in
+the last run. Removing the seed or the child pumps leaves four
+dark terminals. Only the envelopes are periodic. The largest
+cube changes both mesh spacing and boundary location. This is
+a numerical diagnostic separate from the free-space proof.
+
+At 900 Hz, $W=318$ km approximately. For a Gaussian
+$\exp[-|x|^2/(2W^2)]$, the formal energy per incident channel
+is $c^4 W h^2\pi^{3/2}(36+3/2)/(16\pi G)$, about
+$2.56\cdot10^{45}$ J. The ten pulses have no demonstrated source.
+These spectra differ from the narrow balls of Section 192.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -8588,7 +8901,7 @@ microradians, opposite one percent gain errors reverse the sign
 of a 6.563025 microradian differential read. Exchange the optical
 paths to distinguish an error fixed to the detector from one
 that follows the beam. Simultaneous products reject illumination
-changes. Test timing with the locked ripple of Section 187.
+changes. Test shutter timing and noise as in Sections 187--189.
 
 \para{Why a correct result can be misleading}
 Take $15+0+1$. The carry reaches every digit, leaving four
@@ -8650,16 +8963,13 @@ radius 3.79 million km both coherent readings lie in $[0.649,0.711]$.
 The local Gaussian pump interaction selects a different field.
 Repeated identical turns squeeze one axis indefinitely. Alternating
 turns preserve a range of widths yet still lose amplitude.
-With both loads present, small fields in Section 185 give
-less than $0.04\%$ of the input norm at each terminal.
+Small local cubic waves lose symbol separation even with
+diffraction. The vacuum estimate covers one scattering term.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
-Start with the \href{\repo/releases/latest}{downloadable Python wheel}
-or install the package from the root of the source archive. A minimal
-installation runs the reversible circuit. The transport extra adds
-NumPy and SciPy for the receiver calculations. With Python 3.10
-or newer the following commands work from the source directory.
+Install the \href{\repo/releases/latest}{wheel} or use the source directory with Python 3.10 or
+newer. The transport extra supplies NumPy and SciPy.
 \begin{verbatim}
 python3 -m pip install '.[transport]'
 gravity-computer add 5 3
@@ -8668,6 +8978,8 @@ gravity-computer wave --length-m 1e13 --json
 gravity-computer packet 111 --fixed
 gravity-computer budget --json
 gravity-computer sample --single
+gravity-computer tree --json
+gravity-computer shutter
 \end{verbatim}
 
 \para{Where does the carry come from}
@@ -8683,11 +8995,9 @@ assert len(run.trace.gates) == 53
 assert len(run.trace.recover()) == 42
 assert abs(run.energy.residual) < 1e-12
 \end{verbatim}
-The result is decoded from the recorded terminal pulses. Running
-the inverse gates recovers the 42 paid launches, including repeated
-inputs for clock alignment. The 53 gates refer to this modal circuit
-and its scheduler. The powered moving-mass adder uses different
-wiring and a different history record. Its controls follow below.
+Reversing the 53 modal gates recovers the 42 paid launches,
+including repeats for timing. The moving balances have their own
+wiring and history record.
 
 \para{Which side of the detector is brighter}
 The balance experiment puts the mirrors at 440 and 433.436975
@@ -8702,27 +9012,23 @@ The wave experiment evaluates the window integral in Section 176.
 With seed 0.68 the nominal overlap magnitude is 0.999820 and
 the two child input magnitudes are 0.678880 and 0.679592. At a
 flight length of $10^{13}$ m the overlap falls to 0.233596. The
-command returns normally in both cases. Inspect the magnitude test
-\code{inputs\_in\_band} and the phase separately. The reported numerical
-difference compares successive quadrature orders and two integral
-formulations. It is a convergence diagnostic. The analytic bounds
-require the specified windows, spectrum and interference budget.
+command succeeds in both cases. Inspect \code{inputs\_in\_band} and
+phase separately. Comparing quadratures checks convergence for
+the specified spectrum and window.
 
 The packet command follows the actual selected Gaussian in Section
 182. Repeating arm one three times gives a minimum width of
 $1/\sqrt7$ with fixed rolls. Remove \code{--fixed} to alternate
 the rolls. Widths are in pump radii. The budget command uses the
 entrance ball of Section 185. The sample command shows the sign
-error of Section 187. Omit \code{--single} to pair the exposures.
+error of Section 187. Pair the exposures by omitting \code{--single}.
+The tree and shutter commands bound symbol separation and
+illumination mismatch respectively.
 
-The \code{--json} option records the package version, experiment,
-parameters and result. The source archive includes \code{SDK.md},
-the controls in \code{results/sdk.txt} and the wheel installation
-test. Use the full trace in Python for an independent circuit audit.
-Keep the release file \code{SOURCE.txt} with the numerical output.
-Its commit identifier ties the wheel to the exact paper and input
-files. To check a download, place all the named assets together and
-run \code{sha256sum -c SHA256SUMS.txt}.
+Use \code{--json} to record the version, parameters and result.
+Keep \code{SOURCE.txt} for the commit matching the paper and wheel.
+Run \code{sha256sum -c SHA256SUMS.txt} with the assets together.
+See \code{SDK.md} for controls and \code{results/sdk.txt} for values.
 \newpage
 \section*{Reproducing the calculations}
 \begingroup\small
@@ -8827,7 +9133,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 560 standard-library reports across 50 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 569 standard-library reports across 51 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -8836,7 +9142,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 560 theorem reports across 50 Lean files. The Python suite runs 231 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 569 theorem reports across 51 Lean files. The Python suite runs 239 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py
