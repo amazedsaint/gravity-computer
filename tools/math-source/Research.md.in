@@ -8,6 +8,18 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Can the carry travel without a wire?
+
+**A simulated line of 35 wheels added two four-bit numbers and an incoming carry.** Each stage uses the last moving mass of its neighbor as its input. The final positions also identify the original operands. In the settled model, removing one gravitational interaction spoiled 256 of 512 sums. Local electrical supplies, optical sensing and a fixed clock are essential. The physical apparatus remains unbuilt.
+
+[Run the four-bit adder](examples/carry.html) · [Derive the circuit and its power requirements](docs/Carry.md) · [Inspect every input](results/carry.csv) · [Check the discrete proofs](formal/Carry.lean)
+
+A [supported optical mirror](docs/Bar.md) can reduce the disturbance from a pulsed gravitational source. The same elastic support reverses the response to a light pulse after ten microseconds in the modeled device. This limits its use as a receiver.
+
+## Can turning a wave make two copies?
+
+A series of [differently oriented gravitational converters](docs/Action.md) can change frequency and concentrate a beam. In a linear, lossless model with positive wave action and fixed pumps, each converter preserves the total distinguishability measured in that norm. Two independent receivers can each get at most 70.71% of the incident difference if they share it equally. The [gain calculation](results/action.txt) quantifies what a phase-sensitive interaction would have to add.
+
 ## Can moving masses add two bits?
 
 **Nine simulated balances produced two copies each of the sum and carry.** Each rotor carries eight identical outer shells with alternating heavy and light cores. Both stored values put the shells in the same places. Gravity transmits the data in this model. Local optical and electrical components supply the gain. The four input words required 56 writes. All passed in two mechanical solvers. Removing gravity or equalizing the masses caused 25 wrong writes in each case.
@@ -577,9 +589,25 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Carrier.lean](formal/Carrier.lean) | 12 | Frequency ratios, bandwidth and exclusion of stationary cycles |
 | [Helicity.lean](formal/Helicity.lean) | 14 | Invariant polarization, signed product and cancellations given the coefficient table |
 | [Relay.lean](formal/Relay.lean) | 12 | Bounds on constants, margin arithmetic and conditional induction |
+| [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
+| [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
+| [Balanced.lean](formal/Balanced.lean) | 6 | Rigid moments and loaded half-adder |
+| [Carry.lean](formal/Carry.lean) | 5 | Full adder, history, ripple induction and echo recurrence |
+| [Conversion.lean](formal/Conversion.lean) | 17 | Ray maps and frequency transfer |
+| [Cubic.lean](formal/Cubic.lean) | 7 | Cubic support and algebra |
+| [Emission.lean](formal/Emission.lean) | 8 | Source and clock identities |
+| [EnergyBounds.lean](formal/EnergyBounds.lean) | 6 | Energy estimates |
+| [Forward.lean](formal/Forward.lean) | 7 | Forward scattering algebra |
+| [Impulse.lean](formal/Impulse.lean) | 8 | Pulse and receiver identities |
+| [Pulse.lean](formal/Pulse.lean) | 5 | Pulse timing and smoothing |
+| [Radiation.lean](formal/Radiation.lean) | 9 | Radiation and scaling identities |
+| [Resonator.lean](formal/Resonator.lean) | 7 | Restoration and resonator identities |
+| [Reversal.lean](formal/Reversal.lean) | 10 | Carrier reversal |
+| [Settling.lean](formal/Settling.lean) | 5 | Receiver settling |
+| [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 419 statements across 30 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **448** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 112 unit tests run in the CPU suite.
+The standard-library suite checks 516 statements across 44 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **545** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 180 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

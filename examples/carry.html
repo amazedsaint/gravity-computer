@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passing the carry · Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#163533;font:16px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:clamp(14px,4vw,38px)}h1{font:normal clamp(36px,6vw,64px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.3em 0}
+h2{font-size:20px;margin:0}p{max-width:76ch;margin:9px 0 16px}
+label,small,.note{font-size:13px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header{font:700 12px monospace;letter-spacing:.09em;border-bottom:1px solid #9dafa7;padding-bottom:10px}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #73948a;border-radius:6px;min-height:40px;padding:5px 9px;cursor:pointer}
+select{display:block;font-size:16px;margin-top:4px;width:100%}label{flex:1;min-width:58px}label:last-child{flex:3;min-width:235px}
+section{background:white;padding:clamp(10px,2vw,23px);border:1px solid #cbd3ca;border-radius:12px;margin:14px 0}
+aside{background:#153b39;color:white;padding:16px 20px;border-radius:10px;margin:18px 0}
+output{font:bold 24px monospace}#status{max-width:45ch;font-size:14px}#play{background:#146651;color:white;min-width:72px}
+input{width:100%;accent-color:#146651;cursor:pointer;margin:20px 0}
+#wheels{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));margin:14px 0 6px;text-align:center;gap:2px}
+.wheel{border-radius:5px;min-width:0;padding:5px 0}.active{background:#ffe3bc}
+svg{display:block;width:100%;margin:3px 0}b{font:600 16px monospace;display:block}
+#tape{font:600 clamp(12px,2.7vw,22px) monospace;display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}
+#tape span{border-bottom:3px solid #dae1dd;padding:3px 0}#tape .done{border-color:#237463}
+table{font:14px monospace;border-collapse:collapse;width:100%;text-align:right}td,th{padding:7px 2px;border-bottom:1px solid #d9e2dc}td:first-child,th:first-child{text-align:left}
+@media(max-width:530px){.wheel small{font-size:10px}table{font-size:12px}button{padding:4px 7px}}
+</style>
+<main>
+<header><span>GRAVITY COMPUTER</span><span>35 WHEELS / 4 BITS</span></header>
+<h1>Passing the carry</h1>
+<p>Try 15 + 0 with an incoming 1. Watch the carry cross the line, then cut a single gravitational interaction after the first digit. The wheels keep their local electrical power.</p>
+<div class="row">
+<label>A<select id="a"></select></label><label>B<select id="b"></select></label>
+<label>Carry in<select id="cin"><option>0</option><option selected>1</option></select></label>
+<label>Mass interaction<select id="mode"><option value="live">All wheels</option><option value="cut">Cut 9 ↔ 10 after tick 16</option><option value="off">Gravity off</option><option value="equal">Equal tip masses</option></select></label>
+</div>
+<aside class="row" aria-live="polite"><div><small>FINAL READING</small><br><output id="total"></output></div><div id="status"></div></aside>
+<section>
+<div class="row"><h2 id="stage"></h2><small id="elapsed"></small></div>
+<div id="wheels"></div>
+<p class="note">This eleven-wheel window moves eight places per digit. The second wheel from the right becomes the second wheel from the left. Shading marks receivers. Dark tips are heavier.</p>
+<div class="row"><button id="play">Play</button><button id="back" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button><button id="end">Finish</button><span id="tick"></span></div>
+<input type="range" min="0" max="64" id="slider" value="16" aria-label="Tick">
+<table><thead><tr><th>Site</th><th>Write</th><th>Sense µrad</th><th>End °</th></tr></thead><tbody id="meter"></tbody></table>
+</section>
+<section>
+<h2>All 35 positions</h2><div id="tape"></div>
+<p class="note">Green underlines mark completed digits. Each group keeps two sum copies, three history bits, the inverted carry, a carry copy and a guard. The final pair holds the outgoing carry and a guard.</p>
+</section>
+<p class="note"><strong>Model limits.</strong> Each phase uses one evaluation of the Newtonian force at the commanded angles and an analog optical write. The display classifies positions after the calculation. It omits settling transients, power losses and experimental noise. A complete run with preparation and clearing takes about 59 hours at the modeled clock rate. This is a powered hybrid simulation.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), n=35, L=Math.PI/8, B=9.723e-6
+const rows=['.N...N.&.','N.&.&.N.&','.N.&.N.N.','N...N.&..','.N.N.N.&.','&.&.&.N..','.&.N...&.','&.N.N....','.N.&.&.N.','&...N.&.N','...N.&..&','.&..N.N..','..N..&.&.','.N....&.N','.....&.N.','&.....N..']
+for(let k of ['a','b'])for(let i=0;i<16;i++)el(k).add(new Option(i,i))
+el('a').value=15
+let frames=[],timer
+function erf(x){
+  if(Math.abs(x)>6)return Math.sign(x)
+  let t=x,s=x
+  for(let k=1;k<120;k++){t*=2*x*x/(2*k+1);s+=t}
+  return 2*s*Math.exp(-x*x)/Math.sqrt(Math.PI)
+}
+function settle(q,mode,tick){
+  if(mode==='off')return q.slice()
+  const x=[],y=[],m=[],out=q.slice()
+  for(let i=0;i<8*n;i++){
+    const a=q[i>>3]+(i%8)*Math.PI/4
+    x.push(.1*Math.sin(a));y.push(.1*Math.cos(a));m.push(mode==='equal' ? .25 : (i%2 ? .05 : .45))
+  }
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    if(mode==='cut'&&tick>16&&i===9&&j===10)continue
+    let f=0,g=0
+    for(let a=i*8;a<8*i+8;a++)for(let b=8*j;b<8*j+8;b++){
+      const dx=.25*(j-i)+x[b]-x[a],dy=y[b]-y[a],s=dx*dx+dy*dy,w=6.67430e-6*m[a]*m[b]/(s*Math.sqrt(s))
+      f+=w*(y[a]*dx-x[a]*dy);g+=w*(x[b]*dy-y[b]*dx)
+    }
+    out[i]+=f;out[j]+=g
+  }
+  return out
+}
+const bit=x=>+(x>0)
+function run(){
+  stop()
+  const [a,b,c]=['a','b','cin'].map(k=>+el(k).value),mode=el('mode').value
+  const q=Array(n).fill(L)
+  q[1]=c?L:-L
+  for(let j=0;j<4;j++){
+    q[5+j*8]=(a>>j)&1?L:-L
+    q[9+j*8]=(b>>j)&1?L:-L
+  }
+  frames=[{angles:settle(q,mode,0),sites:[]}]
+  for(let step=0;step<64;step++){
+    const sites=[]
+    Array.from(rows[step%16]).forEach((op,k)=>{
+      if(op==='.')return
+      const i=1+k+8*(step>>4)
+      sites.push({i,op});q[i]=B
+    })
+    const angle=settle(q,mode,step+1)
+    for(let r of sites){
+      r.sample=angle[r.i]
+      q[r.i]=(r.op==='N'?L:-L)*Math.tanh(500*erf(1000*Math.SQRT2*Math.tan(2*r.sample)))
+    }
+    frames.push({sites,angles:settle(q,mode,step+1)})
+  }
+  const result=frames[64].angles,read=[1,9,17,25,33].reduce((v,i,j)=>v+(bit(result[i])<<j),0)
+  el('total').textContent=a+' + '+b+' + '+c+' → '+read
+  el('status').textContent=(read===a+b+c?'Sum matches. ':'Expected '+(a+b+c)+'. ')+decode(result,a,b,c)
+  draw()
+}
+function decode(q,a,b,cin){
+  const masks=[150,150,251,174,247,23,232,255]
+  let u=0,v=0,c,first
+  for(let j=0;j<4;j++){
+    let k=0
+    while(k<8&&!masks.every((m,i)=>((m>>k)&1)===bit(q[8*j+i+1])))k++
+    if(k===8||(j&&(k&1)!==c))return 'The final history is inconsistent.'
+    if(!j)first=k&1
+    u|=((k>>1)&1)<<j;v|=(k>>2)<<j
+    c=((k&1)+((k>>1)&1)+(k>>2))>>1
+  }
+  if(c!==bit(q[33]))return 'The final carry disagrees with the history.'
+  return (u===a&&v===b&&first===cin?'Inputs recovered':'Different inputs encoded')+' · A '+u+', B '+v+', carry in '+first+'.'
+}
+function draw(){
+  const t=+el('slider').value, j=Math.max(0,(t-1)>>4),{angles,sites}=frames[t]
+  el('tick').textContent=t+' / 64'
+  el('stage').textContent=t?'Digit '+(j+1)+' · tick '+(1+(t-1)%16):'Prepared line'
+  el('elapsed').textContent=((1+2*t)*34*Math.sqrt(.023/1e-5)/3600).toFixed(2)+' hours'
+  let grid=''
+  for(let i=8*j;i<=8*j+10;i++){
+    let s='<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="36" fill="none" stroke="#91a49a" stroke-width="3"/>'
+    for(let k=0;k<8;k++){
+      const a=angles[i]+k*Math.PI/4,heavy=el('mode').value!=='equal'&&k%2===0
+      s+='<circle cx="'+36*Math.sin(a)+'" cy="'+(-36*Math.cos(a))+'" r="10" stroke="#163533" fill="'+(heavy?'#163533':'#dce7df')+'"/>'
+    }
+    grid+='<div class="wheel '+(sites.some(r=>r.i===i)?'active':'')+'"><small>'+i+'</small>'+s+'</svg><b>'+bit(angles[i])+'</b></div>'
+  }
+  el('wheels').innerHTML=grid
+  el('meter').innerHTML=sites.map(r=>'<tr><td>'+r.i+'</td><td>'+(r.op==='N'?'NAND':'AND')+'</td><td>'+(1e6*r.sample).toFixed(3)+'</td><td>'+(180*angles[r.i]/Math.PI).toFixed(4)+'</td></tr>').join('')
+  let tape='<span>1</span>'
+  for(let i=0;i<4;i++)tape+='<span class="'+(t>=16*(i+1)?'done':'')+'">'+angles.slice(i*8+1,i*8+9).map(bit).join('')+'</span>'
+  el('tape').innerHTML=tape+'<span>'+angles.slice(-2).map(bit).join('')+'</span>'
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function move(t){el('slider').value=t;draw();if(t>=64)stop()}
+el('play').onclick=()=>{if(timer)return stop();if(+el('slider').value===64)move(0);timer=setInterval(()=>move(+el('slider').value+1),350);el('play').textContent='Pause'}
+for(let k of ['a','b','cin','mode'])el(k).onchange=run
+el('slider').oninput=()=>{stop();draw()}
+el('end').onclick=()=>move(64)
+el('back').onclick=()=>{stop();move(+el('slider').value-1)}
+el('next').onclick=()=>{stop();move(+el('slider').value+1)}
+run()
+</script>
+</html>

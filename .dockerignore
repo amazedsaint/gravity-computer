@@ -4,6 +4,7 @@
 !results/
 !results/nonlinear.txt
 !results/receiver.csv
+!results/carry.csv
 !results/perturb.csv
 !results/pump.json
 !results/critical.json

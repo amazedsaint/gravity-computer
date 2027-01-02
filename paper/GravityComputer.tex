@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one source drive two gates that become the same kind of source? We give a conditional hybrid construction. Torsion balances add the gravitational torques of neighboring masses. Local optical sensing and electrostatic gain turn the same masses into restored sources. A deterministic error interval includes all other rotors. A fixed program exchanges and adds bits. Nine simulated wheels with identical outer shells produce two copies each of sum and carry. Alternating electrical charges can reproduce every logical output in the model. A hidden mass exchange provides a proposed attribution test. For a separate radiative architecture, vacuum scattering yields two recurring carrier terms and a near-forward phase response. Folded paths give an optical NAND reading in linearized gravity. A sharp angular sampling bound controls the first-order free radar disturbance. A twelvefold source protects individual free arms under tight symmetry assumptions and extraordinary energy requirements. Autonomous gravitational amplification and radiation-only reuse remain open.
+Can one source drive two gates that become the same kind of source? In a conditional hybrid model gravity carries data between torsion balances. Local optical sensing and electrical power restore each signal. A 35-wheel simulation adds every pair of four-bit words with incoming carry and retains the operands. Stray electrical forces can imitate the computation, motivating a hidden mass test. In the radiative model, folded light paths read NAND and source symmetry suppresses mirror motion. Elastic echoes can reverse the desired response. A fixed-pump linear sequence preserving positive wave action cannot make two full copies even if the converter axes differ. Physical realization and nonlinear gravitational fan-out remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -66,7 +66,7 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-Sections 2--58 study vacuum interactions, collapse and restoration. Sections 59--82 examine optical logic and the spectral relay. Sections 83--95 test carrier reuse. Sections 96--121 address finite packets, energy, restoration and a three-path readout.
+\small For wave interactions and restoration see Sections 2--82. Carrier conversion, finite sources and receivers occupy Sections 83--153. Sections 154--159 derive the moving carry, elastic response and wave-action bound.\normalsize
 
 \newpage
 \section{Two ways to restore a bit}
@@ -6387,6 +6387,288 @@ rays. Finite elastic response, optical backreaction, source
 generation and gravitational reuse remain open.
 
 \newpage
+
+\section{A shared moving mass for the carry}
+
+A mass that finishes one addition can begin the next simply
+by staying turned. Run the next block eight places along the
+same line. Its first receiver already feels the field of the
+outgoing carry. The clock advances on a fixed schedule
+independent of the values.
+
+For $n$ binary digits index $8n+3$ eight-tip wheels from
+zero. Initially store true everywhere except the external
+carry at 1 and the bits of the two operands at $8j+5,8j+9$,
+with $j=0$ the low digit. For digit $j$ count from $8j$.
+Sites 0 and 10 are true guards. Site 1 holds incoming carry
+$p$, 5 holds $a$ and 9 holds $b$. Apply these rows to sites
+1 through 9, reading down the left column first. A dot holds,
+N writes NAND and \& writes AND of the immediate neighbors.
+Each row acts simultaneously.
+\begin{verbatim}
+ 1   .N...N.&.      9   .N.&.&.N.
+ 2   N.&.&.N.&     10   &...N.&.N
+ 3   .N.&.N.N.     11   ...N.&..&
+ 4   N...N.&..     12   .&..N.N..
+ 5   .N.N.N.&.     13   ..N..&.&.
+ 6   &.&.&.N..     14   .N....&.N
+ 7   .&.N...&.     15   .....&.N.
+ 8   &.N.N....     16   &.....N..
+\end{verbatim}
+In order of $p+2a+4b=0,\ldots,7$ the eight retained
+labels are
+\begin{center}
+\begin{tabular}{cccc}
+\code{00101101}&\code{11111101}&\code{11011101}&\code{00110011}\\
+\code{11101101}&\code{00111011}&\code{00101011}&\code{11111011}
+\end{tabular}
+\end{center}
+The first two sites both store $s$, sites 7 and 9 both
+store $c$, and $s+2c=p+a+b$. Site 8 is true. It becomes
+the next left guard, site 9 becomes the next input, and
+site 10 becomes that block's site 2. The eight retained
+sites never need another write. Summing the relations
+with weights $2^j$ cancels interior carries. Distinct
+tuples identify every original input, including the
+initial carry for a nonempty word. The explicit rows,
+local identities, tuple injectivity and list inductions
+are checked in \code{Carry.lean}.
+
+Preserving the record costs space. A second schedule with
+$6n+3$ sites and 12 ticks per digit retains only the local
+population and functions of it. The low digit can hide
+three triples, and with known incoming carry each higher
+digit can hide two pairs. Population one throughout attains
+$3\cdot 2^{n-1}$ possibilities, requiring $n+1$ extra bits
+to distinguish in the worst case. This counts discrete
+labels. Neither schedule reverses dissipation.
+
+\newpage
+\section{A powered hold and a loaded four-digit experiment}
+
+A capacitor alone would have to retain a sample for days.
+Use a buffered differential pair with positive feedback.
+Write $h=V/(2V_T)$ with $2V_T=51.7$ mV. Charge balance
+through a resistor gives $\tau h'=-h+f+e$, with $\tau=RC$
+in mechanical time units. During sensing at positive
+bias $B=9.723$ microradians, use programmed polarity
+$\sigma=\pm1$ and
+\[
+ f=\sigma\,\mathrm{clip}_{[-20,20]}
+ [500\,\mathrm{erf}(1000\sqrt2\tan(2\theta_{\rm meas}))].
+\]
+During feedback use $f=16\tanh(h+\delta)$ and command
+$(\pi/8)\tanh(h+\delta)$. Allow $|e|\le .2$,
+$|\delta|\le .1$ and $0<\tau\le .2$. The interval
+$[-21,21]$ is invariant. In the final sensing unit
+$33\le t\le34$, the preceding 16 units start no earlier
+than 17. Keep the receiver angle estimate at 17 and
+replace the history bound by
+\[
+ (532+4b)F(16)+0.4 K F(33),\quad
+ b=97.23,\quad K=10^7,\quad
+ F(t)=(1+.75t)e^{-.75t}/.75^2
+\]
+in pN m units. With the same mechanical tolerances the
+signed measured angle exceeds $.783B$. Using $.77B$ and
+the cubic lower estimate of the error function gives
+signed target including error above 11.73. From the
+opposite rail the signed voltage exceeds
+$11.73-32.73e^{-5}>11.5$. At 11.5 the worst feedback
+target is at least $16\tanh(11.4)-.2>11.5$. The
+saturation deficit is below $10^{-8}$ rad, preserving
+the written error bound .00031 rad. These are conditional
+analytic estimates with rational checks of the constants.
+
+Prepare the rails externally at $\pm16$ for 34 units, then
+track and write for 34 units each per tick. Clear with zero
+command and grounded targets for 34 units. Set $\tau=.1$,
+about 4.8 s. The time integration uses all reciprocal tip
+forces, frozen at a predicted midpoint for exact critical
+mechanical flow and exponential voltage relaxation.
+Across 512 four-digit trajectories at 34 steps per phase,
+108,544 writes passed. Minimum signed sample exceeded
+$.99776 B$. All final records differed. Four words checked
+at 68 and 136 steps agreed at the samples to $10^{-14}$ rad.
+This comparison does not resolve all transients.
+
+A separate settled calculation evaluates one force at each
+commanded configuration. Removing gravity spoiled 481 sums.
+Removing only the interaction between 9 and 10 after tick
+16 spoiled 256, with every first-digit write correct. The
+time-dependent two-digit test of the same cut spoiled 16
+of 32 sums. A deliberately slow hold with $\tau=100$ spoiled
+24. All 32 intact trajectories passed.
+
+The 35 wheels carry 70 kg over 8.5 m. Including clear, one
+addition takes 58.88 hours. Net mechanical work is about
+381 microjoules, almost entirely dissipated. Continuous
+10 microwatt probes alone require 74.2 J. Exporting the
+record, loading, electronics and environmental isolation
+require additional resources. Measure hold drift and
+support motion under both loads before attempting a line.
+
+\newpage
+\section{A mirror on a longitudinal test bar}
+
+A quiet mirror can still give the wrong response to the
+desired optical force. Test a uniform bar of half-length
+$L=.01$ m centered on the free clock inside the twelvefold
+source. Neglect bending, loss, self-gravity and coating
+inertia. In coordinates moving with the free geodesics,
+the strain per gravitational length $A$ is
+\[
+ e=\partial_x(p C)+H_{xx}/2=C+2p^2\partial_v C+H_{xx}/2,
+ \quad p=x-\rho\cos\alpha,\quad v=x^2+\rho^2-2x\rho\cos\alpha.
+\]
+Here $pC$ is the transverse geodesic displacement per $A$
+and $H=h/A$ in the harmonic metric. Use the emission and
+absorption expressions at each $x$ and each retarded time.
+The spatial displacement gradient accounts for the change
+of coordinates. Each $C$ vanishes on its incident front,
+so its first derivative can jump without a delta term.
+Split the integrals at each crossing.
+
+Let $a=c_s/c$, $T=ct$ and let $u$ be extra material
+displacement per $A$. Linear momentum balance and zero end
+traction give $u_{TT}=a^2\partial_x(u_x+e)$ with
+$u(0,T)=0$ and $u_x(L,T)=-e(L,T)$. Start from zero before
+emission. Multiply the Laplace equation by $\sinh(sx/a)$
+and integrate by parts. The traction term cancels, giving
+\[
+ \widehat u(L,s)=-\int_0^L
+ \frac{\cosh(sx/a)}{\cosh(sL/a)}\widehat e(x,s)\,dx.
+\]
+Expansion gives a negative sum over $j\ge0$ with weights
+$(-1)^j$ of the two strain integrals delayed by
+$((2j+1)L\pm x)/a$. At reflection time $T-L$ only
+finitely many terms contribute. The round-trip range is
+\[
+ \frac{\Delta L}{A}=u(L,T-L)+\frac12\int_0^L
+ [e(x,T-2L+x)+e(x,T-x)]\,dx.
+\]
+At the four central read times and four source distributions,
+the light term agrees with the harmonic free radar formula
+within $4.3\cdot10^{-11}X_0$. Refinement from 12 to 24
+and 48 nodes changes the combined reading by less than
+$1.6\cdot10^{-12}X_0$. Omitting front subdivision produces
+discrepancies up to $.000537X_0$.
+
+With 2.1 units and $c_s=2000$ m/s, 52 samples across
+the four windows give peak magnitude $.000381X_0$ or less.
+Moving one part per million to an aligned pair gives
+$.002317X_0$, and three parts gives $.006262X_0$, exceeding
+the $.005X_0$ budget. These are sampled values.
+
+\newpage
+\section{The signal reflected by the support}
+
+Apply equal outward forces to the two ends. In SI time the
+odd solution of the homogeneous wave equation with imposed
+end stress gives displacement divided by applied force
+\[
+ \frac{\tanh(sL/c_s)}{Zs} =
+ \frac{1+2\sum_{j\ge1}(-1)^j e^{-2jsL/c_s}}{Zs},
+ \qquad Z=\rho_m S c_s
+\]
+for material density $\rho_m$ and area $S$. A short
+momentum impulse $J$ gives $J/Z$ until the first echo,
+then $-J/Z$. At $c_s=2000$ m/s the echo arrives after
+10 microseconds. The fundamental is 50 kHz. At lag four
+the normalized response is $-1$ where the critically
+damped target is $4e^{-3}=.1991$. A sum over 20,000
+odd modes reproduces seven plateau samples within .0001.
+An undamped bar cannot implement this pulse response or
+reset between shots on its own.
+
+At $\rho_m=2500$ kg/m$^3$ and $S=1$ mm$^2$, the first
+plateau $X_0/\sqrt3$ requires 1.536 J per end under perfect
+reflection. A cosine-squared intensity of full duration
+100 ps gives peak strain about two percent. Linear elasticity
+and uniform illumination across that section are questionable.
+A low-strain length scan could test echo times separately
+from gravitational emission.
+
+\section{Different axes and the wave-action budget}
+
+Turning a gravitational converter can change which frequency
+is accessible without making a second copy of the signal.
+Consider a linear probe on a prescribed sequence of
+backgrounds. Require complete incoming and outgoing flat
+radiative data, no unaccounted flux and symplectic scattering
+on physical modes. For each stage assume that its scattering
+map intertwines translations along its own future null
+axis. Exclude the zero sector. These are global conditions
+on each stage and the matching, stronger than a local
+metric symmetry.
+
+For a flat massless mode in units $c=1$ the translation
+label $\omega-\mathbf k\cdot\mathbf n$ has the frequency
+sign except at exact co-propagation. Consequently every
+stage preserves the positive-frequency subspace. Future
+inertial frame changes preserve it too. In complex
+action-normalized coordinates let $J$ denote multiplication
+by $i$ and $\Omega(z,w)=\mathrm{Im}\langle z,w\rangle$.
+Each stage $S$ commutes with $J$, hence
+\[
+ \|Sz\|^2=\Omega(Sz,JSz)=\Omega(Sz,SJz)=\|z\|^2.
+\]
+The composition preserves this norm without any common
+null axis. Energy per action can change with frequency.
+Discarding ordinary positive-action channels only reduces
+the remaining budget.
+
+\newpage
+\section{How much frequency-sign mixing would suffice algebraically?}
+
+Subtract the outputs for two symbols with the same pumps
+and ancillary inputs. Normalize their input difference $u$
+to unit norm. Let $d$ be the outgoing difference. Require
+$m$ unit receiver templates $r_j$ each to read a prescribed
+unit complex amplitude within error $\epsilon$. Bound their
+pairwise absolute overlaps by $\mu$. The Gram matrix has
+largest eigenvalue at most $1+(m-1)\mu$ by its absolute
+row sums. Thus
+\[
+ m(1-\epsilon)^2\le\sum_j|\langle r_j,d\rangle|^2
+ \le [1+(m-1)\mu]\|d\|^2,\qquad
+ q=(1-\epsilon)\sqrt{\frac{m}{1+(m-1)\mu}}\le\|d\|.
+\]
+For two orthogonal ports at four percent error,
+$q^2=1152/625>1$. A passive pair of matched filters
+can reach the threshold only for overlap at least .8432.
+The normalized sum of two templates with real overlap
+$\mu$ gives $\sqrt{(1+\mu)/2}$ in each. These readings
+can count the same field twice.
+
+Allow a real-linear symplectic map $Tz=Az+B\bar z$ and
+write $b=\|B\bar u\|$. The identity
+$\Omega(Tu,T(iu))=1$ gives $\|Au\|^2-b^2=1$. For $q>1$
+the triangle inequality requires
+\[
+ q\le\sqrt{1+b^2}+b,\qquad b\ge(q^2-1)/(2q).
+\]
+If $iu$ must also give $i$ times the same targets within
+the same tolerance, average the two phase-corrected
+differences. Then $Au=(Tu-iT(iu))/2$ meets the same
+bounds, and $b\ge\sqrt{q^2-1}$. The two thresholds at
+four percent are .310538 and .918259 to six decimals.
+
+For disjoint ports both bounds are attained in abstract
+canonical systems. For one quadrature take coefficients
+$(q+1/q)/2,(q-1/q)/2$. For both, add an unused mode,
+use $A=qI$ on the pair and $B$ equal to
+$\sqrt{q^2-1}$ times the exchange matrix. Follow either
+by an orthogonal rotation of the first axis into equal
+output components. The real symplectic identities are
+tested numerically and elementary scalar identities in
+Lean. These matrices give no physical pump or splitter.
+A decisive active test needs both quadratures on a
+localized scattering solution, all output flux and a
+backreaction estimate. This obstruction does not cover
+general nonlinear computation.
+
+\newpage
 \section*{Reproducing the calculations}
 \begingroup\small
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
@@ -6401,6 +6683,10 @@ python3 experiments/radar.py
 python3 experiments/balance_bounds.py
 python3 experiments/balanced.py
 python3 experiments/bundle.py
+python3 experiments/carry.py
+python3 experiments/carry.py --full > carry-replay.csv
+python3 experiments/bar.py
+python3 experiments/action.py
 \end{verbatim}
 The suite checks the saved readings, runs the proof audit and recomputes the quadratic response. For the interval calculation on x86-64 with SSE4.1, run
 \begin{verbatim}
@@ -6417,6 +6703,28 @@ python3 experiments/localized/directional.py
 The first two commands require only Python 3.10 or later. The two initial geometry calculations use NumPy and SciPy. The case list, solver, output table and numerical checks are included. The scan does not repeat the time evolutions in Section 29.
 
 For the four-sign and constraint studies, run \code{python3 tools/delay\_audit.py}. The displaced-pump protocol in \code{docs/Delayed.md} gives the independent equation checks, Fourier calculation, control cases and field replay commands. The research notes in \code{docs/Connections.md} give source locations and the distinctions between the external results and the hypotheses tested here.
+
+\newpage
+\section*{Checking the four-digit experiment}
+\para{Reading a record}
+The rows of \code{results/carry.csv} are ordered by the first operand, then the second operand, then the incoming carry. Treat the string of labels as text. In the following check the decoder is a terminal observer. No intermediate value from the decoder enters the equations of motion.
+\begin{verbatim}
+import csv
+from gravity_computer.carry import recover
+
+with open("results/carry.csv") as f:
+    rows = list(csv.DictReader(f))
+assert len(rows) == 512
+for r in rows:
+    labels = list(map(int, r["final_labels"]))
+    a, b, c, total = recover(labels)
+    assert (a,b,c) == (int(r["a"]), int(r["b"]), int(r["cin"]))
+    assert total == a+b+c == int(r["sum"])
+\end{verbatim}
+The compact record contains the extreme signed read margin, maximum write error, total work, dissipated heat and residual angle per trajectory. It does not archive every time step. To replay all forces use the full option on the carry experiment. Ordinary CPU checks run all settled words, the two-digit trajectories, selected four-digit refinements and the recorded output checks.
+
+\para{Reading the optical and action tests}
+The bar experiment reports free range and the additional elastic shift separately. Add the two columns before testing a single receiver. The pressure control uses an independent pair of end forces. The action experiment reports lower bounds on the conjugate component in a complete symplectic transformation. Its output columns test unit real and imaginary inputs to the same transformation.
 
 \para{Using the software}
 Install the package locally with \code{python3 -m pip install .} or import it from a source checkout. The following two tests exercise separate models.
