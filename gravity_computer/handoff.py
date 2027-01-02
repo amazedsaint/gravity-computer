@@ -119,3 +119,28 @@ def capture(radius, frequency=900., rho=.0008):
         raise ValueError('positive finite radius (m), frequency (Hz) and cap required')
     x = np.pi*frequency*radius*rho/299792458.
     return min(1.,x)**2
+
+
+def cross_drive(wheel, reference, *, powers=(1.,1.), gains=(1.,1.,1.,1.)):
+    """Simultaneous split-diode target. Radians, powers relative to 10 µW.
+
+    Gains are residual response ratios in wheel R,L and reference R,L order.
+    No electronic pedestal, tracking dynamics or light coupling between wheels.
+    """
+    from math import sqrt, pi
+    if (np.shape(powers)!=(2,) or np.shape(gains)!=(4,) or
+            not np.isfinite([*powers,*gains]).all() or min(*powers,*gains)<0):
+        raise ValueError('two nonnegative powers and four nonnegative gains required')
+    a = sqrt(2)
+    def half(x):
+        return erf(3*a)*(erf(a*(3-x))-erf(a*(.01-x)))/2
+    def pair(angle):
+        angle = np.asarray(angle,float)
+        if not np.isfinite(angle).all() or np.any(abs(angle)>=pi/4):
+            raise ValueError("angles must lie inside ±π/4")
+        u = 50*np.tan(2*angle)
+        return half(u),half(-u)
+    r,l = pair(wheel)
+    s,t = pair(reference)
+    b,c,d,e = gains
+    return np.clip(25000*powers[0]*powers[1]*(b*e*r*t-c*d*l*s),-20,20)

@@ -50,6 +50,15 @@ class PublicationTests(unittest.TestCase):
     def test_receiver_example(self):
         self.changed_text('SDK.md','0.678880','0.690000',pub.evidence)
 
+    def test_pair_loss(self):
+        self.changed_text('docs/Shape.md','0.789910','0.989910',pub.evidence)
+
+    def test_drift_reversal(self):
+        self.changed_text('docs/CrossRead.md','−1.559888','+1.559888',pub.evidence)
+
+    def test_path_width(self):
+        self.changed_text('SDK.md','0.343393','0.943393',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

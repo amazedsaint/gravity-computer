@@ -54,7 +54,7 @@ class SDK(unittest.TestCase):
         self.assertTrue(gc.wave(radius_m=z.radius_m,half_time_s=z.half_time_s).inputs_in_band)
 
     def test_json(self):
-        for args in (['add','5','3'],['balance','--clip-first'],['wave','--length-m','1e13']):
+        for args in (['add','5','3'],['balance','--clip-first'],['packet','12','--fixed'],['wave','--length-m','1e13']):
             out = io.StringIO()
             with redirect_stdout(out):
                 main([*args,'--json'])

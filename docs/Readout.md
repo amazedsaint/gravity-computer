@@ -60,3 +60,5 @@ Budget roughly USD 1,000–4,000 for a shared laser and optics, two large split 
 **Numerical check.** Direct quadrature agrees with the error function calculation to within 2 × 10⁻¹³ on 201 samples. Using the two currents throughout the moving-frame model gives 80 correct writes. The largest change on halving the step from 1/4 to 1/8 is 1.48 × 10⁻⁷ rad. Removing gravity spoils 36 writes. Even 3% opposing gain errors pass this particular deterministic trajectory. The injected tilt finds a failure the truth table misses. These simulations omit random forces. The whole-window margin is conditional on the stated guards. No optical or gravitational measurement has been made.
 
 A way to distinguish gain errors from a real twist is to [exchange the two optical paths](BeamSwap.md). The comparison only helps if each detector stays stable during the exchange and the electronics preserve both raw currents until subtraction.
+
+If the power follows the beam, [compare four currents at once](CrossRead.md). This avoids switching the optical paths and makes the two half gains on each detector critical.

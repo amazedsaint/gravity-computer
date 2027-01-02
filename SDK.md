@@ -2,7 +2,7 @@
 
 Start with a sum. When a gate turns two bits into one, three different input pairs can give the same NAND answer. A reversible machine must keep a record somewhere. The SDK lets you inspect that record, count every pulse fed into the circuit and check the energy balance.
 
-Two other experiments ask how a physical receiver could read such a signal. One compares the motion of two mirrors. The other measures a gravitational wave over a finite area and time. These models answer different questions. Passing all three tests does not establish that gravitational radiation can operate a reusable NAND gate.
+The receiver experiments compare mirror motion, measure a wave over a finite disk and follow the shape selected by two crossing pumps. A detector can report the right number even when a pump would emit a different waveform. None of these tests establishes that gravitational radiation can operate a reusable NAND gate.
 
 ## Install
 
@@ -60,6 +60,17 @@ print(reading.target_volts, reading.correct_sign)
 
 Angles must be within ±700 microradians. A skew is a fractional gain change on one channel and its opposite on the other. When both mirrors coincide, `correct_sign` is `None`. The return value describes a static optical measurement. It does not evolve the latch or identify the force moving the mirror.
 
+For a simultaneous measurement, keep all four currents and multiply each difference by the other detector’s total. The low-level function accepts **radians** and returns the limited target in the same voltage units.
+
+~~~python
+from gravity_computer.handoff import cross_drive
+
+h = cross_drive(440e-6, 433.436975e-6, powers=(0.99, 1.01))
+print(f"{h:.6f}")  # 12.828787
+~~~
+
+Each power is relative to 10 µW. Pass `gains=(.9994, 1.0006, 1.0006, .9994)` and `powers=(.98, .98)` to reverse the target to −1.559888. The gains refer to wheel right, wheel left, reference right and reference left in order.
+
 ## Ask which waves arrive
 
 ~~~sh
@@ -79,13 +90,36 @@ print(trial.output_magnitudes)
 
 Each child looks for a prescribed 900 Hz pulse on a disk of radius 3.79 million kilometres. The default observation lasts about 28.29 seconds. The two input magnitudes are 0.678880 and 0.679592, both within [0.646, 0.714]. Extend the flight to 10¹³ m. The overlap magnitude falls from 0.999820 to 0.233596. The longer path lets different parts of the wave accumulate different phases. Even a short flight can give the wrong phase if the receiver clock is late.
 
-Use metres for `length_m` and `radius_m`, seconds for `half_time_s` and `clock_error_s`. The seed is a real amplitude in the input band. The four output magnitudes are grouped by child. The calculation uses only the desired projections as inputs to a conditional Hamiltonian. It omits the other beams, whose contribution is bounded separately in the paper. An actual gravitational pump that selects those inputs remains an open problem.
+Use metres for `length_m` and `radius_m`, seconds for `half_time_s` and `clock_error_s`. The seed is a real amplitude in the input band. The four output magnitudes are grouped by child. The calculation uses only the desired projections as inputs to a conditional Hamiltonian. It omits the other beams, whose contribution is bounded separately in the paper. The pump calculation below derives a different response in a weak interaction.
 
 Two quadratures evaluate the overlap. The SDK doubles the node count from 24 up to 192. It reports the larger of the refinement change and the difference between formulations. Agreement within 10⁻⁹ is a diagnostic, without a rigorous error guarantee. A `ValueError` indicates invalid parameters or a window outside the selected grid range. An `ArithmeticError` signals failed convergence. Use `gravity_computer.packet_link.overlap` for an independent refinement study.
 
+## Follow the shape that emerges from a crossing
+
+~~~sh
+gravity-computer packet 111 --fixed
+gravity-computer packet 11212 --json
+~~~
+
+Each digit chooses one of two outgoing arms. Start with a round Gaussian of unit width. Its selected field becomes the next input. The default alternates the two pairs of receiver rolls by depth. With fixed rolls the first command gives a narrowest width of 1/√7 pump radii.
+
+~~~python
+from gravity_computer import packet
+
+for change in (False, True):
+    p = packet("1"*64, alternate=change)
+    print(f"{p.widths[-1]:.6f}", f"{p.log_norm_ratio:.6f}")
+# 0.088045 -17.024595
+# 0.343393 -25.680245
+~~~
+
+The principal widths are ordered from widest to narrowest. The overlap is with the original round profile after normalizing both. The natural log of the cumulative L² norm ratio excludes the scalar carrier coupling. In this example keeping the pulse wider actually increases the loss.
+
+For a custom real positive definite precision matrix K use `gravity_computer.shape.select(K, arm, roll=t)` with t the tangent of half the roll angle. The returned precision is in the next cell’s frame. The module also provides `pair_norm(cosine)` for two selection lines in one frame and `coupling(frequency_hz, radius_m, shared, local)` for the weak carrier multiplier using complex pump coefficients. These functions assume freely translated envelopes, synchronized centers and no depletion or diffraction.
+
 ## Save a reproducible measurement
 
-Every experiment accepts `--json`. The record has four keys, `version`, `experiment`, `parameters` and `result`. The wave result includes resolved physical dimensions even when optional arguments are omitted. The addition record is a summary. Use the Python API for the full reversible trace. A completed experiment outside the signal band exits normally, so check `inputs_in_band` in automated work. Invalid requests exit with status 2.
+Every CLI command above accepts `--json`. The record has four keys, `version`, `experiment`, `parameters` and `result`. The wave result includes resolved physical dimensions even when optional arguments are omitted. The addition record is a summary. Use the Python API for the full reversible trace. A completed experiment outside the signal band exits normally, so check `inputs_in_band` in automated work. Invalid requests exit with status 2.
 
 The [research repository](https://github.com/amazedsaint/gravity-computer) contains the physical derivations, paper, raw numerical records, hardware controls and full verification commands. The wheel contains the Python package. Use the source archive for the complete experiments and proofs.
 

@@ -106,4 +106,4 @@ To put a scale on the field, let the real metric perturbation be h₀ z times th
 
 The two frequency signs give the factor two. The average uses |AB|² and lies between 0.999 and 1.001. At the illustrative scale h₀ = 10⁻²¹ the coefficient is 1.303 × 10¹⁵ J per squared mode amplitude. A budget of 198 units corresponds to about 2.58 × 10¹⁷ J. This chosen normalization is neither a peak strain nor the strength needed for nonlinear operation. It cannot be used to claim a pump efficiency or to exclude collapse.
 
-The next physical test is to derive the mode selected by a finite pump overlap and compare it directly with Wu. An electronic reconstruction of the integral would answer a different question.
+In [weak transport](Shape.md), Gaussian pumps select a line integral and emit another field. To compare that response with Wu we still need a common incident spectrum, flight and timing model for the two experiments.

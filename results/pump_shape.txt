@@ -1,0 +1,27 @@
+three-turn schedules 16 minimum determinant 22528/40625 bound 93
+parity initial steps paths strict bound 0 1 8 256 17
+parity initial steps paths strict bound 0 93 6 64 12
+parity initial steps paths strict bound 1 1 8 256 17
+parity initial steps paths strict bound 1 93 6 64 12
+pair maximum cosine 205/221 norm 0.7899096425
+pair quadrature 64 0.7899096425
+pair quadrature 128 0.7899096425
+pair quadrature 256 0.7899096425
+direct ray quadrature worst absolute discrepancy 1.8e-16
+900 Hz W=1e9 h=1e-21 multiplier 2.7665366e-38
+path depth alternate min_width overlap log_norm 1 1 False 0.57735027 0.86602540 -0.54930614
+path depth alternate min_width overlap log_norm 1 1 True 0.57735027 0.86602540 -0.54930614
+path depth alternate min_width overlap log_norm 11 2 False 0.44721360 0.77684147 -0.90980828
+path depth alternate min_width overlap log_norm 11 2 True 0.44721360 0.77684147 -0.90980828
+path depth alternate min_width overlap log_norm 12 2 False 0.44721360 0.79841450 -0.99943427
+path depth alternate min_width overlap log_norm 12 2 True 0.44721360 0.79841450 -0.99943427
+path depth alternate min_width overlap log_norm 21 2 False 0.44721360 0.75798921 -0.84426053
+path depth alternate min_width overlap log_norm 21 2 True 0.44721360 0.75798921 -0.84426053
+path depth alternate min_width overlap log_norm 22 2 False 0.44721360 0.78184422 -0.92891907
+path depth alternate min_width overlap log_norm 22 2 True 0.44721360 0.78184422 -0.92891907
+path depth alternate min_width overlap log_norm 111 64 False 0.08804509 0.37204810 -17.02459450
+path depth alternate min_width overlap log_norm 111 64 True 0.34339322 0.69998237 -25.68024520
+path depth alternate min_width overlap log_norm 222 64 False 0.08804509 0.37612897 -18.25624340
+path depth alternate min_width overlap log_norm 222 64 True 0.41143699 0.74674763 -27.18719681
+path depth alternate min_width overlap log_norm 121 64 False 0.37043148 0.74391431 -25.66610519
+path depth alternate min_width overlap log_norm 121 64 True 0.37852004 0.75155939 -29.84008361

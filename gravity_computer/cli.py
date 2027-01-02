@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import __version__, add, balance, wave
+from . import __version__, add, balance, wave, packet as track_packet
 
 
 def main(argv=None):
@@ -26,7 +26,10 @@ def main(argv=None):
     packet.add_argument('--half-time-s', type=float, help='window half duration in seconds')
     packet.add_argument('--clock-error-s', type=float, default=0., help='receiver delay in seconds')
     packet.add_argument('--seed', type=float, default=.68, help='initial magnitude from 0.646 to 0.714')
-    for sub in (circuit, mirror, packet):
+    path = cmds.add_parser('packet', help='follow the shape selected by Gaussian pumps')
+    path.add_argument('arms', help='sequence of output arms, e.g. 1121')
+    path.add_argument('--fixed', dest='alternate', action='store_false', help='repeat the same rolls')
+    for sub in (circuit, mirror, packet, path):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -45,6 +48,13 @@ def main(argv=None):
             summary = ("Static optical model, oriented slots " +
                        ", ".join(f"{v:.3f}" for v in reading.slots) +
                        f"\nTarget {reading.target:.3f} ({reading.target_volts:.6f} V)")
+        elif mode == 'packet':
+            reading = track_packet(**args)
+            data = asdict(reading)
+            summary = ("Principal widths in pump radii " +
+                       ", ".join(f"{w:.6f}" for w in reading.widths) +
+                       f"\nRound overlap {reading.round_overlap:.6f}, "
+                       f"log norm ratio {reading.log_norm_ratio:.6f} before carrier coupling")
         else:
             reading = wave(**args)
             data = asdict(reading)

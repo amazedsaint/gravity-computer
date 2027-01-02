@@ -131,3 +131,32 @@ def wave(*, length_m: float = 3e10, radius_m: float | None = None,
     return WaveReading(length_m, radius, half_time, clock_error_s, seed, abs(z),
                        atan2(z.imag, z.real), children, measured,
                        all(.646 <= a <= .714 for a in children), n, delta)
+
+
+@dataclass(frozen=True)
+class PacketShape:
+    """Gaussian selection along one path, excluding scalar carrier coupling."""
+    arms: str
+    widths: tuple[float, ...]
+    round_overlap: float
+    log_norm_ratio: float
+
+
+def packet(arms: str, *, alternate: bool = True) -> PacketShape:
+    """Track principal widths in pump radii and log L² transmission from a round seed."""
+    if (not isinstance(arms,str) or not arms or set(arms)-set('12')
+            or type(alternate) is not bool):
+        raise ValueError("provide a nonempty path of 1 and 2 and a boolean alternate flag")
+    from .shape import ROLLS, select
+    import numpy as np
+    from math import log
+
+    k = np.eye(3)
+    attenuation = 0.
+    for depth,bit in enumerate(arms):
+        arm = int(bit)
+        step = select(k,arm,roll=ROLLS[depth%2 if alternate else 0][arm-1])
+        attenuation += log(step.norm_ratio)
+        k = step.precision
+    return PacketShape(arms,tuple(map(float,1/np.sqrt(np.linalg.eigvalsh(k)))),
+                       step.round_overlap,attenuation)

@@ -50,6 +50,8 @@ def check(wheel, numerical):
             run(python,'-I','-c','import gravity_computer as g, pkgutil, importlib; '
                 '[importlib.import_module(m.name) for m in pkgutil.iter_modules(g.__path__, "gravity_computer.")]')
             assert '0.999820' in run(cli,'wave')
+            assert '0.866025' in run(cli,'packet','1')
+            assert '0.088045' in run(cli,'packet','1'*64,'--fixed')
             assert '7.821' in run(cli,'balance','--clip-first')
             run(python,'-I','-c','import gravity_computer as g; assert not g.wave(length_m=1e13).inputs_in_band')
         else:

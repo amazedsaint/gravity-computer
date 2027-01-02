@@ -133,6 +133,8 @@ The [split detectors](docs/Readout.md) test how to measure that difference. Duri
 
 The error can belong to the detector or travel with the beam. [Switch the optical paths](docs/BeamSwap.md) so each detector compares both mirrors. With opposing one percent detector errors the corrected target is 13.039. Limiting each reading first gives only 7.821. An imbalance on the beams themselves still reverses the sign. The [stage calculation](results/beam_swap.txt) makes a separate prediction for each failure.
 
+When an error follows the beam, each detector can measure how much light arrived as well as how far the spot moved. [Cross multiplication](docs/CrossRead.md) makes both terms contain both beam powers. With opposing one percent illumination changes the predicted voltage target is 12.828787. A 600 ppm imbalance within the detectors at 98% illumination gives −1.559888. This test can be run with a common tilt stage before building a balance.
+
 ### Which force carried the information?
 
 An [electrical imitation](docs/Controls.md) gives every correct write with gravity absent. A blinded mass exchange makes a stronger test than a truth table. Keep the conducting shells fixed and independently reverse source orientation and the mass contrasts in source and receiver. The torque component odd under all three operations should change from −72.07 pN m at 25 cm to −12.04 pN m at 30 cm. Sham exchanges, charge and tilt measurements bound other effects with the same symmetry. [Try the reversals](examples/controls.html).
@@ -453,6 +455,12 @@ A wave leaving the parent already has a direction. Turn the entire child until i
 
 Consider the most crowded case for the two-child geometry. Allow a packet on every one of the 16 directions. A [spatial and temporal integral](docs/PacketLink.md) can distinguish the two wanted waves even when the other packets have arbitrary phases. The nominal overlap magnitude is 0.999820. A longer flight gives 0.233596. The [continuous bound](results/packet_link.txt) leaves both measured magnitudes in [0.649, 0.711] at the nominal length under the prescribed packet and norm assumptions. [Move the clock](examples/window.html) to see how easily a good magnitude can hide a phase error. The calculation assumes ideal coherent measurement. A real nonlinear child has to select the incident mode through its own coupling.
 
+### What if the pump itself selects the signal?
+
+Let the input cross two Gaussian pump waves. In [weak cubic transport](docs/Shape.md) the overlap along an outgoing ray selects a Gaussian average in one direction and attenuates the other two. The answer is a field that can enter the next crossing directly. A repeated fixed turn has no nonzero square-integrable profile that reproduces up to nonzero scale. One axis always gets squeezed.
+
+[Alternate the rolls](examples/shape.html) and a round input stays wider than 1/√17 pump radii on every branch. The exact three-turn determinant is at least 22528/40625 in magnitude. That keeps every direction accessible to the line averages. It does not supply energy. For either schedule even the best incident shape retains at most 0.789910 of its norm per two selections before multiplying by the pump coupling. The [numerical and rational checks](results/pump_shape.txt) separate this geometric loss from the much larger loss at weak strain. These pulses and the disk measurement use different envelopes.
+
 ### Will a finite packet reach both children?
 
 A plane wave fills an infinite transverse area. Cutting it down to a finite beam introduces a spread of directions and changes which products add coherently. The following calculations keep track of which bands arrive, what power they carry and how they fall with separation.
@@ -559,7 +567,7 @@ The four inputs are 0, 1, 1, 0. We have deliberately weakened the first pulse an
 
 ### Run the research SDK
 
-Start with the [installed package](SDK.md). The same three calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. These are three different measurements. Only the first executes an arithmetic circuit.
+Start with the [installed package](SDK.md). The same four calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Only the first executes an arithmetic circuit.
 
 Use Python 3.10 or later. The following examples run from this checkout with the standard library. Install the package for other projects with `python3 -m pip install .`. For the spectral relay, install NumPy as well with `python3 -m pip install '.[relay]'`.
 
@@ -584,6 +592,8 @@ python3 -m examples.screen
 | [gravity_computer.detuning](docs/Detuning.md) | Compare full and rotating coordinates with frequency shifts and finite pulses |
 | [gravity_computer.handoff](docs/Handoff.md) | Rotate full cells, follow the complex data and evaluate [finite photodiodes](docs/Readout.md) |
 | [gravity_computer.packet_link](docs/PacketLink.md) | Project a finite TT pulse in space or spectrum and drive the conditional children |
+| [gravity_computer.shape](docs/Shape.md) | Propagate centered Gaussian precision matrices and calculate the two-selection norm |
+| [gravity_computer.handoff.cross_drive](docs/CrossRead.md) | Compare four simultaneous diode currents under independent illumination and gain errors |
 | [gravity_computer.beam_swap](docs/BeamSwap.md) | Compare two mirrors through alternating detector paths |
 | [gravity_computer.exchange](docs/Exchange.md) | Track all six wave amplitudes, including pump depletion and exchange |
 | [gravity_computer.newtonian](docs/NewtonianReadout.md) | Evaluate, invert and decode four symplectic targets with rational coordinates |
@@ -643,6 +653,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Detuning.lean](formal/Detuning.lean) | 7 | Common velocity cancellation, projected shifts, energy and fixed receiver offsets |
 | [Handoff.lean](formal/Handoff.lean) | 6 | Spin rotation, phase propagation, chord defect, action accounting and detector errors |
 | [Window.lean](formal/Window.lean) | 8 | Detector exchange, affine pedestal cancellation, axial dispersion, spin and overlap identities |
+| [Shape.lean](formal/Shape.lean) | 8 | Moving centers, Gaussian squares, fixed axes, shift costs and four-current comparison |
 | [Reference.lean](formal/Reference.lean) | 7 | Frame reaction and common-mode subtraction, forced exchange, action balances and characteristic determinant |
 | [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
 | [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
@@ -662,7 +673,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 544 statements across 48 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **573** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 217 unit tests run in the CPU suite.
+The standard-library suite checks 552 statements across 49 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **581** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 224 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `python3 tools/publication.py --build` from the repository root. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 
