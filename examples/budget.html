@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two live loads · Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#163338;font:16px/1.55 system-ui;margin:0 auto;max-width:1080px;padding:4vw}
+header{margin-bottom:28px}h1,h2{font:normal clamp(36px,5vw,56px)/1.1 Georgia,serif;margin:12px 0}h2{font-size:30px}
+main{display:grid;grid-template-columns:1.14fr 1fr;gap:20px}article{min-width:0;background:#fff;padding:24px;border-top:4px solid #036f66}
+article+article{border-color:#9d4725}small,label{display:block;font-size:14px;font-weight:600}label{margin:16px 0 6px}
+p{margin:13px 0}select,input{width:100%;accent-color:#006f68;color:inherit;background:white;font:inherit}
+select{padding:6px;border:1px solid #778a88}svg{display:block;width:100%;margin:14px 0}
+text{font:14px system-ui;text-anchor:middle;fill:currentColor;font-variant-numeric:tabular-nums}
+b,output{color:#006f68}strong,.bad{color:#9d4725}output{font-variant-numeric:tabular-nums}
+aside{background:#f3f6f1;padding:14px;margin:14px 0}#voltage{font:34px Georgia;display:block}
+button{border:1px solid #006f68;color:#006f68;background:white;cursor:pointer;padding:7px 12px;font:inherit;margin:10px 4px 0 0}
+button[aria-pressed=true]{background:#006f68;color:white}
+footer{margin-top:20px;font-size:14px}
+@media(max-width:780px){main{grid-template-columns:1fr}article{padding:16px}}
+</style>
+<header><small>GRAVITY COMPUTER &nbsp; / &nbsp; TWO RECEIVER TESTS</small>
+<h1>What changes under load?</h1>
+A wave can carry energy back into its own input. A flickering beam can look like a steady twist. Try the controls that expose each effect.</header>
+<main><article>
+<h2>Connect both children</h2>
+<p>One incoming pulse has norm one. All nine pumps supply energy locally. The parent and children share two traveling waves.</p>
+<label for="run">Three-dimensional transport simulation</label>
+<select id="run">
+<option>Weak interaction</option><option>Seed removed</option><option>Stronger drive</option><option>Stronger drive, children off</option><option>Stronger drive, exchange off</option>
+</select>
+<svg viewBox="0 0 420 232" role="img" aria-label="Parent, two shared waves and four child outputs. Amplitudes are printed on each branch.">
+<g fill="none" stroke="#62938c" stroke-width="2"><path d="M210 32V47L104 82V125L54 165V186M104 125L154 165V186M210 47L316 82V125L266 165V186M316 125L366 165V186"/></g>
+<g fill="#e1efea"><rect x="151" y="4" width="118" height="32" rx="6"/><rect x="49" y="80" width="110" height="49" rx="5"/><rect x="261" y="80" width="110" height="49" rx="5"/></g>
+<text x="210" y="25">Parent</text>
+<text x="104" y="98">Left link</text><text x="316" y="98">Right link</text>
+<g id="labels"></g></svg>
+<small>Values are field norms. Squares give relative action.</small>
+<aside id="note" aria-live="polite"></aside>
+<p>Switch between the stronger drive and the same drive with both children off. When the children receive power, both link norms increase. The four final waves still fall short of the input.</p>
+<small>Recorded periodic simulations. Weak drive uses β = 0.0005. The stronger numerical test at β = 0.03 lies outside the proven range. Neither drive specifies a feasible source.</small>
+</article>
+<article>
+<h2>Catch a false twist</h2>
+<p>The wheel leads its reference by 6.563025 µrad. Its beam flickers by 2% at 100 Hz, opposite to the other beam. The read clock ticks at the same frequency.</p>
+<button id="one" aria-pressed="true">One exposure</button><button id="two" aria-pressed="false">Two exposures</button>
+<label for="skew">Delay between halves &nbsp; <output id="delay"></output></label>
+<input type="range" id="skew" min="0" max="200" value="100">
+<label for="phase">Ripple phase &nbsp; <output id="angle"></output></label>
+<input type="range" id="phase" min="-180" max="180" value="0">
+<svg viewBox="0 0 400 138" role="img" aria-label="Target voltage versus phase, from minus 180 to plus 180 degrees. Horizontal lines mark zero and the hold threshold.">
+<path d="M45 8V112H388 M45 60H388" fill="none" stroke="#b2b8ae"/>
+<path d="M45 34H388" stroke="#006f68" stroke-dasharray="4 3"/>
+<text x="18" y="39">10</text><text x="18" y="65">0</text><text x="45" y="132">−180°</text><text x="216" y="132">0°</text><text x="380" y="132">180°</text>
+<polyline fill="none" stroke="#9d4725" stroke-width="2.5" id="trace"/><circle r="5" fill="#163338" id="point"/>
+</svg>
+<aside aria-live="polite"><small>Target in units of 51.7 mV</small><output id="voltage"></output><div id="status"></div></aside>
+<p>Change the ripple phase to move the dot. With two exposures the circuit averages each current 5 ms apart. The opposite halves of a flicker cycle cancel for stationary mirrors.</p>
+<small>Point samples with ideal matched filters. The 10-unit line is the threshold for stored voltage. The plotted target still needs time to charge the latch.</small>
+</article></main>
+<footer>Offline research models · The optical comparison measures a mirror angle. It cannot establish the origin of the torque. The wave calculation assumes straight rays.</footer>
+<script>
+const records=[
+[0.000846950473,0.000845882832,9.01863744e-7,8.70682277e-7,7.90738493e-7,8.75112917e-7],
+[0,0,0,0,0,0],
+[0.0528234734,0.0489632781,0.00349288539,0.0031302384,0.00282453299,0.00292298269],
+[0.0526148334,0.0487942699,0,0,0,0],
+[0.0509651648,0.0509427782,0.00324831508,0.00313988049,0.00285198646,0.00315930732]
+];
+const el=id=>document.getElementById(id),show=(id,v)=>el(id).textContent=v;
+function render(){
+ const j=el("run").selectedIndex, vals=records[j];
+ let text="";
+ vals.forEach((x,i)=>{
+ const pos=[104,316,54,154,266,366][i];
+ const value=x===0?"0":x<.0001?x.toExponential(3):x.toFixed(6);
+ text+='<text x="'+pos+'" y="'+(i<2?119:205)+'">'+value+'</text>';
+ if(i>=2) text+='<text x="'+pos+'" y="227">'+[11,12,21,22][i-2]+'</text>';
+ });
+ el("labels").innerHTML=text;
+ show("note",["The continuum estimate limits each terminal to 0.000233 of the input norm for this Gaussian strength. The grid calculation gives even smaller outputs.","All pumps are on. Without the seed, none of the six output fields starts growing.","Both receivers feed energy back into the shared links. The first link reaches 0.052823.","With the child pumps off, the first link reaches 0.052615. All four terminals are dark.","Deleting the exchange interaction artificially makes the two link levels nearly equal."][j]);
+}
+let paired=false;
+function read(){
+ const d=+el("skew").value,p=+el("phase").value;
+ show("delay",d+" µs");show("angle",p+"°");
+ function value(phi){
+ const a=phi*Math.PI/180, b=Math.PI*100*d*1e-6;
+ const x=paired?0:.02*Math.sin(a+b),y=paired?0:.02*Math.sin(a-b);
+ return Math.max(-20,Math.min(20,6029.032017265125*(1-x)*(1+y)-6016.201947363595*(1-y)*(1+x)));
+ }
+ const h=value(p),xx=a=>45+343*(a+180)/360,yy=v=>60-2.6*v;
+ el("trace").setAttribute("points",Array.from({length:361},(_,i)=>xx(i-180)+","+yy(value(i-180))).join(" "));
+ el("point").setAttribute("cx",xx(p));el("point").setAttribute("cy",yy(h));
+ show("voltage",h.toFixed(6));el("voltage").className=h>10?"":"bad";
+ show("status",h<0?"Wrong sign":h<=10?"No hold margin":"Above the hold threshold");
+ el("one").setAttribute("aria-pressed",String(!paired));el("two").setAttribute("aria-pressed",String(paired));
+}
+el("one").onclick=()=>{paired=false;read()};el("two").onclick=()=>{paired=true;read()};
+el("skew").oninput=el("phase").oninput=read;el("run").onchange=render;render();read();
+</script></html>

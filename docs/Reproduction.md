@@ -246,6 +246,9 @@ OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/packet_link.py
 python3 -m unittest discover -s tests -p test_window.py
 lean formal/Window.lean
 lean formal/Shape.lean
+lean formal/Budget.lean
+OPENBLAS_NUM_THREADS=1 python3 experiments/budget.py
+python3 experiments/sampling.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
 python3 tools/shape_example.py
@@ -256,6 +259,8 @@ Use the [two-spot test](Readout.md) to compare the [quadrature, sign reversal an
 Compare the [four exposures](../results/beam_swap.txt) before and after limiting, then inspect the [packet quadratures](../results/packet_link.txt). Each quadrature row gives the setting, node count, real part, imaginary part, magnitude, difference between methods and change on refinement (zero on the first row). Each seed row gives the two incident magnitudes followed by four conditional outputs. The [optical exchange](BeamSwap.md) and [wave projection](PacketLink.md) have distinct assumptions. [Try their controls](../examples/window.html).
 
 The [pump calculation](../results/pump_shape.txt) checks the 16 three-turn matrices and both parities of the six-step bound with fractions, then compares the analytic norm with a discretized integral. Each path row prints up to three leading arm labels, total depth, roll policy, minimum width, overlap and natural log of the norm ratio. The [simultaneous current calculation](../results/cross_read.txt) includes a deliberate sign reversal and gravity-off writes. Run `python3 tools/shape_example.py --write` to regenerate the numerical curves in the [offline experiment](../examples/shape.html), then run without the option to compare them with the SDK.
+
+For the [loaded fork](Budget.md), check the two plane inventories, exact boundary ratios and independent ordered time integrals in the [record](../results/budget.txt). Each grid row then gives mesh sites per axis, steps, cube side, β, the two link norms, the four terminal norms and peak relative action drift. The [timing test](Sampling.md) compares exact ripple and latch bounds, point samples, a 47.95 second hold of a fixed mirror pair under repeated sampling and finite exposure quadrature. Inspect the [frequency controls](../results/sampling.txt) at and beside 100 Hz. Use the [offline controls](../examples/budget.html) to change the loads or sampling phase.
 
 ## Powered receivers
 
@@ -335,7 +340,7 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 552 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 560 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

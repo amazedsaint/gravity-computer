@@ -65,6 +65,8 @@ python3 experiments/resonance/packet_link.py
 python3 experiments/beam_swap.py
 python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
+python3 experiments/budget.py
+python3 experiments/sampling.py
 python3 tools/sdk_examples.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py

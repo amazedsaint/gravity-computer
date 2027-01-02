@@ -1,0 +1,19 @@
+paired guard ppm drive latch 9.15610209 10.06766469 10.06623997
+paired reference drive False 433.436975 -2.3039227
+paired reference drive False 440.0 -15.1328773
+paired frequency final False 99.25 11.2012313
+paired frequency final False 100.0 -2.3047729
+paired frequency final False 100.75 11.1392459
+paired reference drive True 433.436975 12.8300699
+paired reference drive True 440.0 0.0000000
+paired frequency final True 99.25 12.8209088
+paired frequency final True 100.0 12.8285315
+paired frequency final True 100.75 12.8207936
+signed finite exposure -1 4 12.8432444887
+signed finite exposure -1 8 12.8432444887
+signed finite exposure -1 16 12.8432444887
+signed finite exposure -1 32 12.8432444887
+signed finite exposure 1 4 12.8155260249
+signed finite exposure 1 8 12.8155260249
+signed finite exposure 1 16 12.8155260249
+signed finite exposure 1 32 12.8155260249

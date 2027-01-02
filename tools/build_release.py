@@ -51,7 +51,7 @@ def build(out):
         wheel, = assets.glob('*.whl')
         run('tools/check_wheel.py',str(wheel),'--numerical')
         for rel in ('SDK.md','paper/GravityComputer.pdf','examples/window.html',
-                    'examples/handoff.html','examples/carry.html','examples/shape.html'):
+                    'examples/handoff.html','examples/carry.html','examples/shape.html','examples/budget.html'):
             shutil.copyfile(src/rel, assets/Path(rel).name)
         (assets/'SOURCE.txt').write_text(f'{stem}\n{commit}\n',encoding='ascii')
         sums = ''.join(f'{sha256(p.read_bytes()).hexdigest()}  {p.name}\n'

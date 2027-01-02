@@ -59,6 +59,15 @@ class PublicationTests(unittest.TestCase):
     def test_path_width(self):
         self.changed_text('SDK.md','0.343393','0.943393',pub.evidence)
 
+    def test_terminal_table(self):
+        self.changed_text('examples/budget.html','9.01863744e-7','9.01863744e-6',pub.evidence)
+
+    def test_controlled_load(self):
+        self.changed_text('docs/Budget.md','0.052615','0.152615',pub.evidence)
+
+    def test_ripple_sign(self):
+        self.changed_text('docs/Sampling.md','−2.303923','+2.303923',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

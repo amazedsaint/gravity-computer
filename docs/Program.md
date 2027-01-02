@@ -48,6 +48,7 @@ An actuator, a support or a patch of charge can transmit the data through a chan
 | Optical readout | [Finite detectors](Readout.md) give a conditional signed voltage above 12.62. Simulated writes pass with both spots tracked | Sweep common tilt with a calibrated difference. Reject a sign flip, delayed recovery or drift above 128 pA referred to the input |
 | Optical exchange | [Four exposures](BeamSwap.md) give signed voltage above 12.25 under matched routing and within-pair stability | Switch the beams with calibrated mirrors. Measure 5 nm path repeatability, 64 pA pedestal rejection, charge injection and early clipping |
 | Simultaneous currents | [Cross multiplication](CrossRead.md) gives signed hold input above 11.355 under the stated guards. The deterministic model passes 80 writes | Calibrate four current channels. Test 600 ppm drift and measure product offsets below 5.12 µV at the chosen scale |
+| Finite exposure timing | [Paired currents](Sampling.md) give a conditional signed latch above 10.066 | Inject synchronized 100 Hz ripple and 100 µs skew. Check equal mirrors and sweep the phase before trusting the clock |
 | Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
@@ -105,6 +106,7 @@ A fixed-pump sequence preserving positive wave action cannot feed two disjoint m
 | Rotated children | [Exact central directions and spin](Handoff.md) for three cells. A second layout avoids extra triples for 31 cells | Compute which packets overlap in a finite pump region |
 | Finite receiving disks | [Linearized packet projection](PacketLink.md) puts both magnitudes inside [0.649, 0.711] for specified spectra and an action budget | Derive emission and the child's nonlinear coupling kernel. Bound the difference from the prescribed packet and coherent observation |
 | Local selection | [Cubic transport](Shape.md) gives a line integral. Fixed turns exclude nonzero repeated shapes. Alternating rolls bound widths, while two selections retain at most 0.789910 of the norm before coupling | Check leakage and diffraction with the generated field. Evolve both loads, forward terms and pump depletion at finite energy |
+| Two coupled loads | [Sixteen traveling fields](Budget.md) give a per-terminal ceiling of 252/650183 under a slice norm condition. The integration tests two links and four outputs | Include finite metric stress, diffraction, omitted channels and the second logical level in a common geometry |
 
 ### Bandwidth and competing interactions
 
@@ -128,7 +130,7 @@ A [Hamiltonian inequality](Detuning.md) rules out simultaneous arrival for a cla
 
 Even perfect alignment leaves a spatial problem. In the three-cell example the chosen spectral cap and 0.99 collection specification require a disk radius above 131,000 km at 900 Hz. [Count the competing directions](../results/handoff.txt) before assigning an aperture. A useful alternative is to separate interactions in time and compute which packets actually meet. This can relax the need to exclude every momentum match everywhere.
 
-The [window calculation](../results/packet_link.txt) uses a 3.79 million km radius. This is a specific example above the necessary minimum. Phase coherence fails over a long enough flight even though the central ray still hits the detector. Gaussian pumps weight the signal along a line in a separate weak model. The remaining link is to compute emission, free flight and the loaded pump response with one common set of finite fields.
+The [window calculation](../results/packet_link.txt) uses a 3.79 million km radius. This is a specific example above the necessary minimum. Phase coherence fails over a long enough flight even though the central ray still hits the detector. Gaussian pumps weight the signal along a line in a separate weak model. The loaded model follows emitted fields through straight transport. We still need a common metric with diffraction, full scattering and the energy of the finite pumps.
 
 ## What if a receiver uses light and local power?
 

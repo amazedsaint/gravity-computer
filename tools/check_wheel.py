@@ -36,6 +36,7 @@ def check(wheel, numerical):
         result = json.loads(run(cli,'add','5','3','--json'))
         assert result['version']==version and result['result']['bits']=='1000'
         assert 'width' in run(cli,'add','5','3','--width','2',status=2)
+        assert '7.84434e-74' in run(cli,'budget')
         if numerical:
             # An outer virtualenv may hold the dependencies. Expose its
             # library directories after the installed wheel, never the checkout.
@@ -52,6 +53,8 @@ def check(wheel, numerical):
             assert '0.999820' in run(cli,'wave')
             assert '0.866025' in run(cli,'packet','1')
             assert '0.088045' in run(cli,'packet','1'*64,'--fixed')
+            assert '-2.303923' in run(cli,'sample','--single')
+            assert '12.830070' in run(cli,'sample')
             assert '7.821' in run(cli,'balance','--clip-first')
             run(python,'-I','-c','import gravity_computer as g; assert not g.wave(length_m=1e13).inputs_in_band')
         else:

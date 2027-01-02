@@ -2,6 +2,7 @@
 import argparse
 import ast
 import csv
+import json
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -148,7 +149,17 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'pump_shape':[r'^three-turn schedules 16 minimum determinant 22528/40625 bound 93$',
+    checks = {'budget':[r'^fork standard lines planes retained gap False 30 348 326 88448/17265625$',
+                       r'^fork standard lines planes retained gap True 30 343 340 72576/3453125$',
+                       r'^exact strength link terminal 1/280 12810/650183 252/650183$',
+                       r'^exact strength link terminal 1/1792 168504/56334493 504/56334493$',
+                       r'^zero 16 14 16 0\.0005 0 0 0 0 0 0 ',
+                       r'^per slot .*terminal=7\.84433\d+e-74\)$'],
+              'sampling':[r'^paired guard ppm drive latch 9\.15610209 10\.06766469 10\.06623997$',
+                          r'^paired reference drive False 440\.0 -15\.1328773$',
+                          r'^paired frequency final False 100\.0 -2\.3047729$',
+                          r'^signed finite exposure 1 32 12\.8155260249$'],
+              'pump_shape':[r'^three-turn schedules 16 minimum determinant 22528/40625 bound 93$',
                            r'^parity initial steps paths strict bound 0 93 6 64 12$',
                            r'^parity initial steps paths strict bound 1 93 6 64 12$',
                            r'^pair maximum cosine 205/221 norm 0\.7899096425$',
@@ -252,10 +263,40 @@ def evidence():
                 all(x in page.replace('−','-') for x in (good[1],bad[1]) for page in
                     (guide,paper,sdk,(ROOT/'docs/CrossRead.md').read_text())),
                 'Review the simultaneous power and drift controls.')
+    loaded = (ROOT/'docs/Budget.md').read_text()
+    timing = (ROOT/'docs/Sampling.md').read_text()
+    browser = (ROOT/'examples/budget.html').read_text()
+    curves = json.loads(re.search(r'const records=(\[.*?\]);',browser,re.S)[1])
+    labels = ['mesh 40 28 16','zero 16 14 16','strong 32 56 16','unloaded 32 56 16',
+              'no-exchange 32 56 16']
+    require(len(curves)==len(labels),'Review the loaded fork controls.')
+    for source in ((ROOT/'results/budget.txt').read_text(),replay):
+        for label,expected in zip(labels,curves):
+            fields = next((r.split() for r in source.splitlines() if r.startswith(label+' ')),[])
+            require(len(fields)==12 and list(map(float,fields[5:11]))==expected
+                    and float(fields[11])<1e-10,f'Review the fork simulation {label}.')
+        first = re.search(r'^ordered Gaussian integrals 32 (.*)$',source,re.M)
+        require(first and len(first[1].split())==4 and
+                all(abs(x/float(y)-1)<.002 for x,y in zip(curves[0][2:],first[1].split())),
+                'Review the independent terminal quadrature.')
+    added = sum(x*x-y*y for x,y in zip(curves[2][:2],curves[3][:2]))
+    terminals = sum(x*x for x in curves[2][2:])
+    require(abs(added-terminals)<3e-11 and f'{terminals*1e5:.3f}'=='3.852'
+            and all('3.852' in page for page in (loaded,paper)), 'Review the child action ledger.')
+    for page in (loaded,paper,guide):
+        require(all(f'{r[0]:.6f}' in page for r in curves[2:4]) and '650183' in page,
+                'Review the child load and exact ceiling.')
+    for source in ((ROOT/'results/sampling.txt').read_text(),replay):
+        for paired in ['False','True']:
+            drive = re.search(r'^paired reference drive '+paired+r' 433\.436975 (\S+)',source,re.M)
+            require(drive and all(f'{float(drive[1]):.6f}' in page.replace('−','-')
+                                  for page in (timing,guide,paper,sdk)),
+                    'Check the timing sign and the paired readout.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
-                 'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed'):
+                 'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed',
+                 'gravity-computer budget --json','gravity-computer sample --single'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')
