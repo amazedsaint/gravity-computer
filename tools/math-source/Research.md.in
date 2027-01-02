@@ -21,6 +21,12 @@ In a clocked hybrid simulation, intersite gravity carries signals between moving
 
 For independent checks, use the [CPU conversion sweep](docs/Conversion.md#with-a-cpu), [finite-packet data](results/packet.txt), [energy bounds](results/energy.txt), [competing channels](docs/EnergyBounds.md#where-does-a-competing-route-open), [tensor calculation](experiments/resonance/spin_pp.py) and [optical proof reports](results/optical_proof.txt).
 
+## What happens when both outputs share a physical system?
+
+In a [seven-wheel fork on a movable frame](docs/Yaw.md), the support reacts to the motion of the sources. Ten of 80 writes fail with a frame-relative reading. A spherical reference on each suspension cancels the common acceleration in the matched model. All 80 writes then pass, while disabling gravity spoils 36. [Compare both mechanical solvers](results/yaw.txt) and [audit the bounds](results/yaw_bounds.txt).
+
+In a [six-mode wave model](docs/Exchange.md), two resonances sharing a pump force a third that couples the outputs. The local vacuum coefficients are exact. In a reduced Hamiltonian with unequal pumps and depletion, both output magnitudes return inside a 5% band. Phase errors can accumulate. Wave packets, diagonal phase shifts and a gravitational implementation of the routing remain open. [Inspect the contractions](results/exchange.txt) · [Check the integer enclosure](results/exchange_bounds.txt) · [Try the interactive experiment](examples/reference.html).
+
 ## Can the carry travel without a wire?
 
 **A simulated line of 35 wheels added two four-bit numbers and an incoming carry.** At the digit boundary, the wheel holding the outgoing carry becomes the next input. The final positions also identify the original operands. In the settled model, removing one gravitational interaction spoiled 256 of 512 sums. Local electrical supplies, optical sensing and a fixed clock are essential. The physical apparatus remains unbuilt.
@@ -602,6 +608,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Carrier.lean](formal/Carrier.lean) | 12 | Frequency ratios, bandwidth and exclusion of stationary cycles |
 | [Helicity.lean](formal/Helicity.lean) | 14 | Invariant polarization, signed product and cancellations given the coefficient table |
 | [Relay.lean](formal/Relay.lean) | 12 | Bounds on constants, margin arithmetic and conditional induction |
+| [Reference.lean](formal/Reference.lean) | 7 | Frame reaction and common-mode subtraction, forced exchange, action balances and characteristic determinant |
 | [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
 | [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
 | [Balanced.lean](formal/Balanced.lean) | 6 | Rigid moments and loaded half-adder |
@@ -620,7 +627,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 516 statements across 44 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **545** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 180 unit tests run in the CPU suite.
+The standard-library suite checks 523 statements across 45 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **552** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 187 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `cd paper` and run `pdflatex GravityComputer.tex` twice. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

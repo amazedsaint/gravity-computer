@@ -1,0 +1,13 @@
+Scaled cubic majorants 8.59 8.59 0.2945308641975309 19.32417 15.1705 15.1705
+center 0.68 width 0.0 slot 3 radius, amplitude miss, slope upper 4.170273271e-11 4.170528882e-11 0.4163343327
+center 0.68 width 0.0 slot 5 radius, amplitude miss, slope upper 2.935830522e-11 2.935836292e-11 0.221681559
+center 0.6545 width 0.0085 slot 3 radius, amplitude miss, slope upper 0.05991737184 0.07132357906 0.6605866689
+center 0.6545 width 0.0085 slot 5 radius, amplitude miss, slope upper 0.03716747128 0.0433565249 0.3872016043
+center 0.6715 width 0.0085 slot 3 radius, amplitude miss, slope upper 0.06066960738 0.06429452435 0.6204852705
+center 0.6715 width 0.0085 slot 5 radius, amplitude miss, slope upper 0.03744226291 0.03938401088 0.3584357415
+center 0.6885 width 0.0085 slot 3 radius, amplitude miss, slope upper 0.06141781231 0.06486464947 0.5798835992
+center 0.6885 width 0.0085 slot 5 radius, amplitude miss, slope upper 0.0377049967 0.03953031677 0.3312154132
+center 0.7055 width 0.0085 slot 3 radius, amplitude miss, slope upper 0.06216166049 0.07196567784 0.5388719452
+center 0.7055 width 0.0085 slot 5 radius, amplitude miss, slope upper 0.03795507145 0.0430962681 0.3055440052
+port 1 slope 0.6605866689300299 output half-width 0.02245994678532631
+port 2 slope 0.38720160429235695 output half-width 0.013164854575298498

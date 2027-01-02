@@ -18,6 +18,21 @@ Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks th
 | Free optical range, stress waves and optical pressure | `python3 experiments/bar.py` | [Mirror readings](../results/bar.txt) |
 | The standard-library Lean proofs and dependencies | `python3 tools/check_proofs.py` | [CPU log](../results/verification.txt) |
 
+## Frame reaction and shared wave pumps
+
+Install NumPy and SciPy. The [mechanical experiment](Yaw.md) compares two time integrators and a [rational estimate](../results/yaw_bounds.txt). The [wave calculation](Exchange.md) recomputes three Einstein contractions and checks the [amplitude enclosure](../results/exchange_bounds.txt) in the reduced equations. The [offline experiment](../examples/reference.html) needs no dependencies.
+
+~~~sh
+python3 experiments/yaw_bounds.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/yaw.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/exchange.py
+python3 experiments/resonance/exchange_bounds.py
+python3 -m unittest discover -s tests -p test_reference.py
+lean formal/Reference.lean
+~~~
+
+Compare the recorded [force and work data](../results/yaw.txt) and [mode data](../results/exchange.txt). The safety margins and error counts are the comparison targets. Adaptive time steps and floating-point rounding can change trailing digits. The integer disk calculation and rational transfer bounds use the Python standard library.
+
 ## Moving-mass adder and elastic receiver
 
 The [carry calculation](Carry.md) uses NumPy, SciPy and a C++17 compiler. The CPU suite checks all settled four-bit cases, all two-bit trajectories, selected four-bit refinements, controls and the [full trajectory records](../results/carry.csv). Regenerating all 512 trajectories uses three worker processes and takes several minutes. The [bar calculation](Bar.md) checks light time, elastic echoes and force response. The [action calculation](Action.md) verifies the algebraic bounds and examples in action-normalized units. [Explore the line offline](../examples/carry.html).
@@ -239,7 +254,7 @@ python3 experiments/relay/two_modes.py
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 516 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 523 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

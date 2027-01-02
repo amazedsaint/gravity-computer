@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one source drive two gates that become the same kind of source? In a conditional hybrid model gravity carries data between torsion balances. Local optical sensing and electrical power restore each signal. A 35-wheel simulation adds every pair of four-bit words with incoming carry and retains the operands. Stray electrical forces can imitate the computation, motivating a hidden mass test. In the radiative model, folded light paths read NAND and source symmetry suppresses mirror motion. Elastic echoes can reverse the desired response. A fixed-pump linear sequence preserving positive wave action cannot make two full copies even if the converter axes differ. Physical realization and nonlinear gravitational fan-out remain open.
+Can one source drive two gates that become the same kind of source? In a conditional hybrid model gravity carries data between torsion balances. Local optical sensing and electrical power restore each signal. A 35-wheel simulation adds every pair of four-bit words with incoming carry and retains the operands. Stray electrical forces can imitate the computation, motivating a hidden mass test. In the radiative model, folded light paths read NAND and source symmetry suppresses mirror motion. Elastic echoes can reverse the desired response. A fixed-pump linear sequence preserving positive wave action cannot make two full copies even if the converter axes differ. A differential reference suppresses support reaction in a seven-wheel model. A reduced nonlinear wave model restores two magnitudes while transmitting phase errors. Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -131,6 +131,8 @@ Sections & Question\\
 \hyperlink{section.144}{144--153} & How do geometry and symmetry affect the measurement?\\
 \hyperlink{section.154}{154--157} & Can the carry persist and can the mirror follow a pulse?\\
 \hyperlink{section.158}{158--159} & Can a change of axis overcome the action budget?\\
+\hyperlink{section.160}{160--162} & Can a moving support write a false bit?\\
+\hyperlink{section.163}{163--165} & What happens when two outputs share wave pumps?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -6750,6 +6752,351 @@ backreaction estimate. This obstruction does not cover
 general nonlinear computation.
 
 \newpage
+\section{Can the frame itself transmit a false bit?}
+
+A drive that turns one wheel also pushes on the frame holding the next
+wheel. In a seven-station simulation, reading the angle against that
+frame loses ten writes. We derive a differential read using a mass
+whose orientation is gravitationally immaterial.
+
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=1cm,>=stealth]
+\draw[ink,thick] (-.45,-.34)--(6.45,-.34);
+\foreach \x/\label in {0/1,1/U,2/A,3/1,4/B,5/V,6/1}{
+ \draw[ink] (\x,-.34)--(\x,.74);
+ \draw[fill=sea!10] (\x,0) ellipse (.29 and .19);
+ \node at (\x,0) {\small $\label$};
+ \draw[fill=clay!20] (\x,.74) circle (.14cm);}
+\node at (3,1.25) {\small Separate spherical references};
+\foreach \x/\label in {1/{\neg L},2/L,3/P,4/R,5/{\neg R}}
+ \node at (\x,-.78) {$\label$};
+\foreach \x/\y in {3/2,2/1,3/4,4/5}
+ \draw[sea,->] (\x,-.78)++({.24*(\y-\x)},0)--++({.52*(\y-\x)},0);
+\end{tikzpicture}
+
+\parbox{.93\linewidth}{\small The top row of labels gives the preparation.
+Arrows show intended data flow over successive writes. All gravitational
+loads remain in place.}
+\end{center}
+
+At pitch 25 cm use eight tips at radius 10 cm alternating 450 and
+50 g. In the frame the tip offset is $(x,y)=0.1(\sin a,\cos a)$ m
+with $a=\theta_i+j\pi/4$. Sum $Gmm'(y\Delta x-x\Delta y)/d^3$
+for each displacement to an external mass. Include each homogeneous
+2 kg reference sphere of radius 5 cm, centered 25 cm above its hub.
+Its potential is orientation independent and its spin inertia is
+$I_r=0.002$ kg m$^2$. The wheel has $I=0.023$ kg m$^2$ and
+$K=10^{-5}$ N m/rad. The frame has $J=10$ kg m$^2$, including
+7 from orbital motion and excluding local spins.
+
+\para{Momentum balance}
+For frame yaw $\psi$ and relative angles $\theta_i,r_i$, twice the
+kinetic energy is
+\[
+ J\dot\psi^2+\sum_i[I(\dot\theta_i+\dot\psi)^2+
+                         I_r(\dot r_i+\dot\psi)^2].
+\]
+Rigid rotation preserves the potential, so internal gravity contributes
+zero total yaw torque. With time unit $\sqrt{I/K}=47.9583$ s, put
+$D=(s+1)^2$, $D_i=(s+\lambda_i)^2$, $E=s^2+0.05s+0.01$ in
+the Laplace variable $s$. For rest initial data, $\mu=I/J$,
+$\nu=I_r/J$ and total wheel drive $u_i$ in radians,
+\[
+ D\theta_i=u_i-s^2\psi,\quad D_i r_i=-s^2\psi,\quad
+ E\psi=-s^2\sum_i[\mu(\theta_i+\psi)+\nu(r_i+\psi)].
+\]
+At matched rate $\lambda_i=1$, $D(\theta_i-r_i)=u_i$.
+The gravity inside $u_i$ still depends on $\theta_i$.
+Two opposing reflections measure twice the difference.
+
+\newpage
+\section{How closely must the references match?}
+
+\para{A sufficient tolerance}
+Use a virtual matched reference $Dv=-s^2\psi$. First take all
+$\lambda_i=1$. Elimination gives $v=\mu H\sum_i u_i$, with
+\[
+ H=\frac{s^4}{DP},\qquad P=DE+\alpha s^2(2s+1),\quad
+ \alpha=7(\mu+\nu)=0.0175.
+\]
+Measure a causal kernel by its absolute integral including atoms.
+Write $H=(s^2/D^2)h/(1+\alpha h a)$, $h=s^2/E$, $a=(2s+1)/D$.
+The impulse of $a$ is $(2-t)e^{-t}$ with norm below 1.28.
+For $\omega^2=0.009375$ the impulse of $h$ is a unit atom minus
+\[
+ e^{-0.025t}(0.05\cos\omega t+0.00875\sin(\omega t)/\omega).
+\]
+Its norm is below 5.14 by the sinusoid envelope. The first factor
+has impulse $e^{-t}(t-t^2+t^3/6)$. The polynomial has second
+moment 2 under the unit exponential density. Cauchy--Schwarz
+and geometric summation give $\norm H_1<8.3$.
+
+\para{The older history}
+The quartic $P$ has real roots $-f,-g$ with $f$ between
+0.88178356 and 0.88178357 and $g$ between 1.15408936 and
+1.15408937 by sign checks. The other pair $-l\pm iw$ has
+$2l=2.085-f-g$ and $l^2+w^2=0.01/(fg)$.
+Hence $l>0.0245$, $w>0.09603$. Substitution of the root
+separations bounds the simple residues $p^4/[(1+p)^2P'(p)]$
+by 220 for each fast pole and 0.000547 for each slow pole.
+The remaining principal part is $-1/[\alpha(s+1)^2]$.
+Integrating the envelopes after time 17 costs less than 0.030.
+
+\para{Independent constant rate errors}
+Allow $|\lambda_i-1|\le d=10^{-4}$ with critical damping.
+For $L=1-d$, the identity $r_i=(D/D_i)v$ gives
+\[
+ \norm{D/D_i-1}_1\le m=\frac{4d}{eL}+\frac{(2+d)d}{L^2}.
+\]
+This follows by integrating the absolute impulses of $s/D_i$ and
+$1/D_i$. The changed base reaction has the extra factor $s^2/D=1-a$.
+The resulting feedback on $v$ has norm at most
+$\epsilon=5.14\cdot7\nu(1+1.28)m/(1-\alpha\cdot5.14\cdot1.28)
+<6.44\,10^{-6}$.
+For $|u_i|<0.394$, $|v|<0.05266$ globally. After 17 units
+of a fixed ideal command use $H(0)=0$ to subtract that value over
+the whole past. For deviations below 0.00048 this gives
+\[
+ |v|\le7\mu(0.786\cdot0.030+8.3\cdot0.00048)+0.05266\epsilon
+ <0.00045.
+\]
+At times 33 through 34 multiply the late bound by $m$. Add the
+global peak times the integral from 16 onward of
+$[2d(1+\lambda_i t)+(2+d)dt]e^{-\lambda_i t}$.
+The read penalty $|r_i-v|$ is below $0.155$ microradians.
+
+\newpage
+\section{Five writes under a common reaction load}
+
+A true neighbor at $+\pi/8$ gives $-97.23273$ pN m at neutral.
+Use bias $b=97.23$ pN m and $B=b/K=9.723$ microradians.
+Sense for 34 units, then write for 34. Apply this to $P=\N(A,B_{\rm bit})$,
+then $L=\N(U,P)$ and $R=\N(P,V)$ together, then $\N(1,L)$
+and $\N(R,1)$. Preparation and clear take another 34 each.
+The total time is 3.624 hours. Clear removes the commands and
+electrical targets. It leaves residual motion and requires a separate
+record if the input history is to survive.
+
+\para{Closing the error budget}
+The tip bounds give 532 pN m and receiver derivative 2950 pN m/rad.
+Ball torque vanishes at neutral by reflection. With
+$d_j^2=(0.25j-0.1)^2+0.25^2$, each of torque and derivative costs
+at most $2\sum_{j=1}^6 66.743\cdot4(0.1/d_j^2+0.02/d_j^3)<1700$
+in these units by the force and its gradient. Write $F(t)=(1+t)e^{-t}$.
+Allow $0.15b$ extra sensing torque and 0.00025 rad command error
+during hold. Including saturation, $0.00025001+2232/10^7<0.00048$.
+From $\theta_i=v+u_i/D$, after 17 sense units the angle is below
+$0.00045+0.4F(17)+(2232+1.15b)/10^7<0.0007$.
+After 34 held units the level error is below
+$0.00045+0.8F(34)+0.00048<0.001$.
+
+The two nearest sender errors cost 1.87 pN m including calibration,
+remote tips 0.27. Allow $0.02B$ each for measurement and reference.
+Throughout the final sense unit the signed sample divided by $B$ exceeds
+\[
+ 1-\frac{1.87+0.27+4650(0.0007)+0.15b+
+ (2232+4b)F(16)+4\,10^6F(33)}{b}-0.04>0.7544 .
+\]
+For measured difference $q$, track $500\,\mathrm{erf}(1000\sqrt2\tan 2q)$
+clipped to $\pm20$. Hold with $16\tanh(h+\delta)$, normalized
+voltage $h$ and $|\delta|\le0.1$. With time constant 0.1 and
+target error 0.2, even $0.74B$ gives signed $h>11.27$ after the last
+ten time constants from $-21$ by the cubic lower bound for erf.
+Feedback preserves 11, so the command $(\pi/8)\tanh(h+\delta)$
+has saturation deficit below $10^{-8}$ rad.
+
+\para{Experimental decision}
+All 80 simulated writes pass with subtraction. Reading the frame
+alone loses 10, removing gravity loses 36 and a reference rate of
+0.6 loses 16. Net mechanical work is about 18.50 microjoules.
+Fourteen continuous 10 microwatt beams would cost 1.83 J.
+Measure the differential response to imposed yaw before testing hidden
+mass swaps. Equilibrium differential twist at 300 K is about 72 nrad
+rms against a 194 nrad read allowance. Flexure and stray forces
+need independent limits.
+
+\para{Independent dynamics}
+One calculation integrates absolute angular momenta with Cartesian
+pair forces and a sampled ideal hold. The other advances relative
+angles with a midpoint force and a continuous electrical latch.
+For matched subtraction their maximum write discrepancy falls from
+$1.98\,10^{-6}$ to $5.31\,10^{-8}$ rad when the step falls from 1
+to $1/8$. The sampled calculation balances stored energy, work
+and dissipation to $1.71\,10^{-17}$ J. The frame-only discrepancy
+persists near 0.00764 rad. A final sample can differ from what a
+finite-bandwidth latch writes. Both methods lose all five writes
+on each of $0111$ and $1011$ in $A,B_{\rm bit},U,V$ order in that
+control. With matched subtraction the continuous latch passes 320
+writes on four alternating preparations per word, although clearing
+can leave 15 microradians of wheel motion.
+
+\newpage
+\section{The third interaction forced by two outputs}
+
+Suppose a wave $D$ meets a common pump $S$ and two local pumps
+$H_1,H_2$. At unit frequency take spatial directions in order
+$S,D,H_1,R_1,H_2,R_2$ given by the rows below divided by 85.
+\[
+ \begin{pmatrix}
+ 51&68&0\\51&0&68\\-51&0&68\\-51&68&0\\
+ 45&-72&-4\\45&-4&-72
+ \end{pmatrix}
+ \qquad
+ \begin{aligned}
+ S+H_1&=D+R_1\\
+ S+H_2&=D+R_2\\[-2pt]
+ H_1+R_2&=H_2+R_1 .
+ \end{aligned}
+\]
+The last match follows by subtraction. For these centers exact
+enumeration of $n_i+n_j-n_k$ yields just these three nontrivial
+quartets. Off shell the squared length misses unity by at least
+$72/425$. Forward terms remain resonant. The gap says nothing
+about those terms or a broad packet.
+
+\para{Polarization test}
+Use $e=\hat x-n_x(n+\hat z)/(1+n_z)$, $f=n\times e$ and transverse
+tensors $(e\pm if)^{\otimes2}/2$. Negate outgoing momenta and conjugate
+outgoing helicities in the local harmonic source contraction.
+For $a+b\to c+d$ put $s=4-|n_a+n_b|^2$, $t=|n_a-n_c|^2$ and
+$u=|n_a-n_d|^2$. Exact rational evaluations of all 16 physical
+signs at each vertex vanish unless the two helicity sums agree.
+The nonzero moduli are $M=s^3/(4tu)$ for equal incident signs,
+$A=t^3/(4su)$ for mixed incidence with $a,c$ opposite and
+$B=u^3/(4st)$ otherwise. All ten pure assignments allowing both
+desired vertices also allow exchange by the same subtraction.
+
+\para{A sharp bound for coherent pumps}
+For unit complex pump polarizations $x,y$ contract $H_1,H_2$ with
+$x,\bar y$. The map $T$ from $R_2$ to $R_1$ obeys
+\[
+ \min_{x,y}\norm T_2=A=\frac{373248}{382925}.
+\]
+Here $M=297754/65025$, $B=578/11925$. Write
+$P=|x_+y_+|^2+|x_-y_-|^2$. The two diagonal entries together have
+squared norm at least $(M-B)^2P$ by reverse triangle inequality
+on the same-sign products. The two off-diagonal magnitudes are
+$A$ times the cross-product magnitudes. Their unweighted squares
+sum to $1-P$ and the smaller is at most $P/2$ since the
+products along either diagonal have equal magnitude.
+The largest diagonal and off-diagonal entries share a row or column.
+Thus $\norm T_2^2\ge (M-B)^2P/2+A^2(1-3P/2)\ge A^2$.
+Opposite pure pumps attain equality with a rank-one map.
+This bounds the maximum over input polarizations. A particular
+input may have zero response.
+
+\newpage
+\section{When does exchange suppress exponential gain?}
+
+Use the three distinct quartets in Section 163 in the order shown.
+For positive physical helicities the exact complex contractions
+have the following real and imaginary parts in our screen convention.
+\begin{center}
+\small
+\begin{tabular}{crr}
+\toprule
+Term & Real & Imaginary\\
+\midrule
+1 & $42660913/19125000$ & $-1253434/796875$\\
+2 & $28267552630913/10798012485000$ & $347556341566/449917186875$\\
+3 & $-60940137374/14560723125$ & $-3005750048/1617858125$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mixed harmonic Einstein source and the Ricci contraction
+agree. Each choice of test leg gives the same positive-helicity
+coefficient at fixed screens. Divide the table by $4913/1800$
+to obtain $c_j$. We now \emph{assume} the canonical mode evolution
+\[
+ {\cal H}=2\Re\sum_j c_j z_a z_b\overline{z_c z_d},\qquad
+ i z'_k=\partial_{\bar z_k}{\cal H}.
+\]
+This isolates resonant pump depletion and exchange. Forward phase
+shifts, finite overlap, other polarizations and metric backreaction
+are outside the approximation. No error bound connects the trajectories
+to a global vacuum spacetime.
+
+\para{Fixed pumps}
+Set $g_j=c_j S H_j$ for $j=1,2$ and $L=c_3 H_1\bar H_2$.
+Linearize in $w=(\bar D,R_1,R_2)^T$. Then $i w'=Mw$ with
+\[
+ M=\begin{pmatrix}0&-\bar g_1&-\bar g_2\\g_1&0&L\\g_2&\bar L&0\end{pmatrix},
+ \qquad \det(tI-M)=t^3+pt+2q ,
+\]
+where $p=|g_1|^2+|g_2|^2-|L|^2$ and $q=\Re(\bar g_1 Lg_2)$.
+Pump phases cancel from $q$. Exponential growth occurs exactly
+when $p^3+27q^2>0$ by the cubic discriminant. At equality repeated
+roots require separate treatment.
+
+Take $S=1$, $H_1=H_2=r>0$. Dividing the criterion by $r^6$ gives
+$(2-Cr^2)^3+Fr^2$ with $C=|c_3|^2$ and
+$F=27[\Re(\bar c_1 c_3 c_2)]^2$. For $Cr^2>2$ the function
+$(Cr^2-2)^3/r^2$ rises strictly from zero. Rational bisection puts
+the unique crossing at $r\simeq1.1717819986$.
+At $r=1$ and time one, a unit linear seed gives magnitudes
+0.243 and 1.643. Deleting exchange by hand gives 1.368 on both
+arms. Even perfect momentum matching can lead to a weak output.
+
+\newpage
+\section{A restored magnitude with a drifting phase}
+
+\para{Finite pumps}
+In the canonical model each term transfers equal action from
+$a,b$ to $c,d$, with signed current obtained by differentiating
+$|z|^2$. The combinations
+\[
+ |S|^2+|D|^2,\qquad |H_j|^2+|R_j|^2,\qquad |S|^2+|R_1|^2+|R_2|^2
+\]
+are constant. Start with empty receivers, real pumps
+$(1,8.005493439335382,0.7)$ and $D=0.68$. At scaled time
+$0.2078489890999059$ the two magnitudes differ from 0.68 by
+less than $4.2\,10^{-11}$. The pumps lose 1.8496 units of action.
+The receivers get 0.9248 together and the seed mode grows to
+1.3872 units of action. A physical energy per unit would be
+$\omega J_0$ for an action scale $J_0$. Neither $J_0$ nor the
+time in seconds follows from the local tensor calculation.
+
+\para{Validated interval}
+Cover real seeds $[0.646,0.714]$ with four disks of radius 0.0085.
+Integrate a central seed separately. Advance complex disks and the
+real seed derivative in 64 Taylor steps of order 21. Integer
+centers and radii use lattice spacing $10^{-30}$, with three extra
+units for rounding. The invariants give component bounds
+$b=(1.25,1.25,8.1,1,0.7,0.7)$ in Section 163 order.
+The $R_1$ bound uses the last invariant. For each derivative
+divide the product of the other three scales by the receiving
+scale and weight by the coupling magnitude. The largest row
+sum is at most 19.32417.
+
+Treating conjugates independently for time continuation,
+$y=(1-40t)^{-1/2}$ majorizes the scaled series since $y'=20y^3$.
+The tangent starts each step below 100 in scaled norm and is
+majorized by $100y^3$. Both bounds are below 1200 at $t=0.02$.
+Add $9\cdot1200(50\Delta t)^{22}/(1-50\Delta t)$ to each
+unscaled radius for truncation. Tangent norms below 0.660587
+and 0.387202 give output half-widths below 0.022460 and 0.013165
+by integration from the center.
+
+\para{Counterexample to phase recovery}
+Choose fixed pump phases aligning the nominal outputs. Replacing
+$D$ by $e^{i\phi}D$ rotates each output by $-\phi$. A phase added
+to $H_j$ adds the same phase to $R_j$. These symmetries follow
+term by term. With ideal relabeling into fresh cells, the low
+endpoint has peak radial error 0.000210 at 64 outputs after six
+levels. Alternating 0.01 rad pump errors on one path give 0.30 rad
+error after 30 cells while the magnitude stays at 0.68 to eight
+decimals. The test covers one magnitude band. A second logical
+level, finite propagation, physical routing and two live child
+gates remain open.
+
+\para{Replay}
+In \code{experiments} run \code{yaw.py} and \code{yaw\_bounds.py}.
+In the subdirectory \code{resonance} run \code{exchange.py} and
+\code{exchange\_bounds.py}. The seven algebraic proofs in
+\code{formal/Reference.lean} cover identities used in Sections
+160--165. The integration and physical assumptions are separate.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -6802,7 +7149,8 @@ disturbs delivery to the next digit. Its numerical intervention
 cannot be implemented by shielding gravity.
 
 \para{What to build first}
-Use two independently suspended, shielded balances. Reverse the
+Measure the differential response to injected yaw with one
+wheel and one reference. Then use two shielded balances. Reverse the
 source angle and independently exchange heavy and light cores in
 each wheel. The torque component odd under all three reversals
 is predicted to be $-72.07$ pN m at 25 cm and $-12.04$ pN m at
@@ -6822,7 +7170,8 @@ required norm gain is at least 1.357645. Test an active localized
 pump with two input phases, count all outgoing action and check
 the pump response. An optical power reading or a local increase
 in field amplitude cannot certify that both gravitational outputs
-operate further gates. General nonlinear gravitational computation
+operate further gates. Test the radial contraction of Section 165
+with forward phase shifts and finite packets. General nonlinear gravitational computation
 remains open.
 \newpage
 \section*{Reproducing the calculations}\hypertarget{replay}{}
@@ -6928,7 +7277,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 419 standard-library reports across 30 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 523 standard-library reports across 45 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -6937,7 +7286,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 516 theorem reports across 44 Lean files. The Python suite runs 180 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 523 theorem reports across 45 Lean files. The Python suite runs 187 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

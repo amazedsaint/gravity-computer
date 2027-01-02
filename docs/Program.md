@@ -36,6 +36,8 @@ Error bounds and resource scaling ───────────────�
 
 | Stage | Evidence now | Missing test |
 |---|---|---|
+| Shared frame | [Differential suspension](Yaw.md) removes common acceleration in the matched model. Rational margin for independent fixed rate errors up to 0.01% | Measure complex response, thermal noise and residual gravity of the supports under yaw injection |
+| Resonant exchange | [Sharp local polarization bound](Exchange.md) and certified amplitude interval for a conditional three-quartet Hamiltonian | Include diagonal phases and finite packets, establish a logical code, drive actual child regions |
 | Carry and memory | [Live ripple and recoverable operands](Carry.md) with numerical controls and discrete Lean proofs | Test the gravitating pair under a 59-hour powered hold and both loads, measure clearing and support reaction |
 | Elastic receiver | [Retarded bar response](Bar.md) and optical sign reversal | Measure damped, finite-area, finite-end-mass transfer during repeated excitation |
 | Changing pump axes | [Positive-action obstruction](Action.md) for linear intertwiners | Derive and measure conjugate mixing on a complete localized scattering solution |
@@ -102,6 +104,9 @@ Error bounds and resource scaling ───────────────�
 25. [Four-digit trajectories](../results/carry.csv) pass all 512 input words with electrically powered retention. Independent review matched all 144 row entries to Lean and checked the final-unit voltage bound. Cutting the first carry interaction throughout would also disturb its formation. The [delayed cut](../results/carry.txt) preserves all first-digit writes. Test the real front end with sham exchanges and loaded endpoints before building a line.
 26. The [bar experiment](../results/bar.txt) uses a separately derived Laplace solution and checks free light time and the pressure response independently. A quiet support can reverse the intended signal. Measure the actual elastic modes, then include backreaction during readout.
 27. A fixed-pump sequence preserving positive wave action cannot feed two disjoint modes at 96% of input difference. [Symplectic examples](../results/action.txt) attain the required conjugate amplitudes abstractly. The analytic proof requires complete matching surfaces, excludes zero null momentum and does not apply to finite-amplitude nonlinear logic. Test both input phases and all scattered flux with a localized pump.
+
+28. A seven-wheel fork on a yaw spring loses ten writes when sensed against its base. With spherical references, [independent equations](../results/yaw.txt) pass all 80 writes. A continuous latch and a sampled calculation have different write angles without subtraction. Measure the two transfer functions during base excitation and test loaded operation with independent noise records.
+29. Shared pump matching forces an exchange channel. [Exact contractions](../results/exchange.txt) give a nonzero operator floor. Independent review identified the need to bound each scaled cubic term using all three input scales and the actual output scale. The [integer enclosure](../results/exchange_bounds.txt) uses those ratios and a separate invariant for the first arm. Amplitude contracts around one level. Phase errors survive. Test the omitted frequency shifts and packet overlap before assigning a physical gain.
 
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 
