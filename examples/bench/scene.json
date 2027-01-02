@@ -1,0 +1,106 @@
+{
+  "name": "Local torsion balance",
+  "units": {"length":"m", "mass":"kg", "time":"s", "angle":"rad"},
+  "frame": "Right handed, Z up, origin at axle in tip centre plane. Positive theta is clockwise from +Z, so render Rz(-theta).",
+  "constants": {
+    "G": 6.67430e-11,
+    "Izz": 0.023,
+    "kappa": 0.00001,
+    "damping_ratio": 1.0
+  },
+  "rotor": {
+    "tip_count": 8,
+    "orbit_radius": 0.100,
+    "tip_radius": 0.020,
+    "tip_kg": [0.45,0.05,0.45,0.05,0.45,0.05,0.45,0.05],
+    "tip_xy": "R*(sin(theta+k*pi/4),cos(theta+k*pi/4)), k=0..7",
+    "hub_radius": 0.008,
+    "hub_height": 0.004,
+    "spoke_radius": 0.0013,
+    "post_size": [0.001,0.001,0.0332],
+    "vane_size": [0.0002,0.0067,0.0064],
+    "first_vane_center": [-0.0001,0.00385,0.030],
+    "vane_count": 4,
+    "ballast_center": [0,0,-0.75],
+    "ballast_outer_radius": 0.100,
+    "ballast_inner_radius": 0.080,
+    "ballast_kg": 0.48631578337,
+    "spindle_radius": 0.002
+  },
+  "fiber": {
+    "bottom": [0,0,0.0332],
+    "top": [0,0,0.1753120575],
+    "diameter": 0.000147
+  },
+  "sources": {
+    "plus": [0.084,0.035,0.045],
+    "minus": [0.084,-0.035,0.045],
+    "radius": 0.020,
+    "kg_by_state_plus_then_minus": {
+      "A": [0.300,0.200],
+      "B": [0.200,0.300],
+      "null": [0.250,0.250]
+    }
+  },
+  "optics": {
+    "laser_exit": [0.058,0.004,0.030],
+    "mirror_hit_neutral": [0,0.004,0.030],
+    "splitter_center": [0.032,0.004,0.030],
+    "splitter_normal": [0.7071067811865476,0.7071067811865476,0],
+    "detector_face_center": [0.032,-0.014,0.030],
+    "spot_positive_axis": [1,0,0],
+    "effective_lever": 0.050,
+    "waist_radius": 0.001,
+    "wavelength": 1.064e-6
+  },
+  "solver": {
+    "dt": 0.25,
+    "stage_seconds": 960,
+    "sample_seconds": 2,
+    "sequence": ["null","A","B","null"],
+    "initial_theta": 0,
+    "initial_speed": 0
+  },
+  "acceptance": {
+    "A_neutral_pNm": -34.032468374,
+    "A_settled_urad": -3.403,
+    "spot_half_difference_nm": -340.3,
+    "spot_separation_nm": 681,
+    "torque_tolerance_pNm": 0.001,
+    "angle_tolerance_urad": 0.002,
+    "spot_tolerance_nm": 1.0
+  },
+  "display_only": {
+    "box_columns": ["name","center","full_size","material"],
+    "boxes": [
+      ["DeckNorth",[0,0.106,-0.122],[0.48,0.188,0.024],"deck"],
+      ["DeckSouth",[0,-0.106,-0.122],[0.48,0.188,0.024],"deck"],
+      ["DeckEast",[0.126,0,-0.122],[0.228,0.024,0.024],"deck"],
+      ["DeckWest",[-0.126,0,-0.122],[0.228,0.024,0.024],"deck"],
+      ["LeftUpright",[-0.185,0,0.04265602875],[0.016,0.022,0.3053120575],"frame"],
+      ["RightUpright",[0.185,0,0.04265602875],[0.016,0.022,0.3053120575],"frame"],
+      ["Crossbar",[0,0,0.2053120575],[0.386,0.022,0.020],"frame"],
+      ["Clamp",[0,0,0.1853120575],[0.012,0.012,0.020],"brass"],
+      ["WeightMast",[0.144,0,-0.011],[0.012,0.014,0.198],"brass"],
+      ["WeightBridge",[0.120,0,0.092],[0.060,0.010,0.008],"brass"],
+      ["WeightYoke",[0.084,0,0.092],[0.010,0.080,0.008],"brass"],
+      ["OpticsMast",[0.040,0.145,-0.023],[0.012,0.012,0.174],"frame"],
+      ["OpticsRail",[0.040,0.064,0.067],[0.008,0.174,0.006],"frame"],
+      ["OpticsArm",[0.049,0.004,0.061],[0.040,0.005,0.006],"frame"],
+      ["LaserMount",[0.065,0.004,0.0465],[0.004,0.004,0.023],"frame"],
+      ["SplitterMount",[0.032,0.004,0.046],[0.002,0.002,0.024],"frame"],
+      ["SensorArm",[0.034,-0.016,0.061],[0.012,0.004,0.006],"frame"],
+      ["SensorMount",[0.032,-0.016,0.046],[0.003,0.003,0.024],"frame"]
+    ],
+    "leg_xy_abs": [0.213,0.17],
+    "leg_bottom_z": -0.935,
+    "leg_top_z": -0.134,
+    "leg_width": 0.026,
+    "weight_stem_top_z": 0.088,
+    "weight_stem_radius": 0.0015,
+    "laser_length": 0.014,
+    "laser_radius": 0.005,
+    "splitter_size": [0.0004,0.010,0.008],
+    "detector_size": [0.010,0.004,0.008]
+  }
+}
