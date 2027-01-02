@@ -367,6 +367,18 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Parametric.tapEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Parametric.nandSign' does not depend on any axioms
 'Parametric.nandMargin' depends on axioms: [propext, Quot.sound]
+'Pilots.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.axial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.weightSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilots.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.rotatedPower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.radialRate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.angularRate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -609,7 +621,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 609 theorem reports across 55 Lean files.
+Verified 621 theorem reports across 56 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -2645,6 +2657,44 @@ band SI 1 1 1.366511144e-31 6.720397692e-29 1.366511144e-31 1.955477447e-12
 band SI 100 0.01 1.365795249e-29 6.720397692e-29 1.365795249e-29 1.954453001e-10
 band SI 500 0.002 6.828947318e-29 6.720397692e-29 6.720397692e-29 9.616889097e-10
 band SI 3600 0.0002777777778 4.916837585e-28 6.720397692e-29 6.720397692e-29 9.616889097e-10
+fiber rational Hz .550844 .550845 1.441129 1.441130
+fiber rational nm nrad pNm .9 10 .030
+fiber size 145 0.1345344777 65.46552226 1476.560076 0.2531329605
+fiber size 150 0.1540730303 45.92696966 1379.76336 0.2708913965
+fiber size 160 0.1994534344 0.5465656089 1212.68264 0.3082142111
+fiber size 161 0.2044867122 -4.486712233 1197.665043 0.3120789283
+fiber size 180 0.3194858357 -119.4858357 958.1689998 0.3900836109
+fiber mesh 16 0.5508905982 1.441576422 0.0004470721122
+fiber mesh 64 0.5508442771 1.441131261 1.910447056e-06
+fiber mesh 256 0.550844079 1.441129358 7.692570136e-09
+fiber mesh 512 0.5508440782 1.441129351 4.815725596e-10
+fiber slope offset um 0.01625348379 9.228128336 54.22812834
+fiber rms pm prad 5.106964755 33.99784495
+fiber stress floor MPa 1276.531886
+fiber shake 0 1 0 0 0
+fiber shake 0.1 1.006268625 4.182950782e-05 2.637332332e-06 2.901344194e-07
+fiber shake 0.550844 2.054528203 0.04950998462 0.09310340803 0.000337913075
+fiber shake 1 1.81288292 0.003380800823 0.02094422495 2.306598143e-05
+fiber shake 1.44113 86.12531535 0.1295197136 1.666330203 0.0008836186476
+fiber shake 2.0 1.03110228 0.001427169117 0.035364115 9.736750339e-06
+fiber slew 0.8862647657 9.932545428 51.90952598 0.02986290452
+fiber reversal 0.5 0.00094838085 0.030948147 6.46707292e-05
+fiber reversal 0.25 0.000948377065 0.0309481629 6.46705508e-05
+fiber change 0.25 5.57289e-08
+fiber reversal 0.125 0.000948409558 0.0309482032 6.46712878e-05
+fiber change 0.125 6.11478e-09
+fiber frozen 0 1 0 0 17.834847 2.2418034e-05 3.1675379e-05 0.0049014141
+fiber frozen 1 1 28 28 -4.3058001 0.78539303 3.1674429e-05 0.0049014141
+fiber frozen -1 1 36 36 -4.0782479 0.7853983 3.1676328e-05 0.0049014141
+fiber frozen 0 0 36 36 -18.572707 0.78539822 3.167564e-05 0.0049014141
+pilot constants 1.670000671 2.552905363 3.660015739e-29 5.237482522e-10
+pilot grid 6060 1.2212453271e-15 1.670000002 1.0050041464
+pilot condition 9237601.63
+pilot derivative 0.05 -0.3777150083 1.841587055e-07 0
+pilot derivative 0.01 -0.3785714045 1.841587077e-07 0
+pilot derivative 0.002 -0.3786056942 1.841587022e-07 0
+pilot expected -0.378607123 1.841587054e-07 0
+pilot example 0.004999997925 0.6650000015 0.6650000015 -0.335000001 1.990000002
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2666,6 +2716,8 @@ SDK bright 1.4336137e-29 1.2476949e-28
 SDK leveling 3.9725 -2.5135
 SDK passband 1.3665111e-31 6.7203977e-29
 SDK trim 1.2765
+SDK suspension 0.550844078 1.44112935 86.1253154
+SDK pilots 1.67 1.99
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -3659,6 +3711,14 @@ test_norm (test_shape.ShapeTests.test_norm) ... ok
 test_power (test_shape.ShapeTests.test_power) ... ok
 test_rotation (test_shape.ShapeTests.test_rotation) ... ok
 test_round_input (test_shape.ShapeTests.test_round_input) ... ok
+test_cli (test_suspension.SuspensionTests.test_cli) ... ok
+test_clock (test_suspension.SuspensionTests.test_clock) ... ok
+test_clock_readings (test_suspension.SuspensionTests.test_clock_readings) ... ok
+test_limits (test_suspension.SuspensionTests.test_limits) ... ok
+test_loaded_geometry (test_suspension.SuspensionTests.test_loaded_geometry) ... ok
+test_modes (test_suspension.SuspensionTests.test_modes) ... ok
+test_no_three (test_suspension.SuspensionTests.test_no_three) ... ok
+test_static (test_suspension.SuspensionTests.test_static) ... ok
 test_inactive_sign_and_sharp_error (test_timing.ContrastTests.test_inactive_sign_and_sharp_error) ... ok
 test_invalid_tables (test_timing.ContrastTests.test_invalid_tables) ... ok
 test_mixed_term_and_parseval (test_timing.ContrastTests.test_mixed_term_and_parseval) ... ok
@@ -3704,7 +3764,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 272 tests in 8.290s
+Ran 280 tests in 8.062s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

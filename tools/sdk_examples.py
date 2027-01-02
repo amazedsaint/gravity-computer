@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter, crossings, read_margin, line_budget, forward_bound, bright, dither, leveling, passband
+from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter, crossings, read_margin, line_budget, forward_bound, bright, dither, leveling, passband, suspension, pilot_clock
 
 run = add(5,3)
 print('SDK sum',run.bits(),len(run.trace.gates),len(run.trace.recover()),run.energy.residual)
@@ -36,3 +36,8 @@ print('SDK bright %.8g %.8g'%(bright().probe_ratio,bright().signal_ratio))
 print('SDK leveling %.4f %.4f'%(leveling().remaining_pnm,leveling(tilt_urad=6).remaining_pnm))
 print('SDK passband %.8g %.8g'%(passband().relative_energy,passband(3600).relative_energy))
 print('SDK trim %.4f'%leveling(tilt_urad=60,common_trim=True).remaining_pnm)
+
+swing = suspension()
+print('SDK suspension %.9g %.9g %.9g'%(swing.low_hz,swing.high_hz,swing.hub_nm))
+clock = pilot_clock()
+print('SDK pilots %.9g %.9g'%(clock.gain,clock.delay([1,2,3,4])))

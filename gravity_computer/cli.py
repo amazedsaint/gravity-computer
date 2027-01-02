@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import leveling, passband, dither, bright, line_budget, forward_bound
+from . import suspension, pilot_clock, leveling, passband, dither, bright, line_budget, forward_bound
 from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
@@ -92,8 +92,19 @@ def main(argv=None):
     band.add_argument('--probe-j', type=float, default=1.431e19)
     band.add_argument('--frequency-hz', type=float, default=900.)
     band.add_argument('--radius', type=float, default=.002)
+    fiber = cmds.add_parser('suspension', help='predict swing and rocking of a suspended wheel')
+    fiber.add_argument('--frequency-hz', type=float, default=1.44113)
+    fiber.add_argument('--base-nm', type=float, default=1.)
+    fiber.add_argument('--decay-per-s', type=float, default=.1)
+    fiber.add_argument('--diameter-um', type=float, default=150.)
+    fiber.add_argument('--swap-mg', type=float, default=1.)
+    clocks = cmds.add_parser('pilots', help='combine four angular timing measurements')
+    clocks.add_argument('--angle-mrad', type=float, default=1.)
+    clocks.add_argument('--azimuth-deg', type=float, default=60.)
+    clocks.add_argument('--patch-mrad', type=float, default=.1)
+    clocks.add_argument('--delays-ns', type=float, nargs=4, metavar=('C','R0','R120','R240'))
     for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe,
-                mount, lit, stage, band):
+                mount, lit, stage, band, fiber, clocks):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -106,6 +117,21 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'suspension':
+            swing = suspension(**args)
+            data = asdict(swing)
+            summary = (f"Modes {swing.low_hz:.6g} and {swing.high_hz:.6g} Hz, "
+                       f"hub {swing.hub_nm:.6g} nm, rocking {swing.rock_urad:.6g} urad, "
+                       f"dipole torque {swing.dipole_pnm:.6g} pN m, "
+                       f"bare clearance {swing.clearance_mm:.6g} mm")
+        elif mode == 'pilots':
+            clock = pilot_clock(args['angle_mrad'],args['azimuth_deg'],args['patch_mrad'])
+            data = asdict(clock)
+            summary = 'Clock weights '+', '.join(f'{w:.6g}' for w in clock.weights)
+            summary += f", error gain {clock.gain:.6g}"
+            if args['delays_ns'] is not None:
+                data['delay_ns'] = clock.delay(args['delays_ns'])
+                summary += f", estimated delay {data['delay_ns']:.6g} ns"
         elif mode == 'leveling':
             guard = leveling(**args)
             data = asdict(guard)

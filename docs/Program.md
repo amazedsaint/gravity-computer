@@ -21,6 +21,7 @@ The [carry](Carry.md), [wave](Action.md) and [optical](Bar.md) tests use differe
 
 ~~~text
 Hybrid path
+Qualify clamps under load → measure spindle tilt and swing → calibrate optical pickup
 Two balances → measure gravity and bound stray torque → local powered write
        → load two children → reproduce the field at both outputs
        → test retention, finite timing errors and routing under full load
@@ -32,6 +33,7 @@ Vacuum geometry ──> carrier match ────┼──> packet and pump ove
                                       │            │
 Pumps and history ──> action ledger ──┘            v
                                          all eight terminal fields
+Clock transport and jitter ──────────────────────> timed readings
                                                    │
 Causal access and collapse checks ────────────────> two live children
                                                    │
@@ -54,6 +56,7 @@ An actuator, a support or a patch of charge can transmit the data through a chan
 | Repeated additions | [One moving frame](Line.md), 424 of 424 simulated writes, 156 misses with gravity removed. Analytic bounds for at least four digits under rigid and thermal assumptions | Test local bending under loaded yaw, measure the gravity of the frame and repeat the hidden-mass controls through reloading |
 | Independently turning mounts | [Spring-coupled fork](Mounts.md) passes 80 simulated writes. Soft mounts can pass all signs while missing all 80 levels | Measure complex leakage, tilt and pin motion on loaded dummy stations. Repeat under blinded mass reversals |
 | Static installation | [Weight and alignment](Leveling.md) leave 3.9725 pN m at 2 µm, 3 µrad and 1 mg. At 60 µrad, balancing the tips changes 36 misses to zero. For a common rail tilt, a fixed spring adjustment leaves 1.2765 pN m | Reverse trim and tilt independently. Measure drift after settling, guide friction, cross-axis acceleration and wire creep |
+| Hanging wheel | [Two transverse modes](Suspension.md) lie near 0.551 and 1.441 Hz. The linear model bounds the dipole torque during a settled smooth write below 0.030 pN m. A 1 nm support drive can move the hub by 86.13 nm | Qualify fiber and clamps under load. Measure the optical response to swing, then couple spindle, yaw, drive, thermal motion and both children |
 | Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
@@ -120,6 +123,7 @@ A fixed-pump sequence preserving positive wave action cannot feed two disjoint m
 | Overlapping pump | [Cubic interference](Transfer.md) in total energy costs at most 80 times squared fractional radius times normalized pump energy. Two separated patches have a different amplitude limit | With both inputs varying the [difference bound](Transfer.md#could-a-weak-signal-steer-a-stronger-probe) costs a factor 2/√3. Test illuminated receivers with backreaction and a phase reference |
 | Illuminated outputs | [Translated pump](Bright.md) cancels the forward singularity. The smaller change is below 1.248 × 10⁻²⁸ of the pump difference in the specified 900 Hz example | Include other channels, model a finite reference and derive how a parent physically displaces the pump |
 | Frequency readout | [Full-record flux](Passband.md) has a uniform bound for spectral masks of bounded variation. A coherent projection at a fixed origin can retain the forward phase | Transport a physical reference and finite detector in the same metric, then check the term with the clock included |
+| Timed exposure | [Four pilot patches](Arrival.md) remove the affine delay at first order. The translated pump example gives less than 3.661 × 10⁻²⁹ of incident probe energy in differential response | Derive finite array baselines, latency, synchronization and jitter. Test unequal pump moments and angularly varying trigger slopes |
 
 ### Bandwidth and competing interactions
 

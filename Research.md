@@ -148,6 +148,8 @@ The [linked-mount model](docs/Mounts.md) pins the hub centers and lets each turn
 
 What holds each pin in place? [Survey the settled assembly](docs/Leveling.md), including any spring preload. Static center errors of 2 µm, rotations of 3 µrad and one milligram transferred between opposite tips leave 3.9725 pN m for other sensing errors. With 60 µrad of tilt the [simulation](results/leveling.txt) misses 36 writes. Balancing the tips brings the count to zero. When the entire rail tilts together, a fixed spring adjustment also passes all 80 writes at either tilt sign. The remaining wheel allowance is 1.2765 pN m after charging the spring reaction to the mount. A 0.20 mm torsion fiber with the chosen modulus would have to be 2.529 m long and sustain 776 MPa under the tips and ballast alone. Its lateral motion still has to be controlled.
 
+A [hanging wheel](docs/Suspension.md) changes this test. A taut fiber bends near its clamps, so the axis of the spindle need not follow the upper mounting angle. On vertical stations the spring correction for a rigid +60 µrad tilt spoils 28 of 80 simulated writes. At fixed torsional stiffness, length times tensile stress squared is fixed. The proposed clearance demands at least 1.2765 GPa. At 150 µm diameter a 1 nm horizontal drive at 1.44113 Hz moves the hub by 86.13 nm. Measure the optical response to this motion before treating a yaw margin as a detector margin.
+
 The [185-site register program](docs/Torsion.md#programming-routing-and-an-obstruction) answers a different question. Its general routing schedule can express circuits beyond this adder. The 256 operand pairs there use zero incoming carry and discrete updates. A long analog run needs separate retention, power and stray-force measurements.
 
 ## The signal made by two waves
@@ -475,6 +477,8 @@ For smooth spectra the [singular part](docs/Bright.md) of forward cubic radiatio
 
 A [receiver with finite memory](docs/Passband.md) averages complex amplitudes and integrates the outgoing flux over the entire record. At fixed total four-momentum a frequency threshold cuts a sphere along a circle. Bounding transfer across that circle controls any spectral weight of bounded variation. The squared sinc has total variation e²−5 on the real line. In the same beam budget the cubic interference is below 1.367 × 10⁻³¹ of incident probe energy for one second of averaging and below 6.721 × 10⁻²⁹ for any duration. A fixed-clock coherent projection can retain the common phase. The [numerical checks](results/passband.txt) test the angular kernel, sidelobes and time-domain filtering separately.
 
+A short exposure depends on both endpoints. The [arrival calculation](docs/Arrival.md) uses four earlier pulses in the probe to adjust them. An affine delay on the sphere has four coefficients. Inside a one-milliradian field the predicted shift amplifies bounded timing errors by less than 1.671 even though fitting all coefficients is poorly conditioned. In the translated pump example, reserving half the incident energy for these pilots gives a first-order differential reading below 3.661 × 10⁻²⁹ of the total probe energy. The estimate presumes the triggers reach the receiver in time.
+
 ## Reading the field with matter
 
 If the gravitational output is too weak to drive a second vacuum interaction, could it steer a powered receiver? Send light down two paths, let the gravitational field change their relative travel time, then interfere them. A [three-path model](docs/PhaseReadout.md) uses specified null matter to separate the input counts. [Vary the input levels](examples/phase.html) and inspect the [path data](results/paths.txt). Real mirrors, sources and clocks move too.
@@ -569,7 +573,7 @@ The four inputs are 0, 1, 1, 0. We have deliberately weakened the first pulse an
 
 ### Run the research SDK
 
-Start with the [installed package](SDK.md). Sixteen calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Use crossings to divide one energy budget across six pumps and read to check a moving mirror against the latch threshold. Use line for the cost of a sequence of additions and forward for energy flow into a probe. Use dither to calibrate a turning support and bright to move the pump relative to an illuminated receiver. Try leveling for a weight error and passband for energy crossing a spectral edge. Only the addition executes an arithmetic circuit.
+Start with the [installed package](SDK.md). Eighteen calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Use crossings to divide one energy budget across six pumps and read to check a moving mirror against the latch threshold. Use line for the cost of a sequence of additions and forward for energy flow into a probe. Use dither to calibrate a turning support and bright to move the pump relative to an illuminated receiver. Try leveling for a weight error and passband for energy crossing a spectral edge. Only the addition executes an arithmetic circuit.
 
 Use Python 3.10 or later. The following examples run from this checkout with the standard library. Install the package for other projects with `python3 -m pip install .`. For the spectral relay, install NumPy as well with `python3 -m pip install '.[relay]'`.
 
@@ -604,6 +608,8 @@ python3 -m examples.screen
 | [gravity_computer.bright](docs/Bright.md) | Bound the field change for a spatial displacement of the pump |
 | [gravity_computer.leveling](docs/Leveling.md) | Reserve torque for independent static installation errors and the ballast |
 | [gravity_computer.passband](docs/Passband.md) | Compare two bounds on cubic energy interference after a moving average |
+| [gravity_computer.suspension](docs/Suspension.md) | Find two transverse modes and predict the response to a shaking clamp |
+| [gravity_computer.pilot_clock](docs/Arrival.md) | Combine four angular trigger readings and propagate timing errors |
 | [gravity_computer.sampling](docs/Sampling.md) | Test paired exposures, [arbitrary flicker](docs/Shutter.md) and the [powered read](docs/Speed.md) |
 | [gravity_computer.handoff.cross_drive](docs/CrossRead.md) | Compare four simultaneous diode currents under independent illumination and gain errors |
 | [gravity_computer.beam_swap](docs/BeamSwap.md) | Compare two mirrors through alternating detector paths |
@@ -672,6 +678,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Transfer.lean](formal/Transfer.lean) | 11 | Frequency exchange, projection, orbital inertia, polarity and clock counts |
 | [Bright.lean](formal/Bright.lean) | 10 | Chord and azimuth identities, phase cancellation, reaction torques and reference subtraction |
 | [Leveling.lean](formal/Leveling.lean) | 10 | Mass transfer, projected force derivatives, sensing reserve, spectral cuts and a clock counterexample |
+| [Pilots.lean](formal/Pilots.lean) | 12 | Fiber and timing identities, signed weights and bounds |
 | [Reference.lean](formal/Reference.lean) | 7 | Frame reaction and common-mode subtraction, forced exchange, action balances and characteristic determinant |
 | [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
 | [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
@@ -691,7 +698,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 609 statements across 55 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **638** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 272 unit tests run in the CPU suite.
+The standard-library suite checks 621 statements across 56 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **650** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 280 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `python3 tools/publication.py --build` from the repository root. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

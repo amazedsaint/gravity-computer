@@ -53,6 +53,8 @@ def check(wheel, numerical):
         assert 'inconclusive' in run(cli,'leveling','--tilt-urad','5')
         assert '1.36651e-31' in run(cli,'passband')
         assert '6.7204e-29' in run(cli,'passband','--seconds','3600')
+        assert '86.1253' in run(cli,'suspension')
+        assert '1.99 ns' in run(cli,'pilots','--delays-ns','1','2','3','4')
         if numerical:
             # An outer virtualenv may hold the dependencies. Expose its
             # library directories after the installed wheel, never the checkout.

@@ -98,3 +98,7 @@ Take two smooth orthonormal packets h₁,h₂ with disjoint frequency supports. 
 A fixed coherent projection can retain the common translation. A detector translated along with the field would define a different measurement. A divergent perturbative coefficient does not show an infinite observable or usable amplification.
 
 The finite-memory bounds concern one signed cubic term, measured through a diagonal spectral weight. The next physical question is how the reference, source and detector clocks propagate in the same geometry, including backreaction. Neither a mathematical filter nor an angular projection supplies two reusable waves.
+
+## What changes if the receiver closes early?
+
+A displacement in time leaves the energy of a whole pulse unchanged. A short exposure can lose energy at one end and gain it at the other. [Follow the pulse](Arrival.md) using four earlier timing measurements and include their energy in the same budget.

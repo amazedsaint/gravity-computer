@@ -76,6 +76,8 @@ Let each of seven supports turn on its own bearing. Connect neighboring mounts w
 
 A wheel can also turn under its own weight. Transfer a milligram between opposite tips and tilt the axis by 60 microradians. In the [tilted simulation](docs/Leveling.md) the heavy side rolls downhill hard enough to spoil 36 writes. Balance the tips at the same tilt and all 80 pass. If the entire rail leans together, a [fixed spring adjustment](docs/Leveling.md#can-a-fixed-spring-adjustment-rescue-the-bit) also recovers all 80 in the model. Removing mutual gravity still spoils 36. [Level the apparatus](examples/leveling.html) to see how much room is left for motor error.
 
+What sets the tilt? A wheel hanging from a [flexible fiber](docs/Suspension.md) can stay nearly vertical even when the top clamp tilts. The wrong spring correction then spoils 28 of 80 simulated writes. [Shake the clamp](examples/suspension.html) by one nanometre at 1.44113 Hz. The model predicts 86.13 nm of hub motion. We need to measure how much of that motion reaches the light spot.
+
 ## Could spacetime supply the power too?
 
 In empty space Einstein’s vacuum equation reads Rμν = 0 in the absence of a cosmological constant. A wave changes the geometry through which other waves travel. That nonlinearity gives us a place to look for logic. A reusable wave gate would have to take energy from a finite supply and send two correctly shaped waves to the next gates.
@@ -101,6 +103,8 @@ A bright spot can also appear because a beam turns. In a [nearly head-on encount
 What if both receivers start bright? Move a pump pulse sideways by 30,000 km while holding a gravitational probe fixed. At 900 Hz, fractional radius 0.002 and the same total energy divided equally, the [weaker outgoing field change](docs/Bright.md) is below 1.248 × 10⁻²⁸ of the pump change in this cubic channel. Comparing the two placements removes a common phase that complicates the absolute field. [Move the pump](examples/mounts.html) to see what this estimate allows.
 
 A frequency meter can also mistake redistribution for gain. [Narrow its band](examples/leveling.html) by averaging the probe for longer. The [energy calculation](docs/Passband.md) puts an upper limit on the interference for every averaging time. If the selected band and the rest of the beam both gain, the smaller gain is below 5.174 × 10⁻¹⁶ J in this example. Reading at a single clock setting can give a different answer.
+
+For a detector that opens only briefly, even a small delay can move energy out of view. [Four early pulses](docs/Arrival.md) let each direction follow its own delay to first order. [Try the clock](examples/suspension.html) with arrival offsets of 1, 2, 3 and 4 ns. The predicted shift between two pilots is 1.99 ns. Those readings must reach the detector before it opens.
 
 ## What can we test today?
 
@@ -130,9 +134,11 @@ gravity-computer dither --json
 gravity-computer bright
 gravity-computer leveling --json
 gravity-computer passband --seconds 3600
+gravity-computer suspension --json
+gravity-computer pilots --delays-ns 1 2 3 4
 ~~~
 
-The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. Try dither for mechanical leakage and bright for the response to a shifted pump. Use leveling to budget torque and passband to vary the listening time. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling and passband work without extras.
+The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. Try dither for mechanical leakage and bright for the response to a shifted pump. Use leveling to budget torque and passband to vary the listening time. Use suspension to find both resonances and pilots to predict a delay. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension and pilots work without extras.
 
 ~~~python
 from gravity_computer import add

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suspension and arrival time</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f1e9;color:#143b44;font:16px/1.5 system-ui,sans-serif;max-width:1140px;padding:clamp(16px,4vw,52px)}
+header p{max-width:760px}
+h1,h2{margin:10px 0;font:normal clamp(32px,4.1vw,52px)/1.08 Georgia,serif;letter-spacing:-.027em}
+h2{font-size:30px}p{margin:9px 0 16px}
+small{letter-spacing:.12em;font-size:13px;color:#006e70;font-weight:700;text-transform:uppercase}
+article{min-width:0;background:#fffef9;padding:clamp(16px,2vw,25px);border-top:4px solid #007375}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article+article{border-color:#b94b26}label,aside{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+input{width:100%;margin:8px 0 16px;accent-color:#007375}
+article+article input{accent-color:#b94b26}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a2afac;background:transparent;color:#143b44;border-radius:22px;padding:6px 12px;margin:2px}
+button:hover{background:#e4efea}
+output{font:600 15px ui-monospace,monospace}
+svg{width:100%;display:block;margin:10px 0;font:15px system-ui;fill:#143b44}
+aside{border-top:1px solid #d8dfd8;padding:12px 0}
+aside output{font-size:19px;color:#006c6c}
+#verdict,#meaning{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #d8dfd8}td:last-child,th:last-child{text-align:right}
+footer{max-width:840px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside output{font-size:16px}}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; Receiver experiments</small>
+<h1>What moves the reading?</h1>
+<p>A support moves a mirror. A pulse moves across a time window. Try two independent ways a detector can mistake motion for a change in signal.</p></header>
+<section>
+<article>
+<small>01 &nbsp; / &nbsp; Hanging rotor</small>
+<h2>Shake the clamp</h2>
+<p>Move the upper end of a taut fiber sideways by 1 nm. The curve shows the hub motion in the lab. Select either natural frequency to find the large responses.</p>
+<svg viewBox="0 0 410 220" role="img" aria-label="Hub motion on a logarithmic scale from 0.1 to 2 hertz">
+<path stroke="#c6d9d6" d="M52 20H395M52 72H395M52 124H395M52 176H395"/>
+<text x="3" y="25">100</text><text x="12" y="77">10</text><text x="20" y="129">1</text><text x="8" y="181">0.1</text>
+<text x="3" y="205">nm</text><text x="47" y="205">0.1</text><text x="207" y="205">1 Hz</text><text x="389" y="205">2</text>
+<path id="trace" fill="none" stroke="#007375" stroke-width="3"/><circle id="mark" r="6" fill="#b94b26"/>
+</svg>
+<label for="diameter">Fiber diameter <output id="size"></output></label>
+<input id="diameter" type="range" min="145" max="170" step="1" value="150">
+<label for="freq">Drive frequency <output id="hz"></output></label>
+<input id="freq" type="range" min=".1" max="2" step=".00001" value="1.44113">
+<button id="low">Lower mode</button><button id="high">Upper mode</button>
+<p id="fit"></p>
+<aside>Hub displacement<output id="swing"></output></aside>
+<aside>Spindle tilt<output id="rock"></output></aside>
+<aside>Yaw torque<output id="torque"></output></aside>
+<p>The load is 2.486 kg. Keep the torsion constant at 10⁻⁵ N m/rad and reserve 20 mm for the clamp. At 150 µm and 1.44113 Hz the hub moves 86.13 nm. Transferring 1 mg across the wheel couples that motion into yaw. Damping is 0.1 per second. Fiber strength still needs testing.</p>
+<h2>Where is zero?</h2>
+<p>A free spindle hangs nearly vertically. Apply the spring setting for a rigid tilt to vertical stations and the correction itself can spoil a bit. These separate, fixed-geometry runs omit swing.</p>
+<table><thead><tr><th>Assumed tilt</th><th>Mutual gravity</th><th>Misses / 80</th></tr></thead>
+<tbody><tr><td>0 µrad</td><td>On</td><td>0</td></tr>
+<tr><td>+60 µrad</td><td>On</td><td>28</td></tr>
+<tr><td>−60 µrad</td><td>On</td><td>36</td></tr>
+<tr><td>0 µrad</td><td>Off</td><td>36</td></tr></tbody></table>
+</article>
+<article>
+<small>02 &nbsp; / &nbsp; Wave receiver</small>
+<h2>Time the exposure</h2>
+<p>Orange disks mark four early pilot signals. Combine their arrival offsets to follow a later pulse at the teal point. The dashed circle has radius 1 milliradian.</p>
+<svg viewBox="0 0 410 220" role="img" aria-label="Pilot directions and target around the probe axis">
+<g transform="translate(205 110)" stroke="#c6d9d6"><path d="M-160 0H160M0 -100V100"/><circle r="91" stroke-dasharray="4 4" fill="none"/>
+<g fill="#b94b26" stroke="none"><circle r="9.1"/><circle cx="91" r="9.1"/><circle cx="-45.5" cy="-78.808" r="9.1"/><circle cx="-45.5" cy="78.808" r="9.1"/></g>
+<circle id="target" r="7" fill="#007375" stroke="white" stroke-width="2"/></g>
+<text x="189" y="137">1 ns</text><text x="317" y="115">2 ns</text><text x="105" y="36">3 ns</text><text x="105" y="194">4 ns</text>
+</svg>
+<label for="angle">Target radius<output id="rad"></output></label>
+<input id="angle" type="range" min="0" max="1" step=".01" value="1">
+<label for="az">Azimuth<output id="deg"></output></label>
+<input id="az" type="range" min="0" max="360" value="60">
+<button id="edge">Between pilots</button><button id="inside">Inside field</button>
+<p id="overlap"></p>
+<aside>Predicted shift<output id="delay"></output></aside>
+<aside>Worst error multiplier<output id="gain"></output></aside>
+<aside>Weights<output id="weights" style="font-size:13px"></output></aside>
+<p>Use the center first, then the ring starting on the right and going counterclockwise. Negative weights subtract time offsets. With uniform slopes over each disk and a delay affine in the unit direction, 1 ps of error per pilot contributes less than 1.671 ps to the prediction.</p>
+<h2>Why four?</h2>
+<p>The leading forward phase of a model gravitational interaction shifts a pulse by a constant plus three direction components. One clock can miss the differences across the field. Four independent readings determine all four terms. The sliders use synthetic times.</p>
+<p>Half the incident probe energy pays for timing in the finite exposure calculation. The pilots must arrive early enough to send their readings to the receiver. This calculation assumes a directional detector and a synchronized clock. Producing two gravitational outputs remains open.</p>
+</article>
+</section>
+<footer>Both experiments predict responses from equations. Neither reports a laboratory measurement. <button id="reset">Reset both</button></footer>
+<script>
+const el=id=>document.getElementById(id), show=(id,x)=>el(id).textContent=x
+const {PI,sqrt,tanh,hypot,cos,sin}=Math
+function wheel(){
+ const d=el('diameter').value*1e-6,f=+el('freq').value
+ const m=.00268/(.4*(.1**5-.08**5)/(.1**3-.08**3)),M=2+m,P=.75*m,J=.013+.75*P,g=9.80665,T=M*g
+ const L=31e9*PI*d**4/32e-5,l=sqrt(72e9*PI*d**4/(64*T)),c=l*tanh(L/(2*l))
+ const a=T/(L-2*c),h=P*g+T*l/tanh(L/l),b=-a*c,z=h+a*c*c
+ const det=M*J-P*P,tr=a*J+z*M-2*b*P,root=sqrt(tr*tr-4*det*a*h)
+ const pole=x=>()=>{el('freq').value=sqrt(x)/(2*PI);wheel()}
+ el('low').onclick=pole(2*a*h/(tr+root));el('high').onclick=pole((tr+root)/(2*det))
+ function drive(hz){
+  const w=2*PI*hz,u=-w*w,v=.1*w
+  const re=a*h+u*tr+(u*u-v*v)*det,im=v*(tr+2*u*det),norm=hypot(re,im)
+  const x=re-u*(z*M-b*P+u*det),y=im-u*v*det,r=-u*(a*P-b*M)
+  return [hypot(x,y)/norm,Math.abs(r)/norm*.001,.0002*hypot(u*x+g*r,u*y)/norm]
+ }
+ const xy=(hz,nm)=>[52+343*(hz-.1)/1.9,124-52*Math.log10(nm)]
+ el('trace').setAttribute('d',Array.from({length:951},(_,j)=>{let hz=.1+.002*j;return (j?'L':'M')+xy(hz,drive(hz)[0])}).join(''))
+ const [X,R,Q]=drive(f)
+ el('mark').setAttribute('transform','translate('+xy(f,X)+')')
+ show('size',el('diameter').value+' µm');show('hz',f.toFixed(5)+' Hz')
+ show('fit',(1000*L).toFixed(1)+' mm long · '+(4*T/(PI*d*d)*1e-9).toFixed(3)+' GPa · '+(L<=.18?'fits the reserved space':'insufficient clearance'))
+ show('swing',X.toFixed(3)+' nm');show('rock',R.toPrecision(4)+' µrad');show('torque',Q.toPrecision(5)+' pN m')
+}
+function clock(){
+ const r=+el('angle').value,phi=+el('az').value*PI/180,x=r*cos(phi),y=r*sin(phi)
+ const loss=sin(.00005)**2,mu=1-loss,t=(2*sin(.0005*r)**2-loss)/(2*mu*sin(.0005)**2),v=sin(.001*r)/(mu*sin(.001))
+ const ring=[0,2*PI/3,4*PI/3],w=[1-t,...ring.map(a=>(t+2*v*cos(phi-a))/3)]
+ el('target').setAttribute('transform','translate('+91*x+','+(-91*y)+')')
+ show('rad',r.toFixed(2)+' mrad');show('deg',el('az').value+'°')
+ show('overlap',r<=.1||ring.some(a=>hypot(x-cos(a),y-sin(a))<=.1)?'Pilot overlap. Only the geometric prediction applies here.':'The target ray lies outside all four pilot disks.')
+ show('delay',w.reduce((s,x,j)=>s+x*(j+1),0).toFixed(4)+' ns')
+ show('gain',w.reduce((s,x)=>s+Math.abs(x),0).toFixed(4))
+ show('weights',w.map(x=>x.toFixed(3)).join(' '))
+}
+function point(r,a){el('angle').value=r;el('az').value=a;clock()}
+el('inside').onclick=()=>point(.8,35);el('edge').onclick=()=>point(1,60)
+el('reset').onclick=()=>{el('diameter').value=150;el('freq').value=1.44113;wheel();point(1,60)}
+for(const id of ['freq','diameter'])el(id).oninput=wheel
+for(const id of ['angle','az'])el(id).oninput=clock
+wheel();clock()
+</script>
+</html>

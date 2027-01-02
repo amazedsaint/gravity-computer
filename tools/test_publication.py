@@ -149,6 +149,24 @@ class PublicationTests(unittest.TestCase):
     def test_spring_control(self):
         self.changed_text('results/leveling.txt','common 60 1 0 36','common 60 1 0 0',pub.evidence)
 
+    def test_fiber_loading(self):
+        self.changed_text('results/suspension.txt','1276.531886','127.6531886',pub.evidence)
+
+    def test_spindle_correction(self):
+        self.changed_text('examples/suspension.html','<td>+60 µrad</td>','<td>+6 µrad</td>',pub.evidence)
+
+    def test_swing_amplitude(self):
+        self.changed_text('SDK.md','86.13 nm','8.613 nm',pub.evidence)
+
+    def test_pilot_trigger(self):
+        self.changed_text('results/pilots.txt','1.841587022e-07 0','1.841587022e-07 0.1',pub.evidence)
+
+    def test_pilot_energy(self):
+        self.changed_text('docs/Arrival.md','3.661 × 10⁻²⁹','3.661 × 10⁻³⁰',pub.evidence)
+
+    def test_pilot_replay(self):
+        self.changed_text('results/verification.txt','pilot expected -0.378607123','pilot expected 0.0',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)
