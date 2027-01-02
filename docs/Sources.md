@@ -29,6 +29,8 @@ The [separate comparison with critical collapse and optical switching](Connectio
 
 [Rätzel, Wilkens and Menzel, equations 29–34](https://arxiv.org/abs/1511.01023) derive a logarithmic near-axis potential in linearized gravity and a distinct counterpropagating response. The coefficient of the logarithm agrees with the exterior Poisson solution in the [phase calculation](PhaseReadout.md) after reversing the longitudinal axis. Their source has emission and absorption events. A parallel pulse independent of the second null coordinate omits that causal structure. The agreement of the local coefficient cannot establish a full finite apparatus.
 
+Equations 1–4 and the discussion of nonconservation after equations 7–13 fix the harmonic normalization and the need for source terms. The [finite-emitter calculation](Emission.md) uses a symmetric two-pulse decay and timelike recoiling targets. Its falling-clock cancellation, folding geometry and power bounds are derived here under the stated assumptions.
+
 ## What time dependence changes
 
 The [plane-wave experiment](Conversion.md) isolates one requirement of a scheduled four-arm construction. A carrier is the rapid oscillation that carries a slower signal. An evolving background can shift its frequency while concentrating the signal. A narrow packet can still fail the comparison if its phase drifts over the observation interval.

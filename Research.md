@@ -8,6 +8,14 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## What changes when the source and receiver can move?
+
+A conserved emitter sends two opposite pulses. A freely falling clock cancels the logarithmic part of the incoming ray delay. Fold the paths with three falling mirrors and the mirror motion produces a measurable phase in linear geometric optics. One supplied optical probe then gives two NAND power readings with a fixed phase trim. The relative phase records whether zero or one control was active.
+
+**Power is still missing.** At 1064 nm this geometry needs 2.58 × 10³⁶ J per active control. Two children powered solely by the probe would need at least twice that between them, even with perfect conversion. No autonomous trigger is established.
+
+[Try the timing and phase controls](examples/emission.html) · [Read the finite-source analysis](docs/Emission.md) · [Build the voltage test](docs/Emission.md#smallest-bench-test) · [Check the data](results/emission.txt)
+
 ## Can we correct amplitude without introducing ringing?
 
 A two-multiplier electrical model reduces a 10% amplitude error to less than 0.56% in 500 µs with a held drive, explicit reset and a bounded feedback delay. Equal time constants allow overshoot. A separate contraction estimate controls internal perturbations. The vacuum calculation has no demonstrated equivalent.

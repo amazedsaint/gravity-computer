@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two powers, one phase record</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153845;background:#f3f5ef;font:17px/1.48 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:4vw 20px}h1,h2,p{margin:0 0 .7em}h1{font:normal clamp(34px,6vw,56px)/1.08 Georgia,serif;letter-spacing:-.03em}h2{font-size:1.12em}
+small,.label{font:600 12px/1.6 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#146963}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:15px;margin:24px 0}
+section{background:white;border:1px solid #d6e0de;border-radius:12px;padding:22px;min-width:0}
+button{font:inherit;background:transparent;color:inherit;border:1px solid #9eafad;padding:.32em .75em;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#125851;color:white}input{accent-color:#126761}
+input[type=range]{width:100%;margin:12px 0 18px}label{display:block}label output{float:right}
+aside{border-top:1px solid #aebfbd;padding:16px 0;font-size:.91em}svg{width:100%;display:block}
+#note{background:#e3eee7;border-radius:6px;margin:1em 0 0;padding:12px;font-size:.9em}#note.warn{background:#f9eadb}
+output{font-variant-numeric:tabular-nums}#history{font-weight:bold}#preset{margin-bottom:1em}
+@media(max-width:690px){.grid{grid-template-columns:1fr}section{padding:16px}}
+</style>
+<main>
+<small>Gravity Computer &nbsp; / &nbsp; optical readout</small>
+<h1>Two powers, one phase record</h1>
+<p>Gravity moves three mirrors. The reflected light meets at a detector. A fixed optical phase shift lets two ports share the power while their relative phase records the input count.</p>
+<div class="grid">
+<section>
+<h2>Choose the controls</h2>
+<div id="preset"><button>00</button> <button>01</button> <button>10</button> <button>11</button></div>
+<label for="n">Active units <output id="count"></output></label>
+<input type="range" id="n" min="0" max="2.1" value="1" step=".01">
+<label for="late">Arrival shift <output id="delta"></output></label>
+<input type="range" id="late" min="-2" max="6" step=".001" value="0">
+<label><input type="checkbox" id="trim" checked> Apply the −150° phase trim</label>
+<p id="note"></p>
+</section>
+<section>
+<h2>Where the light goes</h2>
+<div class="label">Fraction of total probe power</div>
+<svg viewBox="0 0 330 148" role="img" aria-label="Three measured output powers">
+<g fill="#153845" font-size="14">
+<text x="0" y="31">Plus</text><text x="0" y="78">Minus</text><text x="0" y="125">False</text>
+<g fill="#ebf0ee"><rect x="52" y="13" width="200" height="24"/><rect x="52" y="60" width="200" height="24"/><rect x="52" y="107" width="200" height="24"/></g>
+<rect id="bar0" fill="#126761" x="52" y="13" height="24"/><rect id="bar1" fill="#196794" x="52" y="60" height="24"/><rect id="bar2" fill="#ad461e" x="52" y="107" height="24"/>
+<text id="p0" x="329" text-anchor="end" y="31"/><text id="p1" x="329" text-anchor="end" y="78"/><text id="p2" x="329" text-anchor="end" y="125"/>
+</g></svg>
+<p>Relative phase &nbsp; <output id="history"></output></p>
+<p id="record"></p>
+</section>
+</div>
+<aside><strong>Try a failure.</strong> Select 11 and move the arrival to the right edge. Or set active units to 0.10 and bypass the phase trim. The detector reads a transient, and the two arms need the correct phase to share power.</aside>
+<aside><strong>Model limits.</strong> This shows the center-ray calibration for a hollow emitter with ideal optics, first-order gravity and 1064 nm light. Each active unit releases 2.58 × 10³⁶ J into two opposite pulses. Output power comes from the supplied probe. No physical conversion to a child control is included.</aside>
+</main>
+<script>
+const el=id=>document.getElementById(id),set=(id,x)=>el(id).textContent=x;
+const choices=[...document.querySelectorAll('button')], radii=[1,1.5751970194,4],pi=Math.PI;
+function fold(b,shift){
+ const r=Math.hypot(90,b),w=114+shift-b;
+ return -Math.log(b)-Math.asinh(b/90)-(w-r)/b+(b-90)*(w*w-r*r)/(4*r**3)
+}
+const scale=4*pi/(3*(fold(4,0)-fold(1,0)));
+function render(word=''){
+ const n=+el('n').value,s=+el('late').value,trim=el('trim').checked;
+ choices.forEach(b=>b.setAttribute('aria-pressed',b.textContent===word));
+ set('count',n.toFixed(2));set('delta',(s*1e9/299792458).toFixed(3)+' ns');
+ const angle=radii.map(b=>scale*n*(fold(b,s)-fold(1,s)));
+ const fields=radii.map((_,j)=>{
+  let x=0,y=0;
+  angle.forEach((a,k)=>{x+=Math.cos(a-2*pi*j*k/3)/3;y+=Math.sin(a-2*pi*j*k/3)/3});
+  return [x,y]
+ });
+ const [[u,v],[x,y],dark]=fields, phase=trim?-5*pi/6:0;
+ const a=x*Math.cos(phase)-y*Math.sin(phase),b=x*Math.sin(phase)+y*Math.cos(phase);
+ const out=[1,-1].map(sign=>[(u+sign*a)/Math.SQRT2,(v+sign*b)/Math.SQRT2]);
+ const powers=[...out,dark].map(([i,q])=>i*i+q*q);
+ powers.forEach((p,j)=>{el('bar'+j).setAttribute('width',200*p);set('p'+j,(100*p).toFixed(2)+'%')});
+ const [[r,i],[t,h]]=out;
+ set('history',Math.min(...powers.slice(0,2))<1e-10?'dark':Math.abs(Math.atan2(i*t-r*h,r*t+i*h)*180/pi).toFixed(1)+'°');
+ set('record','Plus and minus in half-probe units are '+(2*powers[0]).toFixed(4)+' and '+(2*powers[1]).toFixed(4)+'.');
+ const ok=trim&&s===0&&(n<=.1||n>=.95&&n<=1.1||n>=1.9);
+ el('note').className=ok?'':'warn';
+ set('note',ok?(n>1.5?'NAND is false. The third port takes nearly all the light.':'NAND is true. Compare 00 and 01 to see the phase change.'):'Off the nominal setting. Compare both outputs with the calibrated word.');
+}
+choices.forEach(b=>b.onclick=()=>{el('n').value=+b.textContent[0]+ +b.textContent[1];el('late').value=0;el('trim').checked=true;render(b.textContent)});
+document.addEventListener('input',()=>render());render('01');
+</script>
+</html>
