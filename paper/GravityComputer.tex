@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. We derive the minimum phase span for exact passive discrimination in a repeated phase model. Amplification, control generation and autonomous reuse remain open.
+Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. A conserved finite emitter cancels the logarithmic signal at a free clock. Folded optical paths retain a mirror response that gives two NAND power readings in linear geometric optics. Amplification, control generation and autonomous reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -4618,6 +4618,238 @@ probe energies of order $E_*$ and an evolution including their
 gravity. The two supplied readouts are not two autonomous gates.
 Replay \code{retarded.py}, \code{forward.py}, \code{spin\_pp.py}
 and \code{paths.py} in \code{experiments/resonance}.
+
+\newpage
+\section{A finite source and a falling clock}
+
+A large delay of a ray in a particular coordinate system can disappear
+from the measurement. We calculate the clock and mirror response as well
+as the light travel time. Here the signal is carried by the gravitational
+field of a prescribed decay. We work to first order in $G$ with the
+retarded harmonic equation [41, Eqs.\ 1--4] and use geometric optics.
+
+\para{Conservation}
+Write $t$ for $ct$ in metres. At $t=-D+s$, $z=D$, a resting energy
+$2E$ turns into two pulses of energy $E$ in directions $\pm z$.
+At $t=D+s$ they reach stationary targets at $3D$ and $-D$. A target
+of rest energy $M>0$ leaves with energy $M+E$, momentum times $c$
+equal to $\pm E$ and squared rest energy $M^2+2ME$. Continue the
+outgoing timelike segments. On each segment the stress is
+$P^\mu P^\nu/P^0$ times the spatial point measure on the trajectory,
+with $P$ in energy units. Distributional divergence gives the four-momentum
+at creation and its negative at termination. The vertices balance.
+Mixing translated copies with positive weights preserves conservation.
+
+Compare with retaining $2E$ at rest. The static source and detector
+background cancels in the difference at this order. Absorption is
+to the future of the entire experiment. The target recoil is necessary
+for the global stress even though its signal has yet to arrive.
+
+\para{Retarded response}
+For a source at transverse $q$, write
+\[
+ A=4GE/c^4,\quad a=D-z,\quad w=t+D-s,\quad
+ d=|x-q|,\quad R=\sqrt{a^2+d^2}.
+\]
+The metric change vanishes before $w=R$. After the front and
+before absorption its nonzero entries are
+\begin{align*}
+ h_{tt}/A=h_{zz}/A&=(w-a)^{-1}+(w+a)^{-1}-R^{-1},\\
+ h_{tz}/A&=(w-a)^{-1}-(w+a)^{-1},\qquad
+ h_{xx}/A=h_{yy}/A=-R^{-1}.
+\end{align*}
+Indeed the retarded distance times the angular factor
+$1-n\cdot v$ on the two null lines is $w\mp a$. Trace reversal of
+the removed rest stress contributes $-1/R$ to each diagonal.
+
+\para{Observable delay}
+Take an incident plane phase $k(z-t)$ in the common past.
+Evaluate $w,a$ at the unperturbed event $(T,Z)$ of a free clock
+initially at rest. Put $L_\mp=\log[(w\mp a)/(R\mp a)]$.
+On the ray $w+a$ is constant. At entry $w-a=d^2/(w+a)$.
+Integrating $(h_{tt}+h_{zz}+2h_{tz})/(2A)$ along $z$ gives $L_-$.
+But fixed proper time requires both
+\[
+ \frac{\delta t}A=\frac{L_-+L_+-(w-R)/R}{2},\qquad
+ \frac{\delta z}A=\frac{L_+-L_-}{2}-\frac{a(w^2-R^2)}{4R^3}.
+\]
+These follow by integrating $h_{tt}/2$ and integrating
+$\partial_z h_{tt}/2-\partial_t h_{tz}$ twice, including the derivative
+of the moving front. All logarithms cancel in the measured delay
+\[
+ L_-+(\delta z-\delta t)/A=(w-R)/(2R)-a(w^2-R^2)/(4R^3).
+\]
+
+\newpage
+\section{Fold the light toward one detector}
+
+At $D=100$ m, $s=0$ and $T=Z=10$ m the absolute difference at
+impacts 1 and 4 m changes from $2.77213$ for the coordinate ray to
+$0.000239$ for the clocks, in units of $A$. A separate check convolves
+the metric with a smooth pulse of half-width $0.25$ m, differences
+the connection and integrates the motion. With 160 quadrature nodes
+and 1 mm stencil spacing the maximum component discrepancy for
+impacts 1, 2 and 4 m is below $7\cdot10^{-11}$ in units of $A/4$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.84,thick]
+\draw[sea,fill=sea!12] (0,0) circle (.22);
+\foreach \ang/\rad/\label in {0/2.1/1,120/2.5/1.5752,240/3/4}{
+\draw[ink,->] (\ang:\rad) -- (\ang:.3);
+\fill[clay] (\ang:\rad) circle (.09);
+\node at (\ang:\rad) [above right] {\small \label\,m};}
+\node[align=left,anchor=west,text width=5.6cm] at (3,-.1)
+{\small View along the incident beams. Each mirror sends light
+inward. Distinct azimuths keep the paths separate up to the central
+receiver. The annular control clears the detector. Distances are schematic.};
+\end{tikzpicture}
+\end{center}
+
+Let a freely falling mirror at $be$ reflect inward along $-e$.
+At central arrival label $T$ the nominal reflection time is $T-b$,
+so use $w=T-b+D-s$ at the mirror. Write $p=b-q\cdot e$,
+$h^2=a^2+|q|^2-(q\cdot e)^2$, $d=|be-q|$ and $R^2=a^2+d^2$.
+The transverse impulse follows by differentiating the time integral
+of $h_{tt}$ along $e$. It gives
+\[
+ \delta b/A=-p(w-R)/d^2+p(w^2-R^2)/(4R^3).
+\]
+The return integral is
+\[
+ \tfrac12\log\frac{(w+b)^2-a^2}{w^2-a^2}-J,\qquad
+ J=\operatorname{arsinh}(p/h)+\operatorname{arsinh}((b-p)/h).
+\]
+The variation at a specular reflection adds $\delta z+\delta b$
+from the difference of the incoming and outgoing unit directions.
+Combining both integrals and this variation, discard the common
+$\frac12\log[(w+b)^2-a^2]$ in metre units. The relative delay is
+\[
+ F=-\log(d/1\,{\rm m})-J-\frac{p(w-R)}{d^2}
+                 +\frac{(p-a)(w^2-R^2)}{4R^3}.
+\]
+Gauge endpoint terms of the two ray integrals at the mirror cancel
+the transformation of its displacement. The final clock lapse is
+common. Its transverse motion vanishes for a circular source at
+each depth and emission time. A point pulse on axis would hit this
+clock. Use a smooth annulus with inner and outer radii 25 and 50 mm.
+The axial pencil serves only to calibrate differences. Assume fixed
+reflection phase, static path compensation and ideal mode collection.
+
+\newpage
+\section{Phase tolerances for a hollow emitter}
+
+At $T=14$, $Z=10$, $D=100$, $s=0$ in metres the axial calibration is
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$b$ in m & $F$ & relative phase per active unit\\
+\midrule
+1 & $-23.14800237$ & $0$\\
+1.5751970194 & $-14.83683298$ & $\simeq 2\pi/3$\\
+4 & $-6.52566359$ & $4\pi/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Integer square root enclosures and the series
+$\log x=2\sum_{j\ge0}r^{2j+1}/(2j+1)$, $r=(x-1)/(x+1)$,
+with 40 terms and a geometric tail give
+$16.62233878<B<16.62233879$ for the span and midpoint error
+below $3\cdot10^{-9}$. Choose $kA=4\pi/(3B)$ at 1064 nm. Thus
+\[
+ E=\lambda c^4/(6GB)=1.29115\cdot10^{36}\ {\rm J},\qquad
+ A=42.67\ {\rm nm}.
+\]
+Each active control emits $2E$, equivalent to $2.87\cdot10^{19}$ kg.
+For a 0.2 mm interval at fixed $D$ the duration is 0.667 ps and
+mean power $3.87\cdot10^{48}$ W. The absorber flight is 667 ns.
+Choosing $M=E$ per target adds $2E$ in resting targets. The ratio
+$A/(25\,{\rm mm})$ is $1.7\cdot10^{-6}$ per control. This gross
+compactness estimate cannot exclude collapse.
+
+\para{Finite extent}
+Allow $|D-100|\le.001$ and $|T-14-s|\le.001$ m. This covers
+$|s|\le.0001$ and a readout within about 3 ps of the design instant.
+Write
+\[
+ -p(w-R)/d^2=-(T+Z-s-b)p/d^2+p/(R+a).
+\]
+By the harmonic mean value property the circular averages of
+$\log d$ and $p/d^2$ are $\log b$ and $1/b$ respectively, the
+second by differentiation. The timing error costs at most .001.
+Changes of $p,R,w$ from calibration are bounded by .05, .051 and
+.002 m. Use $89<a\le R<91$, $|p-a|<91$, $0<w^2-R^2<5200$
+and change in this square difference below 10. The remaining
+variations are bounded by
+\begin{align*}
+ |\Delta[p/(R+a)]|&\le .05/178+4(.052)/178^2,\\
+ |\Delta J|&\le 4(.051)/89^2,\\
+ \left|\Delta\frac{(p-a)(w^2-R^2)}{4R^3}\right|
+ &\le\frac{.051(5200)+91(10)}{4(89)^3}
+       +\frac{3(91)(5200)(.051)}{4(89)^4}.
+\end{align*}
+The middle inequality integrates the gradient bound for inverse
+distance along the return. The sum including timing is below .0021.
+Up to 2.1 active units the phase error per path, modulo common phase,
+is below .0012 rad including midpoint error. This is a bound within
+linear geometric optics. It excludes hardware and nonlinear errors.
+
+\newpage
+\section{Two equal powers and a recoverable phase}
+
+Feed one equal-amplitude triplet into the three-point Fourier combiner.
+For total control level $n$ write $\theta=2\pi n/3$ and
+$\alpha_j=\theta-2\pi j/3$. Exact arithmetic phases give
+\[
+ x_j=e^{i\alpha_j}(1+2\cos\alpha_j)/3,\qquad
+ y_\pm=(x_0\pm i e^{2\pi i/3}x_1)/\sqrt2,\qquad y_2=x_2.
+\]
+The last coupler uses a fixed phase and a balanced sum and difference.
+Removing $e^{i\theta}$ leaves two terms in quadrature at every $n$.
+Hence $2|y_\pm|^2=1-|x_2|^2$. The bright fields agree at count
+zero and have opposite signs at count one. Undoing the coupler
+recovers that history. Separate source records are still needed
+for 01 and 10.
+
+\para{Margins}
+False levels in $[0,.05]$ and true levels in $[.95,1.05]$ put $n$
+within .1 of its integer. Removing a common phase, the exact-step
+input vector moves by at most $(2\pi/3)(.1)\sqrt{2/3}$ in norm.
+Its squared projection on the wrong ports is below .030.
+Finite source extent and rounding add at most .0012 to the whole
+norm error. The normalized outputs therefore obey
+\[
+\begin{array}{ll}
+ 11:&2|y_\pm|^2\le 2(\sqrt{.030/2}+.0012)^2<.031,\\
+ 00,01,10:&2|y_\pm|^2\ge 2(\sqrt{.970/2}-.0012)^2>.96 .
+\end{array}
+\]
+The upper bound is $2(1/\sqrt2+.0012)^2<1.01$ in units of
+half the supplied power. These are readings within the window.
+At $T=20$ m the wrong fraction at 11 is about .62. The outer
+relative phase drifts at 9.02 MHz per active control at the
+nominal reading. Full pulse fluence and mode overlap require
+separate analysis.
+
+\para{Energy test}
+For a probe with useful energy $W$ and passive conversion efficiency
+$\eta$, two literal child controls require $\eta W\ge4E$, even before
+accounting for the dark port or temporal mismatch. This is at least
+$5.16\cdot10^{36}$ J for unit efficiency. Such a probe requires a
+gravity calculation including its own stress. A preloaded child
+would need a physical trigger. Neither the optical paths nor their
+external power are generated by this gravitational response.
+
+\para{Bench control}
+At 10 kHz use two coherent voltage channels for $x_0,x_1$.
+A first-order all-pass with 10 nF and $5.94$ k$\Omega$ supplies
+approximately $-150^\circ$, equivalent to $210^\circ$. Follow it
+with normalized sum and difference amplifiers. Bypassing the
+phase shift at $n=.1$ predicts only .862 on one output in
+half-power units. This tests the coupler alone.
+Replay \code{emission.py} and \code{clock\_check.py} under
+\code{experiments/resonance}. The Lean file \code{Emission.lean}
+checks algebraic identities, leaving the optical and gravitational
+hypotheses explicit.
 
 \newpage
 \section*{Reproducing the calculations}

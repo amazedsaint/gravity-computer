@@ -96,6 +96,8 @@ jobs:
           docker run --rm --network none gravity-replay python3 experiments/resonance/forward.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/spin_pp.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/paths.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/emission.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/clock_check.py
           docker run --rm --network none gravity-replay python3 experiments/relay/vector_bound.py
           docker run --rm --network none gravity-replay python3 experiments/relay/fork.py --refine
           docker run --rm --network none gravity-replay python3 experiments/relay/two_modes.py

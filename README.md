@@ -6,6 +6,14 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## What changes when the source and receiver can move?
+
+A conserved emitter sends two opposite pulses. A freely falling clock cancels the logarithmic part of the incoming ray delay. Fold the paths with three falling mirrors and the mirror motion produces a measurable phase in linear geometric optics. One supplied optical probe then gives two NAND power readings with a fixed phase trim. The relative phase records whether zero or one control was active.
+
+**Power is still missing.** At 1064 nm this geometry needs 2.58 × 10³⁶ J per active control. Two children powered solely by the probe would need at least twice that between them, even with perfect conversion. No autonomous trigger is established.
+
+[Try the timing and phase controls](examples/emission.html) · [Read the finite-source analysis](docs/Emission.md) · [Build the voltage test](docs/Emission.md#smallest-bench-test) · [Check the data](results/emission.txt)
+
 ## Can gravity change a phase enough to read NAND?
 
 **Yes in a prescribed null-matter spacetime with externally supplied probes and optical combiners.** Two independently supplied triplets of paths register NAND for control levels with 5% errors. At 1064 nm and radii from 1 to 4 m, one active control needs 7.74 × 10³⁶ J in this model. Two different ports represent true. We have no physical process that feeds those modes back as fresh control pulses.
