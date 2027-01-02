@@ -122,6 +122,10 @@ Without the phase trim a simple sum puts only 0.862 of a half-power unit on one 
 
 Suppose the probe supplies W joules in a useful window, collection and conversion efficiency is η ≤ 1 and no fresh energy is used. At an equal split each output can supply at most ηW/2. A child must release 2E for one active control, hence W ≥ 4E/η for two. At unit efficiency this is 5.16 × 10³⁶ J. A probe on that scale needs a coupled stress calculation. A preloaded child needs a derived trigger. No process here converts an inward optical mode to two axial pulses, maintains timing, restores the carrier or pays the reset cost. The passive fork has no power gain.
 
+## How does an optical child receive the pulse?
+
+The [finite-packet model](Impulse.md) splits every Fourier port and uses separate force spots. Radiation pressure records a signed energy difference in a slower oscillator, which an external optical pump reads. This arrangement has an explicit arrival window. It still needs an independent source for the gravitational inputs.
+
 ## Smallest bench test
 
 Test the final coupler before building the [three-path voltage decoder](PhaseReadout.md). Use a common-clock two-channel generator at 10 kHz. For each n program x₀ and x₁ as complex peak voltages with 1 V per unit amplitude. A first-order all-pass (1−iωRC)/(1+iωRC) with C = 10 nF and R near 5.94 kΩ gives −150°, equivalent to 210°. Trim the measured phase. Use two buffered sum and difference stages with 0.7071 gain per input, 0.1% ratios, ±5 V rails and a unity-stable amplifier with at least 10 MHz gain bandwidth. Budget USD 20–60 in parts excluding instruments. Keep both loads above 10 kΩ.
