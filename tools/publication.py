@@ -149,7 +149,21 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'transfer':[r'^forward cap constants 124\.27419224 79\.11571571$',
+    checks = {'mount_bounds':[r'^mount shell kg slope 4\.173607806 1066\.748795$',
+                              r'^rotor ballast inertia mass torque 0\.00268 0\.48631604 0\.599121911$',
+                              r'^mount neutral held gap velocity .* 0\.7086666486 4\.04951011$',
+                              r'^mount thermal rate speed risk .* 2\.272424417e-23$',
+                              r'^dither 0\.1 1\.0 0\.005 1\.13347871 0\.0870217069 ',
+                              r'^dither 1e-05 0\.02 0\.005 1183\.70045 90\.8774316 '],
+              'mounts':[r'^mount trial 100 1 0\.125 1 1 0 0 ',
+                        r'^mount trial 100 1 0\.125 0 1 36 36 ',
+                        r'^mount trial 1 0\.02 0\.125 1 1 0 80 12\.17\d+ 0\.01776655 ',
+                        r'^mount trial 0\.3 0\.02 0\.125 1 1 36 80 ',
+                        r'^mount trial 2 0\.02 0\.125 1 1 0 0 '],
+              'bright':[r'^bright scaled shell interval 32 3350900294161 3350900294162 ',
+                        r'^bright doubling 2048 0\.6931424977$',
+                        r'^bright SI 30000000\.0 1\.131756312 1\.433613685e-29 1\.24769494e-28$'],
+              'transfer':[r'^forward cap constants 124\.27419224 79\.11571571$',
                           r'^forward width energy gain floor 0\.002 1\.446253587e-34 3\.994748902e-29 7\.164405249e\+47$',
                           r'^quartet gap vertex exchange -32000000/64000011999999 16000008000001/4000000 -32000008/15999999$',
                           r'^forward symbol ceilings 3\.994748902e-29 4\.612738708e-29$',
@@ -207,7 +221,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK line 35 212 58\.882154 4\.8336e-21$',r'^SDK forward 1\.44625e-34 3\.99475e-29$',
+              'sdk':[r'^SDK dither 0\.087021707 90\.877432$',r'^SDK bright 1\.4336137e-29 1\.2476949e-28$',
+                     r'^SDK line 35 212 58\.882154 4\.8336e-21$',r'^SDK forward 1\.44625e-34 3\.99475e-29$',
                      r'^SDK crossings 2\.3569e-63 5\.89521e\+50$',r'^SDK read 10\.415396 9\.869672$',
                      r'^SDK tree terminal 2\.4378e-55$',r'^SDK shutter ppm 8\.163199$',
                      r'^SDK budget terminal 7\.84434e-74$',r'^SDK sample single paired -2\.303923 12\.830070$',
@@ -393,6 +408,39 @@ def evidence():
                 ('3.995 × 10⁻²⁹' in page or r'3.995\cdot10^{-29}' in page) and
                 ('4.613 × 10⁻²⁹' in page or r'4.613\cdot10^{-29}' in page),
                 'Review energy interference and angular transfer.')
+    mounts = (ROOT/'docs/Mounts.md').read_text()
+    lab = (ROOT/'examples/mounts.html').read_text()
+    bright = (ROOT/'docs/Bright.md').read_text()
+    for source in ((ROOT/'results/mounts.txt').read_text(),replay):
+        rows = [r.split()[2:] for r in source.splitlines() if r.startswith('mount word ')]
+        require(len(rows)==16,'Check all sixteen mechanical input settings.')
+        for i,row in enumerate(rows):
+            require(len(row)==11 and row[0]==f'{i:04b}','Check the mechanical input order.')
+            a,b,c,d = map(int,row[0])
+            parent = 1-a*b
+            left,right = 1-parent*c,1-parent*d
+            targets = (parent,left,right,1-left,1-right)
+            require(min(map(float,row[1:6]))>10.41539 and
+                    all(abs(float(x)-(2*y-1)*.392699082)<.001 for x,y in zip(row[6:],targets)),
+                    'Check the latch and absolute angle at every load.')
+        for rate,limit in [(100,.001366),(1,.005573)]:
+            step = re.search(rf'^mount refinement {rate} 0\.125 (\S+)',source,re.M)
+            require(step and float(step[1])<limit,'Review the mount time step.')
+    for label,signs,misses in [('Nominal',0,0),('Gravity off',36,36),('Soft',0,80)]:
+        require(f'| {signs} | {misses} |' in mounts and f'& {signs} & {misses} &' in paper
+                and f'<td>{label}</td><td>{signs}</td><td>{misses}</td>' in lab,
+                'Review sign errors separately from the reusable angle test.')
+    for page in (mounts,paper):
+        require(all(x in page for x in ('4.1736','0.60','0.7086','0.005573')),
+                'Review mount inertia, ballast torque, margin and refinement.')
+    for page in (mounts,paper,guide,sdk):
+        require('0.087022' in page,'Review the mechanical transfer at five millihertz.')
+    for page in (bright,paper,guide):
+        require('3.350900294161' in page and '3.350900294162' in page,
+                'Review the angular response interval.')
+    for page in (bright,paper,guide,sdk):
+        require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
+                'Review the bound relative to the translated pump difference.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
@@ -400,7 +448,8 @@ def evidence():
                  'gravity-computer budget --json','gravity-computer sample --single',
                  'gravity-computer tree --json','gravity-computer shutter',
                  'gravity-computer crossings --json','gravity-computer read',
-                 'gravity-computer line --words 2 --json','gravity-computer forward'):
+                 'gravity-computer line --words 2 --json','gravity-computer forward',
+                 'gravity-computer dither --json','gravity-computer bright'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

@@ -83,4 +83,4 @@ For fixed h the first coefficient inside brackets is at most U. A weak pump acti
 
 Since 4−3(4x−3x²)=(2−3x)², the new factor is at most 2/√3. Integrate along the segment, then use orthogonality to select the weaker output. At 2.862 × 10¹⁹ J total per word and 900 Hz the ratio of the smaller output separation to the joint incident separation is below 3.995 × 10⁻²⁹ for a fixed probe and 4.613 × 10⁻²⁹ when both beams vary. The SDK function [forward_symbols](../SDK.md#distinguish-deflection-from-energy-transfer) uses these two budgets.
 
-This argument leaves open a receiver already illuminated by the incident probe, other signed terms, higher orders and nonlinear backreaction. In a bright channel the relevant experiment is a phase comparison against a specified reference, with both words propagated through the full interaction.
+For an [illuminated receiver](Bright.md), translating the pump between words gives a finite difference through zero transfer. That calculation uses a common reference frame. Other signed terms, higher orders, physical phase references and nonlinear backreaction remain open.

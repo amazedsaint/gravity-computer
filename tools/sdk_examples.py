@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter, crossings, read_margin, line_budget, forward_bound
+from gravity_computer import add, balance, wave, packet, from_energy, sample, wave_tree, shutter, crossings, read_margin, line_budget, forward_bound, bright, dither
 
 run = add(5,3)
 print('SDK sum',run.bits(),len(run.trace.gates),len(run.trace.recover()),run.energy.residual)
@@ -29,3 +29,6 @@ line = line_budget()
 print('SDK line %d %d %.6f %.6g'%(line.wheels,line.writes,line.hours,line.guard_risk))
 forward = forward_bound()
 print('SDK forward %.6g %.6g'%(forward.relative_energy,forward.smaller_gain))
+
+print('SDK dither %.8g %.8g'%(dither().leakage_nrad,dither(stiffness=1e-5,damping=.02).leakage_nrad))
+print('SDK bright %.8g %.8g'%(bright().probe_ratio,bright().signal_ratio))

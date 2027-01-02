@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import line_budget, forward_bound
+from . import dither, bright, line_budget, forward_bound
 from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
@@ -68,7 +68,20 @@ def main(argv=None):
     probe.add_argument('--pump-j', type=float, default=2.862e19)
     probe.add_argument('--frequency-hz', type=float, default=900.)
     probe.add_argument('--radius', type=float, default=.002)
-    for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe):
+    mount = cmds.add_parser('dither', help='predict mechanical leakage to a neighboring receiver')
+    mount.add_argument('--frequency-hz', type=float, default=.005)
+    mount.add_argument('--stiffness', type=float, default=.1, help='ground spring in N m/rad')
+    mount.add_argument('--damping', type=float, default=1.)
+    mount.add_argument('--rate', type=float, default=1.0001)
+    mount.add_argument('--drive', type=float, default=.39269908169872414, help='peak command in rad')
+    lit = cmds.add_parser('bright', help='bound cubic symbol transfer into illuminated receivers')
+    lit.add_argument('--shift-m', type=float, default=3e7)
+    lit.add_argument('--pump-j', type=float, default=1.431e19)
+    lit.add_argument('--probe-j', type=float, default=1.431e19)
+    lit.add_argument('--frequency-hz', type=float, default=900.)
+    lit.add_argument('--radius', type=float, default=.002)
+    for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read, line, probe,
+                mount, lit):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -81,6 +94,16 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'dither':
+            response = dither(**args)
+            data = asdict(response)
+            summary = (f"Neighbor plate {response.plate_urad:.6g} urad, "
+                       f"differential leakage {response.leakage_nrad:.6g} nrad without gravity")
+        elif mode == 'bright':
+            result = bright(**args)
+            data = asdict(result)
+            summary = (f"Smaller cubic change at most {result.probe_ratio:.6g} of the probe norm, "
+                       f"{result.signal_ratio:.6g} of the pump difference")
         elif mode == 'line':
             budget = line_budget(**args)
             data = asdict(budget)

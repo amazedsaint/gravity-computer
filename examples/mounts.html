@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What reaches the neighbor?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f1e9;color:#143b44;font:16px/1.5 system-ui,sans-serif;max-width:1140px;padding:clamp(16px,4vw,52px)}
+header p{max-width:760px}
+h1,h2{margin:10px 0;font:normal clamp(32px,4.1vw,52px)/1.08 Georgia,serif;letter-spacing:-.027em}
+h2{font-size:30px}p{margin:9px 0 16px}
+small{letter-spacing:.12em;font-size:13px;color:#006e70;font-weight:700;text-transform:uppercase}
+article{min-width:0;background:#fffef9;padding:clamp(16px,2vw,25px);border-top:4px solid #007375}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article+article{border-color:#b94b26}label,aside{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+input{width:100%;margin:8px 0 16px;accent-color:#007375}
+article+article input{accent-color:#b94b26}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a2afac;background:transparent;color:#143b44;border-radius:22px;padding:6px 12px;margin:2px}
+button:hover{background:#e4efea}
+output{font:600 15px ui-monospace,monospace}
+svg{width:100%;display:block;margin:10px 0;font:15px system-ui;fill:#143b44}
+aside{border-top:1px solid #d8dfd8;padding:12px 0}
+aside output{font-size:19px;color:#006c6c}
+#verdict,#meaning{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #d8dfd8}td:last-child,th:last-child{text-align:right}
+footer{max-width:840px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside output{font-size:16px}}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; Two signal tests</small>
+<h1>What reaches the neighbor?</h1>
+<p>In a row of balances, a support spring can carry a false signal. With two gravitational beams, the desired signal can be lost in a bright field. In both experiments, watch what changes when the source moves.</p></header>
+<section>
+<article>
+<small>01 &nbsp; Mechanical calibration</small>
+<h2>Drive the center</h2>
+<svg viewBox="0 0 420 78" role="img" aria-label="Seven mounts joined by springs. Drive the middle and measure the next.">
+<path stroke="#799995" stroke-width="3" d="M30 50H390"/>
+<g fill="#f4f1e9" stroke="#006e70" stroke-width="2">
+<circle cx="30" cy="50" r="20"/><circle cx="90" cy="50" r="20"/><circle cx="150" cy="50" r="20"/>
+<circle cx="210" cy="50" r="20" fill="#006e70"/><circle cx="270" cy="50" r="20" fill="#e7a78a"/>
+<circle cx="330" cy="50" r="20"/><circle cx="390" cy="50" r="20"/></g>
+<g text-anchor="middle"><text x="210" y="20">Drive</text><text x="270" y="20">Read</text></g>
+<path d="M198 57l24 -14" stroke="white" stroke-width="4"/><path d="M258 50h24" stroke="#143b44" stroke-width="4"/>
+</svg>
+<p>A motor applies a sinusoidal torque equivalent to a peak twist of π/8 rad. The dummy wheels exert no changing gravitational torque. How much does the neighboring mount turn?</p>
+<button id="nominal">Nominal</button><button id="soft">Soft suspension</button>
+<p id="support"></p>
+<label for="frequency">Drive frequency <output id="hz"></output></label>
+<input type="range" id="frequency" min="1" max="100" value="5">
+<label for="rate">Reference detuning <output id="ppm"></output></label>
+<input type="range" id="rate" min="-100" max="100" value="100">
+<aside>Neighboring mount <output id="plate"></output></aside>
+<aside>Wheel minus reference <output id="leak"></output></aside>
+<p>Set detuning to zero. The two mirrors now follow the same motion, so the difference vanishes even as the support turns.</p>
+<small>Separate simulation &nbsp; / &nbsp; 80 writes</small>
+<table>
+<thead><tr><th>Setup</th><th>Wrong signs</th><th>Missed levels</th></tr></thead>
+<tbody><tr><td>Nominal</td><td>0</td><td>0</td></tr>
+<tr><td>Gravity off</td><td>36</td><td>36</td></tr>
+<tr><td>Soft</td><td>0</td><td>80</td></tr></tbody></table>
+<p>Five writes for each of 16 input words. Soft supports preserve every sign while missing every target angle by more than 0.001 rad. These recorded trials include clock transitions. The sliders describe only the steady sinusoidal test.</p>
+</article>
+<article>
+<small style="color:#a13b15">02 &nbsp; Gravitational waves</small>
+<h2>Move the pump</h2>
+<svg viewBox="0 0 420 78" role="img" aria-label="Two pump positions compared with the same opposing probe. The diagram compresses distance.">
+<g stroke-width="3" fill="none">
+<path d="M15 22h154l-9 -7m9 7l-9 7" stroke="#b94b26" stroke-dasharray="4 3"/>
+<path id="shifted" d="M15 22h154l-9 -7m9 7l-9 7" stroke="#b94b26"/>
+<path d="M400 40H236l10 -7m-10 7l10 7" stroke="#006e70"/></g>
+<text x="18" y="15">Pump</text><text x="308" y="32">Probe</text>
+</svg>
+<p>Keep a probe in both receiving modes. Shift an opposing pump sideways. Compare the two probe fields using the same clock. Each beam carries 1.431 × 10¹⁹ J at fractional radius 0.002.</p>
+<button id="zero">No shift</button><button id="reset">30,000 km</button><button id="far">300,000 km</button>
+<p>Displacement in inverse widths &nbsp; <output id="widths"></output></p>
+<label for="km">Pump shift <output id="distance"></output></label>
+<input type="range" id="km" min="0" max="300000" step="1000" value="30000">
+<label for="carrier">Carrier frequency <output id="tone"></output></label>
+<input type="range" id="carrier" min="100" max="2000" step="10" value="900">
+<aside>Change / probe <output id="probe"></output></aside>
+<aside>Change / pump difference <output id="signal"></output></aside>
+<p id="meaning"></p>
+<small style="color:#a13b15">How to read the ratios</small>
+<p>Both numbers bound the smaller of two orthogonal output changes in field norm. The first compares it with the entire gravitational probe. The second compares it with the part of the pump carrying the message. Copying that difference to both receivers needs the second ratio to reach at least one.</p>
+<p>Near forward scattering gives a common phase term that cancels in this comparison. The bounds cover one cubic interaction in vacuum. They omit the source of the shift and higher orders.</p>
+</article>
+</section>
+<footer>Both panels compute model predictions offline. Neither reports a laboratory measurement.</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), show=(id,v)=>el(id).textContent=v;
+const {PI,sqrt,log,hypot}=Math;
+const add=([a,b],[c,d])=>[a+c,b+d], scale=(x,[a,b])=>[x*a,x*b],
+ mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c], inv=([a,b])=>scale(1/(a*a+b*b),[a,-b]);
+let soft=false;
+function drive(){
+ const f=+el('frequency').value, ppm=+el('rate').value;
+ const x=2*PI*f*.001*sqrt(2300), w=soft?1:100, damping=soft ? .02 : 1, k=w*w/20;
+ const response=t=>scale(-x*x,inv(mul([t,x],[t,x])));
+ const c=response(1), r=response(1+ppm*1e-6);
+ const z=add([w*w-x*x*(2+2/23),2*damping*w*x],scale(x*x,add(c,scale(2/23,r))));
+ let end=add(z,[k,0]);
+ for(let i=0;i<2;i++)end=add(add(z,[2*k,0]),scale(-k*k,inv(end)));
+ const center=add(add(z,[2*k,0]),scale(-2*k*k,inv(end)));
+ const neighbor=scale(-k*PI/8,mul(c,inv(mul(center,end))));
+ show('support',soft?'0.00001 N m/rad · 2% of critical damping':'0.1 N m/rad · critical damping');
+ show('hz',f+' mHz');show('ppm',ppm+' ppm');
+ show('plate',(1e6*hypot(...neighbor)).toPrecision(6)+' µrad');
+ show('leak',(1e9*hypot(...neighbor)*hypot(...add(r,scale(-1,c)))).toPrecision(6)+' nrad');
+}
+function beam(){
+ const km=+el('km').value,f=+el('carrier').value,r=.002,a=1-r*r,c=299792458;
+ const y=r*km*1000*2*PI*f/c,z=y*sqrt(2/(1+sqrt(a)))*(1+r)/sqrt(a);
+ const j=z<=2?z:2+2*log(z/2);
+ const energy=PI*c**5/(2*6.67430e-11*f), factor=8*PI**2*(1+r)/sqrt(2)*1.431e19/energy;
+ show('widths',y.toFixed(3));show('distance',km.toLocaleString('en-US')+' km');show('tone',f+' Hz');
+ show('probe',(factor*j/a**2).toExponential(6));
+ show('signal',km?(factor/a*(PI**2+2*log(Math.max(1,2*y/PI)))).toExponential(6):'undefined');
+ el('shifted').setAttribute('transform','translate(0 '+44*sqrt(km/300000)+')');
+ show('meaning',km?'The weaker change falls short of a reusable copy in this channel.':'The fields agree. With no input difference, the second ratio would divide zero by zero.');
+}
+el('nominal').onclick=()=>{soft=false;drive()};
+el('soft').onclick=()=>{soft=true;drive()};
+for(const [id,v] of [['zero',0],['reset',30000],['far',300000]])el(id).onclick=()=>{el('km').value=v;beam()};
+el('frequency').oninput=el('rate').oninput=drive;
+el('km').oninput=el('carrier').oninput=beam;
+drive();beam();
+</script>
+</html>

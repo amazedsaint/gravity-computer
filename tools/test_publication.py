@@ -110,6 +110,24 @@ class PublicationTests(unittest.TestCase):
     def test_probe_difference(self):
         self.changed_text('SDK.md','4.613 × 10⁻²⁹','4.613 × 10⁻²⁰',pub.evidence)
 
+    def test_wrong_load_angle(self):
+        self.changed_text('results/mounts.txt','-0.3926769468','0.3926769468',pub.evidence)
+
+    def test_soft_levels(self):
+        self.changed_text('examples/mounts.html','<td>80</td>','<td>0</td>',pub.evidence)
+
+    def test_dither_leakage(self):
+        self.changed_text('docs/Mounts.md','0.087022','0.87022',pub.evidence)
+
+    def test_ballast(self):
+        self.changed_text('results/mount_bounds.txt','0.599121911','5.99121911',pub.evidence)
+
+    def test_angular_integral(self):
+        self.changed_text('results/bright.txt','3350900294161','3350900294160',pub.evidence)
+
+    def test_illuminated_port(self):
+        self.changed_text('SDK.md','1.248 × 10⁻²⁸','1.248 × 10⁻²⁶',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

@@ -62,13 +62,17 @@ Turn gravity off. **The display still reads 16.** The local bias and clock give 
 
 The [35-wheel calculation](docs/Carry.md) integrates motion and voltage through 108,544 writes. The end hubs are 8.5 m apart and the moving masses total 70 kg. One addition takes 58.88 hours including preparation and clearing. Mechanical work is about 381 µJ. A 10 µW optical probe at every station would use 74.2 J in that time, before electrical losses. These figures assume fixed supports.
 
+The extra labels serve a purpose. Three input pairs give the same NAND answer. A reversible interaction must leave enough information elsewhere to tell those pairs apart. The [512 final records](results/carry.csv) recover both operands and the incoming carry before clearing. Preserving a physical history through reset remains an engineering problem.
+
 ### Can we use the same line twice?
 
 Give each wheel a spherical reference and put the whole line on a support that can turn. The tips and references now weigh 140 kg. Clear the drives after 15 + 0 + 1, keep all the motion and load 3 + 5. The [moving line](docs/Line.md) displays 16 and 8. Both records match and all 424 writes pass in this simulation at 300 K. Removing gravity spoils 156 writes. Delaying part of the optical readout by 100 microseconds under timed flashes spoils 324.
 
 [Change the size of the adder](examples/line.html). Doubling the word length more than doubles the inertia needed to turn the line. In the model the frame turns as a rigid body. Before trusting that assumption, drive a short rail and measure how much the supports bend relative to each other.
 
-The extra labels serve a purpose. Three input pairs give the same NAND answer. A reversible interaction must leave enough information elsewhere to tell those pairs apart. The [512 final records](results/carry.csv) recover both operands and the incoming carry before clearing. Preserving a physical history through reset remains an engineering problem.
+### Is the sign enough?
+
+Let each of seven supports turn on its own bearing. Connect neighboring mounts with springs. The [linked mounts](docs/Mounts.md) pass all 80 writes in the nominal simulation. Make the springs soft and reduce damping. All 80 signs still pass, yet every write misses the required angle by more than 0.001 rad. [Drive the center wheel](examples/mounts.html) to see how vibration can reach the next sensor. A dummy load with no rotating mass pattern should expose the mechanical contribution.
 
 ## Could spacetime supply the power too?
 
@@ -90,7 +94,9 @@ What if the pumps make every output bright? Run the experiment twice, changing o
 
 Take one 900 Hz signal and six pumps. Two pumps meet the signal and each receiver brings two more. [Follow the emitted field through both crossings](docs/Crossings.md). At a fractional bandwidth radius of 0.001 and a total pump budget of 2.862 × 10¹⁹ J, the weaker of the two fifth-order responses carries less than 2.357 × 10⁻⁶³ of the signal amplitude norm. The bound holds for every delay. It applies to these directions and these terms in Einstein’s equations. Higher orders remain open.
 
-A bright spot can also appear because a beam turns. In a [nearly head-on encounter](docs/Transfer.md) one pump scatters a probe. The probe may change direction while gaining very little energy. [Halve the bandwidth](examples/line.html) and the bound on the cubic interference in the whole beam falls by four. The ceiling on transfer to two empty angular channels stays the same. What if the bit controls the stronger beam? [Change either input or both](docs/Transfer.md#could-a-weak-signal-steer-a-stronger-probe). Count both beams against a total budget of 2.862 × 10¹⁹ J per word at 900 Hz. For the selected cubic term the weaker output difference is below 4.613 × 10⁻²⁹ of the combined input difference. Receivers already illuminated by the original beam still need a separate test.
+A bright spot can also appear because a beam turns. In a [nearly head-on encounter](docs/Transfer.md) one pump scatters a probe. The probe may change direction while gaining very little energy. [Halve the bandwidth](examples/line.html) and the bound on the cubic interference in the whole beam falls by four. The ceiling on transfer to two empty angular channels stays the same. What if the bit controls the stronger beam? [Change either input or both](docs/Transfer.md#could-a-weak-signal-steer-a-stronger-probe). Count both beams against a total budget of 2.862 × 10¹⁹ J per word at 900 Hz. For the selected cubic term the weaker output difference is below 4.613 × 10⁻²⁹ of the combined input difference. Both receiving patches start empty in this calculation.
+
+What if both receivers start bright? Move a pump pulse sideways by 30,000 km while holding a gravitational probe fixed. At 900 Hz, fractional radius 0.002 and the same total energy divided equally, the [weaker outgoing field change](docs/Bright.md) is below 1.248 × 10⁻²⁸ of the pump change in this cubic channel. Comparing the two placements removes a common phase that complicates the absolute field. [Move the pump](examples/mounts.html) to see what this estimate allows.
 
 ## What can we test today?
 
@@ -116,9 +122,11 @@ gravity-computer crossings --json
 gravity-computer read
 gravity-computer line --words 2 --json
 gravity-computer forward
+gravity-computer dither --json
+gravity-computer bright
 ~~~
 
-The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line and forward work without extras.
+The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. Try dither for mechanical leakage and bright for the response to a shifted pump. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line, forward, dither and bright work without extras.
 
 ~~~python
 from gravity_computer import add
