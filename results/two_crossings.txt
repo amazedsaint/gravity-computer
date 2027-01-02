@@ -1,0 +1,8 @@
+two crossings side gap costs -1 3239/12500 116524059 3234227264
+two crossings side gap costs 1 16227/62500 114344247 3074004926
+pair first other retarded level tail regular normalization 23/100 27/100 1/2 0.0046 0.010 0.0013 31000
+crossing radius levels coefficient floor gain 1/1000 20 0.3692344939 5.895206396e+50 2.356900396e-63
+exact coefficient 2953875951/8000000000
+crossing radius levels coefficient floor gain 1/10000 26 4.780771595e-05 5.180851569e+52 3.051665718e-67
+crossing radius levels coefficient floor gain 1/1000000 40 7.01957898e-13 4.27557585e+56 4.48074293e-75
+crossing radius levels coefficient floor gain 1/10000000000 66 1.143381037e-28 3.350075966e+64 7.29843843e-91

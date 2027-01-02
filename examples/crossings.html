@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can both receivers use the signal?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f1e9;color:#143b44;font:16px/1.5 system-ui,sans-serif;max-width:1140px;padding:clamp(16px,4vw,52px)}
+header p{max-width:760px}
+h1,h2{margin:10px 0;font:normal clamp(32px,4.1vw,52px)/1.08 Georgia,serif;letter-spacing:-.027em}
+h2{font-size:30px}p{margin:9px 0 16px}
+small{letter-spacing:.12em;font-size:13px;color:#006e70;font-weight:700;text-transform:uppercase}
+article{min-width:0;background:#fffef9;padding:clamp(16px,2vw,25px);border-top:4px solid #007375}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article+article{border-color:#b94b26}label,aside{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+input{width:100%;margin:8px 0 16px;accent-color:#007375}
+article+article input{accent-color:#b94b26}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a2afac;background:transparent;color:#143b44;border-radius:22px;padding:6px 12px;margin:2px}
+button:hover{background:#e4efea}
+output{font:600 15px ui-monospace,monospace}
+svg{width:100%;display:block;margin:10px 0;font:15px system-ui;fill:#143b44}
+aside{border-top:1px solid #d8dfd8;padding:12px 0}
+aside output{font-size:19px;color:#006c6c}
+#verdict,#meaning{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #d8dfd8}td:last-child,th:last-child{text-align:right}
+footer{max-width:840px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside output{font-size:16px}}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; Two physical tests</small>
+<h1>Can both receivers use the signal?</h1>
+<p>Divide six gravitational pumps between a source and two receivers. Then test a different machine, where moving masses carry the bit and optical detectors read it.</p></header>
+<section>
+<article>
+<small>Vacuum radiation</small>
+<h2>Divide the pump energy</h2>
+<p>The parent generates a wave. Two fresh pairs of pumps interact with that field. Keep the local pairs equally funded and change how much the parent gets.</p>
+<svg viewBox="0 0 410 144" role="img" aria-label="The parent and two receivers share the total energy">
+<path d="M205 47V70H95V94 M205 70H315V94" stroke="#7a9894" stroke-width="2" fill="none"/>
+<g fill="#e4ece8"><rect x="109" width="192" y="4" height="44" rx="6"/><rect x="0" y="94" width="190" height="44" rx="6"/><rect x="220" y="94" width="190" height="44" rx="6"/></g>
+<g stroke-width="4" stroke="#007375"><path id="src"/><path id="left"/><path id="right"/></g>
+<g text-anchor="middle"><text id="parent" x="205" y="30"></text><text id="l" x="95" y="120"></text><text id="r" x="315" y="120"></text></g></svg>
+<label for="share">Shared pump fraction <output id="fraction"></output></label>
+<input type="range" id="share" min="0" max="100" value="50">
+<label for="budget">Combined energy <output id="joules"></output></label>
+<input id="budget" type="range" min="19" max="52" step="any" value="19.456669629423757">
+<label for="band">Fractional radius <output id="rad"></output></label>
+<input id="band" type="range" min="3" max="6" step="1" value="3">
+<div aria-live="polite">
+<aside>Smaller gain ceiling <output id="gain"></output></aside>
+<aside>Unity floor at best split <output id="floor"></output></aside>
+<p id="meaning"></p></div>
+<button id="balanced">Best split</button><button id="huge">Try 10⁵¹ J</button>
+<p>Frequencies are centered at 900 Hz. This bound covers one signed fifth-order response. Approaching the unity floor would require a separate check of spacetime curvature and higher orders.</p>
+</article>
+<article>
+<small style="color:#ad4521">Powered balances</small>
+<h2>Read a moving mirror</h2>
+<p>The clock gives each detector 2 ms of light every 10 ms near the end of a read. Change the timing difference and the pointing allowance per spot.</p>
+<label for="skew">Shutter skew <output id="us"></output></label>
+<input id="skew" type="range" min="0" max="5" step=".1" value=".8">
+<label for="point">Pointing error <output id="nr"></output></label>
+<input id="point" type="range" min="0" max="300" step=".01" value="97.23">
+<svg viewBox="0 0 410 93" role="img" aria-label="Signed latch bound in relation to the required threshold of ten">
+<rect x="15" y="39" width="380" height="9" rx="4" fill="#f1e3d9"/>
+<rect x="205" y="39" width="190" height="9" fill="#c8e6d9"/>
+<path d="M205 27V60" stroke="#143b44" stroke-width="2"/>
+<circle id="dot" cy="43.5" r="9" fill="#b94b26"/>
+<g text-anchor="middle"><text x="15" y="80">8</text><text x="205" y="80">10</text><text x="395" y="80">12</text><text x="205" y="18">Hold threshold</text></g></svg>
+<div aria-live="polite"><aside>Signed latch lower bound <output id="h"></output></aside>
+<p id="verdict"></p></div>
+<button id="good">0.8 µs</button><button id="edge">3 µs</button><button id="reset">Reset pointing</button>
+<p>The calculation assumes a 300 K equilibrium bath, mechanical rates below 5 µrad/s, calibrated detectors, ±2% light variation and ideal photon counting. One voltage unit is 51.7 mV.</p>
+<b>Separate simulations of five writes per word</b>
+<table><thead><tr><th>Conditions</th><th>Missed writes</th></tr></thead><tbody>
+<tr><td>0.8 µs skew</td><td>0 / 80</td></tr>
+<tr><td>Gravity removed</td><td>36 / 80</td></tr>
+<tr><td>100 µs skew</td><td>28 / 80</td></tr>
+</tbody></table>
+<p>These three runs used timed light bursts with no pointing drift. The sliders change the analytic bound above.</p>
+</article>
+</section>
+<footer><b>Where the energy comes from</b>
+<p>In the first experiment the pumps supply the gravitational energy. In the second, local electricity moves the masses after a gravitational pull selects a direction. Both are calculations. A physical test still needs to identify the force and measure the next receiver under load.</p></footer>
+<script>
+const el=id=>document.getElementById(id);
+function wave(){
+ const s=+el('share').value/100, e=10**(+el('budget').value), r=10**(-el('band').value);
+ const n=Math.ceil(Math.log2(.010/(.0184*r)));
+ const c=31000*(117000000*(.0092*n+.010*2**(-n)/r)+3240000000*.0013*r)*r**4;
+ const floor=Math.sqrt(32/c)*Math.PI*299792458**5/(2*6.67430e-11*900);
+ const gain=4*s*(1-s)*(e/floor)**2;
+ el('fraction').value=Math.round(100*s)+'%';
+ el('parent').textContent='Parent '+el('fraction').value;
+ el('l').textContent='Left '+(50*(1-s)).toFixed(1)+'%';
+ el('r').textContent='Right '+(50*(1-s)).toFixed(1)+'%';
+ for(const [id,x,y,width] of [['src',205,46,182*s],['left',95,136,91*(1-s)],['right',315,136,91*(1-s)]]){
+   el(id).setAttribute('d','M'+(x-width/2)+' '+y+'h'+width);
+ }
+ el('joules').value=e.toExponential(3)+' J';
+ el('rad').value=r.toFixed(+el('band').value);
+ el('floor').value=floor.toExponential(5)+' J';
+ el('gain').value=gain.toExponential(5);
+ el('meaning').textContent=gain>=1?'Inconclusive. The inequality permits unity but does not predict it.':gain===0?'A missing pair makes the selected term vanish.':'At least one receiver falls short of the input amplitude in this term.';
+}
+function read(){
+ const skew=+el('skew').value, p=+el('point').value, d=skew/2000+.00008;
+ const eps=.00002+1.00002*d/(49+d);
+ const gap=.695*9.723e-6-2*p*1e-9-5e-6*.0021;
+ const g=12500*.98**2*((157*.983-.112)*gap-2*eps*(1+.112**2))-.990126;
+ const h=g-(21+g)*Math.exp(-9.99);
+ el('h').value=h.toFixed(6);
+ el('us').value=skew.toFixed(1)+' µs';
+ el('nr').value=p.toFixed(2)+' nrad';
+ el('dot').setAttribute('cx',205+(h-10)*95);
+ el('verdict').textContent=h>=10?'The lower bound clears the threshold.':'Inconclusive. The bound no longer guarantees a write.';
+}
+for(const id of ['share','budget','band'])el(id).oninput=wave;
+for(const id of ['skew','point'])el(id).oninput=read;
+el('balanced').onclick=()=>{el('share').value=50;wave()};
+el('huge').onclick=()=>{el('budget').value=51;wave()};
+el('good').onclick=()=>{el('skew').value=.8;read()};
+el('edge').onclick=()=>{el('skew').value=3;read()};
+el('reset').onclick=()=>{el('point').value=97.23;read()};
+wave();read();
+</script>
+</html>

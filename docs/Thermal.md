@@ -60,6 +60,8 @@ This uses the integral lower bound for erf and tan(x) ≥ x on the positive read
 
 For a pair of finite detectors, the same two thermal guards bound the individual spot positions as well as their difference. The [photocurrent calculation](Readout.md) derives the tracking voltage directly for that design. It requires separate evidence for alignment, calibration and amplifier recovery.
 
+The positions alone do not bound the motion during an exposure. The [velocity calculation](Speed.md) follows the mechanical mirrors between samples and tests the resulting shutter error with photon counts.
+
 ## A bound between samples
 
 For the free wheel process, variance is a and the ratio of RMS derivative to RMS angle is √(1+I/10). For the differential process at one site,

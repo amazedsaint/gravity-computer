@@ -8,7 +8,7 @@ For the [unit-frequency geometry](Cubic.md), let r be the lab spatial cap radius
 
     N(A) ≤ C r⁴ ∏ N(aᵢ),       N(a) = ‖ |k₀| a ‖₂.
 
-The constant is independent of r, timing, phase and shape. We do not quantify it. The proof below is analytic. The [compact pulse construction](Cubic.md) gives a matching fourth power at both receivers. The explicit pump budget in that construction uses a separate one-stage inequality.
+The constant is independent of r, timing, phase and shape. The [explicit estimate](Crossings.md) gives a numerical constant with a logarithmic loss in radius. The argument here gives the sharp exponent without a numerical constant. The proof below is analytic. The [compact pulse construction](Cubic.md) gives a matching fourth power at both receivers. The explicit pump budget in that construction uses a separate one-stage inequality.
 
 Test the weighted output with a unit L² spectrum supported within 5r of its center and reflect the test to the opposite sign. The outer 1/k₀ cancels. The resulting integral has six three-dimensional leaf spectra, four conservation deltas and a symbol B + F G, where G is the retarded inverse at the first three leaves. Every other proper inverse has a smooth denominator bounded away from zero. The [exact calculation](../results/cubic_exact.txt) gives strict margins on the closed balls.
 

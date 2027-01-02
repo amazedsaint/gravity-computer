@@ -42,6 +42,8 @@ There is a catch. The two halves have to see the same illumination. [Read them 1
 
 There is also a way to test a beam that flickers irregularly. Open each detector for two milliseconds and measure how closely the two halves agree on when to collect light. [Move one shutter](examples/diffraction.html) and put a short burst at each exposed edge. A delay of 100 microseconds reverses the reading. At 0.8 microseconds the sign survives. The [bench design](docs/Shutter.md) explains how to measure the timing and charge noise.
 
+The wheel turns almost 23 degrees to write. How can it stay still enough to read? Use the [quiet end of the sensing phase](docs/Speed.md). In the mechanical model both mirrors then move less than 10.5 nanoradians over the exposure span under the stated force and thermal guards. With photon noise and timed bursts of light, the simulated receiver makes all 80 writes at 0.8 microseconds of skew. At 100 microseconds it misses 28. [Try changing the alignment](examples/crossings.html).
+
 Even a perfect readout leaves a question. Which force moved the wheel? A separate [electrical imitation](docs/Controls.md) gets every write right with gravity switched off. To test a suspended wheel and reference, first measure drift and vibration. Then add one source. Exchange hidden masses in identical shells, reverse the source, vary the distance and repeat with sham exchanges. The [predicted torque component](docs/Balanced.md#what-to-measure-first) falls from 72.07 to 12.04 piconewton metres in magnitude between 25 and 30 cm.
 
 ## Where a correct sum can hide a broken circuit
@@ -78,7 +80,9 @@ We can also let two crossing pump waves select the signal directly. In [weak wav
 
 A pumped child can send energy back into the wave that drives it. [Connect both children](examples/budget.html) and watch the two link levels rise in the stronger simulation. The [sixteen-wave calculation](docs/Budget.md) also sets a limit on what the pumps can do. For a specified range of weak fields even the strongest child output stays below 0.04% of the incident amplitude norm. The estimate allows depletion and exchange between outputs. It assumes straight rays and a specific set of resonances.
 
-What if the pumps make every output bright? Run the experiment twice, changing only the input. [Follow the difference](docs/Diffraction.md) between the two outgoing waves. In a weak cubic model with diffraction, the difference at each of four terminals is at most 14/51 of the original. Even [a whole generation of receivers](examples/diffraction.html) loses the message as the tree grows. The full Einstein interaction could behave differently. We can bound one of its scattering terms directly. We still need the field that passes through both interactions.
+What if the pumps make every output bright? Run the experiment twice, changing only the input. [Follow the difference](docs/Diffraction.md) between the two outgoing waves. In a weak cubic model with diffraction, the difference at each of four terminals is at most 14/51 of the original. Even [a whole generation of receivers](examples/diffraction.html) loses the message as the tree grows. The full Einstein interaction could behave differently. The next question is what the actual gravitational field delivers while the pumps are still acting.
+
+Take one 900 Hz signal and six pumps. Two pumps meet the signal and each receiver brings two more. [Follow the emitted field through both crossings](docs/Crossings.md). At a fractional bandwidth radius of 0.001 and a total pump budget of 2.862 × 10¹⁹ J, the weaker of the two fifth-order responses carries less than 2.357 × 10⁻⁶³ of the signal amplitude norm. The bound holds for every delay. It applies to these directions and these terms in Einstein’s equations. Higher orders and smaller crossing angles still need separate tests.
 
 ## What can we test today?
 
@@ -100,9 +104,11 @@ gravity-computer budget --json
 gravity-computer sample --single
 gravity-computer tree --json
 gravity-computer shutter
+gravity-computer crossings --json
+gravity-computer read
 ~~~
 
-The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree to bound the difference between two messages and shutter to test the exposure tolerance. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree and shutter work without extras.
+The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The last two commands compare the six-pump budget and the moving mirror’s voltage margin. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings and read work without extras.
 
 ~~~python
 from gravity_computer import add

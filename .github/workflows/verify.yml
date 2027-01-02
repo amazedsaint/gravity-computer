@@ -143,6 +143,8 @@ jobs:
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/sampling.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/diffraction.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/shutter.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/resonance/two_crossings.py
+          docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 experiments/speed.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 tools/sdk_examples.py
           docker run --rm --network none -e OPENBLAS_NUM_THREADS=1 gravity-replay python3 tools/shape_example.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/parity_scatter.py

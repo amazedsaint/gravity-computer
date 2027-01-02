@@ -36,7 +36,7 @@ def audit():
     assert risk(300)[1]<1.e-22
 
 
-def run(noise,start,dt,coupling=1.):
+def run(noise,start,dt,coupling=1.,reader=None):
     # Exact constant forcing response and exact joint Gaussian increments.
     # The nonlinear command and torque use a stochastic midpoint predictor.
     a,c,_ = bath(300.,RATES)
@@ -60,18 +60,26 @@ def run(noise,start,dt,coupling=1.):
             if sites:
                 q = y[:,sites]-y[:,np.add(sites,SITES)]
                 force[:,sites] = BIAS
-                voltage[:,sites] = np.clip(500*erf(1000*np.sqrt(2)*np.tan(2*q)),-20,20)
+                voltage[:,sites] = (np.clip(500*erf(1000*np.sqrt(2)*np.tan(2*q)),-20,20)
+                                    if reader is None else 0.)
             if coupling:
                 force += coupling*gravity(y[:,:SITES])/K
             return (x@mat[:2*N,:2*N].T+force@mat[:2*N,2*N:].T+e,
                     voltage+(latch-voltage)*decay)
-        for _ in range(round(34/dt)):
+        # The active wheel feels only a fixed bias and gravity while sensing.
+        # A clocked detector can integrate its last window before the next write.
+        samples = []
+        for i in range(round(34/dt)):
+            if sites and reader is not None and i >= round(33/dt):
+                samples.append(x.copy())
             e = noise[index]
             mid,h = flow(x,latch,e,half,exp(-5*dt))
             both = e@half[:2*N,:2*N].T+noise[index+1]
             x,latch = flow(mid,h,both,full,exp(-10*dt))
             index += 2
         if sites:
+            if reader is not None:
+                latch[:,sites] = reader(np.stack([*samples, x]), sites)
             history.append([x[:,sites]-x[:,np.add(sites,SITES)],latch[:,sites]])
         if phase in (2,4,6):
             history[-1].append(x[:,list(FORK[phase//2-1])])

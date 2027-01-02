@@ -91,6 +91,10 @@ Here T = τ ε² = 10, b = 10 and λⱼ, vⱼ are the eigenvalues of Σ and the 
 
 The [finite-width control](../experiments/resonance/cubic_packets.py) solves the five exact shell equations by Newton correction, evaluates the composed tensor and checks it against the full mixed coefficient at sampled points. It integrates the retarded minus advanced response using a Gaussian control variate. Four scrambled Sobol runs each use 64 points. At ε = 0.0001 the [sample estimates](../results/cubic_packets.txt) are 275.33+98.09i and 262.10+90.31i after width normalization. This is a numerical check on the shell discontinuity. For a separation of one inverse width the [finite-delay calculation](Forward.md#finite-delay-at-a-fixed-angle-crossing) includes the principal value and regular contribution. The large diffraction-distance example still needs its own finite-width evaluation.
 
+## When the parent is still emitting
+
+The [two-crossing bound](Crossings.md) uses the full intermediate field with six finite pumps. It controls both receivers at any delay, including overlapping pulses. The following separate comparison asks how efficient the receivers would be if their input were supplied as a free wave.
+
 ## Energy and the choice of signal
 
 If S is the signal, only S and R have a nonzero y direction cosine, both 4/5. In a closed four-port energy-momentum ledger with these exact directions, the sum of their energies is fixed by y momentum. More generally the four changes satisfy ΔS = ΔH = −ΔD = −ΔR. A seed at D instead allows both D and R to grow by draining S and H. This is a kinematic permission. It requires no assumption that any resonant amplitude equations remain valid for large fields. With angular errors bounded by δ in the y component, the balance of S+R may change by up to (2δ E_total + c|ΔP_other,y|)/(4/5) for total energy bounded by E_total on each side. Include emitter recoil and every omitted channel in the last term.

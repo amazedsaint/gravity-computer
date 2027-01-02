@@ -126,6 +126,15 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Conversion.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conversion.staggered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conversion.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossings.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossings.localPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossings.slabs' depends on axioms: [propext]
+'Crossings.speed' depends on axioms: [propext, Quot.sound]
+'Crossings.gap' depends on axioms: [propext, Quot.sound]
+'Crossings.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossings.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossings.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossings.dampedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cubic.com' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cubic.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cubic.conjugatePair' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -569,7 +578,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 569 theorem reports across 51 Lean files.
+Verified 578 theorem reports across 52 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -2038,6 +2047,29 @@ bins box optimum direct 12 1697.79286927 1683.55735252 1683.55735252
 bins box optimum direct 2500 8.16319867 8.08108293 8.08108293
 box ppm drive noisy latch union 9.79582241 10.80833811 10.01678967 1.5019321e-25
 Bernstein linear half exponents 67.97765324535835 219.6238373287169
+two crossings side gap costs -1 3239/12500 116524059 3234227264
+two crossings side gap costs 1 16227/62500 114344247 3074004926
+pair first other retarded level tail regular normalization 23/100 27/100 1/2 0.0046 0.010 0.0013 31000
+crossing radius levels coefficient floor gain 1/1000 20 0.3692344939 5.895206396e+50 2.356900396e-63
+exact coefficient 2953875951/8000000000
+crossing radius levels coefficient floor gain 1/10000 26 4.780771595e-05 5.180851569e+52 3.051665718e-67
+crossing radius levels coefficient floor gain 1/1000000 40 7.01957898e-13 4.27557585e+56 4.48074293e-75
+crossing radius levels coefficient floor gain 1/10000000000 66 1.143381037e-28 3.350075966e+64 7.29843843e-91
+forced norm tail peak late 5.80880226 0.00198940947 0.0368553913 7.171262e-05
+forced wheel reference urad/s 4.94279604 1.76410052
+speed variances initial Brownian drift 4.764191698e-15 1.906264539e-14 2.383472217e-14
+thermal speed urad/s union 0.02944317 6.38305286e-29
+five reads gap urad noisy drive latch 6.55252500 10.41683645 10.41539579
+skew us guaranteed h 0.8 10.41539579
+skew us guaranteed h 2.0 10.11772503
+skew us guaranteed h 3.0 9.86967163
+skew us guaranteed h 100.0 -15.26504986
+clocked dt gravity skew shot sign level minimum speed 0.0625 1 0.8 False 0 0 17.8432360 0.0265455
+clocked dt gravity skew shot sign level minimum speed 0.125 1 0.8 False 0 0 17.8438041 0.0265455
+clocked max change 0.00110040
+clocked dt gravity skew shot sign level minimum speed 0.125 1 0.8 True 0 0 17.8437709 0.0265455
+clocked dt gravity skew shot sign level minimum speed 0.125 0 0.8 True 36 36 -18.5124693 0.0265452
+clocked dt gravity skew shot sign level minimum speed 0.125 1 100.0 True 28 28 -5.6764252 0.0265455
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2050,6 +2082,8 @@ SDK budget terminal 7.84434e-74
 SDK sample single paired -2.303923 12.830070
 SDK tree terminal 2.4378e-55
 SDK shutter ppm 8.163199
+SDK crossings 2.3569e-63 5.89521e+50
+SDK read 10.415396 9.869672
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2873,6 +2907,13 @@ test_exact_one_percent_boundary (test_critical.ThresholdTests.test_exact_one_per
 test_incomplete_or_invalid_intervals (test_critical.ThresholdTests.test_incomplete_or_invalid_intervals) ... ok
 test_midpoint_and_unresolved (test_critical.ThresholdTests.test_midpoint_and_unresolved) ... ok
 test_no_collapse_inference (test_critical.ThresholdTests.test_no_collapse_inference) ... ok
+test_best_even_depth (test_crossings.TwoCrossings.test_best_even_depth) ... ok
+test_boundary (test_crossings.TwoCrossings.test_boundary) ... ok
+test_cli (test_crossings.TwoCrossings.test_cli) ... ok
+test_combined_budget (test_crossings.TwoCrossings.test_combined_budget) ... ok
+test_off_shell (test_crossings.TwoCrossings.test_off_shell) ... ok
+test_parameters (test_crossings.TwoCrossings.test_parameters) ... ok
+test_pointing (test_crossings.TwoCrossings.test_pointing) ... ok
 test_conjugation (test_cubic.Cubic.test_conjugation) ... ok
 test_limits_and_budget (test_cubic.Cubic.test_limits_and_budget) ... ok
 test_common_offset_cancels_but_is_not_removed (test_diagnostics.DiagnosticTests.test_common_offset_cancels_but_is_not_removed) ... ok
@@ -3055,7 +3096,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 239 tests in 7.982s
+Ran 246 tests in 7.904s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

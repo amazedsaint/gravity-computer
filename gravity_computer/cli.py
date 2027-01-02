@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree
+from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample, shutter, wave_tree, crossings, read_margin
 
 
 def main(argv=None):
@@ -51,7 +51,14 @@ def main(argv=None):
     box.add_argument('--width-us', type=float, default=2000.)
     box.add_argument('--ripple', type=float, default=.02)
     box.add_argument('--extra-tv', type=float, default=0.)
-    for sub in (circuit, mirror, packet, path, energy, clock, tree, box):
+    two = cmds.add_parser('crossings', help='bound two signed fifth-order Einstein outputs')
+    two.add_argument('--pump-j', type=float, default=2.862e19, help='combined energy of six pumps')
+    two.add_argument('--frequency-hz', type=float, default=900.)
+    two.add_argument('--radius', type=float, default=.001, help='fractional Fourier radius up to .001')
+    read = cmds.add_parser('read', help='bound a shuttered latch at 300 K with mechanical motion')
+    read.add_argument('--skew-us', type=float, default=.8)
+    read.add_argument('--pointing-nrad', type=float, default=97.23, help='absolute allowance per spot')
+    for sub in (circuit, mirror, packet, path, energy, clock, tree, box, two, read):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -64,6 +71,16 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'crossings':
+            bound = crossings(**args)
+            data = asdict(bound)
+            summary = (f"Fifth-order ceiling on smaller gain {bound.smaller_gain:.6g}, "
+                       f"unity needs at least {bound.unity_j:.6g} J in six pumps")
+        elif mode == 'read':
+            value = read_margin(**args)
+            data = dict(signed_lower=value, threshold=10., sufficient=value >= 10)
+            verdict = "sufficient" if value >= 10 else "inconclusive"
+            summary = f"Conditional signed latch lower bound {value:.6f} ({verdict})"
         elif mode == 'tree':
             bound = wave_tree(**args)
             data = asdict(bound)

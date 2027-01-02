@@ -69,3 +69,27 @@ def optimal_mismatch(bins: int, ripple: float = .02) -> float:
             or isinstance(ripple, bool) or not 0 <= ripple < 1):
         raise ValueError("require an even bin count from 2 to 10^9 and 0 <= ripple < 1")
     return 1e6*tanh(-log1p(-ripple)/bins)
+
+
+def read_margin(skew_us: float = .8, pointing_nrad: float = 97.23) -> float:
+    """Conditional lower bound on signed h for one powered read at 300 K.
+
+    Two 2 ms shutters. Each spot may wander by pointing_nrad from its own
+    mechanical direction. Includes 20 ppm residual gain, an extra .00008 in
+    kernel distance, and a conditional ideal counting allowance. The optical
+    assumptions, probability and five-write induction are in docs/Speed.md.
+    A bound below 10 does not establish a logic error.
+    """
+    from math import exp
+    if (any(isinstance(x, bool) or not isfinite(x) for x in (skew_us, pointing_nrad))
+            or abs(skew_us) > 100 or not 0 <= pointing_nrad <= 3000):
+        raise ValueError("require |skew| <= 100 us and 0 <= pointing <= 3000 nrad")
+    mismatch = shutter(skew_us, extra_tv=.00008)*1e-6
+    eps = 20e-6+1.00002*mismatch
+    # 0.695 B is the pre-pointing separation. Use the entire 2.1 ms span.
+    gap = .695*9.723e-6-2*pointing_nrad*1e-9-5e-6*.0021
+    comparison = (157*.983-.112)*gap-2*eps*(1+.112**2)
+    power = .98 if comparison >= 0 else 1.02
+    drive = 12500*power**2*comparison-.2-.790126
+    target = min(19., max(-21., drive))
+    return target-(21+target)*exp(-9.99)

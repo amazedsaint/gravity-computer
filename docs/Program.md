@@ -50,6 +50,7 @@ An actuator, a support or a patch of charge can transmit the data through a chan
 | Simultaneous currents | [Cross multiplication](CrossRead.md) gives signed hold input above 11.355 under the stated guards. The deterministic model passes 80 writes | Calibrate four current channels. Test 600 ppm drift and measure product offsets below 5.12 µV at the chosen scale |
 | Finite exposure timing | [Paired currents](Sampling.md) give a conditional signed latch above 10.066 | Inject synchronized 100 Hz ripple and 100 µs skew. Check equal mirrors and sweep the phase before trusting the clock |
 | Arbitrary illumination changes | [Shutter overlap](Shutter.md) gives 8.163199 ppm for 0.8 µs skew. Ideal counting gives a conditional final level above 10.0167 | Measure time kernels, velocity, timing gaps, noise bandwidth and covariance. Test the −11.285577 sign reversal |
+| Loaded read windows | [Mechanical rates and counting](Speed.md) give a conditional latch above 10.41539. In 80 simulated writes, 0 fail at nominal skew, 36 without gravity and 28 at 100 µs skew | Resolve 9.723 nm of pointing per spot, check detector covariance and test the loaded suspension under injected yaw |
 | Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
@@ -109,7 +110,8 @@ A fixed-pump sequence preserving positive wave action cannot feed two disjoint m
 | Local selection | [Cubic transport](Shape.md) gives a line integral. Fixed turns exclude nonzero repeated shapes. Alternating rolls bound widths, while two selections retain at most 0.789910 of the norm before coupling | Check leakage and diffraction with the generated field. Evolve both loads, forward terms and pump depletion at finite energy |
 | Two coupled loads | [Sixteen traveling fields](Budget.md) give a per-terminal ceiling of 252/650183 under a slice norm condition. The integration tests two links and four outputs | Include finite metric stress, diffraction, omitted channels and the second logical level in a common geometry |
 | Diffracting waves | [Causal cubic network](Diffraction.md) gives 7/17 and 14/51 difference ceilings. A periodic simulation tests both signs | Derive a uniform estimate for the derivative interactions and changing geometry |
-| Cubic radiation | The selected on-shell vacuum term gives less than 2.526 × 10⁻³⁶ in the narrow 900 Hz example | Bound off-shell intermediate fields and forward interactions before using a second vertex |
+| Cubic radiation | The selected on-shell vacuum term gives less than 2.526 × 10⁻³⁶ in the narrow 900 Hz example | Check which other bands can reach a receiving mode and whether phase can be restored |
+| Both interactions | [Full signed fifth-order response](Crossings.md) at fixed angles, coefficient 0.369234493875 for radius 0.001. Integer bounds and analytic time ordering | Control the nonlinear remainder and forward channels. Verify causal access with finite sources |
 
 ### Bandwidth and competing interactions
 
