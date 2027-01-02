@@ -2,7 +2,7 @@
 
 A NAND gate returns zero for two ones and one for every other pair. Any Boolean circuit can be built from NAND gates. To use gravity as a circuit, the answer must arrive at two independently loaded receivers, and each receiver must be able to emit a signal of the same kind.
 
-Two experiments make different parts of this question visible. Both run offline in a browser. Both are simulations.
+These simulations run offline in a browser. Start with the [support and pump experiment](../examples/reference.html). Choose input 0111 in A,B,U,V order. Read against the frame, then against a suspended reference. The [moving support](Yaw.md) can corrupt the parent and all four subsequent writes. In the wave panel, vary the input phase while holding its magnitude fixed. Both [wave outputs](Exchange.md) follow the phase error even when their magnitudes recover.
 
 ## First experiment — a moving carry
 

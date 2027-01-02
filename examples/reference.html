@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two loaded outputs · Gravity Computer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ef;color:#142f36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(14px,4vw,35px)}
+h1{font:normal clamp(38px,6vw,60px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:24px 0 10px}
+h2{font-size:22px;letter-spacing:-.025em;margin:4px 0}p{max-width:75ch;margin:9px 0 16px}
+header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{font:600 12px monospace;letter-spacing:.08em;border-bottom:1px solid #9dafa7;padding-bottom:10px}
+small,.note,label{font-size:14px}section{padding:clamp(12px,2.6vw,24px);background:white;border:1px solid #cad2ce;border-radius:12px;margin:22px 0}
+button,select{font:inherit;cursor:pointer;padding:8px 10px;background:white;color:inherit;border:1px solid #7b9790;border-radius:6px;min-height:41px}
+button[aria-pressed=true],.primary{background:#155d54;color:white}label{display:block;margin:6px 0}
+select{display:block;width:100%;font-size:16px;margin-top:4px}
+label.expand{flex:1;min-width:215px}
+.bits{display:flex;gap:6px}#score{background:#123a43;color:white;padding:14px 16px;border-radius:7px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:14px 0;font:15px/1.8 monospace}
+.grid span{background:#f1f4f3;border-radius:6px;padding:6px 0}
+.grid .ok{background:#d2eee6}.grid .bad{background:#ffe1cc}
+table{border-collapse:collapse;width:100%;text-align:right;font:14px monospace}
+td,th{padding:8px 2px;border-bottom:1px solid #d9e2dc}
+td:first-child,th:first-child{text-align:left}
+small{color:#446863}.fail{color:#a33c00;font-weight:bold}input[type=range]{width:100%;accent-color:#155d54}
+.bar{height:26px;border-radius:4px;background:#e7eeee;position:relative;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:#277e76;position:relative}
+.bar b{position:absolute;top:0;height:100%;background:#e7ac5966;border:1px solid #965b00;border-width:0 2px}
+.bar strong{position:absolute;height:100%;border-left:1px solid #222;top:0}
+output{font:600 15px monospace}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:540px){td,th{font-size:11px}table{font-size:11px}.grid{font-size:12px;gap:2px}.row{gap:5px}.pair{display:block}button{font-size:14px}output{font-size:13px}}
+</style>
+<main>
+<header><span>GRAVITY COMPUTER</span><span>INTERACTIVE RESEARCH</span></header>
+<h1>Two loaded outputs</h1>
+<p>What happens when two receivers share a moving support or a wave pump? Test the moving masses first, then see how energy passes between two wave outputs. These are separate models.</p>
+<section>
+<small>01 &nbsp; / &nbsp; POWERED MECHANICAL MODEL</small>
+<h2>Can the frame change the answer?</h2>
+<p>Choose inputs A and B for the parent. U and V independently load its left and right children. The last two wheels read the children with a true neighbor. Try the same inputs with and without local subtraction.</p>
+<div class="row">
+<div class="bits" id="bits"></div>
+<label class="expand">Measurement and forces
+<select id="mode"><option>Wheel minus reference</option><option selected>Wheel against frame</option><option>Gravity off, subtract reference</option><option>Reference at 60% rate</option></select></label>
+</div>
+<div class="grid" id="grid"></div>
+<div id="score" class="row" aria-live="polite"></div>
+<table><thead><tr><th>Write</th><th>Wheel</th><th>Bob</th><th>Sample</th><th>Bit</th><th>Goal</th></tr></thead><tbody id="readings"></tbody></table>
+<p class="note">Angles at the end of sensing are in µrad. The bit comes from the wheel after the powered write. The voltage follows a finite response time, so a late sign change can arrive too late. The bob follows the rotating frame without a gravitational torque about its center.</p>
+<div class="row"><button id="challenge">Load failing frame case</button><button id="correct" class="primary">Subtract the reference</button></div>
+<p class="note">Replay of computed trajectories for all 16 inputs. Each phase lasts 34 mechanical units with a 0.25-unit integration step. All seven balances and references remain attached in every setting.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; SIX-MODE HAMILTONIAN</small>
+<h2>Where does the pump energy go?</h2>
+<p>Energy can pass between the two outputs through a third interaction. Try equal pumps, then the unequal setting. Toggle the exchange term to test its effect. The initial phase adjustment is fixed before changing the signal.</p>
+<div class="pair">
+<label>Pump amplitudes<select id="preset"><option>Unequal · 1, 8.00549, 0.7</option><option>Equal · 1, 1, 1</option></select></label>
+<label>Interaction<select id="exchange"><option>All three quartets</option><option>Remove exchange artificially</option></select></label>
+</div>
+<label>Input magnitude <output id="value"></output><input id="seed" type="range" min="646" max="714" value="646"></label>
+<label>Input phase <output id="phi"></output><input id="phase" type="range" min="-180" max="180" value="0"></label>
+<label>Interaction time <output id="duration"></output><input id="time" type="range" min="0" max="140" value="100"></label>
+<div id="ports" aria-live="polite"></div>
+<p class="note">The amber band spans 0.646 to 0.714. The central line marks 0.68. A zero field has no phase. Change the input phase by 30° and observe both output phases.</p>
+<button id="reset">Restore calibrated timing</button>
+<p id="budget"></p>
+<p class="note">The curves use numerical integration of three resonant quartets including pump depletion. Time and action are dimensionless. The model omits diagonal phase shifts and spatial propagation. No autonomous gravitational device has been demonstrated.</p>
+</section>
+</main>
+<script>
+// solver data begin
+const data={"rows":[[[[29.1905115,-2.2254479,0.3926813],[9.7123923,5.568897,0.3926871],[9.7123923,5.568897,0.3926871],[-9.7351002,5.3290418,-0.3926865],[-9.7351002,5.3290418,-0.3926865]],[[29.1695255,-5.1718157,0.3926824],[9.7118613,5.1374795,0.3926799],[-9.7351361,5.1374795,-0.3926788],[-9.7347383,0.8243056,-0.3926772],[9.7122899,0.8243056,0.3926818]],[[29.1695255,-5.1718157,0.3926824],[-9.7351361,5.1374795,-0.3926788],[9.7118613,5.1374795,0.3926799],[9.7122899,0.8243056,0.3926818],[-9.7347383,0.8243056,-0.3926772]],[[29.1485395,-8.1181836,0.3926836],[-9.7356672,4.706062,-0.392686],[-9.7356672,4.706062,-0.392686],[9.7126519,-3.6804307,0.3926911],[9.7126519,-3.6804307,0.3926911]],[[9.7428849,-5.1722887,0.3926877],[9.7121275,-2.2606531,0.3926902],[9.7121275,-2.2606531,0.3926902],[-9.7351452,4.131572,-0.392686],[-9.7351452,4.131572,-0.392686]],[[9.7218988,-8.1186565,0.3926888],[9.7115965,-2.6920707,0.392683],[-9.7354009,-2.6920707,-0.3926757],[-9.7347832,-0.3731643,-0.3926768],[9.7122449,-0.3731643,0.3926823]],[[9.7218988,-8.1186565,0.3926888],[-9.735401,-2.6920706,-0.3926757],[9.7115965,-2.6920706,0.392683],[9.7122449,-0.3731642,0.3926823],[-9.7347832,-0.3731642,-0.3926768]],[[9.7009127,-11.0650244,0.39269],[-9.735932,-3.1234882,-0.3926829],[-9.7359319,-3.1234882,-0.3926829],[9.7126069,-4.8779005,0.3926915],[9.7126069,-4.8779005,0.3926915]],[[9.7428849,-5.1722887,0.3926877],[9.7121275,-2.2606531,0.3926902],[9.7121275,-2.2606531,0.3926902],[-9.7351452,4.131572,-0.392686],[-9.7351452,4.131572,-0.392686]],[[9.7218988,-8.1186565,0.3926888],[9.7115965,-2.6920706,0.392683],[-9.735401,-2.6920706,-0.3926757],[-9.7347832,-0.3731642,-0.3926768],[9.7122449,-0.3731642,0.3926823]],[[9.7218988,-8.1186565,0.3926888],[-9.7354009,-2.6920707,-0.3926757],[9.7115965,-2.6920707,0.392683],[9.7122449,-0.3731643,0.3926823],[-9.7347832,-0.3731643,-0.3926768]],[[9.7009127,-11.0650244,0.39269],[-9.7359319,-3.1234882,-0.3926829],[-9.735932,-3.1234882,-0.3926829],[9.7126069,-4.8779005,0.3926915],[9.7126069,-4.8779005,0.3926915]],[[-9.7047417,-8.1191295,-0.3926772],[29.1600391,-7.1429224,0.3926869],[29.1600391,-7.1429224,0.3926869],[-9.7142895,3.3656204,-0.3926857],[-9.7142895,3.3656204,-0.3926857]],[[-9.7257277,-11.0654974,-0.3926761],[29.1595081,-7.5743398,0.3926871],[9.7125107,-7.5743398,0.3926923],[-9.7145486,-4.0859217,-0.3926828],[-9.7145485,-4.0859217,-0.3926828]],[[-9.7257277,-11.0654974,-0.3926761],[9.7125107,-7.5743398,0.3926923],[29.1595081,-7.5743398,0.3926871],[-9.7145485,-4.0859217,-0.3926828],[-9.7145486,-4.0859217,-0.3926828]],[[-9.7467138,-14.0118652,-0.3926749],[9.7119796,-8.0057574,0.3926925],[9.7119796,-8.0057574,0.3926925],[-9.7148075,-11.5374637,-0.3926798],[-9.7148075,-11.5374637,-0.3926798]]],[[[26.9650636,-2.2254479,0.3926813],[15.2812893,5.568897,0.3926871],[15.2812893,5.568897,0.3926871],[-4.4060584,5.3290418,-0.3926865],[-4.4060584,5.3290418,-0.3926865]],[[23.9977097,-5.1718157,0.3926824],[14.8493408,5.1374795,0.3926799],[-4.5976566,5.1374795,-0.3926788],[-8.9104322,0.8243061,-0.3926772],[10.536596,0.8243061,0.3926818]],[[23.9977097,-5.1718157,0.3926824],[-4.5976566,5.1374795,-0.3926788],[14.8493408,5.1374795,0.3926799],[10.536596,0.8243061,0.3926818],[-8.9104322,0.8243061,-0.3926772]],[[21.0303559,-8.1181836,0.3926836],[-5.0296052,4.706062,-0.392686],[-5.0296052,4.706062,-0.392686],[6.0322214,-3.6804304,0.3926911],[6.0322214,-3.6804304,0.3926911]],[[4.5705962,-5.1722887,0.3926877],[7.4514738,-2.2606537,0.3926902],[7.4514739,-2.2606537,0.3926902],[-5.6035734,4.1315718,-0.392686],[-5.6035734,4.1315718,-0.392686]],[[1.6032423,-8.1186565,0.3926888],[7.0113523,-2.700244,0.392683],[-12.4356451,-2.700244,-0.3926757],[-10.1101686,-0.3753854,-0.3926768],[9.3368595,-0.3753854,0.3926823]],[[1.6032423,-8.1186565,0.3926888],[-12.435645,-2.7002439,-0.3926757],[7.0113525,-2.7002439,0.392683],[9.3368595,-0.3753853,0.3926823],[-10.1101686,-0.3753853,-0.3926768]],[[-1.3641117,-11.0650244,-0.3926813],[9.5436171,-0.1686275,0.3926894],[9.5436172,-0.1686275,0.3926894],[-20.0526965,-10.337934,-0.3926802],[-20.0526965,-10.337934,-0.3926802]],[[4.5705962,-5.1722887,0.3926877],[7.4514739,-2.2606537,0.3926902],[7.4514738,-2.2606537,0.3926902],[-5.6035734,4.1315718,-0.392686],[-5.6035734,4.1315718,-0.392686]],[[1.6032423,-8.1186565,0.3926888],[7.0113525,-2.7002439,0.392683],[-12.435645,-2.7002439,-0.3926757],[-10.1101686,-0.3753853,-0.3926768],[9.3368595,-0.3753853,0.3926823]],[[1.6032423,-8.1186565,0.3926888],[-12.4356451,-2.700244,-0.3926757],[7.0113523,-2.700244,0.392683],[9.3368595,-0.3753854,0.3926823],[-10.1101686,-0.3753854,-0.3926768]],[[-1.3641117,-11.0650244,-0.3926813],[9.5436172,-0.1686275,0.3926894],[9.5436171,-0.1686275,0.3926894],[-20.0526965,-10.337934,-0.3926802],[-20.0526965,-10.337934,-0.3926802]],[[-17.8238712,-8.1191295,-0.3926772],[22.0171168,-7.1429224,0.3926869],[22.0171168,-7.1429224,0.3926869],[-6.3486691,3.3656204,-0.3926857],[-6.3486691,3.3656204,-0.3926857]],[[-20.7912251,-11.0654974,-0.3926761],[21.5851683,-7.5743398,0.3926871],[2.1381708,-7.5743398,0.3926923],[-13.8019253,-4.0873767,-0.3926828],[-13.8019253,-4.0873767,-0.3926828]],[[-20.7912251,-11.0654974,-0.3926761],[2.1381708,-7.5743398,0.3926923],[21.5851683,-7.5743398,0.3926871],[-13.8019253,-4.0873767,-0.3926828],[-13.8019253,-4.0873767,-0.3926828]],[[-23.758579,-14.0118652,-0.3926749],[1.7062223,-8.0057574,0.3926925],[1.7062223,-8.0057574,0.3926925],[-21.2641212,-11.5493134,-0.3926798],[-21.2641212,-11.5493134,-0.3926798]]],[[[9.723,-2.2259705,0.3927037],[9.723,5.5687918,0.3927042],[9.723,5.5687918,0.3927042],[9.723,5.3301078,0.3927043],[9.723,5.3301078,0.3927043]],[[9.723,-5.1724212,0.3927048],[9.723,5.1378387,0.3927044],[9.723,5.1378387,0.3927044],[9.723,-2.1213963,0.3927073],[9.723,-2.1213963,0.3927073]],[[9.723,-5.1724212,0.3927048],[9.723,5.1378387,0.3927044],[9.723,5.1378387,0.3927044],[9.723,-2.1213963,0.3927073],[9.723,-2.1213963,0.3927073]],[[9.723,-8.118872,0.392706],[9.723,4.7068856,0.3927046],[9.723,4.7068856,0.3927046],[9.723,-9.5729004,0.3927103],[9.723,-9.5729004,0.3927103]],[[9.723,-5.1724212,0.3927048],[9.723,-2.2607362,0.3927073],[9.723,-2.2607362,0.3927073],[9.723,4.1326425,0.3927048],[9.723,4.1326425,0.3927048]],[[9.723,-8.118872,0.392706],[9.723,-2.6916893,0.3927075],[9.723,-2.6916893,0.3927075],[9.723,-3.3188617,0.3927078],[9.723,-3.3188617,0.3927078]],[[9.723,-8.118872,0.392706],[9.723,-2.6916893,0.3927075],[9.723,-2.6916893,0.3927075],[9.723,-3.3188617,0.3927078],[9.723,-3.3188617,0.3927078]],[[9.723,-11.0653227,0.3927071],[9.723,-3.1226424,0.3927077],[9.723,-3.1226424,0.3927077],[9.723,-10.7703658,0.3927107],[9.723,-10.7703658,0.3927107]],[[9.723,-5.1724212,0.3927048],[9.723,-2.2607362,0.3927073],[9.723,-2.2607362,0.3927073],[9.723,4.1326425,0.3927048],[9.723,4.1326425,0.3927048]],[[9.723,-8.118872,0.392706],[9.723,-2.6916893,0.3927075],[9.723,-2.6916893,0.3927075],[9.723,-3.3188617,0.3927078],[9.723,-3.3188617,0.3927078]],[[9.723,-8.118872,0.392706],[9.723,-2.6916893,0.3927075],[9.723,-2.6916893,0.3927075],[9.723,-3.3188617,0.3927078],[9.723,-3.3188617,0.3927078]],[[9.723,-11.0653227,0.3927071],[9.723,-3.1226424,0.3927077],[9.723,-3.1226424,0.3927077],[9.723,-10.7703658,0.3927107],[9.723,-10.7703658,0.3927107]],[[9.723,-8.118872,0.392706],[9.723,-10.0902642,0.3927104],[9.723,-10.0902642,0.3927104],[9.723,2.9351771,0.3927052],[9.723,2.9351771,0.3927052]],[[9.723,-11.0653227,0.3927071],[9.723,-10.5212173,0.3927106],[9.723,-10.5212173,0.3927106],[9.723,-4.516327,0.3927082],[9.723,-4.516327,0.3927082]],[[9.723,-11.0653227,0.3927071],[9.723,-10.5212173,0.3927106],[9.723,-10.5212173,0.3927106],[9.723,-4.516327,0.3927082],[9.723,-4.516327,0.3927082]],[[9.723,-14.0117735,0.3927083],[9.723,-10.9521705,0.3927108],[9.723,-10.9521705,0.3927108],[9.723,-11.9678312,0.3927112],[9.723,-11.9678312,0.3927112]]],[[[33.5925881,-6.6275063,0.3926813],[-1.4250528,16.7064623,-0.3926916],[-1.4250528,16.7064623,-0.3926916],[-13.3263719,34.2787079,-0.392694],[-13.3263719,34.2787079,-0.392694]],[[39.7393985,-15.7421076,0.3926824],[-0.4395003,15.2887796,-0.3926917],[-19.8864977,15.2887796,-0.3926865],[1.6362189,12.007468,0.392688],[1.636219,12.007468,0.392688]],[[39.7393985,-15.7421076,0.3926824],[-19.8864977,15.2887796,-0.3926865],[-0.4395003,15.2887796,-0.3926917],[1.636219,12.007468,0.392688],[1.6362189,12.007468,0.392688]],[[45.8862089,-24.8567089,0.3926836],[-18.9009452,13.8710969,-0.392686],[-18.9009452,13.8710969,-0.392686],[16.9206804,-10.888334,0.3926911],[16.9206804,-10.888334,0.3926911]],[[20.3136277,-15.7434503,0.3926877],[14.5343316,-7.0833194,0.3926902],[14.5343317,-7.0833194,0.3926902],[-17.7873843,12.1836088,-0.392686],[-17.7873843,12.1836088,-0.392686]],[[26.4604378,-24.8580514,0.3926888],[15.5198842,-8.5010022,0.392683],[-3.9271132,-8.5010022,-0.3926757],[-8.8401056,-1.2680542,-0.3926768],[10.6069225,-1.2680542,0.3926823]],[[26.4604381,-24.8580516,0.3926888],[-3.9271134,-8.5010019,-0.3926757],[15.519884,-8.5010019,0.392683],[10.6069224,-1.2680541,0.3926823],[-8.8401057,-1.2680541,-0.3926768]],[[32.6072482,-33.9726528,0.39269],[-2.9415609,-9.9186848,-0.3926829],[-2.9415608,-9.9186848,-0.3926829],[19.5539835,-14.7192947,0.3926915],[19.5539835,-14.7192947,0.3926915]],[[20.3136277,-15.7434503,0.3926877],[14.5343317,-7.0833194,0.3926902],[14.5343316,-7.0833194,0.3926902],[-17.7873843,12.1836088,-0.392686],[-17.7873843,12.1836088,-0.392686]],[[26.4604381,-24.8580516,0.3926888],[15.519884,-8.5010019,0.392683],[-3.9271134,-8.5010019,-0.3926757],[-8.8401057,-1.2680541,-0.3926768],[10.6069224,-1.2680541,0.3926823]],[[26.4604378,-24.8580514,0.3926888],[-3.9271132,-8.5010022,-0.3926757],[15.5198842,-8.5010022,0.392683],[10.6069225,-1.2680542,0.3926823],[-8.8401056,-1.2680542,-0.3926768]],[[32.6072482,-33.9726528,0.39269],[-2.9415608,-9.9186848,-0.3926829],[-2.9415609,-9.9186848,-0.3926829],[19.5539835,-14.7192947,0.3926915],[19.5539835,-14.7192947,0.3926915]],[[7.0346674,-24.8593944,0.392694],[30.4937161,-30.8731011,0.3926933],[30.4937161,-30.8731011,0.3926933],[-15.1538541,8.3522076,-0.3926856],[-15.1538541,8.3522076,-0.3926856]],[[13.1814776,-33.9739956,0.3926952],[31.4792685,-32.2907838,0.3926935],[12.0322712,-32.2907838,0.3926987],[-0.0385608,-14.2153385,0.3926978],[-0.0385607,-14.2153385,0.3926978]],[[13.1814776,-33.9739956,0.3926952],[12.0322712,-32.2907838,0.3926987],[31.4792685,-32.2907838,0.3926935],[-0.0385607,-14.2153385,0.3926978],[-0.0385608,-14.2153385,0.3926978]],[[19.3282876,-43.0885966,0.3926963],[13.0178237,-33.7084665,0.3926989],[13.0178237,-33.7084665,0.3926989],[15.0767327,-36.7828843,0.3926995],[15.0767327,-36.7828843,0.3926995]]]],"coef":[[0.8172490846613426,-0.5762845942936506],[0.9591137676427598,0.28302081322424005],[-1.5333674012810266,-0.6806724442619357]],"pumps":[[1.0,0.0],[-4.479502490310025,6.634906378129847],[0.3532343942258249,0.6043388641614194]],"time":0.2078489890999059}
+// solver data end
+const el=id=>document.getElementById(id)
+let bits=[0,1,1,1]
+function goal([a,b,u,v]){
+ const p=1-a*b,l=1-p*u,r=1-p*v
+ return [p,l,r,1-l,1-r]
+}
+function show(){
+ const k=bits.reduce((s,x)=>2*s+x,0),m=el('mode').selectedIndex,lines=data.rows[m][k],g=goal(bits)
+ const actual=lines.map(a=>+(a[2]>0))
+ Array.from(el('bits').children).forEach((b,i)=>{
+   b.textContent='ABUV'[i]+' '+bits[i];b.setAttribute('aria-pressed',String(!!bits[i]))
+ })
+ const marks=['P','L','R','S','T']
+ const errors=data.rows[m].map((block,j)=>{
+   const ref=goal(Array.from({length:4},(_,i)=>j>>(3-i)&1))
+   return block.filter((a,i)=>+(a[2]>0)!==ref[i]).length
+ })
+ el('score').innerHTML='<strong>'+errors[k]+' wrong of 5 writes</strong><span>'+errors.reduce((a,b)=>a+b)+' wrong of 80 across all inputs</span>'
+ el('grid').innerHTML=[-1,3,1,0,2,4,-1].map((i,j)=>i<0?'<span>Guard<br>1</span>':'<span class="'+(g[i]===actual[i]?'ok':'bad')+'">'+marks[i]+'<br>'+actual[i]+'</span>').join('')
+ el('readings').innerHTML=lines.map(([x,r,y],i)=>'<tr><td>'+marks[i]+'</td><td>'+(x+(m===1?0:r)).toFixed(2)+'</td><td>'+r.toFixed(2)+'</td><td>'+x.toFixed(2)+'</td><td class="'+(actual[i]===g[i]?'':'fail')+'">'+actual[i]+'</td><td>'+g[i]+'</td></tr>').join('')
+}
+for(let i=0;i<4;i++){
+ const b=document.createElement('button');b.onclick=()=>{bits[i]^=1;show()};el('bits').appendChild(b)
+}
+el('mode').onchange=show
+el('challenge').onclick=()=>{bits=[0,1,1,1];el('mode').selectedIndex=1;show()}
+el('correct').onclick=()=>{el('mode').selectedIndex=0;show()}
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],conj=([a,b])=>[a,-b]
+const norm=z=>Math.hypot(...z)
+function evolve(){
+ const equal=el('preset').selectedIndex, cut=el('exchange').selectedIndex
+ const u=+el('seed').value/1000,phi=+el('phase').value*Math.PI/180,T=+el('time').value/100*(equal?1:data.time)
+ const pumps=equal?[[1,0],[1,0],[1,0]]:data.pumps
+ let z=[pumps[0],[u*Math.cos(phi),u*Math.sin(phi)],pumps[1],[0,0],pumps[2],[0,0]]
+ const edges=[[0,2,1,3],[0,4,1,5],[2,5,4,3]]
+ function rhs(x){
+  const d=x.map(()=>[0,0])
+  function push(i,[a,b]){d[i][0]+=b;d[i][1]-=a}
+  for(let j=0;j<(cut?2:3);j++){
+   const [a,b,c,h]=edges[j],coef=data.coef[j]
+   const f=mul(coef,mul(x[a],x[b])),back=mul(conj(coef),mul(x[c],x[h]))
+   push(c,mul(f,conj(x[h])));push(h,mul(f,conj(x[c])))
+   push(a,mul(back,conj(x[b])));push(b,mul(back,conj(x[a])))
+  }
+  return d
+ }
+ const step=T/192,add=(x,y,t)=>x.map((p,i)=>p.map((v,j)=>v+t*y[i][j]))
+ for(let k=0;k<192;k++){
+   const a=rhs(z),b=rhs(add(z,a,step/2)),c=rhs(add(z,b,step/2)),d=rhs(add(z,c,step))
+   z=z.map((p,i)=>p.map((v,j)=>v+step*(a[i][j]+2*b[i][j]+2*c[i][j]+d[i][j])/6))
+ }
+ el('value').textContent=u.toFixed(3)
+ el('phi').textContent=el('phase').value+'°'
+ el('duration').textContent=T.toFixed(6)
+ const scale=Math.max(1.05,norm(z[3]),norm(z[5]))
+ el('ports').innerHTML=[3,5].map((i,j)=>{
+   const m=norm(z[i]),a=m<1e-10?'—':(Math.atan2(z[i][1],z[i][0])*180/Math.PI).toFixed(2)+'°'
+   return '<div class="row"><strong>Output '+(j+1)+'</strong><output>'+m.toFixed(6)+' &nbsp; '+a+'</output></div><div class="bar"><i style="width:'+m*100/scale+'%"></i><b style="left:'+64.6/scale+'%;width:'+6.8/scale+'%"></b><strong style="left:'+68/scale+'%"></strong></div>'
+ }).join('')
+ const used=pumps.reduce((s,p,i)=>s+norm(p)**2-norm(z[2*i])**2,0)
+ el('budget').textContent='Pump action spent '+used.toFixed(5)+'. Combined output action '+(norm(z[3])**2+norm(z[5])**2).toFixed(5)+'. The input mode keeps the other half of the transferred action.'
+ return z
+}
+for(const k of ['seed','phase','time','preset','exchange'])el(k).oninput=evolve
+el('reset').onclick=()=>{
+ el('preset').selectedIndex=el('exchange').selectedIndex=0;el('seed').value=680;el('time').value=100;el('phase').value=0;evolve()
+}
+show();evolve()
+</script>
+</html>

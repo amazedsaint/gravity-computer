@@ -6,6 +6,14 @@ A line of simulated torsion balances can do this with local electrical power. Gr
 
 [Start with a worked example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Research index](Research.md) · [Evidence and open problems](docs/Program.md) · [Reproduce the results](docs/Reproduction.md)
 
+## When the gate moves its own support
+
+Turning a wheel pushes back on its mounting. In a [seven-wheel simulation](docs/Yaw.md), rotation of the shared frame caused 10 wrong writes out of 80. Reading each wheel against a suspended spherical reference gave 80 correct writes. Turning gravity off still spoiled 36. The model assumes a rigid frame and closely matched suspensions. The proposed bench test measures both motions.
+
+A [wave calculation](docs/Exchange.md) finds a related problem of shared resources. Two desired interactions using a common pump force an exchange between the outputs. With unequal pumps, both amplitudes return inside a 5% band in a reduced model. Phase errors persist. Deriving this behavior for localized gravitational packets remains open.
+
+[Compare the support readings and wave outputs](examples/reference.html) · [Mechanical data](results/yaw.txt) · [Wave data](results/exchange.txt)
+
 ## Watch a carry travel
 
 [Download the interactive four-bit adder](examples/carry.html) and open the HTML file in a browser. It runs offline. Set A to 15, B to 0 and carry in to 1. The answer should be 16. Advance from tick 16 to 17. The wheel that finishes the first digit becomes an input to the next digit without anyone reading its value.

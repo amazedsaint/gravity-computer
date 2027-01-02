@@ -51,6 +51,10 @@ python3 experiments/bundle.py
 python3 experiments/carry.py
 python3 experiments/bar.py
 python3 experiments/action.py
+python3 experiments/yaw_bounds.py
+python3 experiments/yaw.py
+python3 experiments/resonance/exchange.py
+python3 experiments/resonance/exchange_bounds.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine

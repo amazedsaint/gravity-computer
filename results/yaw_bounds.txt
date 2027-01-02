@@ -1,0 +1,6 @@
+Impulse norm; slow/fast simple residues; tail from 17 (upper)
+8.219455193 0.0005457248982 213.5184679 0.02945796052
+Rate mismatch transfer, feedback, peak and late virtual bob, read penalty (rad)
+0.0003472165011 6.437983089e-06 0.05265055896 0.0004441193634 1.542471165e-07
+Foreign ball cost, reference, neutral, held (upper), sample and latch (lower)
+1692.038753 0.0004441193634 0.0006787988889 0.0009241193635 0.7544614346 11.27295031
