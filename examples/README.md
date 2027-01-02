@@ -15,6 +15,7 @@ For the wave experiments, start by assuming that the paths supply exactly what a
 | [Inside the signal band](stability.html) | Change temperature, seed and frequency offsets | Watch both wave trajectories and the thermal crossing bound for one word. |
 | [What reaches the receiver?](handoff.html) | Change two detector gains or rotate the child frames | A current can change sign and an angle appears twice in the wave phase. |
 | [What can a receiver keep?](window.html) | Exchange optical paths or change the flight length and clock | Compare detector errors with beam errors. Watch a frequency-matched packet miss the receiver. |
+| [What survives a handoff?](shape.html) | Choose a branch and depth or change detector illumination | A wider packet can lose more signal. Detector imbalance can imitate a twist. |
 | [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
 
 [Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)

@@ -457,6 +457,14 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Settling.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settling.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Settling.margins' does not depend on any axioms
+'Shape.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shape.completeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shape.fixedAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shape.threeMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shape.narrow' depends on axioms: [propext, Quot.sound]
+'Shape.currents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shape.commonPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shape.halfDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sign.enclosure' does not depend on any axioms
 'Sign.radial1' does not depend on any axioms
 'Sign.transverse1' does not depend on any axioms
@@ -544,7 +552,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 544 theorem reports across 48 Lean files.
+Verified 552 theorem reports across 49 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1908,12 +1916,51 @@ stage subdivisions sign signed drive 32 1 12.668368097
 frozen pedestal gravity errors peak 0.0 1 0 2.4175048e-05
 frozen pedestal gravity errors peak 0.0 0 36 0.78541024
 frozen pedestal gravity errors peak -0.001 1 0 2.4175048e-05
+three-turn schedules 16 minimum determinant 22528/40625 bound 93
+parity initial steps paths strict bound 0 1 8 256 17
+parity initial steps paths strict bound 0 93 6 64 12
+parity initial steps paths strict bound 1 1 8 256 17
+parity initial steps paths strict bound 1 93 6 64 12
+pair maximum cosine 205/221 norm 0.7899096425
+pair quadrature 64 0.7899096425
+pair quadrature 128 0.7899096425
+pair quadrature 256 0.7899096425
+direct ray quadrature worst absolute discrepancy 1.8e-16
+900 Hz W=1e9 h=1e-21 multiplier 2.7665366e-38
+path depth alternate min_width overlap log_norm 1 1 False 0.57735027 0.86602540 -0.54930614
+path depth alternate min_width overlap log_norm 1 1 True 0.57735027 0.86602540 -0.54930614
+path depth alternate min_width overlap log_norm 11 2 False 0.44721360 0.77684147 -0.90980828
+path depth alternate min_width overlap log_norm 11 2 True 0.44721360 0.77684147 -0.90980828
+path depth alternate min_width overlap log_norm 12 2 False 0.44721360 0.79841450 -0.99943427
+path depth alternate min_width overlap log_norm 12 2 True 0.44721360 0.79841450 -0.99943427
+path depth alternate min_width overlap log_norm 21 2 False 0.44721360 0.75798921 -0.84426053
+path depth alternate min_width overlap log_norm 21 2 True 0.44721360 0.75798921 -0.84426053
+path depth alternate min_width overlap log_norm 22 2 False 0.44721360 0.78184422 -0.92891907
+path depth alternate min_width overlap log_norm 22 2 True 0.44721360 0.78184422 -0.92891907
+path depth alternate min_width overlap log_norm 111 64 False 0.08804509 0.37204810 -17.02459450
+path depth alternate min_width overlap log_norm 111 64 True 0.34339322 0.69998237 -25.68024520
+path depth alternate min_width overlap log_norm 222 64 False 0.08804509 0.37612897 -18.25624340
+path depth alternate min_width overlap log_norm 222 64 True 0.41143699 0.74674763 -27.18719681
+path depth alternate min_width overlap log_norm 121 64 False 0.37043148 0.74391431 -25.66610519
+path depth alternate min_width overlap log_norm 121 64 True 0.37852004 0.75155939 -29.84008361
+cross rational lower drive and end 11.35698418 11.35551510
+opposing power direct -4.358029 simultaneous 12.828787
+cross sign drift signed target 1 2e-05 11.859269
+cross sign drift signed target 1 0.0006 -1.559888
+cross sign drift signed target -1 2e-05 11.859269
+cross sign drift signed target -1 0.0006 -1.559888
+cross step gravity missed peak change 0.5 1 0 2.378996e-05 -
+cross step gravity missed peak change 0.25 1 0 2.4175048e-05 4.9874301e-07
+cross step gravity missed peak change 0.125 1 0 2.4275818e-05 1.476431e-07
+cross step gravity missed peak change 0.25 0 36 0.78541024 -
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
 SDK balance beam -4.358 -0.225310
 SDK wave nominal 0.999820 0.678880 0.679592 True
 SDK wave far 0.233596 0.158612 0.158779 False
+SDK packet alternate False 0.088045 -17.024595
+SDK packet alternate True 0.343393 -25.680245
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2860,6 +2907,13 @@ test_sharp_smooth_contrast_for_additive_data (test_separation.SeparationTests.te
 test_translation_invariance (test_separation.SeparationTests.test_translation_invariance) ... ok
 test_margins (test_settling.SettlingTests.test_margins) ... ok
 test_static_and_sampled (test_settling.SettlingTests.test_static_and_sampled) ... ok
+test_alternating (test_shape.ShapeTests.test_alternating) ... ok
+test_common (test_shape.ShapeTests.test_common) ... ok
+test_invalid (test_shape.ShapeTests.test_invalid) ... ok
+test_norm (test_shape.ShapeTests.test_norm) ... ok
+test_power (test_shape.ShapeTests.test_power) ... ok
+test_rotation (test_shape.ShapeTests.test_rotation) ... ok
+test_round_input (test_shape.ShapeTests.test_round_input) ... ok
 test_inactive_sign_and_sharp_error (test_timing.ContrastTests.test_inactive_sign_and_sharp_error) ... ok
 test_invalid_tables (test_timing.ContrastTests.test_invalid_tables) ... ok
 test_mixed_term_and_parseval (test_timing.ContrastTests.test_mixed_term_and_parseval) ... ok
@@ -2897,7 +2951,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 217 tests in 8.105s
+Ran 224 tests in 9.009s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

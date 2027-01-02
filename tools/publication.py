@@ -148,8 +148,20 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK sum 1000 53 42 0\.0$',r'^SDK balance limited 7\.821 ',
+    checks = {'pump_shape':[r'^three-turn schedules 16 minimum determinant 22528/40625 bound 93$',
+                           r'^parity initial steps paths strict bound 0 93 6 64 12$',
+                           r'^parity initial steps paths strict bound 1 93 6 64 12$',
+                           r'^pair maximum cosine 205/221 norm 0\.7899096425$',
+                           r'^pair quadrature 256 0\.7899096425$',
+                           r'^900 Hz W=1e9 h=1e-21 multiplier 2\.7665366e-38$'],
+              'cross_read':[r'^cross rational lower drive and end 11\.35698418 11\.35551510$',
+                            r'^cross sign drift signed target -1 0\.0006 -1\.559888$',
+                            r'^cross step gravity missed peak change 0\.125 1 0 ',
+                            r'^cross step gravity missed peak change 0\.25 0 36 '],
+              'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
+              'sdk':[r'^SDK packet alternate False 0\.088045 -17\.024595$',
+                     r'^SDK packet alternate True 0\.343393 -25\.680245$',
+                     r'^SDK sum 1000 53 42 0\.0$',r'^SDK balance limited 7\.821 ',
                      r'^SDK wave nominal 0\.999820 0\.678880 0\.679592 True$',
                      r'^SDK wave far 0\.233596 0\.158612 0\.158779 False$'],
               'packet_link':[r'^energy coefficient J at scale 1e-21 1\.3025052e\+15',
@@ -219,10 +231,31 @@ def evidence():
                 and all('10.85' in page for page in (paper,swap)),
                 'Review retention under detector gain drift.')
     sdk = (ROOT/'SDK.md').read_text()
+    for source in ((ROOT/'results/pump_shape.txt').read_text(),replay):
+        cap = re.search(r'^pair maximum cosine \S+ norm (\S+)',source,re.M)
+        shape = (ROOT/'docs/Shape.md').read_text()
+        require(cap and f'and **{float(cap[1]):.6f}**' in shape
+                and all(f'{float(cap[1]):.6f}' in page for page in (paper,guide)),
+                'Check the two-crossing loss bound.')
+        for choice in ['False','True']:
+            row = re.search(r'^path depth alternate min_width overlap log_norm 111 64 '+
+                            choice+r' (\S+) \S+ (\S+)',source,re.M)
+            # Eight and six printed decimals can straddle a rounding tie.
+            shown = re.search(r'^SDK packet alternate '+choice+r' (\S+) (\S+)$',replay,re.M)
+            require(row and shown and all(abs(float(row[i])-float(shown[i]))<=5.051e-7
+                    for i in (1,2)) and shown[1] in guide and ' '.join(shown.groups()) in sdk,
+                    'Review the width and loss on arm one.')
+    for source in ((ROOT/'results/cross_read.txt').read_text(),replay):
+        good = re.search(r'^opposing power direct \S+ simultaneous (\S+)',source,re.M)
+        bad = re.search(r'^cross sign drift signed target 1 0\.0006 (\S+)',source,re.M)
+        require(good and bad and float(good[1])>10 and float(bad[1])<0 and
+                all(x in page.replace('−','-') for x in (good[1],bad[1]) for page in
+                    (guide,paper,sdk,(ROOT/'docs/CrossRead.md').read_text())),
+                'Review the simultaneous power and drift controls.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
-                 'gravity-computer wave --length-m 1e13'):
+                 'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

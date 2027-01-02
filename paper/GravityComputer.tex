@@ -47,7 +47,9 @@ the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
 pumps can restore two magnitudes while transmitting phase errors.
 We bound the signal and interference at two finite receivers for
-specified outgoing packets. Physical realization remains open.
+specified packets. In weak cubic transport a change of pump orientation
+at each step keeps widths bounded while the selected field decays.
+Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -154,7 +156,8 @@ Sections & Question\\
 \hyperlink{section.171}{171--172} & Can a finite detector lose the beam and recover?\\
 \hyperlink{section.173}{173--174} & Which directions and apertures can receive both waves?\\
 \hyperlink{section.175}{175--177} & How much of each packet reaches a finite disk?\\
-\hyperlink{section.178}{178} & Can exchanging light paths repair a wrong sign?\\
+\hyperlink{section.178}{178--179} & What cancels detector and beam errors?\\
+\hyperlink{section.180}{180--182} & Which wave shapes survive repeated pumping?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -8022,6 +8025,245 @@ The analytic tail bounds and the hardware requirements need separate
 justification.
 
 \newpage
+\section{A simultaneous comparison of two spots}
+When a mirror turns, light migrates from one half of its detector
+to the other. Dimming the beam shrinks the difference current
+even at fixed angle. We can measure this nuisance at the same
+instant as the twist. No optical switch is needed.
+
+Let $R,L$ be the wheel currents and $r,l$ the reference currents
+in units of $8\,\mu$A. Call each difference $C$ and each sum $S$.
+Cross multiplication compares the fractions of light on the right
+without dividing by a vanishing sum during a write. Set
+\[
+ D=C_1S_2-S_1C_2=2(Rl-Lr),\qquad T=\mathrm{clip}(12500D,-20,20).
+\]
+Power factors $a,b$ multiply $D$ by $ab$. Positive powers preserve
+the sign. A dark beam destroys the signal.
+
+\para{Tracking margin}
+Use a 1 mm Gaussian radius, a 50 mm throw, 3 mm half aperture and
+10 micrometre half gap. Over the final 47.9583 s require each angle
+inside $\pm700$ microradians and signed separation at least
+$6.563025$ microradians. In the coordinates of Section 171 the
+spot displacement has magnitude below 0.0701. At nominal power
+$C'>157$ per radian and $|C|\le0.112$. The missing strip takes at
+most $0.02(0.799)$ of the beam. Each outer tail and the vertical
+loss are below $10^{-6}$, giving $S>0.983$. The density derivative
+on the gap is bounded by $4(0.0801)(0.799)$. Including both outer
+edges and the displacement derivative gives
+$|S'|<101[0.02(4)(0.0801)(0.799)+2\,10^{-6}]<1$ per radian.
+
+Hold the reference fixed. At equality $D=0$ and throughout the
+interval its derivative in the wheel angle exceeds
+$157(0.983)-0.112$. Each half receives at most $0.556$ at nominal
+power. With four independent residual gain errors of at most
+20 parts per million and independent powers within two percent,
+the signed drive including an additive allowance obeys
+\[
+ G=12500(0.98)^2\big[(157(.983)-.112)6.563025\,10^{-6}
+       -4(.556)^2(1.00002^2-1)\big]-0.2>11.3569.
+\]
+Limiting still permits 19.8 on the correct rail. Starting at $-21$,
+ten time constants give $G-(21+G)e^{-10}>11.355$, above the hold
+threshold of 10.
+
+\para{Bench control}
+At 440 and 433.436975 microradians let the wheel and reference
+powers be 99 and 101 percent. Direct subtraction gives $-4.358$
+units and simultaneous products give $12.828787$. Set both powers
+to 98 percent. Reduce the gains on $R,l$ by 600 parts per million
+and raise the other two by the same amount. The target reverses to
+$-1.559888$. At 20 parts per million it is $11.859269$.
+At 0.8 V per current unit and a 1 V multiplier reference,
+the entire additive budget allows just $5.12\,\mu$V at the
+product difference. Measure drift, spot mismatch and recovery
+before relying on this bound. With the smaller adverse error
+the moving-frame model passes 80 writes. Removing gravity
+spoils 36. These are simulated controls.
+
+\newpage
+\section{The field selected by two pump waves}
+The disk calculation measures a specified incident packet. What
+does a physical interaction do to an arbitrary arriving waveform?
+At the first nonzero mixed order, two crossing Gaussian pumps
+select a line integral at each transverse point. Following the
+resulting field into another crossing gives a different experiment
+from relaying the number returned by a detector.
+
+\para{Transport from the mixed residual}
+Use the unit directions of Section 163 and either pair $H,R$ with
+$S+H=D+R$. Use phase $\exp(ik(n\cdot x-ct))$ with $k=\omega/c$.
+Simultaneous covector reversal preserves the two-derivative residual
+for unchanged screen tensors. For unit circular tensors its mixed
+coefficient is $k^2 V$, $|V|=4913/1800$, with signed inputs
+$S,H,-D$. The forcing is minus this residual. Acting on a modulated
+carrier, the flat wave operator gives $2ik(\partial_{ct}+R\cdot\nabla)$
+on its envelope at leading order. Retain this transport term,
+freeze the tensor coefficient and use undistorted incident envelopes.
+Both output ports are initially empty. Exchange involving a generated
+wave would require an additional interaction.
+
+At scale $W$ use $\tau=ct/W$ and $Y=x/W-R\tau$. For pump profiles
+$\exp(-|Y|^2/2)$ in their own moving frames and incident profile $f$,
+integration on the outgoing ray gives the factor
+\[
+ \int_{\mathbb R}\exp[-(|Y+a\tau|^2+|Y+b\tau|^2)/2]\,
+ \overline{f(Y+v\tau)}\,d\tau,\quad a=R-S,\ b=R-H,\ v=a+b=R-D.
+\]
+The four unit lengths imply $a\cdot b=0$. Thus the sum of squares
+is $|Y|^2+|Y+v\tau|^2$. Set $w=v/|v|$, $Y=p+sw$, $p\perp w$,
+and $g(s)=\pi^{-1/4}e^{-s^2/2}$. With $UD=R$ and screen roll
+$\gamma$, the selected field in child coordinates is
+\begin{align*}
+ (T_w f)(p+sw)&=e^{-|p|^2}g(s)\int_{\mathbb R}g(t)f(p+tw)\,dt,\\
+ f_{\rm child}(y)&=\frac{ikW\sqrt\pi}{2|v|}
+ V S_0 H_0 e^{2i\gamma}(T_w\overline f)(Uy),\qquad |v|^2=68/25 .
+\end{align*}
+Here $S_0,H_0$ are complex pump coefficients and time origins
+are synchronized on the central ray. A round Gaussian retains
+its peak under $T_w$, loses a factor $\sqrt3$ in norm and has
+normalized overlap $\sqrt3/2$ with the input.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\footnotesize]
+\foreach \a in {1,.8,.6,.4,.2} {
+  \fill[sea,opacity=.16] (0,0) circle (\a);
+  \fill[sea,opacity=.16] (6,0) ellipse [x radius=\a cm,y radius={.577*\a cm}];
+}
+\foreach \y in {-.75,-.5,-.25,0,.25,.5,.75} {
+  \draw[clay,->] (-1.3,\y) -- (1.3,\y);
+}
+\draw[ink,->] (1.7,0) -- (4.4,0) node[midway,above]{overlap along $w$};
+\draw[->] (6,0) -- (7.5,0) node[right] {$s$};
+\draw[->] (6,0) -- (6,1) node[above] {$p_1$};
+\node at (0,-1.3) {round incident pulse};
+\node at (6,-1.3) {selected field};
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small A central slice of the envelope.
+Each arrow samples one line. The pump overlap leaves the width
+along $w$ unchanged and narrows both perpendicular directions.}
+\end{center}
+
+\para{Domain of the calculation}
+For free offsets $|q|\le k/2$, rationalizing the square root gives
+$0\le |kn+q|-k-n\cdot q\le |q|^2/k$. For $|q|$ of order $1/W$
+this suggests $W\ll L\ll kW^2$ for separated crossings with small
+diffraction phase. Gaussian tails are unbounded in extent. The
+model omits forward shifts, depletion, focusing and competing
+paths. No error bound for a global metric follows.
+
+\newpage
+\section{A sharp loss bound and a fixed-axis obstruction}
+Remove the scalar multiplier in Section 180. Each $T_w$ has norm
+one by Cauchy--Schwarz and localization at $p=0$. We can do better
+for two consecutive selections. In one frame their unit directions
+are $w_i,U_iw_j$. Set $c_0=w_i\cdot U_iw_j$, $d=1-c_0^2>0$.
+Slice at height $z$ normal to their plane. In that plane use signed
+transverse coordinates $x,y$ for the two selections. The two
+longitudinal coordinates are $(x-c_0y)/\sqrt d$ and
+$(y-c_0x)/\sqrt d$ up to signs. The Jacobian is $1/\sqrt d$.
+After the first projection onto $g$ and before the last isometric
+embedding, the intervening kernel is $e^{-2z^2}$ times
+\[
+ K(x,y)=\frac1{\sqrt{\pi d}}\exp\left[
+ -\frac{(2+d)(x^2+y^2)-4c_0xy}{2d}\right].
+\]
+Put $B=\sqrt{d(8+d)}$. Completing the square shows that
+$\exp(-Bx^2/(2d))$ is an eigenfunction with eigenvalue
+$\sqrt{2/(2+d+B)}$. The same weight in the symmetric Schur
+test gives the matching upper bound. Concentrating the height
+near zero proves sharpness. The parallel limit has norm one.
+
+For rolls with half-angle tangents $(3,1)$ or $(1,-1)$ the eight
+adjacent choices have maximum absolute cosine $205/221$. Thus
+every pair retains at most $0.789910$ in amplitude norm before
+the pump multipliers. The value $0.7899096425$ agrees with
+quadrature on $[-4,4]$ at 64, 128 and 256 nodes. The exact
+inequality follows by squaring positive quantities. It holds for
+arbitrary square-integrable incident profiles.
+
+\para{No fixed shape for a repeated arm}
+Take any one fixed rotation $U$ and repeat it on every link.
+Its axis $\ell$ is perpendicular to $R-D$ since $UD=R$. On a
+slice at height $z$ along $\ell$, the normalized map acts by
+$e^{-z^2}A$ followed by conjugation, for one real plane operator
+$A$. Suppose some nonzero $f$ reproduces up to a nonzero scalar
+$\lambda$. Squaring the map gives
+\[
+ A^2 f_z=|\lambda|^2 e^{2z^2}f_z .
+\]
+If the lines cross, $A^2$ is compact by the square-integrable
+kernel above between bounded maps. Its nonzero eigenvalues form
+at most a countable set. Their possible heights have measure
+zero. For parallel lines the square is projection onto $g$ times
+multiplication by $e^{-2x^2}$ transversely, again with no nonzero
+square-integrable eigenprofile at nonzero eigenvalue. Thus no
+fixed shape works, even allowing complex phases. Odd longitudinal
+inputs can vanish outright. The conclusion concerns this local
+selection model with a fixed turn and no interposed reshaping.
+
+\newpage
+\section{Keeping every Gaussian width finite}
+For a centered envelope $\exp(-y^tKy/2)$ with real $K>0$, completing
+the square gives a peak factor $\sqrt{2/(w^tAw)}$, $A=I+K$, and
+\[
+ K'=U^t\left[I+A-\frac{Aww^tA}{w^tAw}\right]U,\qquad
+ y^tK'y=|y|^2+\min_t\{|Uy+tv|^2+(Uy+tv)^tK(Uy+tv)\}.
+\]
+Repeating a fixed arm from $I$ gives width $1/\sqrt{1+2n}$ along
+its fixed axis after $n$ steps. Instead alternate the two pairs
+of rolls in Section 181 by depth. Then $I\le K<17I$ on every
+path from $I$ and $I\le K<12I$ after nine or more selections
+from any positive definite start.
+
+\para{A finite certificate for arbitrary depth}
+The minimum is monotone in $K$. Express three successive turns
+in the first frame and let $M$ have columns $v_1,U_1v_2,U_1U_2v_3$.
+The eight words and two starting parities give
+$|\det M|\ge22528/40625$. For any terminal point $X$, shifts
+$-M^{-1}X$ take it back to zero. Write $L_j$ for the first $j$
+columns of $M$ times the first $j$ rows of its inverse. The two
+intermediate positions are $L_1X,L_2X$. Counting each twice in
+the cost gives the upper matrix $I+2L_1^tL_1+2L_2^tL_2<93I$.
+The endpoint rotation preserves this scalar bound.
+
+The rational check uses leading principal minors of each difference.
+Starting at $93I$, all 64 six-step continuations for each parity
+give a matrix below $12I$. Apply the result to the last nine
+steps. Direct iteration from $I$ covers the first eight.
+Iterating a periodic word returning to the same parity from $I$
+gives an increasing bounded sequence at period ends, hence by
+continuity a periodic shape up to scale. No common fixed profile,
+absence of extra resonances or amplification is assumed.
+
+There is a separate spatial cost. If $2^n$ simultaneous receivers at
+depth $n$ require disjoint balls of radius $r$ and each hop is at
+most $L$, their union in flat space lies inside radius $nL+r$.
+Volumes give $L\ge r(2^{n/3}-1)/n$. Fixed radii and bounded hops
+cannot serve this full tree indefinitely. Time sharing changes
+the hypothesis.
+
+\para{Can these pumps pay for the loss?}
+For a unit circular tensor times carrier coefficient $h$ and its
+conjugate, integrate the weak-wave density
+$c^2\omega^2|h|^2 e^{-|x|^2/W^2}/(16\pi G)$ at the crossing. Then
+\[
+ E=\frac{\sqrt\pi c^2\omega^2 W^3 |h|^2}{16G},\quad
+ C=\frac{2GE}{c^4W},\quad
+ \frac{kW\sqrt\pi |V S_0 H_0|}{2|v|}
+ =\frac{4|V|\sqrt{C_S C_H}}{|v|kW}.
+\]
+At 900 Hz, $W=10^9$ m and $|h|=10^{-21}$ each pump carries about
+$4.77\,10^{18}$ J. The multiplier is only $2.7665366\,10^{-38}$.
+Unit coupling would formally require $\sqrt{C_SC_H}\simeq2849$,
+outside weak backreaction. This extrapolation is no horizon test.
+The files \code{experiments/pump\_shape.py} and
+\code{experiments/cross\_read.py} check the two receiver models.
+\code{formal/Shape.lean} checks algebraic identities only.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -8040,7 +8282,8 @@ one failure before hanging any masses. At a common tilt near 440
 microradians, opposite one percent gain errors reverse the sign
 of a 6.563025 microradian differential read. Exchange the optical
 paths to distinguish an error fixed to the detector from one
-that follows the beam.
+that follows the beam. Simultaneous products reject illumination
+changes but require stability of the individual detector halves.
 
 \para{Why a correct result can be misleading}
 Take $15+0+1$. The carry reaches every digit, leaving four
@@ -8094,36 +8337,30 @@ a truth table. A measured torque alone would still leave restoration,
 retention and repeated operation to test.
 
 \para{What the wave result excludes}
-Changing direction can solve a carrier constraint. Under the
-positive-frequency and complete-scattering hypotheses of
-\hyperlink{section.158}{Section 158}, the available wave action
-still cannot supply two disjoint copies. At four percent error the
-required norm gain is at least 1.357645. Test an active localized
-pump with two input phases, count all outgoing action and check
-the pump response. An optical power reading or a local increase
-in field amplitude cannot certify that both gravitational outputs
-operate further gates. Sections 168--170 show how fixed shifts can
-recover a magnitude band in a reduced model. Relative timing can spoil it.
-The two central rays can feed rotated data ports. With a narrow
-spectral cap of 0.0008 at 900 Hz, a 0.99 overlap requires a disk
-radius above 131,000 km. For prescribed outgoing pulses and a
-radius of 3.79 million km the two coherent readings have magnitudes
-in $[0.649,0.711]$. A physical child must select the right mode
-through its own pump overlap. Deriving this coupling and the emitted
-pulse from the same nonlinear evolution remains open.
+Under Section 158's hypotheses, disjoint copies at four percent
+error require norm gain at least 1.357645, beyond the conserved
+action budget. Fixed offsets can restore two magnitudes in a
+reduced nonlinear model. With prescribed pulses and a disk of
+radius 3.79 million km both coherent readings lie in $[0.649,0.711]$.
+The local Gaussian pump interaction selects a different field.
+Repeated identical turns squeeze one axis indefinitely. Alternating
+turns preserve a range of widths yet still lose amplitude.
+Test both phases with finite pumps, account for all outgoing
+action and evolve the two loads together.
 \newpage
-\section*{Three experiments with the installed SDK}\hypertarget{replay}{}
-\addcontentsline{toc}{section}{Three experiments with the installed SDK}
+\section*{Experiments with the installed SDK}\hypertarget{replay}{}
+\addcontentsline{toc}{section}{Experiments with the installed SDK}
 Start with the \href{\repo/releases/latest}{downloadable Python wheel}
 or install the package from the root of the source archive. A minimal
 installation runs the reversible circuit. The transport extra adds
-NumPy and SciPy for the two receiver calculations. With Python 3.10
+NumPy and SciPy for the receiver calculations. With Python 3.10
 or newer the following commands work from the source directory.
 \begin{verbatim}
 python3 -m pip install '.[transport]'
 gravity-computer add 5 3
 gravity-computer balance --clip-first
 gravity-computer wave --length-m 1e13 --json
+gravity-computer packet 111 --fixed
 \end{verbatim}
 
 \para{Where does the carry come from}
@@ -8163,6 +8400,11 @@ command returns normally in both cases. Inspect the magnitude test
 difference compares successive quadrature orders and two integral
 formulations. It is a convergence diagnostic. The analytic bounds
 require the specified windows, spectrum and interference budget.
+
+The packet command follows the actual selected Gaussian in Section
+182. Repeating arm one three times gives a minimum width of
+$1/\sqrt7$ with fixed rolls. Remove \code{--fixed} to alternate
+the rolls. The widths use the pump radius as unit.
 
 The \code{--json} option records the package version, experiment,
 parameters and result. The source archive includes \code{SDK.md},
@@ -8276,7 +8518,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 544 standard-library reports across 48 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 552 standard-library reports across 49 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -8285,7 +8527,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 544 theorem reports across 48 Lean files. The Python suite runs 217 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 552 theorem reports across 49 Lean files. The Python suite runs 224 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

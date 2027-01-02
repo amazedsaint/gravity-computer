@@ -1,0 +1,10 @@
+cross rational lower drive and end 11.35698418 11.35551510
+opposing power direct -4.358029 simultaneous 12.828787
+cross sign drift signed target 1 2e-05 11.859269
+cross sign drift signed target 1 0.0006 -1.559888
+cross sign drift signed target -1 2e-05 11.859269
+cross sign drift signed target -1 0.0006 -1.559888
+cross step gravity missed peak change 0.5 1 0 2.378996e-05 -
+cross step gravity missed peak change 0.25 1 0 2.4175048e-05 4.9874301e-07
+cross step gravity missed peak change 0.125 1 0 2.4275818e-05 1.476431e-07
+cross step gravity missed peak change 0.25 0 36 0.78541024 -
