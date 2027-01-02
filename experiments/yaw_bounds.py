@@ -84,6 +84,15 @@ def main():
     assert 11<signed<20
     assert 16*(1-2/exp_lower(F('21.8')))-F('.2')>11
     assert F('.786')/exp_lower(F('21.8'))<F('.00000001')
+    # Additional stochastic guards. The free process position adds to
+    # the forced angle, but its differential only enters the read once.
+    assert neutral+F('1e-6')<F('.0007') and held+F('1e-6')<F('.001')
+    assert margin-F('.075')>F('.675')
+    u = 2000*F('1.414')*F('.675')*bias/K
+    lower = 500*F('1.128')*(u-u**3/3)-F('.2')
+    assert lower-(lower+21)/exp_lower(F(10))>F('10.26')
+    assert 16*(1-2/exp_lower(F('19.8')))-F('.2')>10
+    assert F('.786')/exp_lower(F('19.8'))<F('1e-8')
     print('Foreign ball cost, reference, neutral, held (upper), sample and latch (lower)')
     print(*(f'{float(x):.10g}' for x in (balls,bound,neutral,held,margin,signed)))
 

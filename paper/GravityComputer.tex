@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one source drive two gates that become the same kind of source? In a conditional hybrid model gravity carries data between torsion balances. Local optical sensing and electrical power restore each signal. A 35-wheel simulation adds every pair of four-bit words with incoming carry and retains the operands. Stray electrical forces can imitate the computation, motivating a hidden mass test. In the radiative model, folded light paths read NAND and source symmetry suppresses mirror motion. Elastic echoes can reverse the desired response. A fixed-pump linear sequence preserving positive wave action cannot make two full copies even if the converter axes differ. A differential reference suppresses support reaction in a seven-wheel model. A reduced nonlinear wave model restores two magnitudes while transmitting phase errors. Physical realization remains open.
+Can one source drive two gates that become the same kind of source? In a conditional hybrid model gravity carries data between torsion balances. Local optical sensing and electrical power restore each signal. A 35-wheel simulation adds every pair of four-bit words with incoming carry and retains the operands. Stray electrical forces can imitate the computation, motivating a hidden mass test. In the radiative model, folded light paths read NAND and source symmetry suppresses mirror motion. Elastic echoes can reverse the desired response. A fixed-pump linear sequence preserving positive wave action cannot make two full copies even if the converter axes differ. We bound thermal excursions in a differentially sensed seven-wheel model. In a reduced nonlinear wave model an intensity-dependent shift can forbid simultaneous recovery at every duration. Two fixed offsets restore both magnitudes while phase errors persist. Physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -133,6 +133,8 @@ Sections & Question\\
 \hyperlink{section.158}{158--159} & Can a change of axis overcome the action budget?\\
 \hyperlink{section.160}{160--162} & Can a moving support write a false bit?\\
 \hyperlink{section.163}{163--165} & What happens when two outputs share wave pumps?\\
+\hyperlink{section.166}{166--167} & How much thermal motion can a powered receiver tolerate?\\
+\hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -7097,6 +7099,300 @@ In the subdirectory \code{resonance} run \code{exchange.py} and
 160--165. The integration and physical assumptions are separate.
 
 \newpage
+\section{Thermal motion through an entire word}
+
+A quiet endpoint can conceal a large excursion during the read.
+For the seven-wheel fork we bound the probability of leaving two
+continuous-time allowances. The estimate concerns equilibrium
+viscous noise. A real instrument must separately measure ground motion,
+electrical forces, actuator noise and drift.
+
+\para{Stationary part and driven part}
+Use seven wheel angles against the frame, seven relative reference
+angles and absolute yaw as the entries of $q$. Local inertias in
+units of $I=0.023$ kg m$^2$ form a vector $m$ with seven ones
+and seven entries $2/23$. Put $J=10/I$, time unit
+$\tau=\sqrt{I/K}$ and $a=k_{\rm B}T/K$ for temperature $T$
+and stiffness $K=10^{-5}$ N m/rad. The dimensionless mass matrix is
+\[
+ M=\begin{pmatrix}\operatorname{diag}(m)&m\\
+                   m^T&J+\sum m_i\end{pmatrix}.
+\]
+Let $\omega_i=1$ on wheels and $\omega_i=\lambda_i$ on references
+with independent constant $|\lambda_i-1|\le 10^{-4}$.
+Spring and loss matrices $L,C$ are diagonal, with local entries
+$m_i\omega_i^2,2m_i\omega_i$ and yaw entries $0.01J,0.05J$.
+Assume classical fluctuation--dissipation noise at these losses.
+For independent Wiener processes in the relative damping coordinates,
+\[
+ dq=p\,dt,\qquad M\,dp=(-Lq-Cp+f)\,dt+\sqrt{2aC}\,dW .
+\]
+In the free system $f=0$ the centered Gaussian covariance is
+$\Sigma=a\,\operatorname{diag}(L^{-1},M^{-1})$.
+Indeed for drift $A$ and driving covariance $Q$, multiplication
+gives $A\Sigma+\Sigma A^T+Q=0$. The damping and stiffness
+are positive definite. The local block of $M^{-1}$ has entries
+$\delta_{ij}/m_i+1/J$. The shared velocity term cancels in a
+differential reading.
+
+Initialize the free process in this stationary law. Add a forced
+solution starting at rest, evaluating all feedback and pair forces
+on the actual sum. This is a pathwise decomposition. The forcing
+can depend on the noise. An assembly equilibrated in the presence
+of all pair forces could have different initial conditions.
+A bounded initial offset or measured prehistory would then be needed.
+
+\para{Two guards}
+Require the free wheel angles to stay within one microradian for
+the full 272 time units, and the free differential twist to stay
+within $0.075B$ on the last unit of each of five active reads.
+Here $B=9.723$ microradians. The first guard controls the gravity
+of the moving tips. The second controls the electrical signal.
+Keep the independent optical allowance $0.02B$ and the reference
+mismatch allowance $0.02B$.
+
+\newpage
+\section{From a continuous crossing bound to a write}
+
+The forced neutral and held errors of Sections 161--162 are below
+0.000679 and 0.000925 rad using the unrounded rational bounds.
+Adding one microradian preserves the 0.0007 and 0.001 limits for
+the physical angles. The signed read now exceeds
+$(0.7544-0.075)B>0.675B$. Use $x=2000(1.414)(0.675)B$ and
+$g=500(1.128)(x-x^3/3)-0.2$. Starting at signed voltage $-21$,
+the final unit gives $g-(g+21)e^{-10}>10.26$. This uses a clipped
+target even before acquisition. Signed hold at 10 is invariant, with
+saturation deficit below $0.786e^{-19.8}<10^{-8}$ rad.
+Thus both guards suffice for every write subject to the other
+torque and control limits. The bounds apply inductively up to
+the first guard violation.
+
+\para{A level crossing argument}
+For a wheel the free variance is $a$ and the ratio of rms velocity
+to rms angle is $\sqrt{1+1/J}$. For a wheel minus its reference,
+\[
+ \sigma^2=a(1+11.5/\lambda_i^2),\qquad
+ \rho^2=12.5/(1+11.5/\lambda_i^2).
+\]
+A stationary unit-variance Gaussian angle and its derivative
+are independent at an instant by zero covariance. The density at
+$z>0$ times the expected positive derivative gives the upcrossing
+intensity $\rho e^{-z^2/2}/(2\pi)$ by Rice's formula. The process
+has continuous velocity and bounded one-time densities. Counting both
+signs and including the initial tail gives for duration $D$
+\[
+ U(z,D,\rho)=\operatorname{erfc}(z/\sqrt2)
+                 +D\rho e^{-z^2/2}/\pi
+\]
+as an upper bound. At 300 K the differential rms is below 71.962 nrad.
+The two standardized thresholds exceed 30 and 10.13.
+For $n$ words use $7U(30,272n,1.01)+5nU(10.13,1,1.01)$.
+For one word, bounding the tail by $e^{-z^2/2}/z$, using $\pi>3$
+and summing 151 positive Taylor terms for the exponential in
+the denominator gives less than $1.2\,10^{-22}$.
+This bounds thermal guard violations under the specified baths,
+without an independence assumption across windows.
+
+\para{Tests and controls}
+A block exponential for the free noise step agrees with
+$\Sigma-e^{A\Delta t}\Sigma e^{A^T\Delta t}$ within
+$6\,10^{-15}$ relatively. Reusing the same Gaussian increments
+at steps $1/4,1/8,1/16$ gives 80 correct writes at each resolution.
+Maximum normalized voltage changes fall from 0.00967 to 0.00288.
+Gravity removed gives 36 errors. Multiplying the noise amplitude
+by 100 gives 12. These trials cannot measure a rare tail.
+On a single matched wheel and reference the predicted normalized
+correlation at lag $\tau=47.9583$ s is $2/e$ from the critical
+response $(1+|t|)e^{-|t|}$. Compare with a day of recordings,
+then inject yaw and repeat under power. Active damping needs its
+own noise characterization.
+
+\newpage
+\section{Two frequency mismatches and an energy obstruction}
+
+Consider the six complex waves in the order $S,D,H_1,R_1,H_2,R_2$
+of Section 163. Write the three-quartet Hamiltonian as
+$\mathcal H_0$. Add a real diagonal potential $F(n,t)$ in the
+actions $n_i=|z_i|^2$. This tests a possible effect of frequency
+shifts. We do not identify these rates with a derived gravitational
+forward interaction.
+
+\para{What changes the magnitudes?}
+Let $u,v$ be the two receiver actions, initially zero. The currents
+of the three quartets give $n=n_0+W(u,v)^T$, where
+\[
+ W^T=\begin{pmatrix}
+ -1&1&-1&1&0&0\\-1&1&0&0&-1&1
+ \end{pmatrix}.
+\]
+The exchange direction is the difference of these rows.
+For $\omega=\nabla_n F$, only $\eta=W^T\omega$ is needed for
+the magnitudes. Subtract $\eta_1,\eta_2$ from the two receiver
+entries of $\omega$ to get $g$ with $W^Tg=0$. In the substitution
+$z_i=\exp(-i\int g_i)\,w_i$, all three quartet products retain
+their phases and the residual diagonal rates occur only on
+the receivers. This also works along an action-dependent path.
+The removed phases still matter for a physical signal. For
+$\omega=(1,2,3,2,-3,-4)$ the mismatches vanish but receiver
+phase offsets are approximately $-0.416$ and $+0.831$ rad at
+the nominal duration.
+
+\para{An autonomous test law}
+Use $F=\Omega\cdot n+(\kappa/2)\sum n_i^2$ for constant offsets
+$\Omega$. Write $a=|D(0)|^2$ and $h=8.005493439335382$.
+With the pumps of Section 165 the action vector is
+\[
+ (1-u-v,\ a+u+v,\ h^2-u,\ u,\ 0.49-v,\ v).
+\]
+Hence the diagonal energy change is
+\[
+ \Omega\cdot W(u,v)^T+
+ \kappa[(a-1-h^2)u+(a-1-0.49)v+2(u^2+uv+v^2)] .
+\]
+Initially $\mathcal H_0=0$. Energy conservation requires the
+absolute change to be at most $2\sum |c_j|\sqrt{n_a n_b n_c n_d}$
+with the four leg indices of each interaction.
+
+Set $\Omega=0$. Simultaneous success requires $u,v,a$ in
+$[l,b]=[0.646^2,0.714^2]$. The absolute bracket is at least
+$(1-b+64)l+(1-b+0.49)l-6b^2>25.76249$.
+The action constraints give $|S|\le0.407$, $|D|\le1.23$,
+$|H_1|\le8.01$, $|H_2|\le0.270$. The mixing ceiling is at most
+\[
+ 2[0.407(1.23)(8.01+0.270)(0.714)+1.68(8.01)(0.270)b]<9.624.
+\]
+Thus $|\kappa|\ge0.38$ suffices to exclude simultaneous arrival
+at \emph{every} time. A time-dependent drive requires accounting
+for its work and lies outside this argument.
+
+\newpage
+\section{Two fixed offsets restore an amplitude interval}
+
+Apply constant offsets only on the receivers,
+$\Omega_{R_j}=\kappa(1-0.68^2+|H_j(0)|^2)$.
+These cancel the entry mismatches at a single calibration seed.
+They require no knowledge of the actual input. Since $W^TW$
+has diagonal 4 and off-diagonal 2, the projected shifts become
+\[
+ \eta_1=\kappa(a-0.68^2+4u+2v),\qquad
+ \eta_2=\kappa(a-0.68^2+2u+4v).
+\]
+Both change during depletion. At $\kappa=1$ and duration
+$T=0.2078489890999059$ the full six-mode integration gives
+the following magnitudes.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+ & \multicolumn{2}{c}{No offsets} & \multicolumn{2}{c}{Fixed offsets}\\
+Seed & $R_1$ & $R_2$ & $R_1$ & $R_2$\\
+\midrule
+0.646 & 0.081509 & 0.154194 & 0.663724 & 0.671321\\
+0.680 & 0.086159 & 0.161984 & 0.679003 & 0.679714\\
+0.714 & 0.090863 & 0.169727 & 0.691379 & 0.686231\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rotating calculation agrees within $8.4\,10^{-11}$ for these
+rows. Expanding the three products independently and using fixed
+Runge--Kutta steps reduces the maximum field discrepancy at the
+central seed from 0.00135 or less at 128 steps to less than
+$2.15\,10^{-8}$ at 2048 steps with or without correction.
+
+\para{All seeds in the band}
+Use the integer disks of Section 165 with eight seed intervals of
+radius 0.00425 and a separate central trajectory. Differentiate
+the bias $x^2-0.68^2$ for real initial seed $x$ and propagate its
+contribution along with the receiver action series. Treat the seed
+as a constant variable of scale one. The additional coefficient
+sum on arm one is at most $1+0.68^2+4+2(0.7)^2$. The largest
+total scaled row sum is 25.76657. Use $y=(1-52t)^{-1/2}$ and
+$100y^3$ for the series and its tangent, checking the scaled
+tangent limit 100 at each restart. Both majorants are below
+1200 at $t=1/67$. Add
+$9\cdot1200(67\Delta t)^{22}/(1-67\Delta t)$ for the tail.
+
+For the central seed the magnitude misses are below 0.000998
+and 0.000286. The rotating complex tangent norms are below
+0.773545 and 0.607170. Integration with unrounded bounds gives
+half-widths about 0.68 below \textbf{0.027298 and 0.020930}.
+Both are smaller than the input half-width 0.034. The angular
+symmetry of Section 165 survives every action-only potential.
+Thus the conclusion holds for complex seeds, but the derivative
+of either output phase with respect to seed phase is still $-1$.
+
+\newpage
+\section{Residual rate tolerance and a timing failure}
+
+Let $\epsilon$ bound each additional projected rate along the
+actual trajectory. In rotating coordinates the disturbance has
+norm at most $\epsilon\sqrt{u+v}\le\epsilon$. Compare two solutions
+starting together, with Euclidean distance $e$. In the real-linear
+variation of the ideal Hamiltonian field, $-i\mathcal H_{\bar z z}$
+is skew-Hermitian and contributes zero to growth. Bound the
+remaining block $-i\mathcal H_{\bar z\bar z}$ acting on the
+conjugate variation along the straight chord between states.
+
+\para{Bounding the conjugating block}
+For $\mathcal H_0$ its edges form the cycle
+\[
+ S\longleftrightarrow H_1\longleftrightarrow R_2
+ \longleftrightarrow D\longleftrightarrow R_1
+ \longleftrightarrow H_2\longleftrightarrow S .
+\]
+The symmetric block is bipartite, so its norm equals that of
+one rectangular half. Each edge weight has modulus bounded by
+the coupling times the opposite pair product. For the two edges
+containing $H_1$ in that product use $|S|^2+|R_2|^2\le1$ and
+$|R_2|\le0.7$, also true along chords by convexity. The squared
+Frobenius norm of one half is at most
+\[
+ 8.1^2[1+(1.68^2-1)0.7^2]+1.25^2+0.875^2+0.7^2+(1.68\cdot0.7)^2
+ <12^2 .
+\]
+At $\kappa=1$ the corrected flow adds the conjugating receiver
+block $(W^TW)_{ij}R_iR_j$ of norm at most $4(u+v)\le4$.
+Consequently $e'\le Le+\epsilon$ with $L=12$ for vanishing shifts
+and $L=16$ for the corrected model. At $T$ the gain
+$(\exp(LT)-1)/L$ is below 0.926 and 1.676 respectively. The
+following separate budgets suffice for the same output band.
+\[
+ 0.022460+0.926(0.012)<0.034,\qquad
+ 0.027298+1.676(0.0039)<0.034 .
+\]
+
+\para{Equal integrated interaction can fail}
+At zero diagonal shift multiply each quartet by
+$2\sin^2(\pi(t/T-d_j))$ for $0\le t/T-d_j\le1$, zero elsewhere.
+Each area is $T$. Equal delays reproduce the constant endpoint by
+a time substitution. At $(0,0.05,-0.05)$ the nominal seed gives
+0.714419 and 0.647018. One receiver leaves the band.
+
+A smaller delay has a uniform guarantee. Take the first pulse as
+the common envelope $w$. Let $d$ be the larger relative delay
+magnitude in units of $T$. The integral of each absolute envelope
+difference is at most $4Td$ by total variation. The common growth
+rate is at most $12w$. Summing the squared products of the other
+three legs bounds the second interaction's squared field norm by
+$(1+1.25^2)0.7^4+2(1.25)^2(0.7)^2$. For exchange use
+$|H_2|^2+|R_2|^2=0.49$, giving the squared bound
+$1.68^2[0.7^4/4+8.1^2(0.49+0.7^4/4)]$.
+The final deviation is at most $4Td\exp(12T)(1.466+10.101)\le117d$.
+Hence $d\le0.00009$ suffices across the seed band at zero shifts,
+since $0.022460+117(0.00009)<0.034$.
+
+These are prescribed overlaps. A physical derivation must provide
+their relative timing, both projected rates, the time unit and
+the energy scale in a common geometry.
+
+\para{Replay}
+Run \code{thermal.py} and \code{thermal\_bounds.py} under
+\code{experiments}. In the \code{resonance} subdirectory run
+\code{detuned.py} and \code{detuning\_bounds.py}.
+The seven Lean identities in \code{formal/Detuning.lean} check
+algebra for the two models. The continuous crossing argument,
+Hamiltonian estimates and integer programs require separate review.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -7150,7 +7446,9 @@ cannot be implemented by shielding gravity.
 
 \para{What to build first}
 Measure the differential response to injected yaw with one
-wheel and one reference. Then use two shielded balances. Reverse the
+wheel and one reference. Check the thermal correlation and drift
+under power before relying on the Gaussian estimate of Section 167.
+Then use two shielded balances. Reverse the
 source angle and independently exchange heavy and light cores in
 each wheel. The torque component odd under all three reversals
 is predicted to be $-72.07$ pN m at 25 cm and $-12.04$ pN m at
@@ -7170,8 +7468,9 @@ required norm gain is at least 1.357645. Test an active localized
 pump with two input phases, count all outgoing action and check
 the pump response. An optical power reading or a local increase
 in field amplitude cannot certify that both gravitational outputs
-operate further gates. Test the radial contraction of Section 165
-with forward phase shifts and finite packets. General nonlinear gravitational computation
+operate further gates. Sections 168--170 show how fixed shifts can
+recover a magnitude band in a reduced model. Relative timing can spoil it.
+Derive the shifts and overlap from the same finite gravitational waves. General nonlinear gravitational computation
 remains open.
 \newpage
 \section*{Reproducing the calculations}\hypertarget{replay}{}
@@ -7277,7 +7576,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 523 standard-library reports across 45 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 530 standard-library reports across 46 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -7286,7 +7585,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 523 theorem reports across 45 Lean files. The Python suite runs 187 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 530 theorem reports across 46 Lean files. The Python suite runs 195 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

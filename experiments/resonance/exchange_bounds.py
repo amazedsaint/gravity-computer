@@ -66,7 +66,7 @@ def convolution(a,b,n,star=False):
     return total
 
 
-def check_rates():
+def check_rates(trimmed=False):
     # For scaled variables, coefficient sums bounded by 20, including
     # complex time continuation with independent conjugate variables.
     sums = [0]*6
@@ -81,11 +81,16 @@ def check_rates():
                 if index!=t:
                     weight *= SCALES[index]
             sums[t] += weight
-    assert max(sums)<20
+    if trimmed:
+        # Rates are x^2 - .68^2 plus the corresponding row of W.T W
+        # applied to output actions, for a real constant seed x with |x|<1.
+        sums[3] += 1+SEED**2+4*SCALES[3]**2+2*SCALES[5]**2
+        sums[5] += 1+SEED**2+2*SCALES[3]**2+4*SCALES[5]**2
+    assert max(sums)<(26 if trimmed else 20)
     print('Scaled cubic majorants',*(float(s) for s in sums))
 
 
-def advance(state):
+def advance(state, bias=None):
     # Start each disk within its pair action bound, and tangent within
     # 100 times that bound. Tail uses exact invariants for the true solution.
     for i,(_,d) in enumerate(state):
@@ -93,6 +98,7 @@ def advance(state):
     terms = [[z] for z in state]
     pairs = [[] for _ in range(6)]
     totals = list(state)
+    shifts = {3:[],5:[]}
     for n in range(ORDER):
         update = [(ZERO,ZERO)]*6
         for j,((x,y),(a,b,c,d)) in enumerate(zip(COEFFICIENTS,EDGES)):
@@ -101,6 +107,13 @@ def advance(state):
                 pairs[k].append(prod(coef,convolution(terms[i],terms[l],n)))
                 update[w] = plus(update[w],convolution(pairs[k],terms[z],n,True))
                 update[z] = plus(update[z],convolution(pairs[k],terms[w],n,True))
+        if bias is not None:
+            for i,j in ((3,5),(5,3)):
+                v = bias if n==0 else (ZERO,ZERO)
+                for t,m in ((i,4),(j,2)):
+                    v = plus(v,prod((disk(m),ZERO),convolution(terms[t],terms[t],n,True)))
+                shifts[i].append(prod((disk(0,-1),ZERO),v))
+                update[i] = plus(update[i],convolution(shifts[i],terms[i],n))
         factor = disk(STEP/(n+1)),ZERO
         for i,v in enumerate(update):
             term = prod(factor,v)
@@ -108,12 +121,14 @@ def advance(state):
             totals[i] = plus(totals[i],term)
     # y=(1-40t)^(-1/2); derivative majorized by 100*y^3.
     # At t=.02 both majorants are <1200. Use a geometric tail.
-    ratio = STEP*50
+    # With self shifts use y=(1-52t)^(-1/2) and t=1/67.
+    # Then 100*y^3 < 1200. The fixed seed is an extra constant variable.
+    ratio = STEP*(67 if bias is not None else 50)
     rem = disk(r=9*1200*ratio**(ORDER+1)/(1-ratio))
     return [(add(z,rem),add(d,rem)) for z,d in totals]
 
 
-def check(width, offset=0):
+def check(width, offset=0, trimmed=False):
     initial = [1,SEED+offset,PUMP,0,F('.7'),0]
     # The pair invariants bound each component except R1. Its stronger
     # cap follows from |S|^2+|R1|^2+|R2|^2 = |S(0)|^2.
@@ -121,8 +136,12 @@ def check(width, offset=0):
     assert SCALES[2]>=PUMP and SCALES[3]>=1
     assert SCALES[4]==SCALES[5]>=F('.7')
     state = [(disk(z,r=width if i==1 else 0),disk(int(i==1))) for i,z in enumerate(initial)]
+    bias = None
+    if trimmed:
+        assert abs(initial[1])+width<=1
+        bias = plus(prod(state[1],state[1]),(disk(-SEED**2),ZERO))
     for _ in range(STEPS):
-        state = advance(state)
+        state = advance(state,bias)
     result = []
     for i in (3,5):
         z,d = state[i]
@@ -143,4 +162,4 @@ if __name__=='__main__':
         miss = center[i][0]
         slope = max(row[i][1] for row in cover)
         print('port',i+1,'slope',float(slope),'output half-width',float(miss+slope*width))
-        assert miss+slope*width < width
+        assert miss+slope*width < F('.02246')

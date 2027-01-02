@@ -125,6 +125,13 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Cubic.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cubic.pumpCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cubic.counts' does not depend on any axioms
+'Detuning.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detuning.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detuning.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detuning.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detuning.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detuning.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detuning.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Emission.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Emission.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Emission.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -523,7 +530,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'WeakGate.outerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.innerBound' depends on axioms: [propext, Quot.sound]
 'WeakGate.codeWidth' depends on axioms: [propext, Quot.sound]
-Verified 523 theorem reports across 45 Lean files.
+Verified 530 theorem reports across 46 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1691,6 +1698,110 @@ center 0.7055 width 0.0085 slot 3 radius, amplitude miss, slope upper 0.06216166
 center 0.7055 width 0.0085 slot 5 radius, amplitude miss, slope upper 0.03795507145 0.0430962681 0.3055440052
 port 1 slope 0.6605866689300299 output half-width 0.02245994678532631
 port 2 slope 0.38720160429235695 output half-width 0.013164854575298498
+Upper bound, one word, 300 K 1.1346583429615078e-22
+Covariance and step relative discrepancies 1.71e-15 5.29e-15
+Covariance and step relative discrepancies 2.67e-15 4.6e-15
+T, differential upper rms nrad, window union bounds at .02B and .075B
+77 36.457087 1.5369e-06 2.36745e-87
+200 58.755916 0.0113287 6.80725e-34
+300 71.961007 0.0757517 9.95761e-23
+400 83.093414 0.199294 3.85126e-17
+500 92.901261 0.359671 8.73478e-14
+1000 131.382223 1 4.67739e-07
+step/control, wrong writes, min signed read/B, voltage, max level error rad
+0.0625 0 0.9827054 15.244924 2.43326e-05
+0.125 0 0.9827054 15.244837 2.43326e-05
+0.25 0 0.9827054 15.247230 2.43326e-05
+no-gravity 36 -1.0185394 -15.795564 0.78541
+100x-amplitude 12 -1.7735333 -20.000000 0.785397
+Step pair, maximum absolute changes in read rad, voltage, write rad
+0.125 0.25 9.327e-15 0.009673 5.362e-14
+0.0625 0.125 2.418e-15 0.002882 1.71e-14
+A B U V then five differential samples in microradians, step 1/16
+0 0 0 0 29.146112 9.630510 9.700133 -9.644416 -9.554844
+0 0 0 1 29.216942 9.719987 -9.762146 -9.681877 9.842321
+0 0 1 0 29.042070 -9.787469 9.803150 9.669028 -9.723661
+0 0 1 1 29.173527 -9.793981 -9.761811 9.987213 9.709419
+0 1 0 0 9.746022 9.758045 9.682461 -9.766485 -9.867566
+0 1 0 1 9.805489 9.653220 -9.603723 -9.658279 9.713270
+0 1 1 0 9.706915 -9.747413 9.717549 9.724163 -9.775271
+0 1 1 1 9.869877 -9.748782 -9.624471 9.822542 9.709775
+1 0 0 0 9.784340 9.782794 9.691602 -9.716142 -9.740236
+1 0 0 1 9.715442 9.681887 -9.671005 -9.668142 9.743466
+1 0 1 0 9.706044 -9.658104 9.655007 9.600204 -9.806859
+1 0 1 1 9.670280 -9.766688 -9.661220 9.681573 9.565879
+1 1 0 0 -9.678709 29.234780 29.136731 -9.721054 -9.621221
+1 1 0 1 -9.797396 29.165054 9.673528 -9.682145 -9.634960
+1 1 1 0 -9.830012 9.615890 29.241781 -9.638829 -9.600573
+1 1 1 1 -9.818252 9.747623 9.716590 -9.696788 -9.587373
+kappa, trim, seed, magnitudes, action/energy residuals, rotating discrepancy
+0.0 0 0.646 0.66443904 0.67149814 2.6e-13 6.2e-13 0
+0.0 0 0.68 0.68000000 0.68000000 2.6e-13 6.9e-13 0
+0.0 0 0.714 0.69271345 0.68663899 2.9e-13 7.1e-13 0
+0.0 1 0.646 0.66443904 0.67149814 2.6e-13 6.2e-13 0
+0.0 1 0.68 0.68000000 0.68000000 2.6e-13 6.9e-13 0
+0.0 1 0.714 0.69271345 0.68663899 2.9e-13 7.1e-13 0
+0.1 0 0.646 0.60903556 0.64710288 5.3e-13 2.2e-12 9.3e-13
+0.1 0 0.68 0.62283770 0.65669876 5.3e-13 1.4e-12 1.1e-12
+0.1 0 0.714 0.63397842 0.66450840 4.9e-13 2.1e-12 1.2e-12
+0.1 1 0.646 0.66452620 0.67150892 7.5e-13 1.2e-11 5.5e-13
+0.1 1 0.68 0.68010018 0.68000502 7.4e-13 1.1e-11 5.7e-13
+0.1 1 0.714 0.69282661 0.68663659 7.3e-13 1.1e-11 5.8e-13
+0.38 0 0.646 0.07167824 0.36038606 3e-10 7.3e-09 1.9e-11
+0.38 0 0.68 0.06858097 0.37216429 3e-10 7.3e-09 1.9e-11
+0.38 0 0.714 0.06458552 0.38319340 3e-10 7.4e-09 1.9e-11
+0.38 1 0.646 0.66458244 0.67150543 2.1e-10 5e-09 1.3e-11
+0.38 1 0.68 0.68014393 0.67997936 2e-10 4.8e-09 1.2e-11
+0.38 1 0.714 0.69285121 0.68658446 1.9e-10 4.5e-09 1.2e-11
+1.0 0 0.646 0.08150944 0.15419427 7.5e-10 4.8e-08 4.7e-11
+1.0 0 0.68 0.08615915 0.16198404 7.5e-10 4.8e-08 4.7e-11
+1.0 0 0.714 0.09086333 0.16972660 7.5e-10 4.8e-08 4.7e-11
+1.0 1 0.646 0.66372413 0.67132108 1.3e-09 8.4e-08 8.3e-11
+1.0 1 0.68 0.67900260 0.67971446 1.3e-09 8.2e-08 8e-11
+1.0 1 0.714 0.69137854 0.68623108 1.3e-09 8e-08 7.8e-11
+4.0 0 0.646 0.03637968 0.09131060 3.3e-09 8.4e-07 2e-10
+4.0 0 0.68 0.03842898 0.09629154 3.3e-09 8.4e-07 2e-10
+4.0 0 0.714 0.04048616 0.10128738 3.3e-09 8.4e-07 2e-10
+4.0 1 0.646 0.64145389 0.66701459 5.7e-09 1.5e-06 3.4e-10
+4.0 1 0.68 0.65094193 0.67440296 5.7e-09 1.5e-06 3.6e-10
+4.0 1 0.714 0.65683899 0.67989375 5.7e-09 1.5e-06 4.2e-10
+RK4 max field discrepancies 128..2048 0.001344 8.594e-05 5.434e-06 3.416e-07 2.141e-08
+RK4 max field discrepancies 128..2048 0.001319 8.437e-05 5.335e-06 3.353e-07 2.102e-08
+Delay (+d,-d) in units of interaction time, magnitudes
+0.0 0.68000000 0.68000000
+0.001 0.68051291 0.67949446
+0.01 0.68547376 0.67465993
+0.02 0.69169227 0.66868911
+0.05 0.71441915 0.64701787
+0.1 0.76282059 0.59854306
+0.2 0.87091273 0.46024346
+0.5 0.99658274 0.06774519
+1.0 0.99891790 0.00813472
+Zero mismatch, physical receiver phase offsets rad -0.41569798 0.83139596
+Absolute quartet ceiling and self shift floor per unit 9.623652861312 25.762497015232
+Squared norm bound and rate gain 128.39925636 0.9259910901551405
+Squared norm bound and rate gain 128.39925636 1.675952072180449
+Scaled cubic majorants 8.59 8.59 0.2945308641975309 25.76657 15.1705 20.5929
+center 0.68 width 0.0 slot 3 radius, amplitude miss, slope upper 4.474683366e-08 0.0009974462001 0.4977429561
+center 0.68 width 0.0 slot 5 radius, amplitude miss, slope upper 3.310093632e-08 0.000285574725 0.423778362
+center 0.65025 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05013130465 0.0643401947 0.7735446276
+center 0.65025 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03405338424 0.04157248071 0.6071693596
+center 0.65875 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05096243403 0.06117154386 0.7591312449
+center 0.65875 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03456752281 0.03986409847 0.6010594704
+center 0.66725 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05180299077 0.05819197122 0.744768855
+center 0.66725 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.0350851209 0.03828563979 0.5954169007
+center 0.67575 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05265276912 0.055402092 0.7304843743
+center 0.67575 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03560597222 0.03683323668 0.59022732
+center 0.68425 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05351167333 0.05422081064 0.7163080064
+center 0.68425 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03612995188 0.0367568088 0.5854747816
+center 0.69275 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05437869095 0.05836445962 0.7022682713
+center 0.69275 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03665626439 0.03902178127 0.5811394679
+center 0.70125 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05525342647 0.0623334591 0.6884000299
+center 0.70125 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.0371845762 0.04117696057 0.5772021059
+center 0.70975 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05613568592 0.06612716794 0.6747426216
+center 0.70975 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03771470579 0.04322582646 0.573643487
+trimmed port 1 slope 0.7735446275966484 half-width 0.02729796353838976
+trimmed port 2 slope 0.6071693596301577 half-width 0.020929332952439855
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -2604,6 +2715,14 @@ test_fixed_clock (test_reversal.Reversal.test_fixed_clock) ... ok
 test_identical_gate (test_reversal.Reversal.test_identical_gate) ... ok
 test_order_and_certificate (test_reversal.Reversal.test_order_and_certificate) ... ok
 test_transverse_stability (test_reversal.Reversal.test_transverse_stability) ... ok
+test_gauge (test_robustness.ShiftTests.test_gauge) ... ok
+test_invalid (test_robustness.ShiftTests.test_invalid) ... ok
+test_overlap (test_robustness.ShiftTests.test_overlap) ... ok
+test_trim (test_robustness.ShiftTests.test_trim) ... ok
+test_invalid (test_robustness.ThermalTests.test_invalid) ... ok
+test_stationary (test_robustness.ThermalTests.test_stationary) ... ok
+test_step (test_robustness.ThermalTests.test_step) ... ok
+test_windows (test_robustness.ThermalTests.test_windows) ... ok
 test_affine_noise_boundary (test_separation.SeparationTests.test_affine_noise_boundary) ... ok
 test_bad_inputs (test_separation.SeparationTests.test_bad_inputs) ... ok
 test_exact_tangency_and_almost_touching (test_separation.SeparationTests.test_exact_tangency_and_almost_touching) ... ok
@@ -2644,7 +2763,7 @@ test_square_and_cosine (test_transport.TransportTests.test_square_and_cosine) ..
 test_tidal_from_metric (test_transport.TransportTests.test_tidal_from_metric) ... ok
 
 ----------------------------------------------------------------------
-Ran 187 tests in 6.002s
+Ran 195 tests in 6.171s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

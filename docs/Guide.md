@@ -4,6 +4,12 @@ A NAND gate returns zero for two ones and one for every other pair. Any Boolean 
 
 These simulations run offline in a browser. Start with the [support and pump experiment](../examples/reference.html). Choose input 0111 in A,B,U,V order. Read against the frame, then against a suspended reference. The [moving support](Yaw.md) can corrupt the parent and all four subsequent writes. In the wave panel, vary the input phase while holding its magnitude fixed. Both [wave outputs](Exchange.md) follow the phase error even when their magnitudes recover.
 
+## Try to break the signal
+
+In [Inside the signal band](../examples/stability.html), set the self shift to 1. Both outputs miss the shaded region. Enable the fixed offsets and sweep the input from 0.646 to 0.714. The two amplitudes finish in the region for every input in this range. The [energy argument](Detuning.md) explains why waiting cannot achieve that result without correction in this model.
+
+For the mechanical experiment, lower the thermal allowance to 2% at 300 K. The bound becomes much weaker. The probability refers to an excursion beyond a chosen margin during the calculation. A margin excursion need not cause a wrong write. The [lab test](Thermal.md) checks whether the assumed noise spectrum is credible.
+
 ## First experiment — a moving carry
 
 Download the [four-bit adder](../examples/carry.html). A wheel stores a bit by turning clockwise or counterclockwise. Its heavy tips attract the tips of nearby wheels. Each receiving wheel first turns slightly toward the masses around it. A local optical sensor and an electrical drive then turn that same wheel far enough for its neighbors to feel the new pattern.

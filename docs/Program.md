@@ -36,6 +36,8 @@ Error bounds and resource scaling ───────────────�
 
 | Stage | Evidence now | Missing test |
 |---|---|---|
+| Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
+| Diagonal shifts | [Energy exclusion and fixed offsets](Detuning.md) for a specified diagonal Hamiltonian | Derive both projected shifts and overlap profiles from finite waves in the same geometry |
 | Shared frame | [Differential suspension](Yaw.md) removes common acceleration in the matched model. Rational margin for independent fixed rate errors up to 0.01% | Measure complex response, thermal noise and residual gravity of the supports under yaw injection |
 | Resonant exchange | [Sharp local polarization bound](Exchange.md) and certified amplitude interval for a conditional three-quartet Hamiltonian | Include diagonal phases and finite packets, establish a logical code, drive actual child regions |
 | Carry and memory | [Live ripple and recoverable operands](Carry.md) with numerical controls and discrete Lean proofs | Test the gravitating pair under a 59-hour powered hold and both loads, measure clearing and support reaction |
@@ -107,6 +109,9 @@ Error bounds and resource scaling ───────────────�
 
 28. A seven-wheel fork on a yaw spring loses ten writes when sensed against its base. With spherical references, [independent equations](../results/yaw.txt) pass all 80 writes. A continuous latch and a sampled calculation have different write angles without subtraction. Measure the two transfer functions during base excitation and test loaded operation with independent noise records.
 29. Shared pump matching forces an exchange channel. [Exact contractions](../results/exchange.txt) give a nonzero operator floor. Independent review identified the need to bound each scaled cubic term using all three input scales and the actual output scale. The [integer enclosure](../results/exchange_bounds.txt) uses those ratios and a separate invariant for the first arm. Amplitude contracts around one level. Phase errors survive. Test the omitted frequency shifts and packet overlap before assigning a physical gain.
+
+30. Independent covariance calculations and a [rational crossing bound](../results/thermal_bounds.txt) separate the physical wheel excursion from the readout error. A shared noise path passes [three refinements](../results/thermal.txt). The thermal initialization and active damping assumptions need bench tests before extrapolating to a run of many words.
+31. A [Hamiltonian inequality](Detuning.md) rules out simultaneous arrival for a class of uncorrected self shifts. The [fixed correction](../results/detuning_bounds.txt) permits nonzero residual errors at unit strength. Independent rotating coordinates and fixed-step equations reproduce the trajectories. Equal integrated overlaps with different timing can fail. Compute the diagonal and off-diagonal interactions of the same finite packet before treating the offsets as available controls.
 
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 
