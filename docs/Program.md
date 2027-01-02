@@ -1,6 +1,17 @@
 # Research plan and evidence ledger
 
-The target is one finite gravitational interaction network that computes NAND, delivers two restored outputs to independent child gates and keeps the input history accessible in other degrees of freedom. A constructive machine, a general impossibility proof or a classification of physical feasibility would resolve the question. A clocked hybrid model closes the signal path under explicit error assumptions. Its experimental feasibility, physical history record and the question of computation by gravitational radiation remain open.
+The target is one finite gravitational interaction network that computes NAND, delivers two restored outputs to independent child gates and keeps the input history accessible in other degrees of freedom. A constructive machine, a general impossibility proof or a classification of physical feasibility would resolve the question. A clocked hybrid model closes the signal path under explicit error assumptions. The final labels in a dedicated adder simulation identify all inputs before clearing. A durable physical record, experimental force attribution and autonomous computation by gravitational radiation remain open.
+
+## Experiments that can change the conclusion
+
+| Decision | Observable | What would count against the design? |
+|---|---|---|
+| Is the coupling gravitational? | At a neutral receiver, reverse both mass contrasts and the source position. Measure the part odd in all three. The eight-tip prediction is −72.07 pN m at 25 cm and −12.04 pN m at 30 cm. | A sham exchange reproduces it, or correlated errors consume the 0.721 pN m allowance at 25 cm. |
+| Does the gain survive loading? | After the pair test, load both children, vary their operands independently and measure the field at two further loads. Hold a separate powered record through 59 hours. | A child leaves the 0.001 rad source tolerance or the readout, hold and force budgets fail. |
+| Does a wave pump make two usable copies? | For a unit symbol difference, project both output fields onto specified orthogonal modes. Check both input phases and count the flux in every other channel. | At 4% error the required norm is at least 1.357645. A linear positive-action isometry has norm gain one. |
+| Does the elastic support preserve the signal? | Compare timed equal outward end impulses at different lengths, measuring both tips and the center. | A reversed sign at the required read time or residual ringing that changes the next result defeats the proposed receiver. |
+
+The [carry](Carry.md), [wave](Action.md) and [optical](Bar.md) tests use different observables. A passing result in one cannot supply a missing physical component in another.
 
 ## What depends on what?
 
@@ -29,11 +40,11 @@ Error bounds and resource scaling ───────────────�
 | Elastic receiver | [Retarded bar response](Bar.md) and optical sign reversal | Measure damped, finite-area, finite-end-mass transfer during repeated excitation |
 | Changing pump axes | [Positive-action obstruction](Action.md) for linear intertwiners | Derive and measure conjugate mixing on a complete localized scattering solution |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
-| Source shaping | [Twelve copies suppress the error at each free arm](Bundle.md) with ideal folded rays | Bound source-generation errors, follow the transient through a supported mirror, test optical collection and nonlinear corrections |
+| Source shaping | [Twelve copies suppress the error at each free arm](Bundle.md) with ideal folded rays | Bound source-generation errors, include measured elastic support dynamics, test optical collection and nonlinear corrections |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Finite receiver | [Free radar length and optimal angular sampling](Radar.md) | Resolve partial wavefronts and bound nonlinear and elastic transfer before combining actual optical signals |
 | Gravitational links | [Powered torsion line](Torsion.md), analytic bounds, 80 simulated writes and a continuous register exchange | Isolate a two-site signal, measure the loaded response, then test two children and downstream loads |
-| Routing | [Clocked site schedules](../results/torsion.txt), Boolean replay of all four-bit sums | Measure analog drift and parasitic torque over the program duration, quantify history and reset |
+| Routing | [General register compiler](../results/torsion.txt), Boolean replay on 185 sites with fixed zero carry in | Measure analog drift and parasitic torque over the program duration, quantify history and reset |
 | Absorber recoil | [Retarded transverse mean](Recoil.md) in linearized gravity | Include extended mirrors, clock response and elastic transit |
 | Local source | [Exact mixed residual and polarization](Resonance.md) | Repeated labels and a controlled remainder in a common tensor norm |
 | Single terminal | [Tilted recurring high carrier](Reversal.md), analytic and interval results | Supply the other momenta, maintain phase and derive net gain |

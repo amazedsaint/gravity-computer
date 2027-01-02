@@ -1,4 +1,19 @@
-# From two real amplitudes to a binary adder
+# Experiments and executable examples
+
+Open a downloaded HTML file in a browser. The simulations run locally.
+
+| Start here | What to vary | What to watch |
+|---|---|---|
+| [Four-bit carry](carry.html) | Cut the link after digit one or switch gravity off | The final sum can pass while the two copies disagree. |
+| [Half-adder](balanced.html) | Remove mass contrast or shorten settling | Compare the two copies of sum and carry. |
+| [Force controls](controls.html) | Reverse the source and exchange dense inserts | A charge pattern can imitate a gravitational signal. |
+| [Converter](conversion_lab.html) and [axis geometry](axis_lab.html) | Lengthen the pulse or tilt the background | A correct central frequency leaves phase and routing requirements. |
+| [Spectral relay](relay_lab.html) | Change the prescribed gain and phase | Both children use the propagated parent spectrum. |
+| [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
+
+[Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)
+
+## From two real amplitudes to a binary adder
 
 Run from the repository root with Python 3.10 or later. These programs use the standard library. They model a **specified** interaction between modes. Whether gravity can implement it is open.
 

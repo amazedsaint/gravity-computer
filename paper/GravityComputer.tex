@@ -61,12 +61,89 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 \draw[->,clay,thick] (g.south) -- (0,-1.0) node[below] {history $G$};
 \end{tikzpicture}
 
-\parbox{.95\linewidth}{\small\textbf{Figure 1.} Both branches take actual waves. Each child also emits a second port and its own record, omitted here. The energy accounting includes those ports.}
+\parbox{.95\linewidth}{\small\textbf{Figure 1.} The target experiment sends the parent signal to both loads. Each child must also emit a second port and its own record, omitted here. The energy budget must cover both.}
 \end{center}
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-\small For wave interactions and restoration see Sections 2--82. Carrier conversion, finite sources and receivers occupy Sections 83--153. Sections 154--159 derive the moving carry, elastic response and wave-action bound.\normalsize
+\hyperlink{evidence}{Guide to the evidence and experiments}\hfill\hyperlink{decision}{Conclusions}
+\newpage
+\section*{How to read the evidence}\hypertarget{evidence}{}
+\addcontentsline{toc}{section}{How to read the evidence}
+The most complete calculation is a powered line of moving masses.
+The hardest open question is whether a gravitational wave can itself
+supply the two restored fields required by the next gates. The two
+questions share a test. Keep the downstream loads in place while
+the parent acts, and trace what each child actually receives.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\tikzset{cell/.style={draw=ink,fill=ink!3,rounded corners=2pt,minimum height=.95cm,minimum width=2.7cm,align=center}}
+\node[cell] (a) at (0,0) {Neighboring masses\\store the inputs};
+\node[cell] (b) at (4.32,0) {Receiver twists\\by microradians};
+\node[cell] (c) at (8.64,0) {The same masses\\turn to $\pm\pi/8$};
+\draw[->,thick,sea] (a.east) -- node[above,font=\footnotesize]{gravity} (b.west);
+\draw[->,thick,clay] (b.east) -- node[above,font=\footnotesize]{drive} (c.west);
+\draw[<-,thick,clay] (c.south) -- ++(0,-.58) node[below]{local power};
+\draw[<-,thick,clay] (b.south) -- ++(0,-.58) node[below]{clock and bias};
+\end{tikzpicture}
+\end{center}
+In the eight-tip design a site changes roles. The object that senses
+an input becomes a source. The clock determines when to write,
+and the sensed angle determines which way the masses turn.
+
+\para{Which adder was tested?}
+The following examples use four-bit operands. The first two use
+zero incoming carry. The third also exercises incoming carry one.
+Counts refer to separate experiments.
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Model & Inputs & Evidence for propagation\\
+\midrule
+\hyperlink{section.65}{Optical pulse network} & 256 & Complex waveforms under mild errors\\
+\hyperlink{section.140}{185-site register program} & 256 & Discrete site updates with an error bound\\
+\hyperlink{section.154}{35-wheel carry program} & 512 & Coupled motion and local voltage holds\\
+\bottomrule
+\end{tabular}
+\end{center}
+The register program supports general routing. The smaller array
+uses a dedicated schedule. Its 512 final label patterns identify
+the original words and the incoming carry before clearing. Neither
+array has been built.
+
+\para{Where the constraints enter}
+Select a section range to go to its first calculation.
+\begin{center}
+\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+Sections & Question\\
+\midrule
+\hyperlink{section.2}{2--28} & What must be restored, conserved and measured?\\
+\hyperlink{section.29}{29--58} & Can pumping or collapse improve the accessible signal?\\
+\hyperlink{section.59}{59--82} & What works with specified optical or spectral interactions?\\
+\hyperlink{section.83}{83--95} & Which carrier directions, frequencies and phases are reachable?\\
+\hyperlink{section.96}{96--119} & How much can two finite radiative channels deliver?\\
+\hyperlink{section.120}{120--135} & Can a probe read the field and actuate a powered receiver?\\
+\hyperlink{section.136}{136--143} & How can a moving source drive two independent loads?\\
+\hyperlink{section.144}{144--153} & How do geometry and symmetry affect the measurement?\\
+\hyperlink{section.154}{154--157} & Can the carry persist and can the mirror follow a pulse?\\
+\hyperlink{section.158}{158--159} & Can a change of axis overcome the action budget?\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{How to interpret a pass}
+A discrete proof verifies the schedule assuming the gate rule.
+A trajectory checks that simulated forces and drives realize that
+rule for a given word. Neither determines which force an apparatus
+would use. Sections 142 and 151 give competing-force controls.
+
+\hyperlink{decision}{Conclusions and decisive experiments}\hfill
+\hyperlink{replay}{Reproduction and audit instructions}
+
 
 \newpage
 \section{Two ways to restore a bit}
@@ -5670,9 +5747,13 @@ Bits & Input pairs & Sites & Ticks & Days excluding setup\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are exhaustive Boolean site replays under the interval
-result. The four-bit schedule uses 139136 sensing writes, 370 kg
-of spheres and 36.8 m between end sites.
+These are Boolean site replays for zero incoming carry. Times
+assume critical damping and 24 units per phase, or 37.09 minutes
+per tick. The 34-unit allowance takes 52.55 minutes per tick.
+The four-bit register schedule uses 139,136 sensing writes, 370 kg
+of spheres and 36.8 m between end sites. The distinct
+\hyperlink{section.154}{35-wheel schedule} uses eight tips per site
+and integrates the coupled motions.
 
 \newpage
 \section{What could falsify the torsion construction?}
@@ -6669,14 +6750,89 @@ backreaction estimate. This obstruction does not cover
 general nonlinear computation.
 
 \newpage
-\section*{Reproducing the calculations}
+\section*{Conclusions and decisive experiments}
+\hypertarget{decision}{}
+\addcontentsline{toc}{section}{Conclusions and decisive experiments}
+
+\para{What the working model needs}
+Moving masses can carry data between powered receivers under
+the stated torque, noise and retention assumptions. Each receiver
+has two roles, a weak sensor during the read and a strong source
+after the write. At four digits the 64 ticks contain 212 writes per
+input. Across all 512 inputs the time integrator passed 108,544
+writes. The modeled 58.88 hours include preparation and clearing.
+The 381 microjoules of mechanical work and 74.2 joules for continuous
+optical probes describe different parts of the energy ledger.
+Neither includes all electrical losses.
+
+\para{Why a correct result can be misleading}
+Take $15+0+1$. The carry reaches every digit, leaving four
+copies of the retained tuple $00110011$ and the high bit one.
+The display reads 16. In the settled calculation with gravity
+disabled, the same display also reads 16.
+
+Indeed the positive sensing bias makes every NAND-oriented write
+one and every AND-oriented write zero in this control. Taking
+the final write at each of the nine local positions in
+\hyperlink{section.154}{Section 154} gives $011110111$ at the end of each digit. The next digit can
+overwrite the ninth label. The two sum labels disagree. The first is always zero and the high
+carry is always one. For $n$ digits let $M=2^n$. This machine
+displays $M$ for all inputs. There are $M-1$ ordered pairs with
+$A+B=M$ and $M$ pairs with $A+B=M-1$. With the corresponding
+incoming carries, exactly $2M-1$ of $2M^2$ trials pass a sum-only
+test. For four digits this explains all 31 accidental successes.
+No valid record survives.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Four-bit experiment & Correct sums & Correct final records\\
+\midrule
+All forces, coupled dynamics & 512/512 & 512/512\\
+All forces, settled approximation & 512/512 & 512/512\\
+Remove pair 9--10 after tick 16, settled & 256/512 & 0/512\\
+Gravity disabled, settled & 31/512 & 0/512\\
+Equal tip masses, settled & 31/512 & 0/512\\
+\bottomrule
+\end{tabular}
+\end{center}
+The delayed cut leaves all 53 first-digit writes correct. It
+disturbs delivery to the next digit. Its numerical intervention
+cannot be implemented by shielding gravity.
+
+\para{What to build first}
+Use two independently suspended, shielded balances. Reverse the
+source angle and independently exchange heavy and light cores in
+each wheel. The torque component odd under all three reversals
+is predicted to be $-72.07$ pN m at 25 cm and $-12.04$ pN m at
+30 cm. For one percent attribution at 25 cm require correlated
+uncertainty below 0.721 pN m. Reject an apparent signal reproduced
+by sham exchanges. Repeat under two independent loads, observing
+the fields at the next receivers. An electrical imitation can pass
+a truth table. A measured torque alone would still leave restoration,
+retention and repeated operation to test.
+
+\para{What the wave result excludes}
+Changing direction can solve a carrier constraint. Under the
+positive-frequency and complete-scattering hypotheses of
+\hyperlink{section.158}{Section 158}, the available wave action
+still cannot supply two disjoint copies. At four percent error the
+required norm gain is at least 1.357645. Test an active localized
+pump with two input phases, count all outgoing action and check
+the pump response. An optical power reading or a local increase
+in field amplitude cannot certify that both gravitational outputs
+operate further gates. General nonlinear gravitational computation
+remains open.
+\newpage
+\section*{Reproducing the calculations}\hypertarget{replay}{}
 \begingroup\small
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
 docker build -t gravity-replay .
 docker run --rm --network none gravity-replay
 \end{verbatim}
-For the force controls, half-adder and individual free arms, run
+For force controls, powered adders, optical arms and wave-action bounds, run
 \begin{verbatim}
 python3 experiments/controls.py
 python3 experiments/radar.py
@@ -6781,7 +6937,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks the top-level Lean files separately.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 516 theorem reports across 44 Lean files. The Python suite runs 180 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

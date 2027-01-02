@@ -8,19 +8,56 @@ python3 -m examples.add 5 3
 
 Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks the circuit under its specified interaction rule. Whether gravity supplies that interaction is a separate question.
 
+## Which calculation should I run?
+
+| To check | Run from the repository root | Compare with |
+|---|---|---|
+| Final four-bit records and the discrete schedule | `python3 -m unittest discover -s tests -p test_carry.py` | [512 recorded outcomes](../results/carry.csv) |
+| Moving masses, force controls and time-step refinement | `python3 experiments/carry.py` | [Run summary](../results/carry.txt) |
+| Gain required for two wave outputs | `python3 experiments/action.py` | [Canonical examples](../results/action.txt) |
+| Free optical range, stress waves and optical pressure | `python3 experiments/bar.py` | [Mirror readings](../results/bar.txt) |
+| The standard-library Lean proofs and dependencies | `python3 tools/check_proofs.py` | [CPU log](../results/verification.txt) |
+
 ## Moving-mass adder and elastic receiver
 
-The [carry calculation](Carry.md) uses NumPy, SciPy and a C++17 compiler. The CPU suite checks all settled four-bit cases, all two-bit trajectories, selected four-bit refinements, controls and the [full trajectory records](../results/carry.csv). Regenerating all 512 trajectories uses three worker processes and takes several minutes. The [bar calculation](Bar.md) checks light time, elastic echoes and force response. [Explore the line offline](../examples/carry.html).
+The [carry calculation](Carry.md) uses NumPy, SciPy and a C++17 compiler. The CPU suite checks all settled four-bit cases, all two-bit trajectories, selected four-bit refinements, controls and the [full trajectory records](../results/carry.csv). Regenerating all 512 trajectories uses three worker processes and takes several minutes. The [bar calculation](Bar.md) checks light time, elastic echoes and force response. The [action calculation](Action.md) verifies the algebraic bounds and examples in action-normalized units. [Explore the line offline](../examples/carry.html).
 
 ~~~sh
 python3 experiments/carry.py
 python3 experiments/carry.py --full > carry-replay.csv
+python3 -m unittest discover -s tests -p test_action.py
 python3 experiments/bar.py
 python3 experiments/action.py
 lean formal/Action.lean
 python3 -m unittest discover -s tests -p test_carry.py
 lean formal/Carry.lean
 ~~~
+
+The full run takes the clock schedule as input. The [solver](../experiments/carry.cpp) propagates angles and capacitor voltages. The [driver](../experiments/carry.py) checks every write against the discrete oracle, then writes one summary row per trajectory. The browser uses a separate settled approximation. To verify a regenerated table independently of its row order, run this from the same directory.
+
+~~~python
+import csv
+
+def records(path):
+    with open(path, newline="") as source:
+        rows = list(csv.DictReader(source))
+    result = {(int(r["a"]), int(r["b"]), int(r["cin"])): r for r in rows}
+    assert len(result) == len(rows) == 512
+    assert len({r["final_labels"] for r in rows}) == 512
+    for key, r in result.items():
+        q = r["final_labels"]
+        assert len(q) == 35 and set(q) <= {"0", "1"}
+        assert q[1:33:8] == q[2:34:8]
+        value = sum(int(q[1+8*j]) << j for j in range(5))
+        assert value == sum(key) == int(r["sum"])
+        assert float(r["read_over_bias"]) > 0.99
+        assert float(r["write_error_rad"]) < 0.0001
+    return {k: r["final_labels"] for k, r in result.items()}
+
+assert records("carry-replay.csv") == records("results/carry.csv")
+~~~
+
+This comparison checks all discrete labels and the displayed arithmetic with tolerances for sampled angles. Small floating-point differences in energies and residuals can depend on the compiler and math library.
 
 ## Balanced sources
 
