@@ -263,6 +263,9 @@ lean formal/Bright.lean
 python3 experiments/mount_bounds.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/mounts.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/bright.py
+lean formal/Leveling.lean
+OPENBLAS_NUM_THREADS=1 python3 experiments/leveling.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/passband.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
 python3 tools/shape_example.py
@@ -283,6 +286,10 @@ For [two crossings](Crossings.md), verify both tables of tensor costs and the [e
 The [forward quartet](../results/transfer.txt) gives the frequency difference, half-normalized vertex and their product. Each bandwidth row gives the [energy and amplitude ceilings](Transfer.md) and necessary unity energy in joules. For the [moving line](Line.md) check the [rational bounds](../results/line_bounds.txt) and [two additions](../results/line.txt). Trial columns are time step, gravity multiplier, skew in µs, photon flag, two operands, incoming carry, missed writes, wrong final labels, display, lowest signed h, maximum written error in radians and residual wheel peak in µrad. Sample columns give operands, incoming carry, write number, target bit, voltage in units of 51.7 mV and angle in radians. The random seeds are fixed. Step comparisons use paired increments and mean photocurrents. The solver needs NumPy, SciPy and a C++17 compiler.
 
 For [linked mounts](Mounts.md), compare the [bounds](../results/mount_bounds.txt) and [trajectories](../results/mounts.txt). Trial columns are mount frequency and damping ratio in mechanical units, time step, gravity and photon flags, wrong signs, level misses, minimum signed voltage, peak written error in rad, peak sampled mount yaw in rad and peak sampled read speed in µrad/s. Word rows give A, B, U, V as four digits, then five signed voltages and five absolute wheel angles. For the [illuminated probe](Bright.md) the [angular intervals](../results/bright.txt) use integer endpoints in trillionths. SI rows show shift in metres, shift in inverse widths, and bounds relative to the probe and pump difference.
+
+The [alignment calculation](Leveling.md) prints [torque reserves](../results/leveling.txt) in pN m. Trial columns give tilt in µrad, mass transfer in mg, mutual force flag, step, wrong signs, missed levels, smallest signed voltage, peak angle error, mount yaw and sampled read speed. The control retains Earth weight. Compare the potential derivative, then change the tilt sign and remove the trim. The common rows rotate the entire nominal rail. They give tilt, spring factor (zero, correct or reversed), mutual force flag, then the same outputs from wrong signs onward with photon counts enabled.
+
+The [filter calculation](Passband.md) prints an [interval and numerical checks](../results/passband.txt) for the total variation, angular integral and full-record average. SI columns give seconds, first null offset in Hz, the two relative bounds, their minimum and the corresponding upper bound in joules.
 
 ## Powered receivers
 
@@ -362,7 +369,7 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 599 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 609 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

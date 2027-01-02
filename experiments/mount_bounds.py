@@ -35,7 +35,7 @@ def ballast():
     print('rotor ballast inertia mass torque',*(f'{float(x):.10g}' for x in (remaining,mass,tau)))
 
 
-def forced():
+def forced(ext=F(".00001")):
     # Norms on unweighted and exponentially weighted measures.
     lo,hi = F('.9999'),F('1.0001')
     rho = F(2,23)
@@ -51,7 +51,7 @@ def forced():
     assert small<F('.25') and weighted<F('.47') and c<F('9.01') and sd<F('.0202')
     # Allow an independent external torque on each mount, in units of K.
     g,b,k = F('.000222'),F('97.23'),10**7
-    ext = F('.00001')
+    assert 0<=ext<=F('.00002')
     assert F('.3927')+F('.00025001')+g<F('.394')
     peak = (g+ext+F('2.28')*F('.394'))/(10000*(1-small))
     mismatch = F('2.28')*F('.000348')*peak

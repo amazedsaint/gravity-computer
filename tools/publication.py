@@ -149,7 +149,27 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'mount_bounds':[r'^mount shell kg slope 4\.173607806 1066\.748795$',
+    checks = {'leveling':[r'^level extended guard .* 0\.7086666486 4\.054163928$',
+                          r'^level spring pNm 117\.6798 9\.180495397 13\.3058559 121\.8051605$',
+                          r'^level common 60 0 1 36 36 ',
+                          r'^level common 60 1 1 0 0 17\.83',
+                          r'^level common -60 1 1 0 0 17\.83',
+                          r'^level common 60 1 0 36 36 ',
+                          r'^level common 60 -1 1 36 36 ',
+                          r'^level preload urad 2\.2025646260$',
+                          r'^level fiber m MPa s drift_um 2\.52898209 776\.11689 3\.19074728 7\.58694626$',
+                          r'^level translation um/s2 um_at_1Hz 19\.8625 0\.503123$',
+                          r'^level budget 3 4\.081 0\.047 5\.884 10\.612 3\.9725$',
+                          r'^level budget 5 .* 14\.937 -0\.3525$',
+                          r'^level trial 3 1 0 0\.125 36 36 -19\.68'],
+              'passband':[r'^band variation 2\.38905609893065 2\.38905609893066$',
+                          r'^band lobes 4096 2\.38895717661 0\.00009894647$',
+                          r'^band circle 1024 9\.8471232231$',
+                          r'^band clock slope 0\.001000000$',
+                          r'^band complementary 3\.615633968e-35 5\.173972208e-16$',
+                          r'^band SI 1 1 .* 1\.366511144e-31 1\.955477447e-12$',
+                          r'^band SI 3600 .* 6\.720397692e-29 9\.616889097e-10$'],
+              'mount_bounds':[r'^mount shell kg slope 4\.173607806 1066\.748795$',
                               r'^rotor ballast inertia mass torque 0\.00268 0\.48631604 0\.599121911$',
                               r'^mount neutral held gap velocity .* 0\.7086666486 4\.04951011$',
                               r'^mount thermal rate speed risk .* 2\.272424417e-23$',
@@ -221,7 +241,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK dither 0\.087021707 90\.877432$',r'^SDK bright 1\.4336137e-29 1\.2476949e-28$',
+              'sdk':[r'^SDK trim 1\.2765$',r'^SDK leveling 3\.9725 -2\.5135$',r'^SDK passband 1\.3665111e-31 6\.7203977e-29$',
+                     r'^SDK dither 0\.087021707 90\.877432$',r'^SDK bright 1\.4336137e-29 1\.2476949e-28$',
                      r'^SDK line 35 212 58\.882154 4\.8336e-21$',r'^SDK forward 1\.44625e-34 3\.99475e-29$',
                      r'^SDK crossings 2\.3569e-63 5\.89521e\+50$',r'^SDK read 10\.415396 9\.869672$',
                      r'^SDK tree terminal 2\.4378e-55$',r'^SDK shutter ppm 8\.163199$',
@@ -441,6 +462,40 @@ def evidence():
     for page in (bright,paper,guide,sdk):
         require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
                 'Review the bound relative to the translated pump difference.')
+    level = (ROOT/'docs/Leveling.md').read_text()
+    panel = (ROOT/'examples/leveling.html').read_text()
+    band = (ROOT/'docs/Passband.md').read_text()
+    for source in ((ROOT/'results/leveling.txt').read_text(),replay):
+        grad = re.search(r'^level gradient pNm (\S+)',source,re.M)
+        require(grad and 0<=float(grad[1])<1e-9,'Check the potential gradient against pair forces.')
+        for t,trim,n in [(3,1,0),(60,1,36),(-60,1,28),(60,0,0)]:
+            row = re.search(rf'^level trial {t} {trim} 1 0\.125 {n} {n} (\S+)',source,re.M)
+            require(row and (float(row[1])>10 if n==0 else float(row[1])<0),
+                    'Check signed latch levels in the tilted run.')
+            label = str(t).replace('-','−')
+            tex = str(t) if t>=0 else '$'+str(t)+'$'
+            require(f'| {label} | {trim} | On | {n} | {n} |' in level and
+                    f'{tex} & {trim} & On & {n} & {n} &' in paper and
+                    f'<td>{label} µrad</td><td>{trim} mg</td><td>{n}</td>' in panel,
+                    'Review the tilt and mass controls in the paper and browser.')
+        for t,n,cap in [(3,0,.004698),(60,36,.003727)]:
+            step = re.search(rf'^level refinement {t} 0\.25 (\S+)',source,re.M)
+            require(step and float(step[1])<cap and
+                    re.search(rf'^level trial {t} 1 1 0\.25 {n} {n} ',source,re.M),
+                    'Review the time refinement under tilt.')
+    for page in (level,paper,guide,sdk):
+        require('3.9725' in page and '1.2765' in page,'Review the torque reserve after installation.')
+    for page in (level,paper):
+        require(all(v in page for v in ('4.081','5.884','10.612','19.8625','2.529','776')),
+                'Review alignment, fiber loading and acceleration limits.')
+    for page in (paper,band):
+        require('2.38905609893065' in page and '2.38905609893066' in page and
+                ('5.174 × 10⁻¹⁶' in page or r'5.174\cdot10^{-16}' in page),
+                'Review sidelobe variation and complementary energy gains.')
+    for page in (paper,band,guide,sdk):
+        require(('1.367 × 10⁻³¹' in page or r'1.367\cdot10^{-31}' in page) and
+                ('6.721 × 10⁻²⁹' in page or r'6.721\cdot10^{-29}' in page),
+                'Review the slope and total variation estimates.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
@@ -449,7 +504,8 @@ def evidence():
                  'gravity-computer tree --json','gravity-computer shutter',
                  'gravity-computer crossings --json','gravity-computer read',
                  'gravity-computer line --words 2 --json','gravity-computer forward',
-                 'gravity-computer dither --json','gravity-computer bright'):
+                 'gravity-computer dither --json','gravity-computer bright',
+                 'gravity-computer leveling --json','gravity-computer passband --seconds 3600'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

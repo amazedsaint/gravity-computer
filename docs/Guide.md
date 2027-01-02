@@ -83,6 +83,8 @@ Now open [Two additions on one rail](../examples/line.html). In this experiment 
 
 Next [shake the middle station](../examples/mounts.html). Choose the soft suspension. Look at the two error counts for a clocked run. Zero sign errors can coexist with 80 missed levels. The [mechanical calibration](Mounts.md) measures how much a neighboring receiver follows the mount.
 
+Now [level the apparatus](../examples/leveling.html). Select **Tilt 60 µrad**. Earth pulls harder on the heavy side than a neighboring wheel normally does. Select **Balance tips**. All 80 writes pass at this setting in the table, even though the [worst-case estimate](Leveling.md) still cannot guarantee them for arbitrary installation errors. Select **Tilt 60 µrad** again and check the spring adjustment box. Now the rail turns with all seven axes. A fixed spring offset leaves 1.2765 pN m of wheel margin. The adjustment must match the installation before any data arrive.
+
 ## Replace the wheels with waves
 
 A gravitational wave alternately stretches and squeezes transverse distances. A second wave travels through that changing geometry. We can ask whether their interaction creates an outgoing wave that both children can reuse. To answer, we need to specify what each child accepts, including frequency, direction, polarization, amplitude, phase and arrival time.
@@ -108,5 +110,7 @@ Now try [Divide the pump energy](../examples/crossings.html). Put everything int
 In [Did the probe gain energy?](../examples/line.html), a single pump meets an opposing probe. Lower the fractional radius from 0.002 to 0.001. Compare the energy bound for the whole beam with the amplitude bound for two empty patches. The [conservation equations](Transfer.md) explain why those bounds scale differently.
 
 [Move the pump](../examples/mounts.html) by 30,000 km. The receivers now share the original probe. Compare the change at a receiver with the much smaller quantity that may carry the input bit, the [difference between two pump fields](Bright.md).
+
+Try [Narrow the receiver](../examples/leveling.html) for one second and one hour. The first zero moves from 1 Hz off center to about 0.000278 Hz. The orange line stays fixed. A narrower filter has steeper sides, but the same heights of successive peaks. [Count the rises and falls](Passband.md) to bound how much energy can cross the band edge.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

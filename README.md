@@ -74,6 +74,8 @@ Give each wheel a spherical reference and put the whole line on a support that c
 
 Let each of seven supports turn on its own bearing. Connect neighboring mounts with springs. The [linked mounts](docs/Mounts.md) pass all 80 writes in the nominal simulation. Make the springs soft and reduce damping. All 80 signs still pass, yet every write misses the required angle by more than 0.001 rad. [Drive the center wheel](examples/mounts.html) to see how vibration can reach the next sensor. A dummy load with no rotating mass pattern should expose the mechanical contribution.
 
+A wheel can also turn under its own weight. Transfer a milligram between opposite tips and tilt the axis by 60 microradians. In the [tilted simulation](docs/Leveling.md) the heavy side rolls downhill hard enough to spoil 36 writes. Balance the tips at the same tilt and all 80 pass. If the entire rail leans together, a [fixed spring adjustment](docs/Leveling.md#can-a-fixed-spring-adjustment-rescue-the-bit) also recovers all 80 in the model. Removing mutual gravity still spoils 36. [Level the apparatus](examples/leveling.html) to see how much room is left for motor error.
+
 ## Could spacetime supply the power too?
 
 In empty space Einstein’s vacuum equation reads Rμν = 0 in the absence of a cosmological constant. A wave changes the geometry through which other waves travel. That nonlinearity gives us a place to look for logic. A reusable wave gate would have to take energy from a finite supply and send two correctly shaped waves to the next gates.
@@ -97,6 +99,8 @@ Take one 900 Hz signal and six pumps. Two pumps meet the signal and each receive
 A bright spot can also appear because a beam turns. In a [nearly head-on encounter](docs/Transfer.md) one pump scatters a probe. The probe may change direction while gaining very little energy. [Halve the bandwidth](examples/line.html) and the bound on the cubic interference in the whole beam falls by four. The ceiling on transfer to two empty angular channels stays the same. What if the bit controls the stronger beam? [Change either input or both](docs/Transfer.md#could-a-weak-signal-steer-a-stronger-probe). Count both beams against a total budget of 2.862 × 10¹⁹ J per word at 900 Hz. For the selected cubic term the weaker output difference is below 4.613 × 10⁻²⁹ of the combined input difference. Both receiving patches start empty in this calculation.
 
 What if both receivers start bright? Move a pump pulse sideways by 30,000 km while holding a gravitational probe fixed. At 900 Hz, fractional radius 0.002 and the same total energy divided equally, the [weaker outgoing field change](docs/Bright.md) is below 1.248 × 10⁻²⁸ of the pump change in this cubic channel. Comparing the two placements removes a common phase that complicates the absolute field. [Move the pump](examples/mounts.html) to see what this estimate allows.
+
+A frequency meter can also mistake redistribution for gain. [Narrow its band](examples/leveling.html) by averaging the probe for longer. The [energy calculation](docs/Passband.md) puts an upper limit on the interference for every averaging time. If the selected band and the rest of the beam both gain, the smaller gain is below 5.174 × 10⁻¹⁶ J in this example. Reading at a single clock setting can give a different answer.
 
 ## What can we test today?
 
@@ -124,9 +128,11 @@ gravity-computer line --words 2 --json
 gravity-computer forward
 gravity-computer dither --json
 gravity-computer bright
+gravity-computer leveling --json
+gravity-computer passband --seconds 3600
 ~~~
 
-The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. Try dither for mechanical leakage and bright for the response to a shifted pump. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line, forward, dither and bright work without extras.
+The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The budget and sample commands bound the four child outputs and expose a timing error. Use tree and shutter to bound signal separation and exposure error. The crossings and read commands compare the six-pump budget and the moving mirror’s voltage margin. Use line to size a run and forward to separate deflection from energy gain. Try dither for mechanical leakage and bright for the response to a shifted pump. Use leveling to budget torque and passband to vary the listening time. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling and passband work without extras.
 
 ~~~python
 from gravity_computer import add

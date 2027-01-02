@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree, shutter, crossings, read, line, forward, dither and bright commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling and passband commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -332,3 +332,43 @@ sha256sum -c SHA256SUMS.txt
 ~~~
 
 The source identifier records the exact Git commit. Keep it with the JSON record if you change the hardware assumptions or compare trajectories across machines. The checksums cover the named files uploaded with the release. GitHub also creates source archives automatically, which can use a different directory layout.
+
+## Level a row of wheels
+
+~~~sh
+gravity-computer leveling --json
+gravity-computer leveling --tilt-urad 5
+gravity-computer leveling --tilt-urad 60 --common-trim
+~~~
+
+~~~python
+from gravity_computer import leveling
+
+b = leveling(shift_um=2, tilt_urad=3, swap_mg=1)
+assert b.within_allowance
+print(b.weight_pnm, b.remaining_pnm)  # 5.884 and 3.9725
+~~~
+
+The [seven-station model](docs/Leveling.md) allows each pin to be displaced by a vector of length at most 2 µm. Limit each station's total rotation after settling to 3 µrad. Transfer up to 1 mg between opposite tips on each wheel. The calculation rounds each error up to 0.001 pN m and includes the coaxial ballast field. Compare the remaining allowance with all other wheel disturbances during sensing. At 5 µrad the calculation is inconclusive. A negative reserve alone cannot tell you whether a write fails.
+
+The two geometry inputs range from 0 to 1000 and the transferred mass from 0 to 100 mg. The model assumes standard gravity, static axes and calibrated local springs. Changes in bearing reaction, acceleration and optical alignment require separate measurements.
+
+Use `leveling(tilt_urad=60, common_trim=True)` only if the whole nominal rail rotates about the transverse axis and the imbalance points along that axis at neutral. The [fixed spring setting](docs/Leveling.md#can-a-fixed-spring-adjustment-rescue-the-bit) cancels the neutral weight torque. The remaining wheel margin is 1.2765 pN m. The mount must still carry the reaction. Its margin is 78.193 pN m under the 200 pN m allowance for this configuration. Calibration and drift must fit these margins. The calculation assumes a passive setting held through reset.
+
+## Narrow the receiver
+
+~~~sh
+gravity-computer passband
+gravity-computer passband --seconds 3600
+~~~
+
+~~~python
+from gravity_computer import passband
+
+b = passband(seconds=1, frequency_hz=900, radius=.002,
+             pump_j=1.431e19, probe_j=1.431e19)
+print(b.first_null_hz, b.energy_j)  # 1 Hz and about 1.95548e-12 J
+assert b.relative_energy == min(b.smooth_ratio, b.variation_ratio)
+~~~
+
+The [filter](docs/Passband.md) averages the demodulated wave over the specified seconds. Its first zero lies 1/seconds Hz from the carrier. Integrate the flux of the filtered pulse over the full record, including the tail. The energy interference from one cubic vacuum channel is below 1.367 × 10⁻³¹ of incident probe energy for a one-second average and below 6.721 × 10⁻²⁹ for any duration at these beam settings. The two estimates use the steepest filter slope and the sum of all rises and falls. Both use total incident probe energy as denominator. This is a calculation of an upper bound, with floating-point rounding. Inputs must be finite and positive, with fractional radius at most 0.002 and representable intermediate results.
