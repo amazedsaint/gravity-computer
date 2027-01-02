@@ -32,9 +32,11 @@ Give the children different inputs U and V. If P = 1, U = 1 and V = 0, the left 
 
 A motor turns the frame a little when it turns a wheel. In the simulation that reaction corrupts ten writes. Reading each wheel against a suspended sphere cancels the common acceleration when the suspensions match. All 80 writes then pass, including in a [thermal simulation at 300 K](docs/Thermal.md). Removing gravity spoils 36. Try the [moving frame](examples/reference.html) and the [noise controls](examples/stability.html) offline.
 
-How do we measure a tiny difference while both mirrors move? Give each mirror a light spot and subtract the two detector currents. The spots can miss the detectors entirely while the wheel turns. The [finite detector calculation](docs/Readout.md) shows why the last 48 seconds of a read can suffice. [Inject a gain error](examples/handoff.html) and watch a positive twist produce a negative voltage.
+How do we measure a tiny difference while both mirrors move? Give each mirror a light spot and subtract the two detector currents. The spots can miss the detectors entirely while the wheel turns. The [finite detector calculation](docs/Readout.md) shows why the last 48 seconds of a read can suffice.
 
-Even that comparison leaves a trap. A separate [electrical imitation](docs/Controls.md) gets every write right with gravity switched off. The first physical test would use a single wheel and reference to measure drift and vibration. Then add one source. Exchange hidden masses in identical shells, reverse the source, vary the distance and repeat with sham exchanges. The [predicted torque component](docs/Balanced.md#what-to-measure-first) falls from 72.07 to 12.04 piconewton metres in magnitude between 25 and 30 cm.
+Try a test that needs only two mirrors on a tilt stage. Keep the wheel mirror slightly ahead of its reference. [Inject a one percent gain error](examples/handoff.html) and the reading changes sign. Now [give each detector a turn at both mirrors](docs/BeamSwap.md). Averaging the readings cancels the opposing detector errors for the stationary pair. [Limit the voltage too soon](examples/window.html) and the circuit loses its safety margin.
+
+Even a perfect readout leaves a question. Which force moved the wheel? A separate [electrical imitation](docs/Controls.md) gets every write right with gravity switched off. To test a suspended wheel and reference, first measure drift and vibration. Then add one source. Exchange hidden masses in identical shells, reverse the source, vary the distance and repeat with sham exchanges. The [predicted torque component](docs/Balanced.md#what-to-measure-first) falls from 72.07 to 12.04 piconewton metres in magnitude between 25 and 30 cm.
 
 ## Where a correct sum can hide a broken circuit
 
@@ -62,7 +64,9 @@ Start with a 600 Hz output. One [four-wave interaction](docs/Resonance.md) needs
 
 A different geometry keeps all six carriers at one frequency. The two desired interactions share a pump, so [a third interaction](docs/Exchange.md) can transfer energy between the outputs. In a reduced model, an intensity-dependent frequency shift can prevent both amplitudes from reaching the target band together at any time. [Two fixed offsets](docs/Detuning.md) recover both magnitudes across a 5% input band for one specified shift law. Phase errors survive. The offsets and pulse shapes still need a physical derivation. [Try the wave experiment](examples/stability.html).
 
-To see what the next receiver gets, align each child with one outgoing wave and turn all its pumps with it. The [rotated children](docs/Handoff.md) accept both carrier directions. A turn of the receiving axes changes the measured phase by twice the angle. One arrangement avoids extra resonances for three cells and admits two when repeated across seven. Another passes that geometric test for 31 cells, at the cost of a much smaller margin in direction. We still need to show that finite waves deliver the required fields.
+To see what the next receiver gets, align each child with one outgoing wave and turn all its pumps with it. The [rotated children](docs/Handoff.md) accept both carrier directions. A turn of the receiving axes changes the measured phase by twice the angle. One arrangement avoids extra resonances for three cells and admits two when repeated across seven. Another passes that geometric test for 31 cells, at the cost of a much smaller margin in direction. What happens between the two centers depends on the shape of the pulse.
+
+Follow a [finite 900 Hz packet](docs/PacketLink.md) for 100 seconds in empty space. Both children can see enough of the signal in this model. The price is a receiving disk 3.79 million kilometres in radius and a clock that tracks the phase across it. Extend the flight and the spreading wave misses the target. We can calculate what a detector would measure for a chosen pulse. We still need to show that the parent generates that pulse and that each child's pumps use it directly.
 
 ## What can we test today?
 
@@ -82,6 +86,8 @@ python3 experiments/action.py
 python3 experiments/bar.py
 python3 experiments/readout.py
 python3 experiments/resonance/handoff.py
+python3 experiments/beam_swap.py
+python3 experiments/resonance/packet_link.py
 ~~~
 
 To inspect a final record without running a trajectory, use this Python example. Wheel positions are classified only at the end.

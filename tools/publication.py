@@ -149,6 +149,12 @@ def evidence():
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
     checks = {'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
+              'packet_link':[r'^energy coefficient J at scale 1e-21 1\.3025052e\+15',
+                             r'^far control: child magnitude < 0\.353$',
+                             r'^small 96 .* 0\.505117507 ',r'^short 96 .* 0\.816277886 '],
+              'beam_swap':[r'^frozen pedestal gravity errors peak 0\.0 1 0 ',
+                           r'^frozen pedestal gravity errors peak 0\.0 0 36 ',
+                           r'^stage subdivisions sign signed drive 32 -1 12\.666'],
               'handoff':[r'^12100 signed multisets, counts \[1, 1, 1, 1\]',
                          r'^cap 1/1250 900 Hz disk radius necessary \(m\) > 131159200$',
                          r'^twists .* \(3, 1\) 2 \[\(1, 27, 11\), \(4, 11, 27\)\] ',
@@ -172,7 +178,8 @@ def evidence():
                 'Check the finite detector margin and sign reversal.')
         reversed_target = f'{float(flip[1]):.3f}'
         for page in ['docs/Guide.md','docs/Readout.md','paper/GravityComputer.tex']:
-            require(reversed_target in (ROOT/page).read_text().replace('−','-'),
+            published = (ROOT/page).read_text().replace('−','-')
+            require(reversed_target in published and '+'+reversed_target[1:] not in published,
                     f'{page} disagrees with the sign reversal control.')
     for source in ((ROOT/'results/handoff.txt').read_text(),replay):
         seeds = re.search(r'^seed 0\.68 child D \[\s*([\d.]+)\s*[+-]\S+j\s+([\d.]+)\s*[+-]\S+j',source,re.M)
@@ -183,6 +190,31 @@ def evidence():
             matches = re.findall(r'^twists depth extras min nonzero squared defect \(3, 1\) 1 \[\] (\d+/\d+)',source,re.M)
             require(len(matches)==1 and matches[0] in (ROOT/page).read_text(),
                     f'{page} needs the exact three-cell gap.')
+    # Rounded values in the paper, guide and bench protocol must track
+    # the computed observables and the independent end-to-end replay.
+    paper = PAPER.read_text()
+    packet = (ROOT/'docs/PacketLink.md').read_text()
+    swap = (ROOT/'docs/BeamSwap.md').read_text()
+    for source in ((ROOT/'results/packet_link.txt').read_text(),replay):
+        for experiment in ('nominal','far'):
+            match = re.search(r'^'+experiment+r' 96 \S+ \S+ (\S+) ',source,re.M)
+            require(match and all(f'{float(match[1]):.6f}'.lstrip('0') in page
+                                  for page in (guide,packet,paper)),
+                    f'Check the {experiment} wave overlap against the receiver table.')
+        bracket = re.search(r'^real overlap > (\S+), leakage < (\S+), magnitude bounds (\S+) (\S+)$',
+                            source,re.M)
+        require(bracket and float(bracket[1])>=.9993 and float(bracket[2])<=.0032
+                and .649<=float(bracket[3])<float(bracket[4])<=.711,
+                'Review the certified receiver interval and interference allowance.')
+    for source in ((ROOT/'results/beam_swap.txt').read_text(),replay):
+        for setting in ('exchange','clip first','beam error'):
+            row = re.search('^'+setting+r' slots .* target (\S+)$',source,re.M)
+            require(row and all(f'{float(row[1]):.3f}' in page.replace('−','-')
+                                for page in (paper,swap)),
+                    f'Review the {setting} detector control.')
+        require(re.search(r'^pair gain drift 0\.001 signed h lower 10\.855',source,re.M)
+                and all('10.85' in page for page in (paper,swap)),
+                'Review retention under detector gain drift.')
     print('Checked the carry records and selected mechanical and wave controls.')
 
 

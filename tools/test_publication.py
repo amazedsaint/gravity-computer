@@ -38,6 +38,15 @@ class PublicationTests(unittest.TestCase):
     def test_extra_triples(self):
         self.changed_text('results/handoff.txt','(1, 27, 11)','(1, 27, 12)',pub.evidence)
 
+    def test_long_flight(self):
+        self.changed_text('docs/PacketLink.md','0.233596','0.999820',pub.evidence)
+
+    def test_receiver_leakage(self):
+        self.changed_text('results/packet_link.txt','leakage < 0.0032','leakage < 0.032',pub.evidence)
+
+    def test_early_limit(self):
+        self.changed_text('docs/BeamSwap.md','7.821','13.039',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)
