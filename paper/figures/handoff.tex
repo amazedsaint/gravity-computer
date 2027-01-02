@@ -1,0 +1,42 @@
+% Build from the checkout using the instructions in docs/Reproduction.md.
+\documentclass[tikz,border=9pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{142A33}
+\definecolor{copper}{HTML}{A3471A}
+\definecolor{teal}{HTML}{006F70}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,text=ink,draw=ink,
+ every node/.style={font=\large}]
+\path[use as bounding box] (0,0) rectangle (19,6.35);
+\node[font=\Large\bfseries,anchor=west] at (.08,5.91) {One parent, two independent answers};
+\node[anchor=east] at (18.86,5.91) {$P=1-AB=1$};
+\draw[ink!30] (.2,5.44)--(18.8,5.44);
+\foreach \i/\label/\bit in {0/Fixed/1,1/Load/1,2/Child $C$/0,3/Parent $P$/1,4/Child $D$/1,5/Load/0,6/Fixed/1}{
+ \begin{scope}[shift={({9.5+2.7*(\i-3)},3.33)}]
+ \node at (0,1.52) {\label};
+ \ifodd\bit\def\rot{-22.5}\else\def\rot{22.5}\fi
+ \begin{scope}[rotate=\rot]
+ \foreach \a in {0,45,...,315} {\draw[ink!80] (0,0)--(\a:.90);}
+ \foreach \a in {0,90,180,270} {\fill[ink] (\a:.90) circle (.136);}
+ \foreach \a in {45,135,225,315} {\filldraw[fill=white,semithick] (\a:.90) circle (.136);}
+ \end{scope}
+ \ifnum\i=3 \def\tint{copper}\else \def\tint{teal}\fi
+ \ifnum\i=1 \def\tint{ink}\fi
+ \ifnum\i=5 \def\tint{ink}\fi
+ \fill[\tint] (0,0) circle (.35);
+ \node[white,font=\large\bfseries] at (0,0) {\bit};
+ \end{scope}
+}
+\foreach \i/\j/\tint in {0/1/teal,2/1/teal,3/2/copper,3/4/copper,4/5/teal,6/5/teal}{
+ \pgfmathsetmacro{\from}{9.5+2.7*(\i-3)}
+ \pgfmathsetmacro{\to}{9.5+2.7*(\j-3)}
+ \draw[->,\tint,line width=1.05pt] ({\from+1.02*(\to-\from)/2.7},3.33)--({\to-1.02*(\to-\from)/2.7},3.33);
+}
+\node[teal] at (5.93,1.57) {$C=1-PU=0$};
+\node[teal] at (13.07,1.57) {$D=1-PV=1$};
+\draw[ink!30] (.2,1.04)--(18.8,1.04);
+\node at (9.5,.47) {Starting word $\quad(1,\,U,\,A,\,1,\,B,\,V,\,1)=(1,\,1,\,0,\,1,\,1,\,0,\,1)$};
+\end{tikzpicture}
+\end{document}

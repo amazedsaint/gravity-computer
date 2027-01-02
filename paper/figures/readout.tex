@@ -1,0 +1,71 @@
+% Build from the checkout using the instructions in docs/Reproduction.md.
+\documentclass[tikz,border=9pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{142A33}
+\definecolor{copper}{HTML}{A3471A}
+\definecolor{teal}{HTML}{006F70}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,text=ink,draw=ink,
+ every node/.style={font=\large},dim/.style={thin,ink!70},
+ title/.style={font=\Large\bfseries,anchor=west}]
+\path[use as bounding box] (0,0) rectangle (19,7.85);
+\draw[ink!30] (9.5,.2)--(9.5,7.7);
+\node[title] at (.12,7.35) {A\quad Reverse the masses};
+\node[title] at (9.92,7.35) {B\quad Measure the reflected beam};
+\begin{scope}[shift={(3.25,4.05)}]
+% Plan at 2.2 cm per 100 mm. Tips have equal shells.
+\draw[dim,dashed] (0,0) circle (2.2);
+\foreach \a in {0,45,...,315} {\draw[ink,semithick] (0,0)--(\a:2.2);}
+\foreach \a in {0,90,180,270} {\filldraw[fill=ink] (\a:2.2) circle (.30);}
+\foreach \a in {45,135,225,315} {\filldraw[fill=white,thick] (\a:2.2) circle (.30);}
+\fill[teal] (0,0) circle (.11);
+\draw[->,teal,thick] (156:.92) arc (156:55:.92);
+\node[teal] at (111:1.32) {$+\theta$};
+\draw[dim,<->] (-2.2,-.52)--(0,-.52) node[midway,below,fill=white,inner sep=2pt]{100 mm};
+\foreach \y/\m/\n in {.77/300/200,-.77/200/300}{
+ \filldraw[fill=copper!23,draw=copper,line width=1pt] (1.848,\y) circle (.44);
+ \fill[copper] (1.848,\y) circle (.06);
+ \draw[copper] (2.31,\y)--(3.04,\y);
+ \node[copper,anchor=west] at (3.08,\y) {\m\,g $\to$ \n\,g};
+}
+\node[copper] at (4.38,1.56) {Before $\to$ after};
+\end{scope}
+\node at (4.7,.95) {Fixed centres 45 mm above the tip plane};
+\node at (4.7,.28) {$\displaystyle \kappa\theta=\tau_g\qquad(\text{at equilibrium})$};
+% Sight viewed from above. The neutral ray returns along its incident line.
+% A clockwise turn theta makes the return direction (-cos 2theta, sin 2theta).
+\coordinate (S) at (13.72,3.1);
+\coordinate (M) at (17.38,3.1);
+\pgfmathsetmacro{\off}{3.66*tan(10)/(1-tan(10))}
+\pgfmathsetmacro{\hit}{13.72-6.24*tan(10)}
+\coordinate (B) at (13.72-\off,3.1+\off);
+\draw[ink,thick,fill=ink!6] (10.04,2.77) rectangle (11.74,3.43);
+\node at (10.89,3.1) {Laser};
+\draw[dim,dashed] (13.72,3.1)--(13.72,5.68);
+\draw[ink!55,dashed] (17.38,1.74)--(17.38,4.55);
+\draw[ink!50,line width=4pt] (12.55,4.27)--(14.89,1.93);
+\draw[ink,thin] (12.55,4.27)--(14.89,1.93);
+\draw[ink,fill=ink!15,rotate around={-5:(M)}] (17.38,1.74) rectangle (17.58,4.55);
+\draw[teal,very thick] (11.74,3.1)--(M);
+\draw[teal,very thick,->] (14.2,3.1)--(15.15,3.1);
+\draw[copper,very thick] (M)--(B)--(\hit,5.68);
+\draw[copper,very thick,->] (M)--($(M)!.55!(B)$);
+\draw[copper,very thick,->] (B)--($(B)!.60!(\hit,5.68)$);
+\draw[fill=ink!8] (12.17,5.68) rectangle (15.27,5.98);
+\draw[thick] (13.72,5.68)--(13.72,5.98);
+\fill[copper] (\hit,5.68) circle (.085);
+\draw[dim,->] (13.72,5.27)--(\hit,5.27);
+\node at (14.17,5.23) {$\Delta x$};
+\node at (13.72,6.39) {Split detector};
+\node at (17.38,5.06) {Mirror};
+\node at (11.10,4.5) {Beam splitter};
+\draw[dim] (12.22,4.5)--(12.64,4.15);
+\node[copper] at (16.28,3.83) {$2\theta$};
+\draw[copper] (15.66,3.1) arc (180:170:1.72);
+\node at (14.38,1.51) {Angles exaggerated};
+\node at (14.38,.87) {$\Delta x=L\tan(2\theta)\simeq 2L\theta$};
+\node at (14.38,.24) {$L=50\,\mathrm{mm}\quad\Rightarrow\quad 1\,\mu\mathrm{rad}\mapsto100\,\mathrm{nm}$};
+\end{tikzpicture}
+\end{document}

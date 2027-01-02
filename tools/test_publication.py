@@ -209,13 +209,19 @@ class PublicationTests(unittest.TestCase):
     def test_pilot_table(self):
         self.changed_text('examples/head.html','79602.02134','796.02134',pub.evidence)
 
+    def test_optical_half_difference(self):
+        self.changed_text('README.md','−340.3 nm','−681 nm',pub.evidence)
+
+    def test_bench_drawing(self):
+        self.changed_text('README.md','paper/figures/readout.png','paper/figures/balance.png',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)
 
     def test_changed_paper(self):
         real = Path.read_bytes
-        for name in ('GravityComputer.tex','adaptive.pdf'):
+        for name in ('GravityComputer.tex','adaptive.pdf','figures/readout.png'):
             path = pub.PAPER.parent/name
             with self.subTest(name=name),patch.object(Path,'read_bytes',
                     lambda p: real(p)+(b' ' if p==path else b'')),self.assertRaises(SystemExit):
