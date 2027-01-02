@@ -62,6 +62,8 @@ This follows by multiplying the centered Poisson generating functions and using 
 
 Require synchronous holds updated every 10 ms without gaps. Allow 20 ms processing and up to 10 ms wait plus the exposure span. At least 9.99 time constants of 4.7958 s remain. Even after subtracting 0.790126 from the drive and starting at −21, first-order tracking ends above **10.0167**. Clip only after subtracting the products. The remaining margin is less than one millivolt. This probability covers ideal counting alone. The thermal position estimate does not supply the speed guard. Identical 0.2 ms exposures would have D=0 yet collect ten times fewer photons. A bound on kernel mismatch cannot certify noise bandwidth, amplifier noise or feedback within an exposure.
 
+For a suspended receiver the [mechanical speed estimate](Speed.md) reduces the motion allowance to 5 µrad/s on the specified events. It also separates optical pointing errors from actual mirror motion.
+
 ## Smallest useful bench test
 
 Use a shared tilt stage, two independently modulated 10 µW beams, two split diodes with 20 µm gaps and four gated integrators. At 8 µA total current a typical half collects about 7.9 nC. A 10 nF capacitor gives about 0.79 V and the ideal shot noise is roughly 36 fC or 3.6 µV. Sample synchronously at 100 Hz. Fit each integrator to its collected charge before multiplying. Keep each half linear throughout the calibration sweep. Use a common clock with 0.1 µs or finer timing steps and record all four traces.

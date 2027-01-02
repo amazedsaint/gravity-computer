@@ -1,0 +1,15 @@
+forced norm tail peak late 5.80880226 0.00198940947 0.0368553913 7.171262e-05
+forced wheel reference urad/s 4.94279604 1.76410052
+speed variances initial Brownian drift 4.764191698e-15 1.906264539e-14 2.383472217e-14
+thermal speed urad/s union 0.02944317 6.38305286e-29
+five reads gap urad noisy drive latch 6.55252500 10.41683645 10.41539579
+skew us guaranteed h 0.8 10.41539579
+skew us guaranteed h 2.0 10.11772503
+skew us guaranteed h 3.0 9.86967163
+skew us guaranteed h 100.0 -15.26504986
+clocked dt gravity skew shot sign level minimum speed 0.0625 1 0.8 False 0 0 17.8432360 0.0265455
+clocked dt gravity skew shot sign level minimum speed 0.125 1 0.8 False 0 0 17.8438041 0.0265455
+clocked max change 0.00110040
+clocked dt gravity skew shot sign level minimum speed 0.125 1 0.8 True 0 0 17.8437709 0.0265455
+clocked dt gravity skew shot sign level minimum speed 0.125 0 0.8 True 36 36 -18.5124693 0.0265452
+clocked dt gravity skew shot sign level minimum speed 0.125 1 100.0 True 28 28 -5.6764252 0.0265455

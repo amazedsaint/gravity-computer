@@ -46,9 +46,9 @@ For radiation in vacuum we separate a local nonlinear response from
 the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
 pumps can restore two magnitudes while transmitting phase errors.
-We bound the signal and interference at two finite receivers for
-specified packets. In weak cubic wave networks the difference
-between symbols decays with distance even with diffraction.
+We bound both fifth-order responses in one geometry, including
+the driven intermediate field. In weak cubic wave networks the
+difference between symbols decays even with diffraction.
 Physical realization remains open.
 \end{abstract}
 
@@ -155,9 +155,9 @@ Sections & Question\\
 \hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
 \hyperlink{section.171}{171--174} & Can finite detectors and rotated children accept the signal?\\
 \hyperlink{section.175}{175--179} & How do finite windows and illumination affect a reading?\\
-\hyperlink{section.180}{180--186} & Can finite pump fields supply two loaded children?\\
-\hyperlink{section.187}{187--189} & How closely must the shutters agree?\\
-\hyperlink{section.190}{190--193} & Can diffraction rescue the message?\\
+\hyperlink{section.180}{180--189} & What limits pump overlap and optical sampling?\\
+\hyperlink{section.190}{190--197} & How much of a message survives two wave interactions?\\
+\hyperlink{section.198}{198--200} & Will a moving mirror spoil the read?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -289,7 +289,7 @@ correction can restore both magnitudes for a specified test law
 spread beyond the receiving window
 (\hyperlink{section.175}{Sections 175--177}). Phase errors survive.
 In \hyperlink{section.183}{Sections 183--186} one field supplies
-each child. In \hyperlink{section.190}{Sections 190--193} we test two distinct inputs.
+each child. We test the full fifth-order term in \hyperlink{section.194}{Sections 194--197}.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -4203,7 +4203,7 @@ in this geometry the fifth-order amplitude satisfies
 \[
  N(A_\sigma)\le C r^4\prod_{j=1}^5 N(a_j).
 \]
-The unquantified constant is independent of shape, timing and $r$.
+The constant is uniform. Section 196 gives an explicit logarithmic variant.
 The preceding construction shows sharpness in the exponent. Here
 are details because an absolute pole integral would diverge.
 
@@ -8882,6 +8882,378 @@ $2.56\cdot10^{45}$ J. The ten pulses have no demonstrated source.
 These spectra differ from the narrow balls of Section 192.
 
 \newpage
+\section{What reaches a receiver while the parent is emitting?}
+
+Consider the vacuum interaction of two pumps $S,H$ with data
+$D$. Place a second pair of pumps downstream. The second pair
+may meet the field while its source is still active. Keeping only
+the outgoing free radiation can omit a term as large as the one
+retained. For example, in the finite-delay calculation the scaled
+real reading on one side contains $-2515.36$ from half the shell
+jump and $-2149.80$ from the principal value. On reversing the
+delay the latter becomes $+2272.28$.
+
+\para{Geometry and observable}
+Use length $L=c/(2\pi f)$ and time $L/c$, phases
+$\exp[i(\omega t+p\cdot x)]$ and central frequency one.
+The spatial centers of $S,H,D,R$ are respectively
+$(3,4,0)$, $(-3,0,4)$, $(3,0,4)$ and $(-3,4,0)$ divided by five.
+Thus $S+H=D+R$ as four-vectors. Take screen seeds $z,y,y,z$
+and frames $(e,f_n,n)$ with $f_n=n\times e$ and $n=p/\omega$.
+Rotate the $D$ frame to $(\sigma f_R,-\sigma e_R,n_R)$ for
+$\sigma=\pm1$, calling the rotation $U_\sigma$. The incident
+pumps at the two receivers are different. Both see one source.
+
+The signed leaves in the band of $U_\sigma R$ are
+\[
+ -S,\quad -H,\quad D,\quad U_\sigma S,\quad U_\sigma H.
+\]
+The support count over 7,183 signed combinations isolates them
+through order five for input balls of radius $0<r\leq0.001$ and
+output test radius $5r$. Each real input includes its conjugate.
+Write $a_j$ for its two plus and cross spectra, with no Fourier
+prefactor, and $N(a)=\norm{|\omega|a}_2$. We bound the complete
+signed fifth-order response by
+\[
+ N(A_\sigma)\leq C(r)\prod_{j=1}^5 N(a_j).
+\]
+The same estimate holds for a change in $D$ alone. Arbitrary
+spectral phases include translations, chirps and delays.
+
+\para{What has to be retained}
+For $P$ the subtotal of leaves 1 through 3 and
+$\rho=|P_{\rm space}|$, the harmonic Einstein recursion gives
+\[
+ B+F[\rho^2-(P_0-i0)^2]^{-1}.
+\]
+Compute $B$ by suppressing just the metric field at this subtotal.
+Keep the connection terms there. Compute $F$ by inserting its
+entire residual tensor as the first leaf of the receiver calculation.
+There is no projection at the join. The outer frequency weight
+cancels the output inverse frequency, leaving $-i\pi$. Integrating
+the absolute value of the internal pole would diverge.
+
+\newpage
+\section{Tensor costs and transverse overlap}
+
+We separate the multiplier before estimating propagation. A
+product of bounded functions, one on each leaf, costs the product
+of its suprema. Sum these costs over a representation of the
+multiplier. Costs multiply as upper bounds under products.
+
+For unit polarization data a spatial entry $ij$ costs at most
+$\sqrt{1-n_i^2}\sqrt{1-n_j^2}$ by the sum of squares of the
+plus and cross entries. On a ball of radius $w$ replace $|n_i|$
+by $\max(0,|n_i^{\rm center}|-2w)$. Include the factor $1/2$ for
+the dual test. For a subtotal of $m$ incident leaves centered at
+$q$, each component perturbation costs at most $mr$. The
+Minkowski square perturbation costs at most
+\[
+ \Delta=2mr\sum_\mu |q_\mu|+4m^2r^2.
+\]
+The inverse away from the shared pole therefore costs at most
+$1/(|q^2|-\Delta)$ by geometric expansion. In the receiver
+recursion the composite leaf still counts as three. Use positive
+terms for every contraction of the inverse metric, connection,
+Ricci and gauge recursions. Rounding upwards in units of $10^{-22}$
+gives the following integer ceilings and minimum denominator
+margins over 24 proper inverses per side.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Side & Minimum margin & $F$ & $B$\\
+\midrule
+$-$ & $3239/12500$ & 116524059 & 3234227264\\
+$+$ & $16227/62500$ & 114344247 & 3074004926\\
+\bottomrule
+\end{tabular}
+\end{center}
+These costs discard cancellations. Run the integer audit with\\
+\code{python experiments/resonance/two\_crossings.py}.
+
+\para{A spacetime estimate}
+Use spatially unitary free integrals $U_i$ with unit unweighted
+spectral norms. Reflect the output test onto leaf 6. With one ball
+of radius $r$ and projected velocity difference at least $d$,
+\[
+ \norm{U_iU_j}_{L^2_{t,x}}\leq r/\sqrt{4\pi d}.
+\]
+The product transform has factor $1/(2\pi)$. After eliminating
+spatial momentum, the frequency delta sees transverse area
+at most $\pi r^2$ and at most one root of derivative at least
+$d$ in magnitude. Apply Cauchy--Schwarz on this fiber and then
+integrate the squared data over the totals.
+
+Every pair within 123 or 456 has $d>1.11$, costing $0.27r$.
+Pair 12 has $d>1.63$, costing $0.23r$. Either internal sign in
+the ball of radius $3r$ pairs with leaf 3 or 5 at cost $0.27r$.
+These assertions use the central direction gaps minus twice
+the sum of radii. A single incident supremum is at most
+$0.14r^{3/2}$ by the volume of its ball.
+
+\newpage
+\section{Quantifying the retarded contribution}
+
+Fix a separated term. Set $u=U_1U_2U_3$ and $v=U_4U_5U_6$.
+Use the average of the two normalized time densities obtained by
+spatially integrating $|u|^{4/3}$ and $|v|^{4/3}$. Zero products
+need no estimate. Repeatedly bisect time by this probability
+measure. For each split propagate the left source to the right
+test. After $2n$ levels only ordered pairs within the same final
+interval remain.
+
+\para{Across a split}
+On each rectangle the time order is fixed. Split the internal
+sine into two signs. For each sign test the source against a free
+unit spectrum in the internal ball. Its emitted norm before the
+sine weight is bounded by
+\[
+  \norm{U_1 U_2}_{2,\rm left}\,0.27r
+\]
+by pairing leaf 3 with the free wave. On the right use
+$\norm{U_4 U_6}_{2,\rm right}\,0.27r$ by pairing leaf 5 with
+the internal wave. The two sine weights add in modulus to at
+most $1/0.997$. At one level the left intervals are disjoint,
+as are the right ones. Cauchy--Schwarz in the interval index
+gives at most $0.23(0.27)^3r^4/0.997<0.0046r^4$ per level.
+
+\para{Within one final interval}
+The absolute triple is the square root of the product of all
+three pair magnitudes. Thus H\"older bounds each $L^{4/3}$
+norm by $(0.27r)^{3/2}$. The retarded sine maps $L^{4/3}$ to
+$L^4$ with norm at most $RC^2/2<1/2$ in the notation of
+Section 191. Use the full spatial operator here. For normalized
+masses $a,b$ on an interval, $(a+b)/2=2^{-2n}$. The sum of
+$(ab)^{3/4}$ over these intervals is at most $2^{-n}$. This
+bounds the remainder by $0.010r^3\,2^{-n}$. The argument applies
+first to smooth data. The triple norms control time tails and
+the separated costs allow summation in operator norm. Density
+extends the bound to square-integrable spectra.
+
+\para{Combine both parts}
+The regular term costs at most $0.0013r^5$ by pairing 12 and 46
+and taking suprema on 3 and 5. The six unitary factors and four
+deltas give a compensating $(2\pi)^5$. Including incident weights
+and the outer $\pi$ costs less than 31000. We can take
+\[
+\begin{split}
+ C(r)=31000 r^4\big[&117000000(0.0092 n+0.010\,2^{-n}/r)\\
+                    &+3240000000\cdot0.0013r\big].
+\end{split}
+\]
+This explicit estimate loses a logarithm compared with the
+uniform fourth-power estimate. Comparing neighboring integers
+gives $n=\lceil\log_2[0.010/(0.0184r)]\rceil$.
+
+\newpage
+\section{Paying for two gravitational crossings}
+
+How much energy should go into the parent if the budget must
+also pay for both receivers? For this Fourier and polarization
+convention each beam carries free energy $E_0 N^2$ with
+$E_0=\pi^2c^4L/G$. Write $a$ for the two shared pump energies
+added together and $b,c_1$ for the two sums at the receivers.
+Within each pair the product of square roots is at most half
+the sum. For $b\leq c_1$ we have
+\[
+ (a+b+c_1)^2-8ab=(a-2b)^2+(c_1-b)(2a+3b+c_1)\geq0.
+\]
+Thus for total pump energy $E$ the smaller of the two amplitude
+gains obeys
+\[
+ g\leq C(r)\frac{a\min(b,c_1)}{4E_0^2}
+ \leq C(r)\frac{E^2}{32E_0^2}.
+\]
+The energy part of this bound is largest with $E/4$ on each
+shared pump and $E/8$ on each fresh pump. No splitter or free
+link was introduced. If the entire budget goes to the parent,
+both selected fifth-order terms vanish.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node[draw=sea,rounded corners,inner sep=7pt] (p) at (0,0) {Signal $D$ plus two pumps totaling $E/2$};
+\node[draw=ink,rounded corners,inner sep=6pt] (a) at (-2.8,-1.75) {Two fresh pumps, $E/4$};
+\node[draw=ink,rounded corners,inner sep=6pt] (b) at (2.8,-1.75) {Two fresh pumps, $E/4$};
+\draw[->,thick,sea] (p.south) -- (a.north);
+\draw[->,thick,sea] (p.south) -- (b.north);
+\draw[->] (a.south) -- ++(0,-.5) node[below] {Read $U_- R$};
+\draw[->] (b.south) -- ++(0,-.5) node[below] {Read $U_+ R$};
+\end{tikzpicture}
+\end{center}
+The arrows denote dependence on one retarded field. They do
+not assert two independently usable beams.
+
+Fix $G=6.67430\cdot10^{-11}$ in SI units.
+The dimensionless bound is independent of its measurement uncertainty.
+At $r=0.001$ use $2n=20$ to obtain $C=0.369234493875$ exactly
+for the rounded majorant. At 900 Hz with $2.862\cdot10^{19}$ J
+across all six pumps, $g<2.357\cdot10^{-63}$. Unity in both
+terms would require at least $5.895\cdot10^{50}$ J, equivalent
+to about $6.56\cdot10^{33}$ kg. At the reference size $L/r$
+of 53,015 km, $2GE/(c^4 L/r)$ would be about 0.184. Delivery
+in $L/(rc)$ would require about $3.33\cdot10^{51}$ W.
+
+This necessary budget applies to the selected coefficients.
+There is no controlled approximation to the full solution at
+the extrapolated energy, no proof of horizon avoidance and no
+bound here on shrinking-angle interactions.
+
+\newpage
+\section{Mechanical speed in the last read window}
+
+A 2 ms shutter sees very little of a wheel's full rotation if the
+clock places the read near the end of the sense phase. We can
+bound this motion using the seven-wheel equations, leaving a
+separate allowance for alignment of the optics.
+
+\para{Forced response}
+Use mechanical time units of $\sqrt{I/K}=47.9583$ s and write
+$s$ for differentiation. With $D=(s+1)^2$, the wheel angle
+is $v+u/D$ for command plus disturbances $u$ and virtual
+reference $v$. In the matched system of Sections 160--162,
+\[
+ v=0.0023 H\sum u_i,\qquad
+ H=\frac{s^2}{D^2}\frac{h_0}{1+0.0175h_0 A},
+ \quad h_0=\frac{s^2}{s^2+0.05s+0.01},\quad A=\frac{2s+1}{D}.
+\]
+The absolute impulse masses of $h_0,A$ are below 5.14 and
+1.28. The impulse of $s^3/D^2$ is
+$e^{-t}(1-3t+3t^2/2-t^3/6)$. The polynomial has unit squared
+integral against $e^{-t}dt$. Cauchy--Schwarz and the feedback
+series give $\norm{sH}_1<5.81$. No derivative of a command
+is required.
+
+Use the enclosed slow and fast poles of $H$. Differentiating
+each simple exponential multiplies its residue by the pole.
+The double pole contributes $-t e^{-t}/0.0175$ before
+differentiation. The absolute derivative tail past 33 is at most
+\[
+ \frac{2(0.000547)(0.1)e^{-33(0.0245)}}{0.0245}
+ +\frac{440(1.155)e^{-33(0.88)}}{0.88}
+ +\frac{33e^{-33}}{0.0175}<0.0021 .
+\]
+The small feedback from rate errors of at most $0.01\%$
+commutes with differentiation from rest. Its norm is below
+$6.44\cdot10^{-6}$. Thus $|v'|<0.037$ globally from the input
+bound 0.394. Subtract the constant ideal commands of the sense
+phase over the entire past. The derivative impulse has zero
+integral. In the last unit of this phase,
+\[
+ |v'|\leq0.0161(0.786\cdot0.0021+5.81\cdot0.00048)
+       +6.44\cdot10^{-6}(0.037)<0.000072.
+\]
+For the wheel add the response of $s/D$ to residual torque up
+to $2232+0.15(97.23)$ pN m divided by $10^7$ in these units.
+The impulse mass is $2/e$ and the older tail costs at most
+$0.4(33)e^{-33}$. For a reference add $0.000348(0.037)$ for
+rate mismatch. Dividing by at least 47.95 seconds gives forced
+rates below 4.96 and 1.78 microradians per second respectively.
+
+\newpage
+\section{Thermal speed and the combined read margin}
+
+Let $Q=M^{-1}$ in the equilibrium model of Section 166. For
+a free velocity component $i$, the initial variance, Brownian
+variance rate and instantaneous drift variance are respectively
+\[
+ aQ_{ii},\qquad 2a(QCQ)_{ii},\qquad a(QLQ+QCQCQ)_{ii}.
+\]
+Here $C$ is the drag matrix, $L$ the spring matrix and $a=k_BT/K$.
+Use entrywise absolute $Q$ and upper diagonal coefficients.
+At 300 K the three quantities are bounded by
+$V_0=4.8\cdot10^{-15}$, $V_1=1.92\cdot10^{-14}$ and
+$V_2=2.4\cdot10^{-14}$ in mechanical units.
+
+Split the last unit into 16 intervals of length $d=1/16$.
+In each interval decompose velocity into its initial value, Brownian
+increment and integrated drift. For the first two use thresholds
+$12\sqrt{V_0}$ and $12\sqrt{dV_1}$. Gaussian tails and reflection
+cost at most $6e^{-72}$. For the drift $b_i$, Jensen gives
+$\mathbb E\exp[\int b_i^2 dt/(4dV_2)]\leq\sqrt2$ by the
+Gaussian square moment. Every squared partial integral is
+bounded by $d\int b_i^2 dt$. Thus the drift threshold
+$12d\sqrt{2V_2}$ costs at most $\sqrt2 e^{-72}$.
+The combined speed allowance is below 0.030 microradians per
+second. Union over ten observed mirror windows and 16 intervals
+costs less than $6.4\cdot10^{-29}$.
+
+\para{What reaches the latch}
+Both mechanical speeds are below 5 microradians per second on
+these events. Before pointing errors the signed angular gap
+exceeds $(0.7544+0.02-0.075)B$ by restoring the measurement
+allowance and subtracting the thermal position guard. Use
+$0.695B$. Allow each spot to wander by 97.23 nanoradians from
+its own mechanical direction. Moving one mechanical mirror
+between the two observation times costs at most 10.5 nanoradians.
+The minimum optical separation in microradians is
+\[
+ 0.695(9.723)-2(0.09723)-5(0.0021)=6.552525 .
+\]
+Use $D=0.00048$ and gain allowance
+$1.00002[1+D/(49+D)]-1$ in Section 189. Including the count
+and offset allowances the drive exceeds 10.41683. From $-21$
+over 9.99 time constants the end exceeds 10.41539, leaving at
+least 21.4 mV above threshold. The hold then maintains the
+command assumed in the next step. The union of position, speed
+and ideal count failures costs less than $1.21\cdot10^{-22}$
+per word under these assumptions. A real sensor needs measured
+timing, covariance and alignment.
+
+\newpage
+\section{Five writes under timed illumination changes}
+
+Use the same 16 input words and coupled wheel, reference and yaw
+equations. Integrate the equilibrium thermal part with exact
+linear transition covariance. The nonlinear forces use a midpoint
+predictor. While a wheel senses, its mechanical command is the
+fixed bias. Its detector can therefore be integrated over the
+measured trajectory before the write phase starts. Subsequent
+motion uses the resulting voltage directly.
+
+Relax the latch toward zero before the last read window. End
+4,792 consecutive holds of 10 ms at the write boundary, each
+using a pair of 2 ms split-detector exposures ending 20 ms before
+its hold. Interpolate the mechanical angles linearly. Integrate
+the common and exclusive portions of the two exposures by
+separate midpoint samples. Set illumination to 0.98 except for
+the early wheel burst and late reference burst at 1.02. Use
+nominal gains, no pointing error and independent Poisson draws
+for the four halves. Form both products before limiting and
+track the held drive with the first-order electrical response.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Control at step $1/8$ & Wrong signs & Level misses & Least signed $h$\\
+\midrule
+$0.8\,\mu{\rm s}$ skew & 0 & 0 & 17.84377\\
+Remove intersite gravity & 36 & 36 & $-18.51247$\\
+$100\,\mu{\rm s}$ skew & 28 & 28 & $-5.67643$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row tests 80 writes. A level miss means an error exceeding
+0.001 rad from the desired source angle. In a separate refinement
+with photon noise off, use the same free thermal path on two
+meshes. Reducing the mechanical step from $1/8$ to $1/16$ changes
+the final voltage samples by at most 0.001101 units. These runs
+test the logic and the controls. They cannot resolve the small
+tail probabilities of the conditional calculation.
+
+\para{Which experiment could invalidate this design?}
+The permitted pointing change per spot corresponds near neutral
+to 9.723 nm at the detector. Replay the mechanical trajectories
+on two calibrated mirrors. Record each shutter response, both
+positions with a separate monitor, the four integrated charges
+and the voltage at hold. Inject the two edge bursts and increase
+the skew. A negative sign at the nominal timing or unexplained
+charge covariance invalidates the margin. Repeat with a suspended
+reference before attempting the mass reversals. Only the latter
+can test the origin of the force.
+
+The script \code{experiments/speed.py} checks the rate bounds
+with rational arithmetic and runs the thermal and optical tests.
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -8901,7 +9273,7 @@ microradians, opposite one percent gain errors reverse the sign
 of a 6.563025 microradian differential read. Exchange the optical
 paths to distinguish an error fixed to the detector from one
 that follows the beam. Simultaneous products reject illumination
-changes. Test shutter timing and noise as in Sections 187--189.
+changes. Test motion and counting as in Sections 198--200.
 
 \para{Why a correct result can be misleading}
 Take $15+0+1$. The carry reaches every digit, leaving four
@@ -8964,7 +9336,8 @@ The local Gaussian pump interaction selects a different field.
 Repeated identical turns squeeze one axis indefinitely. Alternating
 turns preserve a range of widths yet still lose amplitude.
 Small local cubic waves lose symbol separation even with
-diffraction. The vacuum estimate covers one scattering term.
+diffraction. Six pumps totaling $2.862\cdot10^{19}$ J give less
+than $2.357\cdot10^{-63}$ smaller fifth-order gain in Section 197.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
@@ -8980,6 +9353,8 @@ gravity-computer budget --json
 gravity-computer sample --single
 gravity-computer tree --json
 gravity-computer shutter
+gravity-computer crossings --json
+gravity-computer read
 \end{verbatim}
 
 \para{Where does the carry come from}
@@ -8995,9 +9370,7 @@ assert len(run.trace.gates) == 53
 assert len(run.trace.recover()) == 42
 assert abs(run.energy.residual) < 1e-12
 \end{verbatim}
-Reversing the 53 modal gates recovers the 42 paid launches,
-including repeats for timing. The moving balances have their own
-wiring and history record.
+Reversing the 53 modal gates recovers 42 paid launches.
 
 \para{Which side of the detector is brighter}
 The balance experiment puts the mirrors at 440 and 433.436975
@@ -9022,8 +9395,8 @@ $1/\sqrt7$ with fixed rolls. Remove \code{--fixed} to alternate
 the rolls. Widths are in pump radii. The budget command uses the
 entrance ball of Section 185. The sample command shows the sign
 error of Section 187. Pair the exposures by omitting \code{--single}.
-The tree and shutter commands bound symbol separation and
-illumination mismatch respectively.
+Use tree for symbol separation, shutter for illumination, crossings
+for the six-pump budget and read for the moving mirror.
 
 Use \code{--json} to record the version, parameters and result.
 Keep \code{SOURCE.txt} for the commit matching the paper and wheel.
@@ -9133,7 +9506,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 569 standard-library reports across 51 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 578 standard-library reports across 52 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -9142,7 +9515,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 569 theorem reports across 51 Lean files. The Python suite runs 239 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 578 theorem reports across 52 Lean files. The Python suite runs 246 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

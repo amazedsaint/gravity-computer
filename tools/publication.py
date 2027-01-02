@@ -149,7 +149,18 @@ def evidence():
                 f'Review the control table for {label}.')
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
-    checks = {'diffraction':[r'^depth single joint 1 7/17 0\.5823232316$',
+    checks = {'two_crossings':[r'^two crossings side gap costs -1 3239/12500 116524059 3234227264$',
+                            r'^two crossings side gap costs 1 16227/62500 114344247 3074004926$',
+                            r'^crossing radius levels coefficient floor gain 1/1000 20 0\.3692344939 5\.895206396e\+50 2\.356900396e-63$',
+                            r'^exact coefficient 2953875951/8000000000$'],
+              'speed':[r'^forced wheel reference urad/s 4\.94279604 1\.76410052$',
+                       r'^thermal speed urad/s union 0\.02944317 6\.38305286e-29$',
+                       r'^five reads gap urad noisy drive latch 6\.55252500 10\.41683645 10\.41539579$',
+                       r'^skew us guaranteed h 3\.0 9\.86967163$',
+                       r'^clocked dt gravity skew shot sign level minimum speed 0\.125 1 0\.8 True 0 0 ',
+                       r'^clocked dt gravity skew shot sign level minimum speed 0\.125 0 0\.8 True 36 36 ',
+                       r'^clocked dt gravity skew shot sign level minimum speed 0\.125 1 100\.0 True 28 28 '],
+              'diffraction':[r'^depth single joint 1 7/17 0\.5823232316$',
                             r'^depth single joint 2 14/51 0\.5490196078$',
                             r'^depth single joint 64 \S+ 0\.01425146988$',
                             r'^cap modulus coefficient ratio 2\.786425697 6\.752222995e-08 2\.525771797e-36$',
@@ -182,7 +193,8 @@ def evidence():
                             r'^cross step gravity missed peak change 0\.125 1 0 ',
                             r'^cross step gravity missed peak change 0\.25 0 36 '],
               'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
-              'sdk':[r'^SDK tree terminal 2\.4378e-55$',r'^SDK shutter ppm 8\.163199$',
+              'sdk':[r'^SDK crossings 2\.3569e-63 5\.89521e\+50$',r'^SDK read 10\.415396 9\.869672$',
+                     r'^SDK tree terminal 2\.4378e-55$',r'^SDK shutter ppm 8\.163199$',
                      r'^SDK budget terminal 7\.84434e-74$',r'^SDK sample single paired -2\.303923 12\.830070$',
                      r'^SDK packet alternate False 0\.088045 -17\.024595$',
                      r'^SDK packet alternate True 0\.343393 -25\.680245$',
@@ -323,12 +335,28 @@ def evidence():
                 'Review the shutter optimum and reversed optical target.')
     require(all('10.0167' in p and '10.808338' in p for p in (paper,shutter)),
             'Review the conditional count margin.')
+    crossing = (ROOT/'docs/Crossings.md').read_text()
+    speed = (ROOT/'docs/Speed.md').read_text()
+    lab = (ROOT/'examples/crossings.html').read_text()
+    for page in (paper,guide,crossing,sdk):
+        require('0.369234493875' in page and '5.895' in page and
+                ('2.357 × 10⁻⁶³' in page or r'2.357\cdot10^{-63}' in page),
+                'Review the fifth-order coefficient, energy and gain.')
+    for page in (paper,guide,speed):
+        require('10.41539' in page,'Review mechanical motion during the shutter window.')
+    for record in ((ROOT/'results/speed.txt').read_text(),replay):
+        step = re.search(r'^clocked max change (\S+)',record,re.M)
+        require(step and float(step[1])<.001101,'Review the clocked read refinement.')
+    for n in (0,36,28):
+        require(f'<td>{n} / 80</td>' in lab and f'| {n} | {n} |' in speed
+                and f'& {n} & {n} &' in paper,'Review the clocked write controls.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
                  'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed',
                  'gravity-computer budget --json','gravity-computer sample --single',
-                 'gravity-computer tree --json','gravity-computer shutter'):
+                 'gravity-computer tree --json','gravity-computer shutter',
+                 'gravity-computer crossings --json','gravity-computer read'):
         require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
                 f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')

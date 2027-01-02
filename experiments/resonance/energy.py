@@ -34,9 +34,9 @@ def moment(legs, mask, r):
     return a+w, away(norm)-up(2*w*a.sum()+4*w*w)
 
 
-def majorant(legs, masks, leaves, r):
+def majorant(legs, masks, leaves, r, *, pole_mask=15):
     """Majorize the harmonic recursion. Suppress the parent field only
-    in the seven-input regular calculation. Composite leaves keep their
+    in the regular calculation. Composite leaves keep their
     original masks when estimating the norm of a denominator perturbation.
     """
     size = 1 << len(masks)
@@ -65,7 +65,7 @@ def majorant(legs, masks, leaves, r):
             e = up(2*ric+np.outer(k, gauge)+np.outer(gauge, k))
             if s == size-1:
                 return e, margins
-            if mask != 15:
+            if mask != pole_mask:
                 check(margin > 0)
                 margins[mask] = margin
                 h[s] = up(e*S, margin)

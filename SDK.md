@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree and shutter commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings and read commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -201,6 +201,41 @@ print(norm[[3, 5, 8, 10, 13, 15]], negative[3], drift, balance)
 For direct use, strength is k²M²/4 with M the largest initial norm in either trial. Above 1/112 all ceilings are null. A positive ceiling can round to zero at great depth. Read the base-ten logarithm in that case. Zero strength has no finite logarithm.
 
 The simulation uses the transport extra. It evolves sixteen coupled fields at kW=6 with peak 0.004 and Gaussian profiles on a periodic envelope grid. Its normalization is the initial shared pump. The last two values track total signed charge and the data minus links plus terminals balance. Compare seed=0 and load=False. This finite simulation has different initial conditions from the frequency-limited energy example.
+
+## Pay for both crossings
+
+~~~sh
+gravity-computer crossings --json
+gravity-computer crossings --pump-j 2.862e19 --frequency-hz 900 --radius 0.0001
+~~~
+
+One input and two shared pumps generate a field that interacts with two local pumps at each of two receivers. The pump energy is the combined budget in joules for all six pumps. The incident data energy is separate. Each input fits a spatial wavevector ball of the given fractional radius. The calculation uses fixed directions, arbitrary polarizations and the complete signed fifth-order vacuum response in each selected band. It includes propagation while the source is still active.
+
+~~~python
+from gravity_computer import crossings
+
+b = crossings(2.862e19)
+print(b.coefficient, b.levels)  # 0.369234493875 within roundoff, 20
+print(b.smaller_gain, b.unity_j)
+~~~
+
+At 900 Hz and radius 0.001 at least one amplitude gain is below 2.357 × 10⁻⁶³. The levels count time subdivisions along one path of the proof. They have no hardware cost. A budget of at least 5.895 × 10⁵⁰ J would be necessary for both selected coefficients to reach unity. This extrapolation gives no sufficient operating energy. The SDK accepts positive frequencies, nonnegative energy and radii from 10⁻⁷⁵ through 0.001, subject to floating-point range.
+
+## Check the final read window
+
+~~~sh
+gravity-computer read
+gravity-computer read --skew-us 3 --pointing-nrad 97.23 --json
+~~~
+
+~~~python
+from gravity_computer import read_margin
+
+print(read_margin())       # 10.415396 rounded to six places
+print(read_margin(3))      # 9.869672, inconclusive
+~~~
+
+The result is a lower bound in units of 51.7 mV. Ten is the threshold. The calculation assumes the seven-wheel model at 300 K, a mechanical speed guard of 5 µrad/s, synchronized 2 ms exposures, arbitrary ±2% flicker and the ideal counting and electronics allowances. The default pointing tolerance is 97.23 nrad per spot. Each may move anywhere within its own allowance. Use absolute skew up to 100 µs and pointing between zero and 3000 nrad. A low bound leaves the actual outcome unknown. The simulation of timed bursts at 100 µs misses 28 of 80 writes.
 
 ## Save a reproducible measurement
 

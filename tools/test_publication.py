@@ -80,6 +80,18 @@ class PublicationTests(unittest.TestCase):
     def test_photon_margin(self):
         self.changed_text('docs/Shutter.md','10.0167','11.0167',pub.evidence)
 
+    def test_two_crossings(self):
+        self.changed_text('docs/Crossings.md','2.357 × 10⁻⁶³','2.357 × 10⁻³⁶',pub.evidence)
+
+    def test_tensor_cost(self):
+        self.changed_text('results/two_crossings.txt','116524059','216524059',pub.evidence)
+
+    def test_mechanical_rate(self):
+        self.changed_text('results/speed.txt','4.94279604','6.94279604',pub.evidence)
+
+    def test_clocked_control(self):
+        self.changed_text('examples/crossings.html','28 / 80','18 / 80',pub.evidence)
+
     def test_missing_proof(self):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)

@@ -59,6 +59,8 @@ Now [delay the left halves](../examples/budget.html). With one exposure and 100 
 
 Try [Make a mirror lie](../examples/diffraction.html). The powers now change in short bursts. Select 100 µs, then 0.8 µs. The two mirrors never move. The [shutter calculation](Shutter.md) uses only the size of the power changes and the overlap of the two exposures.
 
+In [Read a moving mirror](../examples/crossings.html), the source has already been turning other wheels. The detector sees the last quiet part of the read. Leave the pointing allowance at 97.23 nrad and change the skew from 0.8 to 3 µs. The bound drops below ten. This only means that the [guarantee](Speed.md) runs out. At 100 µs the simulation actually misses 28 writes.
+
 ## Find out which force did the computing
 
 Turning off gravity in a simulation is easy. Turning it off on a laboratory bench is impossible. A separate [charge model](Controls.md) makes the point uncomfortable. It can produce all 80 correct writes with gravity absent.
@@ -96,5 +98,7 @@ In [Keep the pulse wide](../examples/shape.html) the pump samples the arriving f
 In [Connect both children](../examples/budget.html), choose **Stronger drive**. The first link reads 0.052823. Turn the children off at the same drive. The link falls to 0.052615. A child can put energy into its own input. Compare all four terminals with the unit seed before declaring success. The [loaded calculation](Budget.md) tracks every field and gives a separate small-field obstruction.
 
 For a wave that spreads, try [Listen for a difference](../examples/diffraction.html). Imagine subtracting two runs with opposite data pulses. At depth two, each of four outputs retains at most 14/51 of the input difference in this model. Drag the slider to 64. Combining all the outputs still leaves less than 1.43%. The [derivation](Diffraction.md) counts every path through a pump and explains where the model departs from gravity.
+
+Now try [Divide the pump energy](../examples/crossings.html). Put everything into the parent. Both fifth-order responses vanish because no local pump is left. Move the slider to half. The upper limit peaks here. The [calculation](Crossings.md) follows the whole intermediate field, even during the first interaction.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.
