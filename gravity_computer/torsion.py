@@ -20,7 +20,7 @@ WAIT = 24.
 NAND, AND = 1, -1
 
 
-def torque(theta):
+def torque(theta, weights=1.):
     """Generalized torque in N m via angular derivative of pair distance."""
     theta = np.asarray(theta, float)
     index = np.arange(theta.shape[-1])
@@ -33,7 +33,7 @@ def torque(theta):
     for i, j in product((-1,1),repeat=2):
         d2 = r*r + 2*r*scale*(j*sv-i*su)+2*scale**2*(1-i*j*c)
         d2 = np.where(r==0, np.inf, d2)
-        total += np.sum((i*scale*r*cu-i*j*scale**2*s)/d2**1.5,axis=-1)
+        total += np.sum(weights*(i*scale*r*cu-i*j*scale**2*s)/d2**1.5,axis=-1)
     return total*UNIT
 
 
@@ -49,7 +49,7 @@ class Line:
     angle: np.ndarray
     speed: np.ndarray
     drive: np.ndarray
-    gravity: float = 1.
+    gravity: float | np.ndarray = 1.
 
     damping: float = 1.
 
@@ -87,8 +87,8 @@ class Line:
             return (force+(c+z*s)*q+s*self.speed,
                     (c-z*s)*self.speed-s*q)
         for _ in range(n):
-            mid = flow(self.drive+self.gravity*torque(self.angle)/K,half)[0]
-            self.angle,self.speed = flow(self.drive+self.gravity*torque(mid)/K,full)
+            mid = flow(self.drive+torque(self.angle,self.gravity)/K,half)[0]
+            self.angle,self.speed = flow(self.drive+torque(mid,self.gravity)/K,full)
 
     def tick(self, parity, gates, step=.5, sense=WAIT, write=WAIT):
         """Execute a row, including precharge. Keep every mass moving."""

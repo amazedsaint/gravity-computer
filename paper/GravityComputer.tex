@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one source drive two gates that become the same kind of source? We give a conditional hybrid construction. Torsion balances add the gravitational torques of neighboring masses. Local optical sensing and electrostatic gain turn the same masses into restored sources. A deterministic error interval includes all other rotors. A fixed program exchanges and adds bits. Numerical tests exercise a parent, two loaded children and their successors. Laboratory isolation remains unverified. For a separate radiative architecture, vacuum scattering yields two recurring carrier terms and a near-forward phase response. Folded paths give an optical NAND reading in linearized gravity. Direct tidal motion and energy requirements obstruct the proposed receiver. Autonomous gravitational amplification and radiation-only reuse remain open.
+Can one source drive two gates that become the same kind of source? We give a conditional hybrid construction. Torsion balances add the gravitational torques of neighboring masses. Local optical sensing and electrostatic gain turn the same masses into restored sources. A deterministic error interval includes all other rotors. A fixed program exchanges and adds bits. Numerical tests exercise a parent, two loaded children and their successors. Alternating electrical charges can reproduce every logical output in the model. A hidden mass exchange provides a proposed attribution test. For a separate radiative architecture, vacuum scattering yields two recurring carrier terms and a near-forward phase response. Folded paths give an optical NAND reading in linearized gravity. A sharp angular sampling bound controls the first-order free radar disturbance. Large individual shifts and energy requirements obstruct the receiver. Autonomous gravitational amplification and radiation-only reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -5727,11 +5727,300 @@ test be extended to two live children. Verification of these
 tolerances and sustained operation in a laboratory remain open.
 
 \newpage
+\section{Can a different force pass the gravitational test?}
+
+The answer is yes. A correct truth table and a pitch scan can
+both be misleading. Consider separated spherical tips of mass
+$m=1$ kg carrying fixed spherical charge distributions. In the
+unshielded quasi-static model the force on a tip at site $i$
+from a tip at site $j$, with displacement $r$ toward that tip, is
+\[
+ F_{ij}=(Gm^2-k_e q_iq_j)\frac{r}{|r|^3},\qquad
+ q_* = m\sqrt{G/k_e}=86.1752\ {\rm pC}.
+\]
+Here $k_e=8.98755179\cdot10^9$ in SI units and each site has
+the same charge on both tips. Opposite charges of magnitude $q_*$
+alone exactly reproduce gravity between two sites at all angles
+and pitches. Like charges of that magnitude cancel gravity.
+These identities survive taking moments and summing over tips.
+
+\para{Counterexample on the entire line}
+Omit the gravitational force, retain the calibrated local bias and
+assign $q_i=(-1)^i q_*$. Nearest neighbors attract normally and
+sites at even separation repel. The global box and derivative
+estimates use absolute values. All remote interactions entered
+by absolute value too. Their sign changes preserve the induction
+for every finite legal program under its stated tolerances.
+The analog trajectories may differ. For the seven-site test,
+direct accelerations and an independent midpoint torque solver
+give the following sign counts across all 16 words.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Intersite interaction & Minimum signed sample$/B$ & Wrong writes\\
+\midrule
+Gravity & .845166 & 0\\
+None & $-1.000031$ & 36\\
+Alternating charge alone & .844988 & 0\\
+Gravity plus like charges & $-1.000031$ & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a gravitational device the absolute electrical torque is at most
+$12U_g(q/q_*)^2$ if each tip has charge magnitude at most $q$.
+Even the sum of the absolute individual tip contributions obeys
+the box bound. Spending the entire $.15BK$ budget on this
+mechanism gives a sufficient cap of 4.14 pC per tip.
+A conductor with induced charge, a grounded enclosure or an
+electrode patch requires its own field model. This example
+does not predict an unscreened force through a shield.
+
+\para{Break the ambiguity}
+Use a separate four-tip calibration source with two opposed pairs
+at right angles, all at radius 0.10 m. Keep the exteriors fixed
+on the cross. Exchange internal masses between blocks. For
+$s=+1$ the first pair has gross mass 0.9 kg per tip and the second
+0.1 kg. For $s=-1$ reverse them. The same centered inserts keep
+total mass, center of mass and axial inertia fixed. Branch loads
+change by about 7.85 N each. This can itself disturb the support.
+
+\newpage
+\section{An eight-reading calibration}
+
+Let $U(\phi)$ be the gravitational torque of two 1 kg tips at the
+source angle $\phi$ on the two-tip receiver at zero. Put
+$V(\phi)=U(\phi+\pi/2)$. Reflection and exchange of opposite
+tips make both odd functions. At $\phi=.2$ and pitch 20 cm they
+are $-61.57498$ and $129.67332$ pN m. Linearity in the source
+mass gives
+\[
+ \tau_s(\phi)=(U+V)/2+s\, .8(U-V)/2 .
+\]
+Four equal masses of 0.5 kg give a drive-odd torque of
+$34.04917$ pN m. The component odd in both drive and insert
+choice must then vanish.
+
+Blind the starting signs. After decoding, read the following
+schedule at equal intervals with the small sensor bias disabled.
+Here $d_i$ gives the sign of the drive angle.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Slot $i$ &0&1&2&3&4&5&6&7\\
+\midrule
+Insert $s_i$&+&+&+&+&$-$&$-$&$-$&$-$\\
+Drive $d_i$&+&$-$&$-$&+&+&$-$&$-$&+\\
+Weight $w_i=s_i d_i$&+&$-$&$-$&+&$-$&+&+&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For calibrated readings $y_i$ form $\sum w_i y_i/8$.
+The weight vector annihilates $1,i,i^2,s_i,i s_i,d_i$.
+Separate offsets and slopes in the blocks, common quadratic
+drift and unchanged drive pickup cancel. A disturbance
+$\lambda s_i d_i$ survives exactly. The same limitation applies
+with perfect sensors. The Lean file \code{Attribution.lean}
+checks polynomial identities including this rejection rule.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Pitch (cm) & Fixed receiver (pN m) & Settled $K\theta$ (pN m)\\
+\midrule
+20 & $-76.49932$ & $-76.50509$\\
+25 & $-33.28166$ & $-33.28321$\\
+30 & $-15.29267$ & $-15.29311$\\
+40 & $-4.10835$ & $-4.10840$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column solves the static torque equation with actual
+receiver position. At 20 cm the predicted angular component is
+about $-7.65$ microradians. A proposed one percent attribution
+target permits total correlated uncertainty of just .765 pN m.
+An electrode at 200 V with torque $V^2 C'/2$ exhausts that
+allowance at .0383 fF/rad of correlated slope. A 2 kg receiver
+with one micrometre center offset exhausts it at 39 nrad of tilt.
+Eight independent thermal readings at 300 K would give an ideal
+7.2 nrad RMS. Correlation requires measurement.
+
+Monitor grounding, potentials, mass centroids, actuator motion,
+magnetism and tilt. Include equal-mass sham exchanges and
+clamped drives. The fixture alone cannot qualify the powered
+gate. Repeat the isolation test with both downstream loads.
+
+\newpage
+\section{A finite radar arm in the retarded field}
+
+An optical receiver can move while measuring a signal. Even if
+two transverse readings remove the leading disturbance at the
+center, they sample different parts of the field along the arms.
+Consider an initially resting free clock at $Z=10$ m and a free
+mirror transverse distance $L=.01$ m away. Use the balanced
+decay at $D$ with emission at $-D$ in length units, a thin ring
+of radius $\rho=.04$ m and an inversion-symmetric angular
+probability measure. Subtract the inactive source. Use the
+linear coefficient in $A=4GE/c^4$ and write $H=h/A$.
+
+\para{Measure half the elapsed proper time}
+The background outbound and inbound rays have time labels
+$t=T-2L+x,T-x$ for $0\le x\le L$. By symmetry the clock
+has no transverse motion. Longitudinal shifts are perpendicular
+to the paths. Here $H_{tx}=0$. Add both null delays, count the
+mirror shift twice and subtract the proper clock lapse. The
+first-order range satisfies
+\[
+ \frac{\Delta L}A=\frac{\delta x_m(T-L)}A+
+ \frac14\sum_{\rm rays}\int_0^L
+ [H_{tt}(t,x)+H_{xx}(t,x)-H_{tt}(t,0)]\,dx .
+\]
+We use only paths entirely before or after each relevant front.
+The unperturbed ray times suffice in these perturbations.
+
+\para{Emission}
+Let $\alpha$ be azimuth relative to the arm,
+$a=D-Z$, $w=T+D-L$, $p=L-\rho\cos\alpha$,
+$d(x)^2=x^2+\rho^2-2x\rho\cos\alpha$ and
+$R(x)^2=a^2+d(x)^2$. Write $R=R(L)$ and $d=d(L)$.
+Brackets average over the ring. Once inside the emission cone,
+the transverse mirror displacement divided by $A$ is
+\[
+ \left\langle-\frac{p(w-R)}{d^2}
+      +\frac{p(w^2-R^2)}{4R^3}\right\rangle .
+\]
+The null terms in $H_{tt}$ depend only on time at fixed $Z$ and
+cancel against the clock. The removed rest energy contributes
+$-1/R(x)$ to both diagonal components. Use
+$(R-a)/d^2=1/(R+a)$ to separate the velocity kick. This gives
+the emission contribution to $\Delta L/A$ as
+\[
+ -(w-a)\langle p/d^2\rangle+\langle p f(d^2)\rangle+
+ \frac{L}{2R(0)}-\int_0^L\langle 1/R(x)\rangle\,dx ,
+\quad
+ f(v)=\frac1{R+a}+\frac{w^2}{4R^3}-\frac1{4R},
+\]
+where $R=\sqrt{a^2+v}$ in the function $f$. A uniform ring makes
+the kick vanish. That cancellation depends on angular structure.
+
+\newpage
+\section{Absorption and the size of a circular signal}
+
+For each $b=D+Z,3D-Z$ sum the signed energy and speed pairs
+$(k,\beta)=(2,1/2),(-1,0),(-1,1)$. Put $q=1-\beta^2$,
+$Q(u,d)^2=(b+\beta u)^2+qd^2$, $r^2=b^2+d^2$ and $W=T-D-L$.
+After the complete front the recoil calculation adds $\langle pC\rangle$
+to the mirror term with
+\[
+ C=-\frac{k(1+\beta^2)}4
+ \left[\frac{W-r}{rQ(r,d)}
+ +q\int_r^W\frac{W-u}{Q(u,d)^3}\,du\right].
+\]
+Add for each optical leg the clock-corrected contribution
+\[
+ \frac k4\int_0^L\left[
+ \left\langle\frac1{Q(t-D,d(x))}\right\rangle-
+ \frac{1+\beta^2}{2Q(t-D,\rho)}
+ \right]dx .
+\]
+These terms use the same retarded field as the free displacement.
+The SDK uses an algebraic acceleration primitive and completes
+a square in the ray denominator. Direct Gaussian quadrature of
+both accelerations and light paths agrees within $2\cdot10^{-10}$
+detuning units across the nine circular samples at 96 nodes.
+
+Use $g=A L/X_0\simeq.120237$ m and report $\Delta L/X_0$.
+One lag is $c/(2\pi\cdot50000)$, about 954.27 m. The source
+energy stays fixed. The free result includes a clock and a finite
+light transit. It does not include a mechanical spring or the
+many reflections of a cavity.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$D$ in metres & $T=14$ & One lag later & Four lags later\\
+\midrule
+100 & .000201785 & .0527216 & .787603\\
+500 & .000006154 & .00048946 & .0055391\\
+850 & .000002073 & .00013188 & .0011625\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Smooth error for an arbitrary angular measure}
+Fix $D=850$ and one lag. Absorption fronts have yet to arrive.
+Take $.120\le g\le.121$ and $978\le w-a\le979$ in metres.
+Inversion symmetry gives $\langle p\rangle=L$.
+Since $|p|/L\le5$,
+$|f'|\le1/(4a^3)+3w^2/(8a^5)<3/a^3$ and
+$|1/R(x)-1/a|\le (L+\rho)^2/(2a^3)$,
+the smooth part differs from $g(w^2-a^2)/(4a^3)$ by at most
+$16g(L+\rho)^2/a^3<10^{-9}$. The smooth contribution is positive
+and below .00014 per nominal unit. The kick requires a separate
+angular estimate.
+
+\newpage
+\section{An optimal number of arm directions}
+
+Allow $N$ simultaneous equal-length readings, fixed directions
+$\theta_j$ and weights $\lambda_j\ge0$ of sum one. An allowed
+source is any mixture of opposed pairs. Put $y=(L/\rho)^2=1/16$
+and $P=g(w-a)/L^2$. For a pair at azimuth $\phi$ and its
+opposite, the pair average of $\log d$ is
+\[
+ \log\rho-\frac12\sum_{n\ge1}
+ y^n\cos(2n(\theta-\phi))/n.
+\]
+Differentiate in $L$ inside the ring to obtain $\langle p/d^2\rangle$.
+The kick in detuning units is $P\sum_{n\ge1}y^n\cos(2n(\theta-\phi))$.
+For angular density $(1+\epsilon\cos(4\phi))/(2\pi)$ this gives
+$P\epsilon y^2\cos(4\theta)/2$. With $\epsilon=10^{-5}$ both
+orthogonal coordinate arms read .023105 including smooth terms.
+
+\para{Minimax theorem for the kick}
+The least worst absolute kick over these receivers and sources
+is $P y^N/(1-y^N)$. Equal weights and directions $j\pi/N$ cancel
+all terms except multiples of $N$ by the roots of unity.
+An aligned pair attains the resulting geometric sum.
+
+For the converse let $z_j=e^{2i\theta_j}$ and
+$m_n=\sum_j\lambda_j z_j^n$. Use a mixture of source pairs at
+those same directions with those same weights. Its kick divided by
+$P$ is $\sum_{n\ge1}y^n|m_n|^2$. Write $r=\sqrt y$ and form
+\[
+ B(z)=\prod_{j=1}^N\frac{z-rz_j}{1-r\overline{z_j}z}
+     =\sum_{n\ge0}b_n z^n .
+\]
+The poles are outside the closed unit disk. On its boundary
+$|B|=1$, so integrating the absolutely convergent series for
+$|B|^2$ gives $\sum|b_n|^2=1$. Also $|b_0|^2=y^N$.
+The weighted sum of the zeros $B(rz_j)$ gives
+$b_0=-\sum_{n\ge1}b_n r^n m_n$. Cauchy--Schwarz yields
+$y^N\le(1-y^N)\sum_{n\ge1}y^n|m_n|^2$, proving the claim.
+Narrow opposed arcs approximate the limiting point pairs by
+continuity.
+
+\para{A sharp count with fragile cancellation}
+Including the smooth bound, seven directions are necessary and
+sufficient for .005 at one unit. Eight are necessary and sufficient
+through 2.1 units. The corresponding sufficient bounds are
+.004546 and .000859. These comparisons use rational arithmetic.
+The minimax argument is analytic. Individual readings in the
+aligned seven-arm example reach 78,415 detuning units.
+Moving $10^{-8}$ of total weight from arm 3 to arm 0 raises
+the mean from .00451 to .00593. Large excursions, nonlinear
+gravity near concentrated sources, elastic response and
+physical combination before saturation remain unresolved.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
 docker build -t gravity-replay .
 docker run --rm --network none gravity-replay
+\end{verbatim}
+For the force controls and the free radar calculation, run
+\begin{verbatim}
+python3 experiments/controls.py
+python3 experiments/radar.py
 \end{verbatim}
 The suite checks the saved readings, runs the proof audit and recomputes the quadratic response. For the interval calculation on x86-64 with SSE4.1, run
 \begin{verbatim}

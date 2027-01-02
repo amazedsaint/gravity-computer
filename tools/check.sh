@@ -43,6 +43,8 @@ python3 experiments/torsion.py
 python3 experiments/torsion_check.py
 python3 experiments/damping.py
 python3 experiments/damping_check.py
+python3 experiments/controls.py
+python3 experiments/radar.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine

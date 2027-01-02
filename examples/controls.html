@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which force carried the bit?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#142f33;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:40px 18px}h1,h2{font:normal clamp(34px,5vw,55px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:12px 0}h2{font-size:32px}p{margin:.65em 0 1em}small{font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#136058}
+section{background:white;border:1px solid #d3d8ce;border-radius:16px;padding:24px;margin:24px 0}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}svg{display:block;width:100%;background:#f2f6f2;border-radius:12px}
+output{float:right;font-weight:650;font-variant-numeric:tabular-nums}label{display:block;margin:12px 0}
+input{accent-color:#176d65}input[type=range]{display:block;width:100%;margin:10px 0}
+button{color:#14564f;background:white;border:1px solid #97b1a6;border-radius:7px;font:inherit;padding:6px 14px;cursor:pointer}
+strong.value{display:block;font:normal 34px Georgia,serif;color:#115853;margin:6px 0}strong.bad{color:#ae3b1b}
+.note{font-size:.93rem;color:#455c5e}.result{border-top:1px solid #ccd8d1;margin:18px 0 0;padding-top:16px}
+#bars{display:flex;height:82px;gap:4px;align-items:center;background:linear-gradient(#fff 49%,#bdcac5 49%,#bdcac5 51%,#fff 51%)}#bars div{flex:1;position:relative;border-radius:3px}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:6px}section{padding:14px}main{padding:24px 12px}}
+</style>
+<main>
+<small>Gravity Computer · Two falsification tests</small>
+<h1>Which force carried the bit?</h1>
+<p>Opposite charges of 86.18 pC per sphere can imitate a gravitational link in an unshielded model. The seven-rotor truth table passes with just those electrical forces. Explore what a bench measurement could distinguish.</p>
+<section>
+<small>01 &nbsp; Moving masses</small>
+<h2>Change the mass behind the shell</h2>
+<p>Two pairs of inserts exchange places. Keep the external shells fixed on the cross. Measure twice in each direction before and after the exchange.</p>
+<div class="grid"><div>
+<svg id="balance" viewBox="0 0 440 242" role="img" aria-label="Two receiver masses and four source masses"></svg>
+<p class="note">Top view at the positive drive angle. Dark tips contain heavier inserts. The receiver is held at zero for torque calibration.</p>
+<div id="bars" aria-label="Eight calculated torque readings in time order"></div>
+<div class="note" id="values"></div>
+</div><div>
+<label>Pitch <output id="pitchText"></output><input type="range" id="pitch" min="20" max="40" value="20"></label>
+<label>Tip mass difference <output id="massText"></output><input type="range" id="mass" min="0" max="0.8" value=".8" step=".1"></label>
+<label>Drive pickup <output id="leakText"></output><input type="range" id="leak" min="-100" max="100" value="50"></label>
+<label>Correlated torque <output id="fakeText"></output><input type="range" id="fake" min="-100" max="100" value="0" step=".1"></label>
+<label><input id="gravity" type="checkbox" checked> Include gravity</label>
+<button id="swap">Exchange inserts in diagram</button>
+<div class="result" aria-live="polite">Torque odd under both reversals<strong id="torque" class="value"></strong><div id="explain"></div></div>
+</div></div>
+<p class="note">Drive pickup follows the motor alone. Correlated torque follows the motor and the insert exchange. Try turning off gravity and setting the correlated torque to −76.5 pN m. The eight-reading statistic can be fooled.</p>
+</section>
+<section>
+<small>02 &nbsp; Free optical arms</small>
+<h2>When the average hides the motion</h2>
+<p>Light returns from mirrors 1 cm away. Two opposite beams on a 4 cm ring disturb every arm. Select the number of equally spaced directions in half a circle. All readings are first-order calculations at the same return time.</p>
+<div class="grid"><div>
+<svg id="ring" viewBox="0 0 410 306" role="img" aria-label="Opposed radiation sources and optical arms"></svg>
+<p class="note">Red dots show the sources. Blue and orange indicate opposite signs of the range shift. The arm lengths show the initial geometry.</p>
+</div><div>
+<label>Arms <output id="nText"></output><input type="range" id="n" min="2" max="10" value="7"></label>
+<label>Source angle <output id="angleText"></output><input type="range" id="angle" min="0" max="180" value="0"></label>
+<label>Total source units <output id="unitsText"></output><input type="range" id="units" min=".1" max="2.1" step=".1" value="1"></label>
+<label><input id="bias" type="checkbox"> Move 10⁻⁸ of total weight from the middle arm to the first</label>
+<div class="result" aria-live="polite">Weighted shift in detuning units<strong class="value" id="mean"></strong><span id="verdict"></span></div>
+</div></div>
+<p class="note">The source lies 850 m from the coordinate origin. The clock is at 10 m. The return is one mechanical lag after T = 14 m. The budget is 0.005. A small mean does not protect a mirror or cavity from a large individual shift.</p>
+</section>
+<button id="reset">Reset both experiments</button>
+<p class="note">All values are calculated. No physical data are loaded. The first model assumes spherical masses and prescribed nuisance torques. The second assumes free mirrors, linearized gravity and exact timing.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id),v=id=>+el(id).value,pi=Math.PI;
+const line=(x,y,u,w,c,b=3)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+c+'" stroke-width="'+b+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#224447" stroke-width="1"/>';
+function pair(phi,d){
+ let sum=0;
+ for(let i of [-1,1])for(let j of [-1,1]){
+  let x=d+.1*j*Math.sin(phi),y=.1*(j*Math.cos(phi)-i);
+  sum+=6.67430*i*x/(x*x+y*y)**1.5
+ }
+ return sum
+}
+let swap=1;
+function force(){
+ const pitch=v('pitch'),mass=v('mass'),leak=v('leak'),fake=v('fake'),g=+el('gravity').checked;
+ for(let [id,text] of Object.entries({pitch:pitch+' cm',mass:mass.toFixed(1)+' kg',leak:leak+' pN m',fake:fake+' pN m'}))el(id+'Text').textContent=text;
+ let s='',u=325/(pitch+11),cx=60+pitch*u;
+ for(let [x,t,m] of [[60,0,1],[cx,.2,.5+swap*mass/2],[cx,.2+pi/2,.5-swap*mass/2]]){
+  let dx=10*u*Math.sin(t),dy=10*u*Math.cos(t);
+  s+=line(x-dx,121+dy,x+dx,121-dy,'#527779',4);
+  for(let q of [-1,1])s+=dot(x+q*dx,121-q*dy,1.45*u,'hsl(174,40%,'+(95-70*m)+'%)');
+  s+=dot(x,121,4,'white')
+ }
+ el('balance').innerHTML=s;
+ let samples=[],total=0;
+ for(let i=0;i<8;i++){
+  let d=[1,-1,-1,1][i%4],a=i<4?1:-1,h=(1+a*mass)/2;
+  let signal=h*pair(d*.2,pitch/100)+(1-h)*pair(d*.2+pi/2,pitch/100);
+  let raw=g*signal+leak*d+fake*d*a;samples.push(raw);total+=raw*d*a/8
+ }
+ let max=Math.max(1,...samples.map(Math.abs));
+ el('bars').innerHTML=samples.map(x=>'<div style="height:'+38*Math.abs(x)/max+'px;top:'+(-19*x/max)+'px;background:'+(x>0?'#13776e':'#cf6a3f')+'"></div>').join('');
+ el('values').textContent='Readings in pN m · '+samples.map(x=>x.toFixed(1)).join(' / ');
+ el('torque').textContent=total.toFixed(3)+' pN m';
+ el('explain').textContent='Gravity contributes '+(total-fake).toFixed(3)+' pN m. Correlated torque contributes '+fake.toFixed(1)+' pN m.'
+}
+function radar(){
+ const N=v('n'),alpha=v('angle')*pi/180,count=v('units'),L=.01,r=.04,a=840,w=a+24+299792458/(2*pi*50000)-L;
+ const gain=.12023677369530052;
+ el('nText').textContent=N;el('angleText').textContent=v('angle')+'°';el('unitsText').textContent=count.toFixed(1);
+ let svg=dot(205,153,123,'#e1ece7'),mean=0,max=0;
+ for(let j of [-1,1])svg+=dot(205+j*123*Math.cos(alpha),153-j*123*Math.sin(alpha),7,'#d65834');
+ for(let j=0;j<N;j++){
+  let t=j*pi/N,length=L/(2*Math.hypot(a,r));
+  for(let sign of [-1,1]){
+   let b=sign*r*Math.cos(alpha-t),p=L-b,d=L*L+r*r-2*L*b,R=Math.sqrt(a*a+d),h=Math.sqrt(a*a+r*r-b*b);
+   length+=(p*((w*w-R*R)/(4*R**3)-(w-R)/d)-Math.asinh(p/h)-Math.asinh(b/h))/2
+  }
+  let shift=length*gain*count/L;
+  let weight=1/N+(el('bias').checked?1e-8*((j===0)-(j===Math.floor(N/2))):0);
+  mean+=shift*weight;max=Math.max(max,Math.abs(shift));
+  let x=205+30.75*Math.cos(t),y=153-30.75*Math.sin(t),color=shift>0?'#13667f':'#c66539';
+  svg+=line(205,153,x,y,color)+dot(x,y,3.7,color)
+ }
+ el('ring').innerHTML=svg+dot(205,153,4,'#123437');
+ el('mean').textContent=mean.toFixed(7);el('mean').classList.toggle('bad',Math.abs(mean)>.005);
+ el('verdict').textContent=(Math.abs(mean)>.005?'Outside':'Inside')+' the budget at this angle. Largest individual magnitude '+max.toFixed(1)+'.'
+}
+function run(){force();radar()}
+document.querySelectorAll('input').forEach(x=>x.oninput=run);
+el('swap').onclick=()=>{swap*=-1;force()};
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(x=>{if(x.type==='checkbox')x.checked=x.defaultChecked;else x.value=x.defaultValue});swap=1;run()};
+run()
+</script>
+</html>

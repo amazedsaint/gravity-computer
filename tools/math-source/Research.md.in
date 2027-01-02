@@ -8,11 +8,19 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## How would we know that gravity carried the bit?
+
+An electrical imitation gets **all 80 writes right** in a seven-rotor simulation with gravity turned off. Opposite charges on adjacent sites can reproduce the same attraction. A laboratory test can move dense inserts inside fixed conducting shells to change gravity while keeping the exterior alike. At 20 cm pitch the predicted change isolated by the test is 7.65 µrad. The experiment has yet to be built.
+
+[Try the force controls](examples/controls.html) · [Read the bench protocol](docs/Controls.md) · [Compare both solvers](results/controls.txt)
+
+A separate [finite optical arm calculation](docs/Radar.md) finds a fourfold source error that survives averaging two perpendicular readings. Eight precisely weighted directions suffice for the specified two-control disturbance budget in a free, first-order model. Small errors in the weights can spoil the cancellation. [Inspect the arm measurements](results/radar.txt).
+
 ## Can a moving mass pass the answer on?
 
 **Yes, in a clocked hybrid model.** Two neighboring torsion balances pull on a third. Its twist sets a local optical and electrostatic drive. The same masses turn far enough to drive two more balances by gravity. Local power supplies the gain. Gravity carries the data between cells.
 
-Seven simulated balances made 80 correct writes across all 16 input words. Removing intersite gravity caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The four-bit adder is a Boolean replay of the schedule.
+Seven simulated balances made 80 correct writes across all 16 input words. Removing all intersite forces caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The four-bit adder is a Boolean replay of the schedule.
 
 A [damping calculation](docs/Torsion.md#how-closely-must-the-damping-be-tuned) gives a 52.55 minute tick for balances within 4% of critical damping. At twice critical damping, [320 of 1,280 writes fail](results/damping.txt) under the same clock and error test.
 

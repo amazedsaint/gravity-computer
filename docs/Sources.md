@@ -8,6 +8,8 @@ The [December 31, 2026 entry](https://github.com/openai/math/blob/a2bbc6fd79ca59
 
 [Westphal, Hepach, Pfaff and Aspelmeyer, Fig. 1 and Methods](https://arxiv.org/abs/2009.09546) report a modulated gravitational signal from millimetre-scale masses using a torsion balance and optical lever. Their grounded 150 µm shield and electrostatic controls address forces that could imitate gravity. Their estimate of electrostatic contamination below 3% applies to their apparatus. The [two-site test](Torsion.md) needs its own measurements with the drive running. Reading a small force does not demonstrate restoration or operation of two children.
 
+The [force attribution analysis](Controls.md) uses a spherical unscreened Coulomb law as a deliberately adverse control. In the primary experiment the team grounded the source, discharged the test mass, shielded the drive and tested magnetic effects. Their observations motivate separate nuisance measurements for a mass exchange. The [free radar analysis](Radar.md) starts from the conserved stress and linearized metric in the [emission calculation](Emission.md). Its angular bound follows from a finite Blaschke product, orthogonality on the circle and Cauchy–Schwarz. The proof is included in full.
+
 ## Which operation is being tested?
 
 | Setting | Information carrier and operation | What the result allows |

@@ -6,6 +6,8 @@ This gives a conditional construction in a Newtonian model with clocked analog e
 
 [Try the seven balances](../examples/torsion.html) · [SDK](../gravity_computer/torsion.py) · [Continuous simulations](../results/torsion_check.txt) · [Bounds and circuits](../results/torsion.txt) · [Lean identities](../formal/Torsion.lean)
 
+**Attribution matters.** A [charge-only model](Controls.md) passes the same 80 writes without gravitational interaction. The bench protocol includes an internal mass exchange and independent limits on electrical and mechanical pickup. [Try those controls](../examples/controls.html).
+
 ## One experiment that can fail
 
 ~~~text
