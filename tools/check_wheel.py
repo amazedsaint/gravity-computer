@@ -46,6 +46,8 @@ def check(wheel, numerical):
         assert '212 writes' in run(cli,'line')
         assert 'inconclusive' in run(cli,'line','--skew-us','3')
         assert '3.99475e-29' in run(cli,'forward')
+        assert '0.0870217' in run(cli,'dither')
+        assert '1.24769e-28' in run(cli,'bright')
         if numerical:
             # An outer virtualenv may hold the dependencies. Expose its
             # library directories after the installed wheel, never the checkout.

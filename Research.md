@@ -142,6 +142,10 @@ The [moving line](docs/Line.md) has 35 wheels, 35 spherical references and one y
 
 [Two successive additions](results/line.txt) give 16 and 8 without restarting the mechanics. All 424 writes pass. Removing gravity spoils 156 writes and an adverse shutter delay spoils 324. The [resource calculation](examples/line.html) includes 148.38 J per word for continuous probes at four bits. The rail must keep local bending and its own gravitational pull within the torque budget.
 
+### What if neighboring mounts turn by different amounts?
+
+The [linked-mount model](docs/Mounts.md) pins the hub centers and lets each turn independently. Gravity sees the absolute wheel angles and optics sees their motion against the mount. In [80 simulated writes](results/mounts.txt) the nominal design passes all, while 36 fail with gravity removed. With a soft support at unit mechanical frequency and damping ratio 0.02, all signs pass but every angle falls outside the reuse tolerance. The [analytic guard](results/mount_bounds.txt) gives a nominal signed gap above 0.7086B. [Drive the center wheel](examples/mounts.html) at 5 mHz. The model predicts 0.087022 nrad of mechanical leakage in the neighbor with a 0.01% reference mismatch. Test that transfer before attributing a real signal to gravity.
+
 The [185-site register program](docs/Torsion.md#programming-routing-and-an-obstruction) answers a different question. Its general routing schedule can express circuits beyond this adder. The 256 operand pairs there use zero incoming carry and discrete updates. A long analog run needs separate retention, power and stray-force measurements.
 
 ## The signal made by two waves
@@ -463,6 +467,10 @@ The [near-forward calculation](docs/Forward.md) keeps the principal value and re
 
 Measure the energy of the entire probe and separately collect radiation in two disjoint patches across a great circle from the incident probe. The [forward energy argument](docs/Transfer.md) reverses all four legs of the Einstein interaction. That cancels the action interference and leaves a small frequency difference in the energy. The [exact unequal-frequency example](results/transfer.txt) shows why the lab energy term can survive. At 900 Hz, radius 0.002 and pump energy 2.862 × 10¹⁹ J the interference is below 1.447 × 10⁻³⁴ of probe energy. The smaller cubic gain in the two patches is below 3.995 × 10⁻²⁹. [Change the radius](examples/line.html) to see which bound improves. If the bit modulates both beams, count both in the same energy budget. The [weaker output difference](docs/Transfer.md#could-a-weak-signal-steer-a-stronger-probe) is below 4.613 × 10⁻²⁹ times the joint input difference in the selected channel. The full field at zero momentum transfer still needs a treatment of its long-range phase.
 
+### Can the parent steer a probe that is already there?
+
+For smooth spectra the [singular part](docs/Bright.md) of forward cubic radiation is an infinitesimal translation set by the pump energy and momentum. Move the pump without changing these moments and the difference has a finite limit. Both receivers can overlap the probe. For a 30,000 km displacement at 900 Hz, fractional radius 0.002 and 1.431 × 10¹⁹ J per beam the weaker change is below 1.248 × 10⁻²⁸ of the change in the pump. A [rational series](results/bright.txt) brackets one angular response between 3.350900294161 and 3.350900294162. This calculation fixes the probe and reference frame. Other nonlinear channels and the physical source of the displacement remain open.
+
 ## Reading the field with matter
 
 If the gravitational output is too weak to drive a second vacuum interaction, could it steer a powered receiver? Send light down two paths, let the gravitational field change their relative travel time, then interfere them. A [three-path model](docs/PhaseReadout.md) uses specified null matter to separate the input counts. [Vary the input levels](examples/phase.html) and inspect the [path data](results/paths.txt). Real mirrors, sources and clocks move too.
@@ -557,7 +565,7 @@ The four inputs are 0, 1, 1, 0. We have deliberately weakened the first pulse an
 
 ### Run the research SDK
 
-Start with the [installed package](SDK.md). Twelve calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Use crossings to divide one energy budget across six pumps and read to check a moving mirror against the latch threshold. Use line for the cost of a sequence of additions and forward for energy flow into a probe. Only the addition executes an arithmetic circuit.
+Start with the [installed package](SDK.md). Fourteen calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. After 64 selections on arm one the minimum width is 0.088045 with fixed rolls and 0.343393 with alternating rolls. Use the budget command for a bound on both loaded children and the sample command to vary the measurement timing. The tree command bounds signal separation and shutter reports illumination mismatch. Use crossings to divide one energy budget across six pumps and read to check a moving mirror against the latch threshold. Use line for the cost of a sequence of additions and forward for energy flow into a probe. Use dither to calibrate a turning support and bright to move the pump relative to an illuminated receiver. Only the addition executes an arithmetic circuit.
 
 Use Python 3.10 or later. The following examples run from this checkout with the standard library. Install the package for other projects with `python3 -m pip install .`. For the spectral relay, install NumPy as well with `python3 -m pip install '.[relay]'`.
 
@@ -588,6 +596,8 @@ python3 -m examples.screen
 | [gravity_computer.retarded_budget](docs/Crossings.md) | Bound two fifth-order output bands including the driven intermediate field |
 | [gravity_computer.transfer](docs/Transfer.md) | Separate total probe energy and deflection into two angular patches |
 | [gravity_computer.line](docs/Line.md) | Count stations, exposures, hours and thermal and photon allowances |
+| [gravity_computer.dither](docs/Mounts.md) | Predict leakage between coupled mounts and compare with the numerical bath in gravity_computer.mounts |
+| [gravity_computer.bright](docs/Bright.md) | Bound the field change for a spatial displacement of the pump |
 | [gravity_computer.sampling](docs/Sampling.md) | Test paired exposures, [arbitrary flicker](docs/Shutter.md) and the [powered read](docs/Speed.md) |
 | [gravity_computer.handoff.cross_drive](docs/CrossRead.md) | Compare four simultaneous diode currents under independent illumination and gain errors |
 | [gravity_computer.beam_swap](docs/BeamSwap.md) | Compare two mirrors through alternating detector paths |
@@ -654,6 +664,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Diffraction.lean](formal/Diffraction.lean) | 9 | Frequency signs, cubic differences, scaled feedback, branch decay and detector products |
 | [Crossings.lean](formal/Crossings.lean) | 9 | Pump division, time partitions, triple products, speed and pointing allowances |
 | [Transfer.lean](formal/Transfer.lean) | 11 | Frequency exchange, projection, orbital inertia, polarity and clock counts |
+| [Bright.lean](formal/Bright.lean) | 10 | Chord and azimuth identities, phase cancellation, reaction torques and reference subtraction |
 | [Reference.lean](formal/Reference.lean) | 7 | Frame reaction and common-mode subtraction, forced exchange, action balances and characteristic determinant |
 | [Action.lean](formal/Action.lean) | 3 | Quadrature gain and two-port deficit |
 | [Attribution.lean](formal/Attribution.lean) | 7 | Force attribution and arm combinations |
@@ -673,7 +684,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 589 statements across 53 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **618** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 254 unit tests run in the CPU suite.
+The standard-library suite checks 599 statements across 54 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **628** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 263 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `python3 tools/publication.py --build` from the repository root. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

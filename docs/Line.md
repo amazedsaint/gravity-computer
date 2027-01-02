@@ -106,3 +106,5 @@ Each row starts from the same thermal draw. Clearing the first nominal word leav
 One four-bit word uses 140 kg of payload and 58.882 hours. Seventy continuous 10 µW probes would use 148.38 J, excluding supplies, loading and readout. Light crosses the line in 28.4 ns. Neither the rigid support nor instantaneous gravity is justified at arbitrary widths.
 
 **First physical test.** Use two adjacent stations on a driven rail. Record yaw and local tilt separately. Replay the support motion while swapping the hidden weights under the [blind protocol](Controls.md). Vary the location of a dummy load while keeping its total inertia fixed. Reject the rigid model if differential motion exceeds the allowances or if changing the load produces a false mass signal. Measure the gravitational torque of the rail itself. Before extending the rail, repeat at the intended phase length and through a full reload. A successful optical bench alone cannot establish this link.
+
+An alternative [mount design](Mounts.md) gives each station a separate bearing. It tests torsional compliance while assuming fixed centers. Lateral and vertical flexure remain separate measurements.

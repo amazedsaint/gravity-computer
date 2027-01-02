@@ -13,9 +13,13 @@ from .sdk import Addition, BalanceReading, WaveReading, PacketShape, add, balanc
 from .line import LineBudget, line_budget
 from .transfer import Forward, forward_bound, forward_symbols
 
-__version__ = "0.17.0"
+from .dither import Dither, dither
+from .bright import Bright, bright
+
+__version__ = "0.18.0"
 
 __all__ = [
+    "Dither", "dither", "Bright", "bright",
     "LineBudget", "line_budget", "Forward", "forward_bound", "forward_symbols",
     "Crossings", "crossings", "read_margin",
     "Separation", "separation", "wave_tree", "shutter", "optimal_mismatch",

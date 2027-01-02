@@ -81,6 +81,8 @@ Why keep a record? The parent answer 1 could have come from 00, 01 or 10. A reve
 
 Now open [Two additions on one rail](../examples/line.html). In this experiment each wheel has a suspended reference. Clear the first word, keep the frame and wheels moving and add 3 and 5. Compare the two displays with gravity removed. The second catches the false answer that the first missed. The [record of all 424 nominal writes](../results/line.txt) tests both histories. Move the width slider to see what an additional digit costs. The calculation assumes [one rigid yaw mode](Line.md).
 
+Next [shake the middle station](../examples/mounts.html). Choose the soft suspension. Look at the two error counts for a clocked run. Zero sign errors can coexist with 80 missed levels. The [mechanical calibration](Mounts.md) measures how much a neighboring receiver follows the mount.
+
 ## Replace the wheels with waves
 
 A gravitational wave alternately stretches and squeezes transverse distances. A second wave travels through that changing geometry. We can ask whether their interaction creates an outgoing wave that both children can reuse. To answer, we need to specify what each child accepts, including frequency, direction, polarization, amplitude, phase and arrival time.
@@ -104,5 +106,7 @@ For a wave that spreads, try [Listen for a difference](../examples/diffraction.h
 Now try [Divide the pump energy](../examples/crossings.html). Put everything into the parent. Both fifth-order responses vanish because no local pump is left. Move the slider to half. The upper limit peaks here. The [calculation](Crossings.md) follows the whole intermediate field, even during the first interaction.
 
 In [Did the probe gain energy?](../examples/line.html), a single pump meets an opposing probe. Lower the fractional radius from 0.002 to 0.001. Compare the energy bound for the whole beam with the amplitude bound for two empty patches. The [conservation equations](Transfer.md) explain why those bounds scale differently.
+
+[Move the pump](../examples/mounts.html) by 30,000 km. The receivers now share the original probe. Compare the change at a receiver with the much smaller quantity that may carry the input bit, the [difference between two pump fields](Bright.md).
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

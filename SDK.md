@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree, shutter, crossings, read, line and forward commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings, read, line, forward, dither and bright commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -280,6 +280,41 @@ from gravity_computer import forward_symbols
 print(forward_symbols(2.862e19))             # fixed probe, below 3.995 × 10⁻²⁹
 print(forward_symbols(2.862e19, both=True))  # both vary, below 4.613 × 10⁻²⁹
 ~~~
+
+## Measure a mechanical leak
+
+~~~sh
+gravity-computer dither --json
+gravity-computer dither --stiffness 1e-5 --damping 0.02 --frequency-hz 0.005
+~~~
+
+~~~python
+from gravity_computer import dither
+
+r = dither()
+print(r.plate_urad, r.leakage_nrad)  # about 1.13348 and 0.087022
+print(dither(rate=1).phase_rad)      # None because the difference vanishes
+~~~
+
+Drive the middle of seven [linked mounts](docs/Mounts.md) sinusoidally with gravity disabled in the equations. The next mount turns. Subtracting its reference leaves a small differential twist because the reference suspension has a slightly different rate. The default peak command is π/8 rad at 5 mHz and the reference rate is 1.0001 times the wheel rate. The 0.1 N m/rad ground spring has critical damping. Neighbor springs have 5% of that stiffness. The soft setting above gives 90.8774 nrad of leakage. Phase is relative to the motor command. A single harmonic does not bound a clock transition.
+
+The calculator accepts 0 to 10 Hz, ground stiffness 10⁻⁸ to 10 N m/rad, damping ratio 0.001 to 5, reference rate 0.1 to 2 and peak command 0 to 0.4 rad. With the numerical libraries, use gravity_computer.mounts.mounted_bath for the full drift, covariances and input matrix of up to 128 stations. Its ground frequency and link stiffness are dimensionless. The [experiment](experiments/mounts.py) couples those equations to gravity and optical feedback.
+
+## Move a gravitational pump
+
+~~~sh
+gravity-computer bright
+gravity-computer bright --shift-m 3e8 --json
+~~~
+
+~~~python
+from gravity_computer import bright
+
+b = bright(shift_m=3e7)
+print(b.scaled_shift, b.probe_ratio, b.signal_ratio)
+~~~
+
+Send the same gravitational probe twice, shifting only the pump. Two orthogonal receivers may overlap the incident field. At 900 Hz, fractional radius 0.002 and 1.431 × 10¹⁹ J per beam, the 30,000 km shift is about 1.132 inverse widths. For the selected cubic term the smaller change is below 1.434 × 10⁻²⁹ of the probe norm and 1.248 × 10⁻²⁸ of the distance between the incident pump states. The [second estimate](docs/Bright.md#now-pay-for-the-actual-signal) is useful when a weak input steers a strong probe. These are upper bounds, with zero returned for zero shift as a convention. Use a nonnegative distance in metres, positive beam energies and frequency, and a fractional radius in (0, 0.002] within floating-point range.
 
 ## Save a reproducible measurement
 
