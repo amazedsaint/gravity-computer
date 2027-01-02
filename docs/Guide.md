@@ -55,6 +55,8 @@ Now [exchange the light paths](../examples/window.html). The first reading is st
 
 In [Keep the sign](../examples/shape.html), keep the mirrors still and change the power of either beam. Both products include both beams, so dimming one cannot reverse the sign. Set both powers to 98% and change the half gain error from 20 to 600 parts per million. The indicated twist reverses. The [four-current test](CrossRead.md) distinguishes these two errors.
 
+Now [delay the left halves](../examples/budget.html). With one exposure and 100 µs of skew the two halves see slightly different illumination. The error repeats every 10 ms. Change the ripple phase and watch the sign. Select **Two exposures** to average opposite parts of the cycle before multiplying. The [timing margin](Sampling.md) explains why this control needs a limit on mirror speed.
+
 ## Find out which force did the computing
 
 Turning off gravity in a simulation is easy. Turning it off on a laboratory bench is impossible. A separate [charge model](Controls.md) makes the point uncomfortable. It can produce all 80 correct writes with gravity absent.
@@ -88,5 +90,7 @@ Follow one crest from the parent to a child. Use the [rotated receivers](../exam
 In [Catch a spreading wave](../examples/window.html), start with **Nominal**. The two input magnitudes read 0.6789 and 0.6796. Slide the clock error to 100 µs. The bars hardly move, yet the phase changes by over half a radian. Choose **Long flight** to see both bars fall short. The [finite packet calculation](PacketLink.md) separates loss from unwanted beams, and explains why an ideal reading still leaves a physical gate to build.
 
 In [Keep the pulse wide](../examples/shape.html) the pump samples the arriving field itself. Follow arm one for 64 crossings. With fixed rolls the narrowest width is 0.088045 of a pump radius. Alternating rolls gives 0.343393. Look at the norm column before deciding which to use. The [line integral](Shape.md) explains why the wider pulse can be weaker.
+
+In [Connect both children](../examples/budget.html), choose **Stronger drive**. The first link reads 0.052823. Turn the children off at the same drive. The link falls to 0.052615. A child can put energy into its own input. Compare all four terminals with the unit seed before declaring success. The [loaded calculation](Budget.md) tracks every field and gives a separate small-field obstruction.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

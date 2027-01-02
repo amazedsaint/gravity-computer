@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-Addition needs only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+Addition and the energy bound need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -71,6 +71,25 @@ print(f"{h:.6f}")  # 12.828787
 
 Each power is relative to 10 µW. Pass `gains=(.9994, 1.0006, 1.0006, .9994)` and `powers=(.98, .98)` to reverse the target to −1.559888. The gains refer to wheel right, wheel left, reference right and reference left in order.
 
+## Sample the two halves at different times
+
+~~~sh
+gravity-computer sample --single
+gravity-computer sample
+gravity-computer sample --skew-us 100 --frequency-hz 100.75 --exposure-us 90 --json
+~~~
+
+The two beam powers oscillate oppositely at 100 Hz. Their mean is the calibrated power. At a 100 µs channel delay, one point exposure gives −2.303923 units. Averaging two raw exposures 5 ms apart before multiplication gives 12.830070. The phase origin puts the wheel power at a falling zero of its ripple midway between the latest pair of exposure centers.
+
+~~~python
+from gravity_computer import sample
+
+print(sample(440, 440, paired=False))  # false reading near -15.133
+print(sample(440, 440))                # zero within roundoff
+~~~
+
+Mirror angles are in microradians. A finite exposure integrates a uniform shutter ending at the specified sample time on the right and earlier by the skew on the left. Use `speed_urad_s` for a common angular speed, `spacing_ms` for the two-exposure spacing and `weight` for the late fraction. Angles are specified at time zero. The result is the instantaneous target before electrical tracking.
+
 ## Ask which waves arrive
 
 ~~~sh
@@ -116,6 +135,29 @@ for change in (False, True):
 The principal widths are ordered from widest to narrowest. The overlap is with the original round profile after normalizing both. The natural log of the cumulative L² norm ratio excludes the scalar carrier coupling. In this example keeping the pulse wider actually increases the loss.
 
 For a custom real positive definite precision matrix K use `gravity_computer.shape.select(K, arm, roll=t)` with t the tangent of half the roll angle. The returned precision is in the next cell’s frame. The module also provides `pair_norm(cosine)` for two selection lines in one frame and `coupling(frequency_hz, radius_m, shared, local)` for the weak carrier multiplier using complex pump coefficients. These functions assume freely translated envelopes, synchronized centers and no depletion or diffraction.
+
+## Bound both loaded receivers
+
+~~~sh
+gravity-computer budget --json
+gravity-computer budget --energy-j 1e60
+~~~
+
+The budget command applies to sixteen coupled waves on straight rays. Initially nine pumps and one data field are occupied. Each incident envelope must fit in an angular wavevector ball of radius π divided by `scale_m`. The energy ceiling in joules applies to each field separately. The defaults are 4.77 × 10¹⁸ J, 900 Hz and 10⁹ m. Each of the two links has a norm ceiling of about 2.80 × 10⁻³⁷ times the incident data norm. Each of the four terminals has a ceiling of about 7.84 × 10⁻⁷⁴. These are amplitude ratios.
+
+~~~python
+from gravity_computer import from_energy, transfer_bound
+from gravity_computer.budget import evolve
+
+print(from_energy(4.77e18, 900, 1e9))
+print(transfer_bound(1/280).terminal)  # 252/650183 within roundoff
+action, drift = evolve(.0005, nodes=32, steps=28)
+print(action[[3, 5, 8, 10, 13, 15]]**.5, drift)
+~~~
+
+The bound uses dimensionless strength μ = k W M² / 2, where M controls the largest entrance norm on the specified points, lines, planes and volume. The default roll tangents are −1 and −5/3. The `--standard` option uses 3 and 1. Above the respective limits of 1/280 and 1/1792 both ratios are `None` in Python or `null` in JSON. An inconclusive estimate does not predict amplification.
+
+The periodic simulation needs the transport extra. Its argument β = k W |h|² / 2 uses the Gaussian peak h, so μ = π^(3/2) β for equal incident peaks. It has no entrance cutoff. The returned actions are relative to the original shared pump. The example reads the two links followed by the four terminals. Compare `load=False`, `seed=0.` and `exchange=False` separately. These dimensionless stress tests omit metric backreaction.
 
 ## Save a reproducible measurement
 

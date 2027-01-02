@@ -38,6 +38,8 @@ Try a test that needs only two mirrors on a tilt stage. Keep the wheel mirror sl
 
 What if the beam itself dims? Each split detector can measure the total light as well as the difference between its halves. [Multiply each difference by the other total](docs/CrossRead.md). Now both terms dim together. An imbalance between the two halves can still fool this circuit. [Try reversing the reading](examples/shape.html) while the mirrors stay fixed.
 
+There is a catch. The two halves have to see the same illumination. [Read them 100 microseconds apart](examples/budget.html) as the beams flicker at the sampling frequency. A stationary positive twist now gives a steady negative voltage. A [pair of exposures](docs/Sampling.md) half a flicker cycle apart cancels this particular error.
+
 Even a perfect readout leaves a question. Which force moved the wheel? A separate [electrical imitation](docs/Controls.md) gets every write right with gravity switched off. To test a suspended wheel and reference, first measure drift and vibration. Then add one source. Exchange hidden masses in identical shells, reverse the source, vary the distance and repeat with sham exchanges. The [predicted torque component](docs/Balanced.md#what-to-measure-first) falls from 72.07 to 12.04 piconewton metres in magnitude between 25 and 30 cm.
 
 ## Where a correct sum can hide a broken circuit
@@ -72,6 +74,8 @@ Follow a [finite 900 Hz packet](docs/PacketLink.md) for 100 seconds in empty spa
 
 We can also let two crossing pump waves select the signal directly. In [weak wave mixing](docs/Shape.md), the pumps sample a whole line through the incoming pulse. Keep making the same turn and the pulse gets thinner at every crossing. [Alternate the turns](examples/shape.html) and its widths stay bounded on every path from a round seed. The amplitude still falls. Even the best input loses more than a fifth of its norm in two selections before accounting for the small physical coupling.
 
+A pumped child can send energy back into the wave that drives it. [Connect both children](examples/budget.html) and watch the two link levels rise in the stronger simulation. The [sixteen-wave calculation](docs/Budget.md) also sets a limit on what the pumps can do. For a specified range of weak fields even the strongest child output stays below 0.04% of the incident amplitude norm. The estimate allows depletion and exchange between outputs. It assumes straight rays and a specific set of resonances. Whether a different gravitational interaction can restore two signals remains open.
+
 ## What can we test today?
 
 The balance experiment tests whether gravity carries a signal. A [two-multiplier circuit](docs/Tabletop.md) tests how a powered receiver can restore it. The estimated parts cost is USD 55–145 excluding instruments. The [optical model](docs/ExactSwitch.md) shows how energy from a pump can restore a signed field. A [finite gravitational source](docs/Emission.md) can also produce optical readings in a linearized model, but [elastic echoes](docs/Bar.md) can reverse the receiver response. None of these optical or electrical tests alone sends a gravitational answer to the next gate.
@@ -88,9 +92,11 @@ gravity-computer add 5 3
 gravity-computer balance --clip-first
 gravity-computer wave --length-m 1e13 --json
 gravity-computer packet 111 --fixed
+gravity-computer budget --json
+gravity-computer sample --single
 ~~~
 
-The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. For addition alone, installing the wheel without extras is sufficient.
+The first command after installation computes 8 and counts 53 gates and 42 paid pulses. The second shows why limiting the voltage too early costs the receiver its safety margin. The third reports a wave that arrives outside the required amplitude band. The fourth follows a pulse through three crossings on arm one. The final two commands bound the four child outputs and expose a timing error. The [SDK guide](SDK.md) explains the units, the reversible trace and each failure control. Addition and the energy bound work without extras.
 
 ~~~python
 from gravity_computer import add

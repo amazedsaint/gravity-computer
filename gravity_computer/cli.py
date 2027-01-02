@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from dataclasses import asdict
 import json
 
-from . import __version__, add, balance, wave, packet as track_packet
+from . import __version__, add, balance, wave, packet as track_packet, from_energy, sample
 
 
 def main(argv=None):
@@ -29,7 +29,19 @@ def main(argv=None):
     path = cmds.add_parser('packet', help='follow the shape selected by Gaussian pumps')
     path.add_argument('arms', help='sequence of output arms, e.g. 1121')
     path.add_argument('--fixed', dest='alternate', action='store_false', help='repeat the same rolls')
-    for sub in (circuit, mirror, packet, path):
+    energy = cmds.add_parser('budget', help='bound the two links and four terminal norm ratios')
+    energy.add_argument('--energy-j', type=float, default=4.77e18, help='per occupied slot')
+    energy.add_argument('--frequency-hz', type=float, default=900.)
+    energy.add_argument('--scale-m', type=float, default=1e9, help='angular Fourier cutoff pi/scale')
+    energy.add_argument('--standard', action='store_true', help='use roll tangents 3 and 1')
+    clock = cmds.add_parser('sample', help='read split detectors under opposite beam power ripple')
+    clock.add_argument('--single', dest='paired', action='store_false', help='omit the early exposure')
+    clock.add_argument('--skew-us', type=float, default=100.)
+    clock.add_argument('--frequency-hz', type=float, default=100.)
+    clock.add_argument('--ripple', type=float, default=.02)
+    clock.add_argument('--phase-rad', type=float, default=0.)
+    clock.add_argument('--exposure-us', type=float, default=0.)
+    for sub in (circuit, mirror, packet, path, energy, clock):
         sub.add_argument('--json', action='store_true', help='emit machine-readable results')
     args = vars(parser.parse_args(argv))
     mode, structured = args.pop('experiment'), args.pop('json')
@@ -42,6 +54,16 @@ def main(argv=None):
             summary = (f"Modal sum {run.result} ({run.bits()} in binary)\n"
                        f"{data['gates']} NAND gates, {data['sources']} paid pulses, "
                        f"energy residual {run.energy.residual:.3g}")
+        elif mode == 'budget':
+            bound = from_energy(**args)
+            data = asdict(bound)
+            summary = ("Outside sufficient range. No transfer bound." if bound.link is None else
+                       f"Sixteen-ray norm ceilings per link {bound.link:.6g}, "
+                       f"per terminal {bound.terminal:.6g}")
+        elif mode == 'sample':
+            value = sample(**args)
+            data = dict(target=value, target_volts=value*.0517)
+            summary = f"Static sampled target {value:.6f} ({value*.0517:.6f} V)"
         elif mode == 'balance':
             reading = balance(**args)
             data = asdict(reading)

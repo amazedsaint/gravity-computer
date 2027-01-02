@@ -47,8 +47,8 @@ the field delivered to each child. Conserved action obstructs linear
 copying under explicit hypotheses. A nonlinear model with depleting
 pumps can restore two magnitudes while transmitting phase errors.
 We bound the signal and interference at two finite receivers for
-specified packets. In weak cubic transport a change of pump orientation
-at each step keeps widths bounded while the selected field decays.
+specified packets. For sixteen coupled waves in straight-ray
+transport we bound all four child outputs even with pump depletion.
 Physical realization remains open.
 \end{abstract}
 
@@ -153,11 +153,11 @@ Sections & Question\\
 \hyperlink{section.163}{163--165} & What happens when two outputs share wave pumps?\\
 \hyperlink{section.166}{166--167} & How much thermal motion can a powered receiver tolerate?\\
 \hyperlink{section.168}{168--170} & Can fixed offsets recover both amplitudes?\\
-\hyperlink{section.171}{171--172} & Can a finite detector lose the beam and recover?\\
-\hyperlink{section.173}{173--174} & Which directions and apertures can receive both waves?\\
-\hyperlink{section.175}{175--177} & How much of each packet reaches a finite disk?\\
-\hyperlink{section.178}{178--179} & What cancels detector and beam errors?\\
+\hyperlink{section.171}{171--174} & Can finite detectors and rotated children accept the signal?\\
+\hyperlink{section.175}{175--179} & How do finite windows and illumination affect a reading?\\
 \hyperlink{section.180}{180--182} & Which wave shapes survive repeated pumping?\\
+\hyperlink{section.183}{183--186} & Can the pumps supply two loaded children?\\
+\hyperlink{section.187}{187} & How can flicker reverse a stationary reading?\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -288,8 +288,8 @@ correction can restore both magnitudes for a specified test law
 (\hyperlink{section.173}{Sections 173--174}). The wave can still
 spread beyond the receiving window
 (\hyperlink{section.175}{Sections 175--177}). Phase errors survive.
-Our five-write test still needs a second logical level, real routes
-and a single geometry that supplies both the gain and the timing.
+In \hyperlink{section.183}{Sections 183--186} one field supplies
+each child. Under a smallness condition both loads fall short.
 
 \newpage
 \section{Two ways to restore a bit}
@@ -8264,6 +8264,311 @@ The files \code{experiments/pump\_shape.py} and
 \code{formal/Shape.lean} checks algebraic identities only.
 
 \newpage
+\section{What a child can feed back into its parent}
+The incident wave and the two outgoing waves in a pumped cell
+are coupled. Preparing a separate input for each child would lose
+the effect of the child pumps on the links. Let each link be one
+field through the entire calculation.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,fill=ink!4] (p) at (0,0) {Parent};
+\node[draw=ink,fill=ink!4] (l) at (-2.5,-1.6) {Left child};
+\node[draw=ink,fill=ink!4] (r) at (2.5,-1.6) {Right child};
+\draw[->] (-2,0) node[left] {$D$} -- (p);
+\draw[sea,->,thick] (p) -- node[left] {$R_1=D_L$} (l);
+\draw[sea,->,thick] (p) -- node[right] {$R_2=D_R$} (r);
+\draw[clay,->] (2,0) node[right] {three pumps} -- (p);
+\draw[clay,->] (-4,-1.6) node[left] {three pumps} -- (l);
+\draw[clay,->] (4,-1.6) node[right] {three pumps} -- (r);
+\foreach \i/\x/\y in {11/-3.2/l,12/-1.8/l,21/1.8/r,22/3.2/r}
+{\draw[->] (\y) -- (\x,-2.45) node[below] {$\i$};}
+\end{tikzpicture}
+\end{center}
+
+Ten occupied and six empty slots suffice to pose the problem.
+The two links and four terminals start empty. Each cell has the
+six unit directions of Section 163 and a common carrier frequency.
+For each child use the rotation of Section 173 taking $D$ into
+the corresponding $R_i$. We compare the half-angle tangents
+$(-1,-5/3)$ and $(3,1)$. In each layout exact enumeration finds
+only the nine intended nonforward quartets at the centers.
+
+\para{The retained system}
+Measure distance in units of $W$ and time in units of $W/c$.
+Take positive helicity and the phase convention of Section 180.
+For local tuples $(S,H_i,D,R_i)$ and $(H_1,R_2,H_2,R_1)$ write
+\[
+ H=2\operatorname{Re}\sum_{(a,b,c,d)}V_{abcd}z_a z_b
+ \overline{z_c z_d},\qquad
+ (\partial_\tau+n_j\cdot\nabla)z_j=i\delta_jz_j+
+ \frac{ikW}{2}\frac{\partial H}{\partial\bar z_j}.
+\]
+The local cubic Einstein residual gives the three moduli
+$4913/1800,4913/1800,297754/65025$. With child roll $\gamma$
+the data in that local basis are $e^{2i\gamma}$ times the link.
+Thus its two desired coefficients acquire $e^{-2i\gamma}$
+when expressed in shared coordinates. The conjugate derivative
+also feeds the interaction back into the link equation.
+
+Each term changes the two incident actions at equal rates,
+opposite to the rates on the two outgoing actions. The sum of
+all sixteen integrated actions is conserved for decaying data.
+Real diagonal shifts $\delta_j$ may vary in space and time.
+They cancel in this ledger and in the magnitude bound below.
+Keeping only the nine quartets and straight transport is a
+model assumption. This calculation allows all pumps to change.
+It does not control other polarizations, almost resonant terms,
+diffraction or the metric produced by the pumps.
+
+\para{Separate the energy contributions}
+Write $D,L,T$ for the integrated actions of the original data
+field, the two links combined and the four terminals combined.
+A desired parent term changes $D$ and $L$ equally. A child term
+changes $L$ and $T$ equally. Exchange preserves each group total.
+Consequently $D-L+T=D_{\rm initial}$. When comparing loaded and
+unloaded trials with equal data, $\Delta L=T_{\rm loaded}+\Delta D$.
+Measuring only the links cannot identify the source of their gain.
+
+\newpage
+\section{Controlling a whole encounter by the incident fields}
+Total energy alone allows a pulse to concentrate on a narrow
+tube. To control how much interaction any ray encounters, let
+$X(F)$ be the supremum of the $L^2$ norms on all translates of
+a finite list of subspaces. Include a point, all of space, the
+lines through differences of directions in any retained quartet
+and selected planes spanned by these lines. The point norm is
+the absolute value.
+
+For mode $i$ define $F_i(y)=\sup_{0\le t\le T}|z_i(y+n_i t,t)|$,
+choosing the initial time as zero. Integrate along the ray after
+removing its real phase shift. Each nonlinear contribution is
+bounded by $kW|V|/2$ times
+\[
+ J(y)=\int_{\mathbb R}F_1(y+at)F_2(y+bt)F_3(y+ct)\,dt .
+\]
+Here $a,b,c$ are the output velocity minus each of the other
+three velocities, in any order. The integral extends a positive
+majorant beyond the actual time interval.
+
+\para{Slice inequality}
+We claim $X(J)\le A\prod_j X(F_j)$ for the choices in the table.
+Every relative speed within a quartet is at least $\sqrt{32/25}$.
+Cauchy--Schwarz in $t$ bounds the first squared factor by
+$X(F_1)^2/|a|$. Integrate the remaining product of squares over
+$t$ and a translate of a subspace $P$.
+
+At a point use the line norm of $F_2$ and point norm of $F_3$.
+When $b$ is transverse, the change from $(y,t)$ to $y+bt$
+has Jacobian $|\Pi_{P^\perp}b|$. Use the next higher slice for
+$F_2$ and the point norm for $F_3$. The required inequality is
+$|a|^2|\Pi_{P^\perp}b|^2\ge A^{-4}$. If all three differences
+lie in $P$, translate $y$ by $ct$ inside the slice. Integrating
+$F_2^2$ along $b-c$ costs at most $X(F_2)^2/|b-c|$, leaving the
+original slice norm of $F_3$. In particular,
+\[
+ \|J\|_2\le X(F_1)X(F_2)\|F_3\|_2
+\]
+on all of space. Any one of the three factors may occupy the last slot.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Roll tangents & Lines & Planes & Retained & $A$ & Maximum $\mu$\\
+\midrule
+$(-1,-5/3)$ & 30 & 348 & 326 & $5/2$ & $1/280$\\
+$(3,1)$ & 30 & 343 & 340 & $16$ & $1/1792$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reduce integer differences to primitive lines up to sign. Cross
+each pair to form candidate normals. Retain each plane for which
+every output and quartet either is tangent or admits the transverse
+test. Check every line for a successful permutation into a retained
+plane. Squared projections for normal $w$ and line $w$ have
+numerators $(w\cdot b)^2$ and $|w\times b|^2$ respectively over
+$|w|^2$. The comparisons in \code{experiments/budget.py} are exact.
+A better constant extends a sufficient condition. It need not
+raise the actual transfer.
+
+\newpage
+\section{A small-field obstruction with both loads present}
+Let $M>0$ bound each entrance $X$ norm, $\mu=kWM^2/2$ and
+$x=\max_i X(F_i)/M$. The largest coefficient sum is at a link.
+There are three desired terms of modulus below three and one
+exchange term of modulus below five. Thus
+\[
+ x\le 1+14 A\mu x^3 .
+\]
+Suppose $14 A\mu\le1/8$. Initially $x\le1$. At a first crossing
+of $4/3$ the right side would be at most $35/27$. For regular
+solutions with locally bounded slice norms, continuity follows
+by extending the time interval by $h$. At fixed time the slices
+translate. Bound two factors pointwise and one in the translated
+slice norm. The added norm is at most $7kWh$ times the cube of
+the largest envelope norm on the extended interval. This gives
+an a priori bound throughout regular evolution, including for
+data too complicated to describe by one Gaussian.
+
+\para{Follow the original signal}
+Write $m$ for the spatial $L^2$ norm of the incident data. Let
+$d,b,f$ be the largest spatial norms of the ray suprema on the
+original data, either link and any terminal respectively. Each
+product in these equations contains two pumps. Use the full-space
+inequality with their $X$ norms below $4M/3$. For
+$u=3\mu(4/3)^2$ and $v=5\mu(4/3)^2$ we obtain
+\[
+ d\le m+2ub,\qquad b\le ud+vb+2uf,\qquad f\le ub+vf .
+\]
+The term $2uf$ accounts for both child outputs feeding back into
+their shared input. Eliminating the data and terminal bounds gives
+\[
+ b\le\frac{um}{1-v-2u^2-2u^2/(1-v)},\qquad
+ f\le\frac{ub}{1-v}.
+\]
+Both ranges have positive denominators.
+At $\mu=1/280$ this gives $b\le12810m/650183$ and
+$f\le252m/650183$. Each terminal carries less than $0.04\%$
+of a nonzero incident amplitude norm. Every unit-mode projection
+obeys the same ceiling. Zero data leave all six outputs dark.
+The Lean file \code{formal/Budget.lean} checks the elimination
+identity and scaled integer comparisons. The slice argument and
+the bounds for continuous fields are analytic.
+
+\para{An entrance condition in SI units}
+Suppose initially every envelope has angular wavevector support
+in a ball of radius $\pi/W$. In scaled units, Plancherel along
+a slice and Cauchy--Schwarz in its $r$ normal frequencies cost
+at most $\sqrt{\mathrm{vol}(B_r(\pi))/(2\pi)^r}$, namely
+$1,\sqrt{\pi/4},\sqrt{\pi/6}$ for codimensions one to three.
+Thus ordinary spatial norm suffices for $M$. With leading energy
+$E=c^4k^2W^3\|z\|_2^2/(16\pi G)$ per incident field, an upper
+budget of $4.77\,10^{18}$ J per field at 900 Hz and $W=10^9$ m
+gives $\mu=8\pi GE/(c^4kW^2)$ and a terminal ceiling of about
+$7.84\,10^{-74}$ times $m$. No spectral cutoff is needed after
+entry. Above the sufficient range this argument gives no verdict.
+
+\newpage
+\section{Two numerical formulations of a loaded crossing}
+Let each occupied slot carry a round Gaussian of peak $h$ and
+unit width in scaled coordinates. Its entrance norm is
+$\pi^{3/4}|h|$ by direct integration. Write $\beta=kW|h|^2/2$,
+so $\mu=\pi^{3/2}\beta$. The parent centers meet at the origin
+at time zero. At time three the child centers meet at three times
+their link directions. Evolve from time $-2$ through time five.
+No link is initialized by a measurement.
+
+\para{Coupled evolution}
+Translate all fields by a half step in Fourier space, advance
+the nine local interactions with fourth-order Runge--Kutta,
+then translate the remaining half step. Use a periodic cube of
+side 16 with the closest periodic image at initialization.
+For $\beta=0.0005$ and rolls $(-1,-5/3)$ the two links at 40
+nodes per axis and 28 steps reach 0.00084695 and 0.00084588 in
+units of the initial norm. The table gives terminal norms times
+$10^7$. Changing to side 20 at 40 nodes tests a larger volume
+at the same resolution as side 16 at 32 nodes.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Grid and steps & 11 & 12 & 21 & 22\\
+\midrule
+$20^3$, 28 & 9.212 & 8.934 & 8.227 & 8.874\\
+$32^3$, 28 & 9.019 & 8.707 & 7.907 & 8.751\\
+$40^3$, 28 & 9.019 & 8.707 & 7.907 & 8.751\\
+$32^3$, 56 & 9.019 & 8.707 & 7.907 & 8.751\\
+$40^3$, 28, side 20 & 9.019 & 8.707 & 7.907 & 8.751\\
+Ordered free-space integral & 9.007 & 8.706 & 7.908 & 8.762\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Independent leading term}
+Integrate the retarded sources at times $-2\le t_1\le t_2\le5$.
+Along a terminal ray $R$ with incoming link $L$, the five
+Gaussian arguments are $y+s_j$. The two local pumps have
+$s_j=(R-n_j)(t_2-3)$. For the three original inputs use
+$s_j=(R-L)(t_2-3)+(L-n_j)t_1$. With mean shift $p$ the weight
+is $\exp(-\sum_j|s_j-p|^2/2)$. Integrate over space analytically
+when squaring the amplitude. Two time pairs with means $p,p'$
+give the normalized Gaussian kernel
+$5^{-3/2}\exp(-5|p-p'|^2/4)$ times their weights.
+Gauss quadrature at 24 and 32 nodes per time gives all four
+norms within $0.2\%$ of the finer simulations. This comparison
+omits higher interactions. The analytic bound concerns free
+space and does not certify the periodic approximation.
+
+\para{Check the loads}
+Removing the seed kills all six signals. At $\beta=0.03$, outside
+the theorem, enabling the child pumps increases the first link
+from 0.052615 to 0.052823. Deleting exchange gives 0.050965.
+At 56 steps, the added link action and total terminal action
+are both about $3.852\,10^{-5}$ and differ by less than
+$3\,10^{-11}$ using the displayed norms in the data file.
+Total relative action drift stays below $10^{-10}$ in these runs.
+The numerical drives are stress tests. Even $\beta=0.0005$ at
+$kW\simeq18863$ gives formal Gaussian compactness
+$\sqrt{\pi}kW\beta/4>4$, inconsistent with weak backreaction.
+
+\newpage
+\section{When a flicker looks like a steady twist}
+The comparison in Section 179 cancels common illumination factors
+only if the currents are sampled consistently. Suppose the wheel
+and reference powers oscillate oppositely at 100 Hz with two
+percent amplitude. At each 10 ms tick sample both right halves
+$\delta$ seconds after both left halves. Let wheel power fall
+through its mean halfway between reads. Put $a=0.02\sin(100\pi\delta)$.
+For stationary mirrors and point samples, the two measured products
+differ by
+\[
+ (1-a)^2Rl-(1+a)^2Lr=(1+a^2)(Rl-Lr)-2a(Rl+Lr).
+\]
+At $\delta=100\,\mu$s and mirror angles 440 and 433.436975
+microradians the target is $-2.303923$ units. At equal angles
+of 440 microradians it is $-15.133$. Every tick sees the same
+error. A slow latch cannot remove this constant component.
+
+\para{Cancel the ripple before multiplying}
+Average two exposures of each half separated by 5 ms. At 100 Hz
+the static target becomes $12.830070$ for the positive twist.
+Allow one sinusoid per beam within 0.75 Hz of 100 Hz, amplitude
+at most two percent about nominal. Use identical nonnegative
+unit-area filters within a pair of halves up to the time shift.
+Take exposure lengths at most $90\,\mu$s, spacing $\Delta$ within
+$5\,\mu$s of 5 ms, common late weight within 0.0004 of one half
+and half-channel skew at most $100\,\mu$s. Require a total span
+under 5.2 ms across the four channels.
+
+The two-exposure response has magnitude at most
+\[
+ B=\pi(0.005\cdot0.75+100.75\cdot0.000005)+0.0008
+\]
+by the cosine zero and the triangle inequality. Half the difference
+of translated sinusoids gives relative departure from pair mean
+at most $0.02B\pi(100.75)10^{-4}/0.98$, below 9.157 parts per
+million. Including 20 parts per million residual gain costs
+less than 31 parts per million.
+
+\para{Motion during integration}
+Within $\pm700$ microradians and at speeds below 100 microradians
+per second, compare the mirrors at the wheel sampling instant
+and then move only the reference to its own time. The worst
+gap is $6.563025-0.52=6.043025$ microradians. Each current divided
+analytically by its effective power is a positive average. Since
+$C'>157$ and $|S'|<1$, the right half increases and the left
+decreases. The worst pair of angles therefore bounds the oriented
+comparison even with correlated power and motion.
+
+Substitute this gap and 31 parts per million into Section 179.
+The signed drive exceeds 10.0676. With 20 ms processing, up to
+10 ms wait and the exposure span, at least 9.99 time constants
+remain. Starting at $-21$, the end exceeds 10.066. The residual
+margin is only about 3.4 mV. Test the locked ripple, equal-angle
+control and drift on a tilt stage. The script
+\code{experiments/sampling.py} simulates these readings.
+Arbitrary flicker and independent filter errors require other bounds.
+
+\newpage
 \section*{Conclusions and decisive experiments}
 \hypertarget{decision}{}
 \addcontentsline{toc}{section}{Conclusions and decisive experiments}
@@ -8283,7 +8588,7 @@ microradians, opposite one percent gain errors reverse the sign
 of a 6.563025 microradian differential read. Exchange the optical
 paths to distinguish an error fixed to the detector from one
 that follows the beam. Simultaneous products reject illumination
-changes but require stability of the individual detector halves.
+changes. Test timing with the locked ripple of Section 187.
 
 \para{Why a correct result can be misleading}
 Take $15+0+1$. The carry reaches every digit, leaving four
@@ -8345,8 +8650,8 @@ radius 3.79 million km both coherent readings lie in $[0.649,0.711]$.
 The local Gaussian pump interaction selects a different field.
 Repeated identical turns squeeze one axis indefinitely. Alternating
 turns preserve a range of widths yet still lose amplitude.
-Test both phases with finite pumps, account for all outgoing
-action and evolve the two loads together.
+With both loads present, small fields in Section 185 give
+less than $0.04\%$ of the input norm at each terminal.
 \newpage
 \section*{Experiments with the installed SDK}\hypertarget{replay}{}
 \addcontentsline{toc}{section}{Experiments with the installed SDK}
@@ -8361,6 +8666,8 @@ gravity-computer add 5 3
 gravity-computer balance --clip-first
 gravity-computer wave --length-m 1e13 --json
 gravity-computer packet 111 --fixed
+gravity-computer budget --json
+gravity-computer sample --single
 \end{verbatim}
 
 \para{Where does the carry come from}
@@ -8404,7 +8711,9 @@ require the specified windows, spectrum and interference budget.
 The packet command follows the actual selected Gaussian in Section
 182. Repeating arm one three times gives a minimum width of
 $1/\sqrt7$ with fixed rolls. Remove \code{--fixed} to alternate
-the rolls. The widths use the pump radius as unit.
+the rolls. Widths are in pump radii. The budget command uses the
+entrance ball of Section 185. The sample command shows the sign
+error of Section 187. Omit \code{--single} to pair the exposures.
 
 The \code{--json} option records the package version, experiment,
 parameters and result. The source archive includes \code{SDK.md},
@@ -8518,7 +8827,7 @@ assert abs(child.children[0]+1) < 1e-12
 total = add([-1., 1., -1.], [-1., -1., 1.], stages=THREE)
 assert [v.real < 0 for v in total.fields] == [0, 0, 0, 1]
 \end{verbatim}
-The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 552 standard-library reports across 49 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
+The addition uses low-bit-first fields. Only the final assertion decodes the signs. The Lean checks are separate. The 560 standard-library reports across 50 files include geometric and robustness inequalities, power derivatives and weighted perturbation identities. A separate Mathlib proof treats real trajectories and nonlinear error estimates. They do not certify the Python implementation, physical assumptions or experimental devices.
 
 \newpage
 \section*{Reproducing the independent checks}
@@ -8527,7 +8836,7 @@ The archived comparison uses a single revision of the December 31 mathematics co
 python3 tools/check_sources.py
 python3 tools/check_sources.py --fetch
 \end{verbatim}
-For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 552 theorem reports across 49 Lean files. The Python suite runs 224 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
+For the local proof audit use Lean 4.34.1 and Lake. Install the pinned Mathlib dependencies once using Git and the network. The remaining commands use local files. The real analysis audit checks 29 theorem reports in the analysis package. The standard-library audit checks 560 theorem reports across 50 Lean files. The Python suite runs 231 tests. These checks cover discrete proofs and executable models. They cannot establish experimental force attribution.
 \begin{verbatim}
 python3 tools/check_optical.py --fetch
 python3 tools/check_optical.py

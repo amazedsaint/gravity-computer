@@ -42,3 +42,5 @@ The limiter can still deliver at least 19.8 when saturated correctly. From a sig
 Allow USD 1,000–4,000 for the optics and mounts plus roughly USD 300–1,500 for four current channels and a synchronized acquisition or product board, assuming a suitable angular stage and test equipment. These are planning estimates. A powered board still needs measured dissipation, stability and recovery.
 
 With the two dimmed beams and fixed adverse 20 ppm pattern the moving-frame simulation passes 80 writes. Halving the step from 1/4 to 1/8 changes every endpoint by less than 1.48 × 10⁻⁷ rad. Removing gravity spoils 36 writes. This is a deterministic calculation. A real balance must also pass the [force controls](Controls.md) and [thermal tests](Thermal.md).
+
+The illumination factors need not cancel when two half currents are sampled at different times. [Delay one read](Sampling.md) to expose this failure and test a pair of matched exposures.

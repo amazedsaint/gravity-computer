@@ -52,6 +52,14 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Bridge.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bridge.countBound' does not depend on any axioms
 'Bridge.fixture' does not depend on any axioms
+'Budget.links' depends on axioms: [propext, Quot.sound]
+'Budget.terminals' depends on axioms: [propext, Quot.sound]
+'Budget.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.noSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.crossing' does not depend on any axioms
+'Budget.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Carrier.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Carrier.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Carrier.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -552,7 +560,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 552 theorem reports across 49 Lean files.
+Verified 560 theorem reports across 50 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -1953,6 +1961,49 @@ cross step gravity missed peak change 0.5 1 0 2.378996e-05 -
 cross step gravity missed peak change 0.25 1 0 2.4175048e-05 4.9874301e-07
 cross step gravity missed peak change 0.125 1 0 2.4275818e-05 1.476431e-07
 cross step gravity missed peak change 0.25 0 36 0.78541024 -
+fork standard lines planes retained gap False 30 348 326 88448/17265625
+fork standard lines planes retained gap True 30 343 340 72576/3453125
+exact strength link terminal 1/280 12810/650183 252/650183
+exact strength link terminal 1/1792 168504/56334493 504/56334493
+per slot 4.77e18 J 900 Hz W=1e9 Bound(strength=5.251452913645871e-38, link=2.8007748872777975e-37, terminal=7.84433996920596e-74)
+Gaussian model Bound(strength=0.002784163998415854, link=0.015239638356268018, terminal=0.00023203388320234547)
+ordered Gaussian integrals 16 9.00664652e-07 8.70631615e-07 7.9082292e-07 8.76157924e-07
+ordered Gaussian integrals 24 9.00664986e-07 8.70631395e-07 7.90793068e-07 8.76157917e-07
+ordered Gaussian integrals 32 9.00664986e-07 8.70631395e-07 7.90793067e-07 8.76157917e-07
+case mesh steps side beta links(2) terminals(4) maximum action drift
+mesh 20 28 16 0.0005 0.000850458269 0.000851084044 9.21159766e-07 8.93390363e-07 8.22705122e-07 8.87385687e-07 9.3e-15
+mesh 24 28 16 0.0005 0.000847142937 0.000846364319 9.04963298e-07 8.72819704e-07 7.93355524e-07 8.74331269e-07 2.8e-14
+mesh 32 28 16 0.0005 0.000846950632 0.000845884259 9.01911303e-07 8.70698075e-07 7.90702564e-07 8.75101656e-07 3.1e-15
+mesh 40 28 16 0.0005 0.000846950473 0.000845882832 9.01863744e-07 8.70682277e-07 7.90738493e-07 8.75112917e-07 1.8e-14
+step 32 56 16 0.0005 0.000846926581 0.000845860227 9.01879001e-07 8.70674079e-07 7.90693287e-07 8.75076292e-07 6.7e-15
+box 40 28 20 0.0005 0.000846950631 0.000845884269 9.01912041e-07 8.70698263e-07 7.9070292e-07 8.75102281e-07 1.8e-14
+zero 16 14 16 0.0005 0 0 0 0 0 0 3.8e-15
+turn 32 28 16 0.0005 0.000846950518 0.000845884367 8.6688626e-07 7.91823323e-07 9.24052741e-07 8.48272962e-07 3.3e-15
+phase 24 56 16 0.0005 0.00058730199 0.000586794387 5.01069251e-07 5.13884506e-07 5.3578204e-07 5.10589217e-07 5.7e-14
+strong 32 28 16 0.03 0.052825272 0.0489648004 0.00349301186 0.00313033523 0.00282457565 0.00292308342 4.7e-12
+strong 32 56 16 0.03 0.0528234734 0.0489632781 0.00349288539 0.0031302384 0.00282453299 0.00292298269 3.5e-13
+unloaded 32 56 16 0.03 0.0526148334 0.0487942699 0 0 0 0 8.5e-13
+change in link action under loading 2.199865073258681e-05 1.6521828067511072e-05
+no-exchange 32 56 16 0.03 0.0509651648 0.0509427782 0.00324831508 0.00313988049 0.00285198646 0.00315930732 1.4e-13
+paired guard ppm drive latch 9.15610209 10.06766469 10.06623997
+paired reference drive False 433.436975 -2.3039227
+paired reference drive False 440.0 -15.1328773
+paired frequency final False 99.25 11.2012313
+paired frequency final False 100.0 -2.3047729
+paired frequency final False 100.75 11.1392459
+paired reference drive True 433.436975 12.8300699
+paired reference drive True 440.0 0.0000000
+paired frequency final True 99.25 12.8209088
+paired frequency final True 100.0 12.8285315
+paired frequency final True 100.75 12.8207936
+signed finite exposure -1 4 12.8432444887
+signed finite exposure -1 8 12.8432444887
+signed finite exposure -1 16 12.8432444887
+signed finite exposure -1 32 12.8432444887
+signed finite exposure 1 4 12.8155260249
+signed finite exposure 1 8 12.8155260249
+signed finite exposure 1 16 12.8155260249
+signed finite exposure 1 32 12.8155260249
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2747,6 +2798,13 @@ test_cost_against_netlist (test_bridge.BridgeTests.test_cost_against_netlist) ..
 test_fractional_schedule (test_bridge.BridgeTests.test_fractional_schedule) ... ok
 test_invalid_inputs (test_bridge.BridgeTests.test_invalid_inputs) ... ok
 test_matching_and_limits (test_bridge.BridgeTests.test_matching_and_limits) ... ok
+test_cutoffs (test_budget.BudgetTests.test_cutoffs) ... ok
+test_inputs (test_budget.BudgetTests.test_inputs) ... ok
+test_invariants (test_budget.BudgetTests.test_invariants) ... ok
+test_no_source (test_budget.BudgetTests.test_no_source) ... ok
+test_physical (test_budget.BudgetTests.test_physical) ... ok
+test_record (test_budget.BudgetTests.test_record) ... ok
+test_timing (test_budget.BudgetTests.test_timing) ... ok
 test_echo (test_carry.TestBar.test_echo) ... ok
 test_free_limit (test_carry.TestBar.test_free_limit) ... ok
 test_front (test_carry.TestBar.test_front) ... ok
@@ -2951,7 +3009,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 224 tests in 9.009s
+Ran 231 tests in 7.933s
 
 OK
  a b c d | left right | supplied   history   terminals   residual
