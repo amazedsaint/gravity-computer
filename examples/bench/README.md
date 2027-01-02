@@ -4,17 +4,23 @@
 
 The experiment asks whether a local change in mass produces the expected twist. It has no motor, logical bias, other stations or automatic reset. A successful run validates a reduced simulation. Physical testing of the apparatus and a powered handoff between gates are separate experiments.
 
+![View of the eight-tip balance with a separate pair of copper test masses, optical readout and suspended spindle](bench.png)
+
 ## Start here
+
+Download [balance.glb](balance.glb) for a simulator or [balance.blend](balance.blend) for Blender. The preview shows the wheel above the deck. Select the WholeStand camera in Blender to see the ballast below it. Compare the [reversal trace](reversal.csv) with the [gravity-off trace](gravity_off.csv). Both files contain calculated values.
+
 
 To delegate the build, send the [agent prompt](PROMPT.txt) with this document and the files beside it. Use [scene.json](scene.json) for dimensions, masses and timing. It contains all physical inputs and a separate group of suggested dimensions for the stand. [reference.py](reference.py) is a standard-library Python solver. [build_blender.py](build_blender.py) generates the editable geometry in Blender 4.3 and exports a GLB. You can also implement the specification directly in another engine.
 
 ~~~sh
-python3 reference.py --check --csv reversal.csv
-python3 reference.py --gravity-off --csv gravity_off.csv
+python3 reference.py --check --csv run.csv
+python3 reference.py --gravity-off --csv control.csv
+python3 check_assets.py
 blender -b --factory-startup --python-exit-code 1 --python build_blender.py -- output --render
 ~~~
 
-Run from the directory containing these files. The Blender command needs a fresh background process. Omit the final render option to skip the still image. A prepared GLB or Blender file is a **static starting scene**. Bind the solver to its rotor and detector as described below. The CSV is for comparison only.
+Run from the directory containing these files. The asset check compares the saved traces with fresh integrations and verifies the positions and parenting of key parts in the GLB. The Blender command needs a fresh background process. Omit the final render option to skip the still image. A prepared GLB or Blender file is a **static starting scene**. Bind the solver to its rotor and detector as described below. The CSV is for comparison only.
 
 ## 1. Fix the frame before placing any parts
 

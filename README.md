@@ -8,6 +8,8 @@ Can a wheel turn under a neighbour’s gravity, then pull two more wheels into p
 
 *The proposed balance.* Only the wheel hangs from the fibre. The test masses sit on a separate fixture. The drawing enlarges the mirror and omits shielding, ballast and the return beam.
 
+[Build the virtual bench](examples/bench/README.md) · [3D model](examples/bench/balance.glb) · [Editable Blender scene](examples/bench/balance.blend)
+
 ## What should move?
 
 A mass M pulls on a wheel tip m with force GmM/r². Only the tangential part turns the wheel. Add the moments of all eight tips to get torque τ. At rest the fibre pushes back with κθ, where κ is the torsional stiffness. The mirror turns through θ, so the reflected beam turns through 2θ. At a detector 50 mm away, one microradian of twist moves the spot by 100 nm.

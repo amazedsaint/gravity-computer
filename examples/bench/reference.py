@@ -137,7 +137,7 @@ if __name__ == '__main__':
         check(rows)
     if args.csv:
         with args.csv.open('w', newline='', encoding='utf-8') as fp:
-            writer = csv.writer(fp)
+            writer = csv.writer(fp, lineterminator='\n')
             writer.writerow(FIELDS)
             writer.writerows(rows)
     print('time_s state  angle_urad  spot_nm')
