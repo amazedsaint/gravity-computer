@@ -36,13 +36,27 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one source drive two gates that become the same kind of source? In a conditional hybrid model gravity carries data between torsion balances. Local optical sensing and electrical power restore each signal. A 35-wheel simulation adds every pair of four-bit words with incoming carry and retains the operands. Stray electrical forces can imitate the computation, motivating a hidden mass test. In the radiative model, folded light paths read NAND and source symmetry suppresses mirror motion. Elastic echoes can reverse the desired response. A fixed-pump linear sequence preserving positive wave action cannot make two full copies even if the converter axes differ. We bound thermal excursions in a differentially sensed seven-wheel model. In a reduced nonlinear wave model an intensity-dependent shift can forbid simultaneous recovery at every duration. Two fixed offsets restore both magnitudes while phase errors persist. Physical realization remains open.
+Can the object that senses a gravitational signal become a source
+for two more gates? We trace one bit from its inputs to two loaded
+receivers. In a numerical model of torsion balances, gravity carries
+the data and local electrical power restores the motion. A dedicated
+adder completes all 512 four-bit trials, but a separate electrical
+imitation shows why a truth table cannot identify the force.
+For radiation in vacuum we separate a local nonlinear response from
+the field delivered to each child. Conserved action obstructs linear
+copying under explicit hypotheses. A nonlinear model with depleting
+pumps can restore two magnitudes while transmitting phase errors.
+A physical realization remains open.
 \end{abstract}
 
 \section{What must travel between two gates?}
-OpenAI's vacuum-collapse manuscript [1] uses a fixed program to regenerate narrow spectral peaks. It reports a family of spacetimes in which signals from arbitrarily high curvature reach distant observers. Its construction uses several copies of spectral data internally. Our question concerns the interface between independently composable gates. Does a particular outgoing wave suffice as the next input, without access to the rest of the field?
-
-Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for independent $c,d$. Call a port \emph{restored} if its full signal belongs to the same allowed input set after a prescribed change of scale. A receiver may use its own operand. It may not inspect an upstream record or obtain a decoded replacement for the signal.
+NAND gives $y=1-ab$ for bits $a,b$. It returns zero only when
+both inputs are one. Let two receivers compute $1-yc$ and $1-yd$
+with independent $c,d$. Each must use the field from the parent.
+A port is \emph{restored} when its signal belongs to the allowed
+input set of the next gate after a specified physical change of
+scale. The receiver may use its own operand. It may not inspect
+an upstream record or obtain a decoded replacement.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
@@ -66,7 +80,8 @@ Take $y=\N(a,b)=1-ab$. Two receivers should compute $1-yc$ and $1-yd$ for indepe
 
 The pairs $00,01,10$ all give $(y_L,y_R)=(1,1)$. If the global map is one-to-one and both outputs are exact, the remaining degrees of freedom need at least three distinguishable states. A three-valued tag suffices given $y$. This is the familiar reversible embedding issue [2]. It is separate from the physical question of where that tag goes.
 
-\hyperlink{evidence}{Guide to the evidence and experiments}\hfill\hyperlink{decision}{Conclusions}
+\hyperlink{oneanswer}{Follow one bit}\hfill
+\hyperlink{evidence}{Guide to the evidence}\hfill\hyperlink{decision}{Conclusions}
 \newpage
 \section*{How to read the evidence}\hypertarget{evidence}{}
 \addcontentsline{toc}{section}{How to read the evidence}
@@ -150,7 +165,127 @@ would use. Sections 142 and 151 give competing-force controls.
 
 
 \newpage
+\section*{Follow a single answer from the force law to the load}
+\hypertarget{oneanswer}{}
+\addcontentsline{toc}{section}{Follow a single answer from the force law to the load}
+Take $(a,b,c,d)=(0,1,1,0)$ in Figure 1. The parent must produce
+one. Its children should give zero on the left and one on the right.
+Connect a further gate with a fixed input of one to each child.
+Those two loads should give one and zero. We have five observable
+writes, in order $1,0,1,1,0$. How does the first cause the others?
+
+\para{A force that selects a direction}
+In the slow, weak-field limit, a source mass $M$ at displacement
+$\boldsymbol r$ attracts a receiver mass $m$ with force
+$GmM\boldsymbol r/|\boldsymbol r|^3$. Only the tangential
+component turns the receiver. For a tip at $(x,y)$ and clockwise
+positive rotation, a small angular displacement $d\theta$ moves
+the tip by $(y,-x)d\theta$. The work per unit angle is therefore
+$yF_x-xF_y$. Summing this over the tips of two neighboring
+wheels gives the signal in \hyperlink{section.160}{Section 160}.
+
+The two stored positions differ by $45^\circ$, exchanging heavy
+and light masses around the rim. Their torques at a neutral
+receiver have opposite signs. One unit of torque is approximately
+$b_0=97.23$ pN m. Assign the sign $s=2a-1$ to the first
+input and $t=2b-1$ to the second. Adding a positive bias gives
+\[
+ \tau_{\rm ideal}=b_0(1-s-t),\qquad
+ \theta_{\rm ideal}=\tau_{\rm ideal}/K,\quad K=10^{-5}\ {\rm N\,m/rad}.
+\]
+The three possible torques are $3b_0,b_0,-b_0$.
+Our first pair gives $+b_0$, or $9.723$ microradians.
+Distant wheels and motion of the mounting perturb this ideal value.
+
+\para{A source that pays for the turn}
+A neighboring gate expects an angle of magnitude $\pi/8$.
+The required motion is roughly forty thousand times the small
+read angle. A split light detector charges a capacitor. Switching
+that capacitor into positive feedback drives the voltage toward a
+stable level. Local electrical power then turns the receiving masses.
+The clock selects the receiver and the time. The measured twist
+selects the direction. The two children now see the same turned
+parent, but their other neighbors differ. In bias units the left
+child feels $1-1-1=-1$ and the right feels $1-1+1=1$.
+The two further loads check whether those twists became new sources.
+
+\para{What could give the same answers?}
+The mounting itself transmits torque. A spherical reference can
+cancel its common angular acceleration, subject to matching and noise
+limits (\hyperlink{section.161}{Sections 161--162} and
+\hyperlink{section.166}{166--167}). Stray electric forces can even
+pass the entire truth table without gravity. This is the reason
+for the blinded exchanges of internal masses in
+\hyperlink{section.151}{Section 151}. The dedicated adder exercises
+many more writes under fixed support assumptions. It does not
+extend the moving-frame calculation to a longer array.
+
+\newpage
+\section*{What changes if the signal is a gravitational wave?}
+\addcontentsline{toc}{section}{What changes if the signal is a gravitational wave?}
+The balance uses a gravitational signal and electrical gain. To ask
+whether spacetime itself can supply the gain, remove the matter
+between the input and output surfaces. With zero cosmological
+constant the vacuum equation is $R_{\mu\nu}[g]=0$.
+Because the inverse metric and products of first derivatives enter
+the Ricci tensor, adding two solutions generally fails to give a
+solution. Expand around a background with small launch parameters
+$\alpha,\beta$. If $E(g)$ denotes the field equations in a fixed
+gauge, differentiating twice gives
+\[
+ E'(g_0)g_{\alpha\beta}=-E''(g_0)[g_\alpha,g_\beta].
+\]
+The right side identifies a joint source. The left side determines
+how its field reaches a receiver. Initial and boundary data must be
+fixed as well. A large local source can project very weakly onto the
+mode the next gate accepts.
+
+\para{How to isolate the joint response}
+Measure four outgoing fields $Y_{ab}$ at the same port, keeping
+the pump and readout fixed. Subtract to obtain
+\[
+ \Delta Y=Y_{11}-Y_{10}-Y_{01}+Y_{00}.
+\]
+All terms depending on only one input cancel. For a smooth
+two-parameter launch this difference integrates the mixed derivative
+over the parameter rectangle. For ideal NAND fields $C_0,C_1$ it
+equals $C_0-C_1$. If each field misses its prescribed value by at
+most $\epsilon$, the triangle inequality demands
+$\norm{\Delta Y}\ge\norm{C_0-C_1}-4\epsilon$.
+It is possible to distinguish all four launches in the ordinary
+linear signal while failing this test completely. This explains the
+two seemingly conflicting receiver results in
+\hyperlink{section.2}{Sections 2--28}.
+
+\para{What the pump and the route must do together}
+A fixed smooth response to small launches generally gives a joint
+term of second order. A fresh signal of the same scale needs first
+order. Pumping may raise the coefficient, but too much focusing can
+prevent causal escape (\hyperlink{section.29}{Sections 29--58}).
+A resonant interaction selects a direction, frequency and
+polarization. An answer at 600 Hz can still face inputs at 800 and
+500 Hz. Changing the propagation axis helps with a momentum
+constraint, while positive wave action limits copying in a linear
+channel (\hyperlink{section.158}{Sections 158--159}).
+
+A six-mode model keeps the carrier fixed and lets the pumps lose
+energy. It exposes an exchange between outputs, and a frequency
+correction can restore both magnitudes for a specified test law
+(\hyperlink{section.163}{Sections 163--165} and
+\hyperlink{section.168}{168--170}). Phase errors survive.
+Our five-write test still needs a second logical level, real routes
+and a single geometry that supplies both the gain and the timing.
+
+\newpage
 \section{Two ways to restore a bit}
+A useful way to specify a receiver is to give two neighborhoods of
+signals and a rule that pushes errors inward on each. OpenAI's
+vacuum-collapse manuscript [1] uses a fixed program to regenerate
+narrow spectral peaks. It reports a family of spacetimes in which
+signals from arbitrarily high curvature reach distant observers.
+Its construction uses several copies of spectral data internally.
+We ask which outputs would suffice as inputs to independent gates.
+
 \para{Spectral construction}
 The scalar map $\phi(z)=(4|z|^4-|z|^{16})/3$ in [1, Vi1.1] fixes $0,1$ and its first derivatives vanish there. This matters because noise near either ideal value then enters to second order. The source rule preserves zero. A bare NAND cannot do that. Instead encode bit $i$ by unit vector $e_i$ on two rails, so logical zero has a pulse. Let $X_i=|a_i|^4,\ Y_j=|b_j|^4$ and $m_{ij}=X_i^2Y_j^2$. A degree-four rule followed by restoration gives
 \[

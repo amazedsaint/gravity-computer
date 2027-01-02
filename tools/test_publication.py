@@ -1,0 +1,46 @@
+"""Deliberately introduce inconsistencies in memory, leaving the checkout intact."""
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+import publication as pub
+
+
+class PublicationTests(unittest.TestCase):
+    def changed_text(self,name,old,new,audit):
+        path = pub.ROOT/name
+        real = Path.read_text
+        self.assertIn(old,real(path))
+
+        def changed(p,*args,**kwargs):
+            text = real(p,*args,**kwargs)
+            return text.replace(old,new,1) if p==path else text
+
+        with patch.object(Path,'read_text',changed),self.assertRaises(SystemExit):
+            audit()
+
+    def test_broken_heading(self):
+        self.changed_text('README.md','Research.md#run-the-research-sdk',
+                          'Research.md#missing-heading',pub.links)
+
+    def test_missing_file(self):
+        self.changed_text('README.md','docs/Guide.md','docs/absent.md',pub.links)
+
+    def test_wrong_experiment_count(self):
+        self.changed_text('Research.md','| Wheel relative to frame | 10 |',
+                          '| Wheel relative to frame | 0 |',pub.evidence)
+
+    def test_missing_proof(self):
+        self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
+                          '(formal/Detuning.lean) | 6 |',pub.inventory)
+
+    def test_changed_paper(self):
+        real = Path.read_bytes
+        for name in ('GravityComputer.tex','adaptive.pdf'):
+            path = pub.PAPER.parent/name
+            with self.subTest(name=name),patch.object(Path,'read_bytes',
+                    lambda p: real(p)+(b' ' if p==path else b'')),self.assertRaises(SystemExit):
+                pub.verify_pdf(pub.PDF)
+
+
+if __name__=='__main__':
+    unittest.main()

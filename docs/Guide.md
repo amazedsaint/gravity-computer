@@ -1,78 +1,78 @@
-# Can the answer drive the next calculation?
+# Follow one bit through two gates
 
-A NAND gate returns zero for two ones and one for every other pair. Any Boolean circuit can be built from NAND gates. To use gravity as a circuit, the answer must arrive at two independently loaded receivers, and each receiver must be able to emit a signal of the same kind.
+Take four switches labelled A, B, U and V. Set them to **0, 1, 1, 0**. We want a machine to do three things. It should compute a bit P from A and B, give that answer to two different receivers, and let each receiver use P with its own input.
 
-These simulations run offline in a browser. Start with the [support and pump experiment](../examples/reference.html). Choose input 0111 in A,B,U,V order. Read against the frame, then against a suspended reference. The [moving support](Yaw.md) can corrupt the parent and all four subsequent writes. In the wave panel, vary the input phase while holding its magnitude fixed. Both [wave outputs](Exchange.md) follow the phase error even when their magnitudes recover.
-
-## Try to break the signal
-
-In [Inside the signal band](../examples/stability.html), set the self shift to 1. Both outputs miss the shaded region. Enable the fixed offsets and sweep the input from 0.646 to 0.714. The two amplitudes finish in the region for every input in this range. The [energy argument](Detuning.md) explains why waiting cannot achieve that result without correction in this model.
-
-For the mechanical experiment, lower the thermal allowance to 2% at 300 K. The bound becomes much weaker. The probability refers to an excursion beyond a chosen margin during the calculation. A margin excursion need not cause a wrong write. The [lab test](Thermal.md) checks whether the assumed noise spectrum is credible.
-
-## First experiment — a moving carry
-
-Download the [four-bit adder](../examples/carry.html). A wheel stores a bit by turning clockwise or counterclockwise. Its heavy tips attract the tips of nearby wheels. Each receiving wheel first turns slightly toward the masses around it. A local optical sensor and an electrical drive then turn that same wheel far enough for its neighbors to feel the new pattern.
+The rule is NAND. Two ones give zero. Every other pair gives one.
 
 ~~~text
-First digit      sites 0 ───────────── 8  9 10
-                                       │  │  │
-Second digit                  guard ───┘  │  └── receiver
-                                carry ────┘
+                    A = 0       B = 1
+                        ↘       ↙
+                         P = 1
+                        ↙     ↘
+             U = 1 → left     right ← V = 0
+                       0        1
+                       ↓        ↓
+            next load  1        0  next load
 ~~~
 
-1. Choose **All wheels** with 15, 0 and an incoming 1. At tick 16, site 9 is one of the two carry copies. Advance one tick. The display moves along the line. Site 9 is still the same wheel, now pulling on site 10.
-2. Choose **Finish**. Each group of eight retained labels reads `00110011`. Its first two labels are duplicate sum bits. The last carry, at site 33, is 1. Read the four zero sum bits with this high bit to get binary 10000, or 16.
-3. Choose **Cut 9 ↔ 10 after tick 16**. The calculation completes the first digit normally and then deletes just that pair of forces. This example gives 18. The intervention is numerical. A real test would vary the hidden masses and their spacing.
-4. Choose **Gravity off**. The sum appears correct again. Look at each pair of sum labels. They disagree. Change the operands and the displayed sum stays at 16.
+The last two loads each have a fixed second input of one, so they invert their neighbors. The five answers in order must be **1, 0, 1, 1, 0**. We could check this table with a few lines of code. What we want to find out is whether one physical interaction can leave the apparatus ready for the next one.
 
-The [512 time-dependent trials](../results/carry.csv) use all forces and powered feedback. The browser estimates the settled angle of each written wheel. The [solver comparison](Carry.md#what-was-tested) explains the difference. The demonstration needs external energy. The most important bench question is whether gravity carries the data when motion, electrical pickup and support forces are included. [Test a competing force](../examples/controls.html).
+## Make the inputs out of matter
 
-## Second experiment — a wave driving two receivers
+Suspend a horizontal wheel from a wire. Put small weights around its rim. Each weight attracts every weight on a neighboring wheel. For two masses m and M a distance r apart the pull is GmM/r². A force through the hub cannot turn the wheel. A force across the rim can. Multiply the sideways part of each pull by its distance from the axis, keeping track of direction, and add the torques.
 
-### Follow a single answer
+In the [eight-tip design](Balanced.md) the heavy weights are 450 g, the light ones 50 g. They alternate around a rim of radius 10 cm. Neighboring hubs are 25 cm apart. A turn of 22.5° either way from neutral puts a different pattern of masses near the receiver. The two positions represent the two bits. At a neutral receiver a 0 contributes about +97.23 pN m and a 1 contributes −97.23 pN m.
 
-Choose inputs 1 and 0. Their NAND is 1. Send that answer to two gates. Give the left gate a second input of 1 and the right gate a second input of 0. The left gate should return 0. The right gate should return 1.
+For our inputs 0 and 1 the pulls cancel to leading order. A small fixed positive torque of 97.23 pN m decides the sign. Two ones would more than cancel it. With a wire stiffness of 10⁻⁵ N m per radian the nominal twist in our example is
 
-Now imagine doing this at three distinct frequencies at once. Each frequency has four independent input bits, giving 16 possibilities. The three sites together have 16 × 16 × 16 = 4,096 patterns. The [relay experiment](RelayTest.md) tries all of them. Both child gates receive the parent’s propagated complex field. The model specifies the routes, gains and reference fields. Only the final comparison uses the expected bit pattern.
+    angle = torque / stiffness
+          = 97.23 × 10⁻¹² / 10⁻⁵ radians
+          = 9.723 microradians.
 
-### Set the path gain and phase
+A neighboring wheel expects a turn of 0.393 radians. That is about forty thousand times larger. Where does that motion come from?
 
-Download the [relay laboratory](../examples/relay_lab.html) and open it in a browser. The calculation runs locally.
+## Turn a receiver into a source
 
-1. Select **Unity gains**. Each branch carries a copy of the computed field. The dashed line is the signal a fresh gate expects.
-2. Select **±4% stress**. One copy becomes stronger and the other weaker. The lab fails when any sampled error reaches 0.04 of a unit peak.
-3. Choose **All occupied** and **Unity gains**. Rotate one arm by 60°. Equal incoming intensities can now give the wrong result because the relative phase changed.
+Light reflects off the wheel. A small rotation shifts the spot across a split detector. The difference between its two currents charges a capacitor. A clock changes the circuit from sensing to positive feedback, which drives the voltage toward a stable positive or negative value. An electrical actuator uses that voltage to rotate the same wheel. The [read and hold equations](Carry.md) describe the gain and settling time.
 
-## Why a change of pitch matters
+The power supply does the mechanical work. Gravity determines which way the actuator turns. The clock knows when to switch connections, but it has no access to the truth table. The wheel that just read A and B now attracts the wheels on both sides. The children feel different total torques because U and V differ.
 
-Think of a tone at 600 Hz. The local interaction needs two inputs at 800 Hz and two at 500 Hz to produce 600 Hz again. These numbers illustrate ratios. No laboratory device at those frequencies is assumed.
+Open the [seven-wheel simulation](../examples/reference.html) offline. Select **Wheel minus reference** and set A, B, U, V to 0, 1, 1, 0. Read the five writes in order. Change only V to one. The parent stays at one, the right child changes to zero and its load changes to one. Look at the analog readings too. The forces from distant wheels need not stay fixed when V moves.
 
-The [converter lab](../examples/conversion_lab.html) starts with four separately aimed beams. The two pulses of the background wave bend the beams. A stationary observer then measures the right frequencies at one event. Try changing the burst from 16 cycles to 64. Even when its middle has the right pitch, the edges can drift out of step. Try a unit-amplitude target too. A stronger signal can still be a poor copy.
+## Make the experiment fail
 
-Can we replace the four sources with an output from the gate? A symmetry of this wave preserves one combination of frequency and direction. The gate output carries the wrong value for every input path. [See the experiment](Conversion.md) for the test, the result and the physical limits.
+Keep the inputs at 0, 1, 1, 1. Select **Wheel against frame**. All five writes go wrong. When a motor turns a wheel, the motor exerts a reaction on its mounting. The frame can rotate enough to counterfeit the first bit.
 
-Tilting the axes can [match one frequency slot](Reversal.md). There is another constraint. In the [positive-action model](Action.md), focusing a wave can increase its local amplitude while leaving the total action unchanged. Two disjoint receivers cannot both receive a full copy of the incident difference under those assumptions. The test of an active pump is whether it supplies the missing gain while preserving the signal and respecting energy conservation.
+The proposed remedy is to hang a sphere above each wheel on its own wire. Gravity exerts no torque about the center of a perfectly spherical mass with uniform density. Frame acceleration still twists the suspension. If the two suspensions respond alike, subtracting the sphere's angle from the wheel's angle cancels the shared acceleration. Select **Wheel minus reference**, then deliberately slow the reference. The [motion equations](Yaw.md) also include the sphere's gravitational attraction on the other wheels.
 
-## Four terms worth knowing
+The reference moves thermally. Open [Inside the signal band](../examples/stability.html) and find the mechanical controls. At 300 K the predicted differential motion is about 72 nanoradians rms. The proposed thermal allowance is 729 nanoradians. Reduce that allowance to 2% of the bias angle and the calculated upper bound rises sharply. It counts excursions throughout a read, including between samples. A crossing need not cause a wrong write. The [thermal test](Thermal.md) explains why a day of noise measurements would be useful even though it could never establish the tiny predicted tail.
 
-| Term | Meaning in this experiment |
-|---|---|
-| Carrier | The oscillation around which a message is encoded. The message is carried by the pattern of nearby frequencies. |
-| Arm | A distinct incoming path. The local gravitational interaction uses four arms. |
-| Polarization | The pattern in which a wave stretches transverse directions. The calculation follows its two independent components. |
-| Restoration | Bringing the complete output wave back inside the next gate’s input tolerance, including its amplitude and phase. |
+## Find out which force did the computing
 
-## Where the evidence ends
+Turning off gravity in a simulation is easy. Turning it off on a laboratory bench is impossible. A separate [charge model](Controls.md) makes the point uncomfortable. It can produce all 80 correct writes with gravity absent.
 
-| Question | Finding | How to check it |
-|---|---|---|
-| Can a carry physically serve as the next input in a model? | Yes. The 35-wheel dynamics pass all 512 four-bit trials, including both possible incoming carries. | [Program and limits](Carry.md) and [control table](../results/carry.txt) |
-| What is the smallest test of real gravity? | Measure a pair of shielded balances while changing hidden masses. Test the sign, distance dependence and unwanted coupling. | [Calibration](Balanced.md#what-to-measure-first) and [sham exchanges](Controls.md) |
-| Is there a local interaction in the vacuum equations? | Yes. A fourth-order calculation preserves a particular polarization at a chosen crossing. | [Derivation](Resonance.md) and [interactive polarization test](../examples/polarization.html) |
-| Can a circuit with specified transport work? | Yes. The sampled two-child experiment passes. A separate mathematical bound covers an ideal line of frequencies under stronger assumptions. | [Numerical tests](RelayTest.md) and [whole-line bound](Relay.md) |
-| Can a fixed set of carriers circulate through those crossings unchanged? | No, for the selected geometry with a common clock and frequency-preserving paths. | [Frequency proof](Carrier.md) |
-| Can a changing gravitational field deliver the required pitches? | Yes for four separately prepared probes. The same aligned geometry cannot route one generated ray directly into any input. | [Measurements](Conversion.md) and [proof](ConversionProof.md) |
-| Has a finite gravitational system delivered two reusable results? | This remains open. A local calculation does not establish how the waves get to the receivers, where the energy comes from or how the input history escapes. | [Receiver measurements](PairVerdict.md) and [amplification constraints](Bridge.md) |
+The proposed bench test changes the hidden mass pattern while keeping the outer shells and clock the same. Independently reverse the source angle and the heavy and light inserts on both wheels. Average the eight readings with alternating signs. A disturbance that ignores any one reversal cancels in that average. A disturbance that follows all three can survive. That is why the test also needs sham exchanges, a new separation, and records of tilt and charge.
 
-For the separate material-wave calculation, start with [the optical switch](ExactSwitch.md). For the physical and numerical assumptions, use the [research paper](../paper/GravityComputer.pdf), [source comparison](Sources.md) and [reproduction guide](Reproduction.md). Each proof states which equations or measurements it takes as inputs.
+The predicted component has magnitude 72.07 pN m at 25 cm and 12.04 pN m at 30 cm. These are the results of a particular subtraction across eight settings. The 97.23 pN m used for logic is the entire torque from one neighbor in one setting. [Inspect the two observables](Balanced.md#what-to-measure-first) before comparing a measurement with either number.
+
+## Carry the answer into an addition
+
+A carry is a useful test because a single faulty connection can change several digits. In [the four-bit adder](../examples/carry.html), choose **All wheels**, add 15 and 0 and set the incoming carry to 1. In binary the low bit adds 1 + 0 + 1. It writes zero and carries one. This repeats at every digit.
+
+At tick 16 site 9 holds a copy of the carry. At tick 17 site 10 feels the pull of that same wheel. Select **Finish**. Each retained group of eight labels reads `00110011`. The first two labels in each group are duplicate sum bits. Together with the final carry at site 33 they give binary 10000, or 16.
+
+Select **Cut 9 ↔ 10 after tick 16**. The first digit finishes, but the displayed result is 18. Now select **Gravity off**. The display reads 16 again. Try other inputs and watch it stay there. The two copies disagree and the input record is lost.
+
+Why keep a record? The parent answer 1 could have come from 00, 01 or 10. A reversible device has to leave three distinguishable states somewhere else. The [full set of trajectories](../results/carry.csv) distinguishes the original input words before clearing. Clearing is a separate physical operation. The browser uses a settled approximation. The trajectories integrate motion and feedback through all 64 ticks. The adder model assumes fixed supports, so the seven-wheel noise result cannot be extrapolated to it.
+
+## Replace the wheels with waves
+
+A gravitational wave alternately stretches and squeezes transverse distances. A second wave travels through that changing geometry. We can ask whether their interaction creates an outgoing wave that both children can reuse. To answer, we need to specify what each child accepts, including frequency, direction, polarization, amplitude, phase and arrival time.
+
+The [spectral relay](../examples/relay_lab.html) starts by supplying the required paths and gains. At three frequencies the four input switches give 16³ = 4,096 patterns. The specified relay passes them. Choose **All occupied** and **Unity gains** and turn one phase by 60°. The intensities can remain unchanged while the answer changes. That makes relative phase part of the signal.
+
+Now try to obtain the assumed paths from gravity. In one four-wave geometry a 600 Hz output has to become two 800 Hz inputs and two 500 Hz inputs. The [converter experiment](../examples/conversion_lab.html) can give those frequencies to four prepared rays. Along the background wave a symmetry preserves a combination of frequency and direction. The actual 600 Hz output carries the wrong value to take any of those paths directly. [Tilting the background](Reversal.md) can match one input. The [action bound](Action.md) explains why a linear converter preserving positive wave action still cannot deliver two undiminished copies.
+
+A second geometry keeps the carrier frequency fixed. Here a shared energy supply opens a path for energy to pass between the two intended outputs. In [the wave panel](../examples/stability.html), leave the self shift at 1. Turn the fixed offsets on and sweep the input from 0.646 to 0.714. The [energy calculation](Detuning.md) excludes simultaneous success without those offsets in this model. With them both magnitudes finish in the shaded region. The phase error still travels on, and the prescribed shifts have no demonstrated gravitational implementation.
+
+The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

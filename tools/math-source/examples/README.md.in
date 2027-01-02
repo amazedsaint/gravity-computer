@@ -1,16 +1,18 @@
 # Experiments and executable examples
 
-Open a downloaded HTML file in a browser. The simulations run locally.
+Open a downloaded HTML file in a browser. The simulations run locally. Start with the [five-write example](../docs/Guide.md). The wheel that reads the parent signal becomes the source for the child. Change only one child input, then inspect the other child and both loads.
+
+For the wave experiments, start by assuming that the paths supply exactly what a receiver expects. Then remove one assumption at a time. Can the carrier reach the right arm? Does the energy reach both outputs at once? Does an error in phase vanish? These are separate requirements for repeated use.
 
 | Start here | What to vary | What to watch |
 |---|---|---|
-| [Inside the signal band](stability.html) | Change temperature, seed and frequency offsets | Watch both wave trajectories and the thermal crossing bound for one word. |
 | [Support and pumps](reference.html) | Move the reference, remove gravity or change the pump settings | Compare five loaded writes and the two wave amplitudes and phases. |
-| [Four-bit carry](carry.html) | Cut the link after digit one or switch gravity off | The final sum can pass while the two copies disagree. |
-| [Half-adder](balanced.html) | Remove mass contrast or shorten settling | Compare the two copies of sum and carry. |
 | [Force controls](controls.html) | Reverse the source and exchange dense inserts | A charge pattern can imitate a gravitational signal. |
-| [Converter](conversion_lab.html) and [axis geometry](axis_lab.html) | Lengthen the pulse or tilt the background | A correct central frequency leaves phase and routing requirements. |
+| [Half-adder](balanced.html) | Remove mass contrast or shorten settling | Compare the two copies of sum and carry. |
+| [Four-bit carry](carry.html) | Cut the link after digit one or switch gravity off | The final sum can pass while the two copies disagree. |
 | [Spectral relay](relay_lab.html) | Change the prescribed gain and phase | Both children use the propagated parent spectrum. |
+| [Converter](conversion_lab.html) and [axis geometry](axis_lab.html) | Lengthen the pulse or tilt the background | A correct central frequency leaves phase and routing requirements. |
+| [Inside the signal band](stability.html) | Change temperature, seed and frequency offsets | Watch both wave trajectories and the thermal crossing bound for one word. |
 | [Pulse readout](impulse.html) and [electronic feedback](settling.html) | Change the timing or damping | The receiver needs time to settle and clear. |
 
 [Model assumptions](../docs/Guide.md) · [Research index](../Research.md) · [Trajectory and proof reproduction](../docs/Reproduction.md)
