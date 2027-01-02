@@ -1,5 +1,7 @@
 # Experiments and executable examples
 
+[Build the torsion balance in a 3D simulator](bench/README.md). Swap two stationary test masses and watch a laser spot move. The build specification includes SI dimensions, an editable Blender scene generator and a reference solver with gravity-off and sham controls.
+
 Open a downloaded HTML file in a browser. The simulations run locally. Start with the [five-write example](../docs/Guide.md). The wheel that reads the parent signal becomes the source for the child. Change only one child input, then inspect the other child and both loads.
 
 For the wave experiments, start by assuming that the paths supply exactly what a receiver expects. Then remove one assumption at a time. Can the carrier reach the right arm? Does the energy reach both outputs at once? Does an error in phase vanish? These are separate requirements for repeated use.

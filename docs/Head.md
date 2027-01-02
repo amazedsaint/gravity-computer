@@ -108,6 +108,8 @@ Deterministic refinement uses 2, 4 and 8 ordinary steps per T and 256, 512 and 1
 
 ## An experiment before a powered gate
 
+[Build the virtual bench](../examples/bench/README.md) to check the geometry, signs and detector scale. It isolates one wheel and its two fixed test masses. The predicted separation of the two settled laser spots is about 681 nm at a 50 mm optical distance.
+
 Hold one suspended wheel near neutral in a calibrated torque balance. Put two separately grounded positions on a fixed test fixture at the specified bracket centers. With only the local pair installed, reverse b between +0.2 and −0.2 using spherical inserts. The predicted half-difference is −34.032 pN m. With 10⁻⁵ N m/rad stiffness this corresponds to −3.403 µrad in the small-angle static approximation. Read near normal incidence and reverse the direction of the substitution in blinded blocks. Recenter the wheel and determine the local torque slope. Repeating at b=0 with matched inserts is a null test. A correlated tilt of the fixture, charge or magnetic pickup can imitate the signal. Include sham substitutions and the [force controls](Controls.md).
 
 Use the [mirror bench](Moving.md#what-to-measure-on-the-bench) first. Survey both seats within 5 µm and compare masses within 2.5 g for a total of 500 g. Allow roughly USD 500–2,500 for machined seats, test inserts and survey fixtures if the balance and displacement metrology are available. This is a planning estimate. The sight also needs bond qualification, beam-clearance tests through the full turn, inertia trimming, measurement of guide reactions and thermal drift before a working loaded assembly can be claimed.
