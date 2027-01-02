@@ -1,10 +1,16 @@
 # Research plan and evidence ledger
 
-The target is one finite gravitational interaction network that computes NAND, delivers two restored outputs to independent child gates and keeps the input history accessible in other degrees of freedom. A constructive machine, a general impossibility proof or a classification of physical feasibility would resolve the question. The current results establish none of these.
+The target is one finite gravitational interaction network that computes NAND, delivers two restored outputs to independent child gates and keeps the input history accessible in other degrees of freedom. A constructive machine, a general impossibility proof or a classification of physical feasibility would resolve the question. A clocked hybrid model closes the signal path under explicit error assumptions. Its experimental feasibility, physical history record and the question of computation by gravitational radiation remain open.
 
 ## What depends on what?
 
 ~~~text
+Hybrid path
+Two balances → measure gravity and bound stray torque → local powered write
+       → load two children → reproduce the field at both outputs
+       → test retention, finite timing errors and routing under full load
+
+Radiative path
 Localized parent emission ──> amplitude and wavefront at a flat exit
                                       │
 Vacuum geometry ──> carrier match ────┼──> finite packet propagation
@@ -19,6 +25,9 @@ Error bounds and resource scaling ───────────────�
 
 | Stage | Evidence now | Missing test |
 |---|---|---|
+| Gravitational links | [Powered torsion line](Torsion.md), analytic bounds, 80 simulated writes and a continuous register exchange | Isolate a two-site signal, measure the loaded response, then test two children and downstream loads |
+| Routing | [Clocked site schedules](../results/torsion.txt), Boolean replay of all four-bit sums | Measure analog drift and parasitic torque over the program duration, quantify history and reset |
+| Absorber recoil | [Retarded transverse mean](Recoil.md) in linearized gravity | Include extended mirrors, clock response and elastic transit |
 | Local source | [Exact mixed residual and polarization](Resonance.md) | Repeated labels and a controlled remainder in a common tensor norm |
 | Single terminal | [Tilted recurring high carrier](Reversal.md), analytic and interval results | Supply the other momenta, maintain phase and derive net gain |
 | Aperture | Alternating trace certified, inherited parallel rays cross | Propagate diffracting fields through the crossing, retain both helicities |
@@ -60,6 +69,9 @@ Error bounds and resource scaling ───────────────�
 
 16. A [pulsed front end](Impulse.md) maps a short optical packet into two force patterns. The Gaussian and time integrals assume a scalar phase screen. The optomechanical interval proof is analytic with [rational constants](../experiments/resonance/impulse.py) and [Lean algebra](../formal/Impulse.lean). The [six powered gates](../results/impulse.txt) are a numerical observation. A radial receiver at one metre fails a local tidal drift test. Taking the transverse mean cancels its leading source term in the free-separation limit.
 17. Derive the mean response of finite orthogonal cavities through both absorption fronts, with clocks, elasticity and response to probe recoil. Require simultaneous suppression of the direct gravitational disturbance and retention of the desired radiation pressure drive. Test whether a recovered signal can operate a gravitational source with a closed power and history ledger. The electrical impulse check is an engineering proposal.
+
+18. Retaining both recoiling absorbers gives a positive delayed transverse drive in the thin-ring model. Evaluate disturbance at readout, including the response of the receiver. The nearby test fails its tolerance. A smaller local response at larger distance still needs an extended detector calculation.
+19. Let each moving mass serve as both source and receiver. The [mechanical test](../results/torsion_check.txt) succeeds with gravity and fails without it. Fixed NAND polarity has a monotonicity obstruction to XOR on a line. Programmed electrode polarity allows exchange and circuit compilation. Next fit a two-site response as a function of pitch with symmetric-source and fixed-source controls. Test whether the measured support response and stray torques fit the analytic margins before adding more cells.
 
 The independent alternatives are to construct a localized retarded four-wave source directly, to use different pump momenta for distinct terminal roles, or to search for a phase-sensitive hybrid readout. A hybrid test would need a measured gravitational response and explicit external power. The voltage circuit has no gravitational input. Its result cannot resolve feasibility in vacuum.
 

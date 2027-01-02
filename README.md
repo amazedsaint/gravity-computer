@@ -1,10 +1,20 @@
 # Gravity Computer
 
-**Can a gravitational wave carry a calculation from one gate to the next?**
+**Can one gravitational source drive two gates that become the same kind of source?**
 
 A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer needs more than a correct reading. Each answer must travel to two more gates and work as an input to both.
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
+
+## Can a moving mass pass the answer on?
+
+**Yes, in a clocked hybrid model.** Two neighboring torsion balances pull on a third. Its twist sets a local optical and electrostatic drive. The same masses turn far enough to drive two more balances by gravity. Local power supplies the gain. Gravity carries the data between cells.
+
+Seven simulated balances made 80 correct writes across all 16 input words. Removing intersite gravity caused 36 wrong writes. The first bench test would look for a 12.3 µrad swing while checking for stray forces. No apparatus has been tested. The four-bit adder is a Boolean replay of the schedule.
+
+[Try seven rotors](examples/torsion.html) · [Read the construction and bench test](docs/Torsion.md) · [Check all 80 writes](results/torsion_check.txt) · [Inspect the logic replay](results/torsion.txt)
+
+A purely radiative computer remains open. A [calculation with absorber recoil](docs/Recoil.md) shows why a receiver that is quiet at pulse arrival can move too far by readout.
 
 ## Can a short signal operate a slow gate?
 

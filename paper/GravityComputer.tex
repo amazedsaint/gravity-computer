@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can gravitational radiation deliver a reusable answer to two gates? Retarded vacuum perturbation theory gives two fifth-order terms at a recurring frequency. In a near-forward geometry two cubic responses avoid a power loss as bandwidth shrinks. The surviving interaction agrees with a phase shift. On a prescribed null-matter background two supplied probes and passive optical combiners read NAND with bounded input errors. A conserved finite emitter cancels the logarithmic signal at a free clock. Folded optical paths retain a mirror response that gives two NAND power readings in linear geometric optics. Schwarzschild parity scattering gives an exact rational phase response with a reflected energy bound. A pulsed optomechanical model restores both signals and bounds repeated use under independent cavity drift. A nearby radial receiver fails a direct tidal test. Gravitational amplification and autonomous reuse remain open.
+Can one source drive two gates that become the same kind of source? We give a conditional hybrid construction. Torsion balances add the gravitational torques of neighboring masses. Local optical sensing and electrostatic gain turn the same masses into restored sources. A deterministic error interval includes all other rotors. A fixed program exchanges and adds bits. Numerical tests exercise a parent, two loaded children and their successors. Laboratory isolation remains unverified. For a separate radiative architecture, vacuum scattering yields two recurring carrier terms and a near-forward phase response. Folded paths give an optical NAND reading in linearized gravity. Direct tidal motion and energy requirements obstruct the proposed receiver. Autonomous gravitational amplification and radiation-only reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -5340,6 +5340,336 @@ $9\cdot10^{-9}$. Replay \code{aperture\_check.py} and
 The algebra in \code{Impulse.lean} does not formalize propagation.
 
 \newpage
+\section{Recoil and the time of the read}
+
+An early measurement can severely underestimate the unwanted
+motion at a later pump. We follow the balanced emitter through both
+absorptions. In this section all times $T$ denote $ct$ in metres.
+Take $s=0$, an observer at $Z=10$ m inside a circular ring,
+$A=4GE/c^4$, and target rest energy $E$ for each incoming beam
+of energy $E$. Recoil speed is then $c/2$.
+
+For an absorption vertex a longitudinal distance $b$ away write
+$w=T-D$, $R^2=b^2+d^2$, $Q(t)^2=(b+\beta t)^2+(1-\beta^2)d^2$
+for transverse distance $d$ and a receding velocity $\beta c$.
+A leg with signed energy $kE$ contributes
+$h_{tt}/A=k(1+\beta^2)/(2Q(w))$ and
+$h_{xx}/A=k(1-\beta^2)/(2Q(w))$ for $w\ge R$.
+Twice integrating $\partial_x h_{tt}/2$ gives displacement per
+$A$ equal to the transverse separation vector times
+\[
+ C=-\frac{k(1+\beta^2)}4
+ \left[\frac{w-R}{R Q(R)}+
+ (1-\beta^2)\int_R^w\frac{w-t}{Q(t)^3}\,dt\right].
+\]
+The first term differentiates the turn-on time. The mean proper
+strain per $A$ is $C+d\partial_d C/2+h_{xx}/(2A)$. Compare
+quadrature with the primitive from $Q''=\beta^2(1-\beta^2)d^2/Q^3$.
+For the axial limit take the mean before shrinking the ring.
+
+At each of $b=D+Z,3D-Z$ sum the recoiling target, removed resting
+target and terminated null beam with $(k,\beta)=(2,1/2),(-1,0),(-1,1)$.
+Putting $x=w/b\ge1$, the strain per $A$ is
+\[
+ \sum_{k,\beta}\frac{k[2(1-\beta^2)-(1+\beta^2)(x^2-1)]}
+ {8b(1+\beta x)}
+ =\frac{(x-1)^2(x+1)}{8b(x+2)}.
+\]
+Neither strain nor slope jumps. The second derivative
+$1/(4b^3)-9/[32(b+w/2)^3]$ is positive.
+At emission, $a=D-Z$, the mean is
+$[(T+D)^2-a^2]/(4a^3)$ after $T=-Z$. Thus add an impulse
+$1/(2a^2)$ and step $1/(2a^3)$ to the acceleration.
+
+Convolve with $t\exp(-\omega_m t/c)$ at positive lags. In units
+$X_0/L$ with $A=42.67$ nm, $D=100$ m and one active control,
+the response rises from .000197 at $T=14$ m to .02681 at
+$T=14+c/\omega_m$. The .005 allowance fails. At $D=850$ m
+the latter value is .0000552. This calculation treats local strain.
+A finite cavity, elastic supports and repeated operation are open.
+Replay \code{experiments/resonance/recoil\_check.py}.
+
+\newpage
+\section{Gravity between identical powered cells}
+
+Consider the following separate weak-field construction. A horizontal
+balance senses two neighbors through gravity. A local analog drive
+then turns the same masses into a source for both neighbors. The
+gain comes from the drive. No data is sent along the clock lines.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+\foreach \i/\a/\lab in {-3/11/1,-2/-11/U,-1/11/A,0/0/P,1/11/B,2/11/V,3/11/1}{
+\begin{scope}[shift={({1.85*\i},0)}]
+\begin{scope}[rotate={-\a}]
+\draw[very thick,ink] (0,-.66)--(0,.66);
+\fill[sea] (0,.66) circle (.155);
+\fill[sea] (0,-.66) circle (.155);
+\fill[ink] (0,0) circle (.065);
+\end{scope}
+\node at (0,1.15) {$\lab$};
+\end{scope}}
+\draw[->,clay,thick] (-1.6,-1)--(-.22,-1);
+\draw[->,clay,thick] (1.6,-1)--(.22,-1);
+\node[below] at (0,-1.15) {\small $P=\N(A,B)$};
+\end{tikzpicture}
+\end{center}
+
+At sites $-1,+1$ the inputs $A,B$ first drive the parent at 0.
+Then these same sites sense $P$ with independent partners $U,V$
+at $-2,+2$. The two children in turn drive $-2,+2$ with outer
+companions set to true. The diagram highlights two inputs.
+All pairs interact throughout the calculation.
+
+\para{Field and geometry}
+For slow sources in the weak-field limit,
+$g_{00}=-(1+2\Phi/c^2)$ gives $\Delta\Phi=4\pi G\rho$ and
+acceleration $-\nabla\Phi$. Put the centers on a line of pitch
+$d=.20$ m. Each has two uniform spheres of mass $m=1$ kg at
+$\pm(d/2)(\sin\theta,\cos\theta)$ relative to its center.
+Positive angles run clockwise. For a receiver at $\theta$ and
+a sender $k$ sites away at $\phi$ define
+\[
+ r_{ij}=(k,0)+\tfrac12[j(\sin\phi,\cos\phi)-i(\sin\theta,\cos\theta)] .
+\]
+At $|\theta|,|\phi|\le.21$ adjacent tip distances exceed .157 m,
+well beyond the diameter of a tungsten sphere. The shell theorem
+applies. Differentiating the pair potential in $\theta$ gives
+the generalized torque in units $U_g=Gm^2/d$,
+\[
+ T(k,\theta,\phi)=\sum_{i,j=\pm1}
+ \frac{i(\cos\theta,-\sin\theta)\cdot r_{ij}}{2|r_{ij}|^3}.
+\]
+At $\theta=0$ this is even in $k$ and odd in $\phi$.
+A positive sender produces negative torque from either side.
+The pitch light time is .67 ns compared to a sensing interval
+of 1113 s. Single-sphere compactness is about $6.4\cdot10^{-26}$.
+We analyze the Newtonian model. Non-gravitational coupling
+between the cells is constrained by an error allowance.
+
+\newpage
+\section{An error interval for a fully loaded line}
+
+Use stiffness $K=10^{-5}$ N m/rad, inertia $I=.0215$ kg m$^2$
+and critical damping. In units $\sqrt{I/K}=46.368$ s write
+\[
+ \theta''+2\theta'+\theta=c_0+\Omega_g\sum T+\eta,\qquad
+ \Omega_g=U_g/K,\qquad B=.185\Omega_g=6.17373\ \mu{\rm rad}.
+\]
+False and true are angles $-.2,+.2$ within .001 rad.
+During sense $c_0=B$, $|\eta|\le.15 B$. At write and hold the
+total commanded angle including error is bounded by .20025.
+Start from rest at zero. Only nonadjacent sites sense together.
+Their nearest neighbors must hold valid signals throughout sense.
+
+\para{Global bound}
+In the angle box $[-.21,.21]$ put
+$S_p=\sum_{k\ge1}(k-.21)^{-p}$. The absolute torque sum is
+below $4S_2<12$, and the receiver derivative sum is below
+$4(S_2+S_3)<24$ by the tidal norm $2/|r|^3$. Compare the sums
+with their first terms plus integrals. The positive response kernel
+$t e^{-t}$ has unit integral. The full drive stays below .201,
+excluding a first exit. Smoothness away from collision gives
+unique continuation over any finite schedule.
+
+\para{Two neighbors}
+Set $l=\sin\phi/2$ and
+\[
+ H(X)=\frac{X}{[X^2+(1-\cos\phi)^2/4]^{3/2}}
+      -\frac{X}{[X^2+(1+\cos\phi)^2/4]^{3/2}}.
+\]
+For $k>0$, $T(k,0,\phi)=[H(k+l)-H(k-l)]/2$.
+Alternating series with integer square-root enclosures give
+$-.184514<T(1,0,.2)<-.184513$.
+The source derivative on the input intervals is bounded by
+$(1-|l|)^{-3}+(1+|l|)^{-3}<2.13$ from the four tip gradients.
+Thus for input signs $s,t$ the nominal drive $1-s-t$ in bias
+units has error below .029 from the two neighbors.
+
+\para{The rest of the line}
+The mixed derivative in $X,z$ of $X/(X^2+z)^{3/2}$ is bounded
+in magnitude by $6/X^5$ for positive $X$ and nonnegative $z$.
+The two arguments $z$ in $H$ differ by at most one. Integrate
+from $k-.105$ to $k+.105$ and sum over both sides to bound
+the remote contribution in bias units by
+\[
+ \frac{1.5}{.185}\sum_{k\ge2}[(k-.105)^{-4}-(k+.105)^{-4}]<.256.
+\]
+Sum through 5 and bound the remaining numerator by
+$1.26/[4(5-.105)^4]$. Remote signals may move arbitrarily
+within the angle box.
+
+\newpage
+\section{A physical transfer law for the local drive}
+
+The kernel mass beyond $t$ is $J(t)=(1+t)e^{-t}$.
+After 12 sensing units the angle magnitude is at most
+$.201J(12)+12\Omega_g+1.15B<.0005$.
+Receiver motion then costs less than $.065B$ in the next 12 units.
+The coarse torque and old command history cost at most
+$(12/.185+2)J(12)+.202J(24)/B<.006$ in bias units. Allow
+sample error $.04B$. The nominal drive has magnitude at least
+one and the NAND sign. Thus after 24 units the signed sample
+in bias units exceeds
+\[
+ 1-.029-.256-.065-.15-.04-.006>.44 .
+\]
+
+\para{Gain}
+A local mirror turns the optical ray by twice the angle.
+For focal length $f=.5$ m and Gaussian spot radius $w=.5$ mm,
+integrating the two halves of the detector gives normalized
+contrast $y=\operatorname{erf}(\sqrt2 f\tan(2\theta)/w)$.
+Sample at the end of sense and hold the voltage locally.
+An ideal matched differential pair has currents proportional to
+$\exp(\pm V/(2V_T))$, hence normalized difference
+$z=\tanh(V/(2V_T))$. Use $V/(2V_T)=500y+\delta$ with
+$|\delta|\le.1$.
+
+Opposed electrodes with capacitance slopes $\pm p$ and voltages
+$V_0(1\pm z)$ have torque from electrical coenergy
+\[
+ \tfrac12p V_0^2[(1+z)^2-(1-z)^2]=2pV_0^2z .
+\]
+With $p=100$ pF/rad and $V_0=100$ V, the commanded angle
+is $.2z$. Swapping the electrical polarity gives AND.
+During sense isolate this drive and apply 1.111 V on one
+positive electrode for the small bias.
+
+The bound $\operatorname{erf}u\ge2(u-u^3/3)/\sqrt\pi$
+at the minimum positive sample gives argument above 4.2.
+The saturation deficit is below .0001 rad. Allow another .00025
+rad of command error including hold drift. After 24 write units
+the angular error is bounded by
+\[
+ .00035+12\Omega_g+.41J(24)<.00076 .
+\]
+This is inside the input interval and continues to hold while the
+command is maintained. The induction does not inspect signs during
+the dynamics. It assumes the stated actuator, clock, damping and
+disturbance bounds for the duration of the program.
+
+The read consumes information about the two neighbors through
+their gravitational fields. The clock carries no input data.
+The electronics provide energy. Neither a reversible record of the
+overwritten bits nor recovery of the history in gravitational
+radiation has been demonstrated.
+
+\newpage
+\section{A program for exchanging and adding bits}
+
+With NAND alone in a line, complement the encoding on odd sites.
+Even updates become OR and odd updates become AND. Holding
+and writing constants preserve monotonicity. Thus XOR of
+independent single-rail variables cannot be computed with this
+fixed orientation. A program-controlled polarity swap removes
+the obstruction.
+
+Store registers four pitches apart with true guards. Alternate
+odd and even receiving sites. Omitted active sites in the pair
+region are commanded true. For registers initially at offsets
+$-2,2$ the following program exchanges them.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Tick & AND sites & NAND sites\\
+\midrule
+1 & $-1,1$ & \\
+2 & $-2,2$ & $0$\\
+3 & $-3,3$ & $-1,1$\\
+4 & $-4,4$ & $0$\\
+5 & $-3,-1,1,3$ & \\
+6 & $-4,0,4$ & $-2,2$\\
+7 & & $-3,-1,1,3$\\
+8 & & $-2,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At tick 4 we have $A,A\oplus B,B$. Two parallel XORs finish
+the exchange. Each other register steps one pitch outward
+and back using AND with a true guard. To overwrite the right
+operand by NAND, use AND at $-3,-1,1$, then AND at $-4$
+and NAND at 0, then AND at $-3,1$, then AND at $-2,2$.
+To copy the left operand omit the first AND at 1 and use AND at
+0 in the second tick.
+
+Move one operand to the end, copy into a blank, move the other
+original next to the copy and apply NAND. With fresh registers
+this compiles any finite Boolean circuit. For $X=A\oplus B$,
+carry $C$, the sum is $X\oplus C$ and carry out is
+$\N(\N(A,B),\N(X,C))$. The compiler uses nine NANDs per bit.
+The Lean file \code{Torsion.lean} checks finite algebra and
+Boolean identities. The continuous bounds are analytic.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Bits & Input pairs & Sites & Ticks & Days excluding setup\\
+\midrule
+1 & 4 & 53 & 440 & 11.33\\
+2 & 16 & 97 & 1088 & 28.03\\
+3 & 64 & 141 & 1944 & 50.08\\
+4 & 256 & 185 & 3008 & 77.49\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exhaustive Boolean site replays under the interval
+result. The four-bit schedule uses 139136 sensing writes, 370 kg
+of spheres and 36.8 m between end sites.
+
+\newpage
+\section{What could falsify the torsion construction?}
+
+\para{Computational controls}
+An independent integration of the seven sites uses the direct
+forces on all fourteen spheres. The potential gradient agrees
+with the resulting torques to within $10^{-22}$ N m in the
+sampled configurations. All 80 writes over 16 input choices
+have the correct sign. The smallest signed sample is
+$5.22$ microradians. The largest written error is below
+$.000039$ rad. Disabling intersite gravity while retaining the bias
+breaks 36 writes. Sensing for only one time unit breaks 16.
+
+A second method evaluates the analytic torque at the estimated
+midpoint and uses the exact damped response to a constant drive.
+The eight-tick exchange on 13 sites works for all four words with
+minimum sample above $.84B$. Halving the step twice gives
+a final change below $10^{-12}$ rad. These are numerical checks
+of the ideal equations. Replay \code{torsion.py} and
+\code{torsion\_check.py} under \code{experiments}.
+
+\para{A first experiment}
+Begin with a driven source and one suspended receiver.
+Westphal et al.\ [46] measured gravitational coupling using
+a torsion balance, modulated source, optical lever and shielding.
+The scale and protocol here require separate qualification.
+Use independent grounded vacuum enclosures on isolated bases.
+A 1 m silica fiber of shear modulus 31 GPa would require radius
+120 micrometres and carry about 458 MPa of static tensile stress
+for a 2.1 kg load. A captive enclosure and load testing are
+necessary. Measure damping, creep, lateral modes and tilt.
+
+The sense torque allowance is $9.26\cdot10^{-12}$ N m.
+The 300 K ideal angular RMS is $.0204$ microradian,
+below the $.247$ microradian sample allowance. Neither
+bounds stochastic tails over an entire computation.
+A $1$ microfarad voltage hold with 5.17 mV total drift over
+three phases permits leakage of only 1.55 pA. Verify the voltage
+and force curves while other actuators switch. At nominal write
+the spring stores .2 microjoule. A 100 pF electrode at 200 V
+stores 2 microjoules. The drive and detector supplies must
+be metered separately. One tick takes 37.1 minutes.
+
+Alternate the source signs blindly and vary the pitch. Expect
+approximately 12.3 microradians peak to peak. Repeat the same
+drives with matched axial mass symmetry and a mechanically
+fixed source. Survey moving hardware and distinguish mechanical,
+electrical and magnetic leakage. Reject operation outside the
+stated error budgets. Only after the force law passes should the
+test be extended to two live children. Verification of these
+tolerances and sustained operation in a laboratory remain open.
+
+\newpage
 \section*{Reproducing the calculations}
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
@@ -5592,5 +5922,7 @@ The Lean files \code{Conversion.lean} and \code{Pulse.lean} check 22 algebraic s
 [44] M. Visser. Some general bounds for 1-D scattering. \arx{quant-ph/9901030}, single-extremum bounds.
 
 [45] M. Aspelmeyer, T. J. Kippenberg and F. Marquardt. Cavity optomechanics. \arx{1303.0733}, Eqs.\ 5--9 and Sec.\ III A.
+
+[46] T. Westphal, H. Hepach, J. Pfaff and M. Aspelmeyer. Measurement of gravitational coupling between millimeter-sized masses. \arx{2009.09546}, Fig.\ 1 and Methods.
 }
 \end{document}

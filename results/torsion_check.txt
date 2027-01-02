@@ -1,0 +1,19 @@
+Potential derivative vs acceleration max discrepancy 5.687e-25 N m
+Time unit 46.368092 s. Preparation and six full stages 7789.8395 s. Bias 6.1737275e-06 rad.
+16 simultaneous words in a batch of separate seven-site systems
+Refinement max differences in sense, held and written angles (rad) 2.358e-17 0 1.11e-16
+All interactions, full sense
+sites      min signed sense(rad)   max held error(rad)   max written error(rad)   wrong signs
+0             5.217826107e-06        2.345989653e-08          3.878614628e-05            0
+-1,+1         5.678832517e-06        5.388798574e-09          3.826474698e-05            0
+-2,+2         5.690829824e-06        5.186413909e-09          3.626625013e-05            0
+Gravity off, retaining the same bias
+sites      min signed sense(rad)   max held error(rad)   max written error(rad)   wrong signs
+0            -6.173727494e-06           0.3999999989             0.3999999987            4
+-1,+1        -6.173916251e-06           0.3999999989             0.3999999987           12
+-2,+2        -6.173916251e-06           0.3999999989             0.3999999987           20
+All interactions, one time unit per sense
+sites      min signed sense(rad)   max held error(rad)   max written error(rad)   wrong signs
+0             6.746846461e-07          0.04161007529            0.04159108468            0
+-1,+1           -0.1471751399                    0.4             0.4000254626           12
+-2,+2            -0.147163555                    0.4             0.4000105604            4

@@ -101,6 +101,9 @@ jobs:
           docker run --rm --network none gravity-replay python3 experiments/resonance/resonator_gate.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/aperture_check.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/impulse.py
+          docker run --rm --network none gravity-replay python3 experiments/resonance/recoil_check.py
+          docker run --rm --network none gravity-replay python3 experiments/torsion.py
+          docker run --rm --network none gravity-replay python3 experiments/torsion_check.py
           docker run --rm --network none gravity-replay python3 experiments/resonance/parity_scatter.py
           docker run --rm --network none gravity-replay python3 experiments/relay/vector_bound.py
           docker run --rm --network none gravity-replay python3 experiments/relay/fork.py --refine

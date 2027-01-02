@@ -38,6 +38,9 @@ python3 experiments/resonance/clock_check.py
 python3 experiments/resonance/resonator_gate.py
 python3 experiments/resonance/aperture_check.py
 python3 experiments/resonance/impulse.py
+python3 experiments/resonance/recoil_check.py
+python3 experiments/torsion.py
+python3 experiments/torsion_check.py
 python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravity between the gates</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f1ea;color:#173841;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:3vw 18px}h1{font:normal clamp(36px,6vw,65px)/1.05 Georgia,serif;margin:12px 0;letter-spacing:-.04em}
+h2{font:normal 24px Georgia,serif;margin:0 0 14px}p{margin:.55em 0 1em}
+small{font-weight:650;color:#136c61;letter-spacing:.11em;text-transform:uppercase}section{padding:22px;border-radius:14px;background:white;border:1px solid #d6dbd7}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin:14px 0}
+label{display:block;margin:12px 0}button{background:white;font:inherit;color:inherit;padding:.38em .85em;border-radius:8px;border:1px solid #9fa89f;cursor:pointer}
+button[aria-pressed=true]{background:#105d55;color:white}#bits{display:flex;gap:5px}#bits button{flex:1}input{accent-color:#156157}input[type=range],svg{width:100%;display:block}output{float:right;font-variant-numeric:tabular-nums;font-weight:600}
+#frame,#clock{color:#11695c;font-weight:600}#clock{float:right}.line{display:flex;justify-content:space-between;padding:.48em 0;border-top:1px solid #dce2e0}
+.yes{color:#106355}.no{color:#a43d17}.small{font-size:.92rem}.labels{display:grid;grid-template-columns:repeat(7,1fr);font-variant-numeric:tabular-nums;text-align:center;font-size:14px}
+#track{margin:13px 0}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:680px){.grid{grid-template-columns:1fr}section{padding:14px}#clock{float:none;display:block}.labels{font-size:11px}#bits button{padding:.35em}.line{font-size:.92rem}}
+</style>
+<main>
+<small>Gravity Computer · Moving masses</small>
+<h1>Gravity between the gates</h1>
+<p>Each rotor carries two 1 kg spheres. A tiny gravitational twist moves a local light spot. The actuator uses that voltage to turn the same masses into a source for the next pair of gates.</p>
+<section>
+<div><span id="frame"></span><span id="clock"></span></div>
+<svg viewBox="0 0 700 154" aria-label="Seven moving torsion balances viewed from above" role="img" id="rig"></svg>
+<div class="labels" id="labels"></div>
+<input type="range" id="track" aria-label="Simulation time">
+<div class="controls"><button id="play">Play</button><button id="end">Final positions</button><span class="small">Rotor angles in degrees. Sensing motion is microscopic.</span></div>
+</section>
+<div class="grid">
+<section><h2>Set the four inputs</h2>
+<div id="bits"><button>A</button><button>B</button><button>U</button><button>V</button></div>
+<label><input type="checkbox" id="gravity" checked> Enable gravity between rotors</label>
+<label>Sensing time <output id="duration"></output><input id="wait" type="range" min="1" max="24" step=".5" value="24"></label>
+<button id="reset">Reset experiment</button>
+</section>
+<section><h2>Measurements at each write</h2>
+<div class="small">Sample in µrad &nbsp;→&nbsp; written state · expected sign check</div>
+<div id="readings" aria-live="polite"></div>
+</section></div>
+<p><strong>Try removing gravity.</strong> The local bias stays on. The input-dependent torques disappear. Then restore gravity and shorten the sensing time to see how an old position can survive into the next reading.</p>
+<p class="small">All pairs interact in this ideal Newtonian model. A powered optical sensor and electrostatic actuator at each site supply gain. External clocks set the schedule. The model omits hardware leakage, vibration and random noise. This is a proposed hybrid experiment.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('#bits button')],names=['A','B','U','V'];
+let bits=[1,1,1,0],frames=[],timer;
+const E=6.67430e-11/.2/1e-5,B=.185*E,unit=Math.sqrt(.0215/1e-5),L=.2,dt=.5;
+function torque(x){
+ const p=x.map(a=>.5*Math.sin(a)),q=x.map(a=>.5*Math.cos(a));
+ return x.map((a,i)=>{
+  let sum=0;
+  for(let j=0;j<7;j++)if(i!==j)for(let r of [-1,1])for(let s of [-1,1]){
+    const dx=j-i+s*p[j]-r*p[i],dy=s*q[j]-r*q[i];
+    sum+=r*(q[i]*dx-p[i]*dy)/(dx*dx+dy*dy)**1.5;
+  }
+  return E*sum;
+ })
+}
+function erf(x){
+ if(Math.abs(x)>3)return Math.sign(x);
+ let z=x,total=z;
+ for(let k=1;k<=42;k++){z*=-x*x/k;total+=z/(2*k+1)}
+ return total*2/Math.sqrt(Math.PI)
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function run(){
+ stop();frames=[];
+ const [a,b,u,v]=bits,wait=+el('wait').value,couple=el('gravity').checked;
+ buttons.forEach((b,i)=>{b.textContent=names[i]+' '+bits[i];b.setAttribute('aria-pressed',!!bits[i])});
+ el('duration').textContent=(unit*wait/60).toFixed(1)+' min';
+ const cmd=[1,u,a,.5,b,v,1].map(x=>L*(2*x-1));
+ let x=Array(7).fill(0),vel=x.slice();
+ function evolve(seconds,label,active){
+  function flow(y,h){
+   const f=couple?torque(y):Array(7).fill(0),t=Math.exp(-h),z=[],w=[];
+   x.forEach((r,i)=>{const target=cmd[i]+f[i],diff=r-target,g=h*(diff+vel[i]);z.push(target+t*(diff+g));w.push(t*(vel[i]-g))});
+   return [z,w]
+  }
+  for(let k=0;k<seconds/dt;k++){
+   const mid=flow(x,dt/2)[0];[x,vel]=flow(mid,dt);
+   frames.push({x,label,active});
+  }
+ }
+ evolve(24,'Prepare the inputs',[]);
+ const target=1-a*b,left=1-target*u,right=1-target*v;
+ const goals=[target,left,right,1-left,1-right],titles=['Parent','Left child','Right child','Left next','Right next'];
+ let out='',n=0;
+ [[3],[2,4],[1,5]].forEach((sites,index)=>{
+  let layer=['parent','children','next layer'][index];
+  sites.forEach(i=>cmd[i]=B);evolve(wait,'Sense · '+layer,sites);
+  let samples=sites.map(i=>x[i]);
+  sites.forEach(i=>cmd[i]=L*Math.tanh(500*erf(Math.SQRT2*1000*Math.tan(2*x[i]))));
+  evolve(24,'Write · '+layer,sites);
+  sites.forEach((i,j)=>{
+    const answer=+(x[i]>0),ok=answer===goals[n];
+    out+='<div class="line"><span>'+titles[n++]+'</span><span class="'+(ok?'yes':'no')+'">'+(samples[j]*1e6).toFixed(2)+' → '+answer+(ok?' ✓':' ✗')+'</span></div>';
+  })
+ });
+ el('readings').innerHTML=out;el('track').max=frames.length-1;el('track').value=frames.length-1;draw();
+}
+function draw(){
+ let i=+el('track').value,{x,label,active}=frames[i];
+ el('frame').textContent=label;el('clock').textContent=((i+1)*dt*unit/60).toFixed(1)+' simulated minutes';
+ let rig='<path d="M25 77 H675" stroke="#abc5bd" stroke-dasharray="4 4"/>';
+ x.forEach((a,j)=>{
+  let color=active.includes(j)?'#ad4b23':'#11695c';
+  rig+='<g transform="translate('+(50+j*100)+' 77) rotate('+(a*180/Math.PI)+')"><path d="M0 -50V50" stroke="'+color+'" stroke-width="5"/><circle r="6" fill="#163944"/><circle cy="-50" r="12" fill="'+color+'"/><circle cy="50" r="12" fill="'+color+'"/></g>';
+ });
+ el('rig').innerHTML=rig;
+ el('labels').innerHTML=x.map(a=>'<span>'+(a*180/Math.PI).toFixed(1)+'°</span>').join('');
+}
+buttons.forEach((b,i)=>b.onclick=()=>{bits[i]^=1;run()});
+el('play').onclick=()=>{if(timer)return stop();if(+el('track').value===frames.length-1)el('track').value=0;el('play').textContent='Pause';timer=setInterval(()=>{el('track').value=+el('track').value+1;draw();if(+el('track').value>=frames.length-1)stop()},32)};
+el('end').onclick=()=>{stop();el('track').value=frames.length-1;draw()};
+el('track').oninput=()=>{stop();draw()};
+el('gravity').onchange=el('wait').oninput=run;
+el('reset').onclick=()=>{bits=[1,1,1,0];el('gravity').checked=true;el('wait').value=24;run()};run()
+</script>
+</html>
