@@ -515,6 +515,8 @@ The four inputs are 0, 1, 1, 0. We have deliberately weakened the first pulse an
 
 ### Run the research SDK
 
+Start with the [installed package](SDK.md). The same three calculations work from Python or a terminal. In the [example record](results/sdk.txt), 5 + 3 produces 1000 in binary. The reversible trace contains 53 gates and recovers 42 launched pulses. The optical control gives a target of 7.821 when limited too early. The prescribed packet has overlap magnitude 0.999820, falling to 0.233596 over a longer flight. These are three different measurements. Only the first executes an arithmetic circuit.
+
 Use Python 3.10 or later. The following examples run from this checkout with the standard library. Install the package for other projects with `python3 -m pip install .`. For the spectral relay, install NumPy as well with `python3 -m pip install '.[relay]'`.
 
 ~~~bash
@@ -526,6 +528,7 @@ python3 -m examples.screen
 
 | API | What you can test |
 |---|---|
+| [gravity_computer](SDK.md) | Audit an integer sum, exchange detector paths or measure a finite wave in SI units |
 | [gravity_computer.relay](docs/RelayTest.md) | Integrate a normal mask and propagate sampled spectra to two children using NumPy |
 | [gravity_computer.vertex](docs/Resonance.md) | Apply the normalized two-helicity tensor to four complex incident fields |
 | [gravity_computer.arms](docs/Arms.md) | Compile a NAND step and test per-path amplitude and phase errors |
@@ -615,7 +618,7 @@ Set `NVCC` and `ARCH` if your compiler path or target differs from the defaults.
 | [Torsion.lean](formal/Torsion.lean) | 9 | Moving masses and propagation bounds |
 | [Optical.lean](formal/analysis/Optical.lean) | 29 | Real trajectories, first variations, finite differences and shared rotation |
 
-The standard-library suite checks 544 statements across 48 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **573** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 209 unit tests run in the CPU suite.
+The standard-library suite checks 544 statements across 48 files. The [Mathlib package](docs/Proof.md) checks 29 more, for **573** in total. Every local theorem has an axiom report. There are no admitted proofs or custom axioms. The external three-body approximation is an explicit premise. The mixed Einstein calculation, Fourier estimates, interval programs, numerical evolutions and physical realization are outside these proofs. All 217 unit tests run in the CPU suite.
 
 To rebuild the paper with a full TeX Live installation, run `python3 tools/publication.py --build` from the repository root. The [source](paper/GravityComputer.tex) uses four external figures. Rebuild them from the archived data with Matplotlib using the [pump plot](tools/critical_plot.py), the [causal plot](tools/adaptive_plot.py), the [delayed-pump plot](tools/delay_plot.py) and the [optical switch plot](tools/switch_plot.py).
 

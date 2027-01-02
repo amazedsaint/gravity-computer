@@ -149,6 +149,9 @@ def evidence():
     # The standalone records and the CPU replay must describe the same controls.
     replay = (ROOT/'results/verification.txt').read_text()
     checks = {'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
+              'sdk':[r'^SDK sum 1000 53 42 0\.0$',r'^SDK balance limited 7\.821 ',
+                     r'^SDK wave nominal 0\.999820 0\.678880 0\.679592 True$',
+                     r'^SDK wave far 0\.233596 0\.158612 0\.158779 False$'],
               'packet_link':[r'^energy coefficient J at scale 1e-21 1\.3025052e\+15',
                              r'^far control: child magnitude < 0\.353$',
                              r'^small 96 .* 0\.505117507 ',r'^short 96 .* 0\.816277886 '],
@@ -215,6 +218,13 @@ def evidence():
         require(re.search(r'^pair gain drift 0\.001 signed h lower 10\.855',source,re.M)
                 and all('10.85' in page for page in (paper,swap)),
                 'Review retention under detector gain drift.')
+    sdk = (ROOT/'SDK.md').read_text()
+    for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
+        require(value in sdk and value in paper, f'Review the SDK example for {value}.')
+    for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
+                 'gravity-computer wave --length-m 1e13'):
+        require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
+                f'Review the installed command {term}.')
     print('Checked the carry records and selected mechanical and wave controls.')
 
 

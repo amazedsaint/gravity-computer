@@ -4,6 +4,8 @@ Put a parent between two receivers. Each receiver also has an input of its own. 
 
 The [moving balances](Yaw.md) get through the five writes in a powered model. Establishing the force in a real instrument is the immediate experimental question. The [radiation models](Detuning.md) test what a finite gravitational pump would have to supply. They have yet to deliver the full set of signals to two independently loaded gates. This page follows the dependencies from each claim to a test that could invalidate it.
 
+The [installed SDK](../SDK.md) exposes independent checks of reversible bookkeeping, optical readout and wave reception. Its command line reports a failed signal test as data. Inspect the measured quantities as well as the exit status.
+
 ## Experiments that can change the conclusion
 
 | Decision | Observable | What would count against the design? |
