@@ -36,7 +36,7 @@
 \href{mailto:amazedsaint@gmail.com}{amazedsaint@gmail.com}\\[2pt]
 \href{\repo}{Code, proofs and reproducibility record}\quad $\cdot$\quad Research paper\quad $\cdot$\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\end{center}
 \begin{abstract}
-Can one source drive two gates that become the same kind of source? We give a conditional hybrid construction. Torsion balances add the gravitational torques of neighboring masses. Local optical sensing and electrostatic gain turn the same masses into restored sources. A deterministic error interval includes all other rotors. A fixed program exchanges and adds bits. Numerical tests exercise a parent, two loaded children and their successors. Alternating electrical charges can reproduce every logical output in the model. A hidden mass exchange provides a proposed attribution test. For a separate radiative architecture, vacuum scattering yields two recurring carrier terms and a near-forward phase response. Folded paths give an optical NAND reading in linearized gravity. A sharp angular sampling bound controls the first-order free radar disturbance. Large individual shifts and energy requirements obstruct the receiver. Autonomous gravitational amplification and radiation-only reuse remain open.
+Can one source drive two gates that become the same kind of source? We give a conditional hybrid construction. Torsion balances add the gravitational torques of neighboring masses. Local optical sensing and electrostatic gain turn the same masses into restored sources. A deterministic error interval includes all other rotors. A fixed program exchanges and adds bits. Nine simulated wheels with identical outer shells produce two copies each of sum and carry. Alternating electrical charges can reproduce every logical output in the model. A hidden mass exchange provides a proposed attribution test. For a separate radiative architecture, vacuum scattering yields two recurring carrier terms and a near-forward phase response. Folded paths give an optical NAND reading in linearized gravity. A sharp angular sampling bound controls the first-order free radar disturbance. A twelvefold source protects individual free arms under tight symmetry assumptions and extraordinary energy requirements. Autonomous gravitational amplification and radiation-only reuse remain open.
 \end{abstract}
 
 \section{What must travel between two gates?}
@@ -6011,16 +6011,396 @@ gravity near concentrated sources, elastic response and
 physical combination before saturation remain unresolved.
 
 \newpage
+\section{Two stored values with one exterior}
+
+A mass distribution can change its attraction at a nearby
+receiver without changing its center of mass or its inertia
+tensor. Put eight identical outer shells on a horizontal
+wheel. Alternate heavy and light cores. A rotation by one
+shell spacing permutes the external positions but exchanges
+the locations of the two kinds of core. This suggests a way
+to test force attribution while doing useful work.
+
+\para{Geometry}
+Use pitch $d=.25$ m, radius $a=.10$ m and eight tip centers
+$a(\sin u,\cos u)$ with
+$u=\theta+j\pi/4$, $j=0,\ldots,7$. The gross tip masses are
+$m_j=.25+.20(-1)^j$ kg. The four equal members of each
+square have vanishing first and product moments and equal
+in-plane second moments. Include isotropic self inertias for
+spherical tips. Rotation about the vertical leaves the full
+inertia tensor invariant. Each spoke carries its own fixed
+payload during operation. Acceleration still produces a
+support reaction.
+
+Store true at $\theta=+\pi/8$ and false at $-\pi/8$.
+The minimum distance between centers on adjacent wheels is
+50 mm at any angles. For radii of 20 mm the exterior gap is
+at least 10 mm. Let $(x_i,y_i)$ be the receiver tip relative
+to its pivot and let $r_{ij}$ point from it to a sender tip.
+Sum the Newtonian torques
+\[
+ G m_i m_j
+ \frac{y_i r_{ij,x}-x_i r_{ij,y}}{|r_{ij}|^3}.
+\]
+Spherical symmetry permits the point-center law here. At
+receiver angle zero the positive nearest source gives
+$-97.23273$ pN m. Reflection flips the sign and inversion
+relates the two sides of the line. The pitch light time is
+.83 ns. The compactness of a .45 kg tip at 20 mm is
+$3.3\cdot10^{-26}$. The model is quasi-static.
+
+\para{Local conversion}
+Use $K=10^{-5}$ N m/rad, $I=.023$ kg m$^2$ and
+$B=97.23\ {\rm pN\,m}/K=9.723$ microradians.
+A sense phase with bias $B$ gives nominal signed drive
+$1-s-t$ in bias units for input signs $s,t$.
+At the end of sense sample the split detector
+$y=\mathrm{erf}(1000\sqrt2\tan(2\theta_{\rm sample}))$.
+Hold the voltage and set $z=\tanh(500y+\mathrm{offset})$.
+The local drive has capacitance slopes $\pm p$ with
+$p=100$ pF/rad, voltages $V_0(1\pm z)$ and torque
+$2pV_0^2 z$. Choose $V_0=\sqrt{K(\pi/8)/(2p)}=140.125$ V.
+This writes $(\pi/8)z$ in equivalent angle. Reverse the
+write leads for AND. Keep the sense bias positive in both
+operations. The maximum electrode voltage is 280.25 V.
+
+\newpage
+\section{An all-pairs torque bound}
+
+The first angular harmonic of the core pattern carrying
+data has order four. An absolutely convergent expansion
+makes the much smaller effects of remote wheels accessible
+without subtracting large computed forces.
+
+For separation $\ell d$, $\ell\ge1$, let $x,y$ be receiver
+and sender angles. With complex unit $\mathrm{i}$ and tip
+angles $u,v$, write
+\[
+ z=\frac{\mathrm{i}a}{\ell d}(e^{-\mathrm{i}u}-e^{-\mathrm{i}v}),
+ \qquad
+ |1-z|^{-1}=(1-z)^{-1/2}(1-\bar z)^{-1/2}.
+\]
+Here $|z|\le.8/\ell$. Average over both normalized tip
+distributions and multiply by $G(2\,{\rm kg})^2/(\ell d)$
+to obtain the negative of the pair potential energy. The
+clockwise torque is its derivative in $x$.
+
+Take powers $n,m$ in the two binomial series. Choose $i,j$
+sender factors from them. Put $k=n+m$, $s=i-j$,
+$r=n-m-s$. The normalized mass moment $M(h)$ equals
+one for multiples of eight, $4/5$ for other multiples of
+four and zero otherwise. The imaginary-unit factors and
+sender signs cancel on the surviving indices. Taking real
+parts gives $\cos(rx+sy)$ with coefficient in pN m
+\[
+ \frac{1067.888}{\ell(10\ell)^k}
+ \binom{2n}{n}\binom{2m}{m}\binom{n}{i}\binom{m}{j}
+ M(r)M(s).
+\]
+Use multipliers $|r|,r^2,|rs|$ to bound torque and its two
+derivatives. At $x=0$ omit $s=0$ for the torque. At
+$y=\pi/8$ and $x=0$ the sine needed for the exact signed
+calculation is zero or $\pm1$. One side beyond the first
+neighbor costs a factor at most $(1+2/k)2^{-k-1}$ relative
+to a degree $k>0$ term at one pitch.
+
+Before moment filtering, summing the central binomial
+convolution uses $(1-z)^{-1/2}(1-z)^{-1/2}=(1-z)^{-1}$.
+Allow both choices of tip in each factor and at most two
+derivatives. The bound $1068 k^2(.8)^k$ proves convergence
+and gives a tail from $h=121$ of at most
+\[
+ 1068(.8)^h(5h^2+40h+180)<.000157 .
+\]
+Rational sums through degree 120 bound total absolute torque
+by 532 pN m and its receiver derivative by 2950 pN m/rad.
+The nearest sender derivative is below 932 pN m/rad.
+All remote sites at zero receiver angle contribute less
+than .27 pN m in absolute sum. This estimate does not require
+the distant wheels to be at rest.
+
+\newpage
+\section{A reusable interval for the eight-tip wheel}
+
+Measure time in $\sqrt{I/K}=47.9583$ seconds. The equation
+is $\theta''+2\zeta\theta'+\theta=c+\tau/K+\eta$ with
+command $c$, gravitational torque $\tau$ and equivalent
+angular disturbance $\eta$. Start from rest at zero.
+Prepare, sense or write for 34 units each. Only nonadjacent
+sites sense simultaneously. Hold both neighbors through the
+entire sense phase. The commanded levels are maintained until
+another instruction. Assume fixed damping ratios in $[.96,1.04]$
+which may differ across sites.
+
+Use the absolute impulse mass $M=1.00005$ as an upper bound
+and the absolute tail cap
+$F(t)=(1+.75t)\exp(-.75t)/.75^2$.
+The signed impulse integral is one. Use pN m units so that
+$K=10^7$ and $b=KB=97.23$. Allow $.15b$ of additional
+sense torque, $.04B$ of sample error, absolute differential
+offset at most .1 and .00025 rad of equivalent write and
+hold disturbance. Assume input positions within .001 rad
+of target. The total drive is below .394 rad and the angle
+after 17 units of sensing has magnitude at most
+\[
+ .394F(17)+M(532+1.15b)/K<.0001 .
+\]
+For the most recent 17 units the two inputs and calibration
+cost at most $2(.932+.003)$ pN m. Include remote and
+receiver errors of .27 and .295 pN m. For older history use
+$H=(532+4b)F(17)+.4KF(34)$, comparing with a nominal
+constant extended over the whole past. The signed sample
+in bias units is at least
+\[
+ 1-[M(1.87+.27+.295+.15b)+H]/b-.04>.784 .
+\]
+Even at $.77B$ the signed argument of the differential
+pair exceeds 11, using the cubic lower bound on the error
+function. Its saturation deficit in angle is below $10^{-8}$.
+The written angular error is at most
+\[
+ M(.00025001+532/K)+.8F(34)<.00031 .
+\]
+This is inside the input tolerance and holds during retention
+under the same assumptions. Noncolliding smooth forces give
+unique mechanical continuation between commands.
+
+The estimate covers any finite legal program in this model.
+The clock and electrode polarity are supplied independently
+of data. No argument here bounds unmeasured noise or arbitrary
+hold times. The Lean file \code{Balanced.lean} verifies algebraic
+identities, the tail recurrence and the Boolean schedule.
+The convergent series and time-domain estimates are analytic
+with rational checks on their constants.
+
+\newpage
+\section{Two copies each of sum and carry}
+
+Place nine wheels at indices $-4$ through $4$. Prepare
+$A,B$ at $-1,1$ with all other sites true. Unlisted sites
+hold their commands. Every gate uses its two nearest neighbors.
+\begin{center}
+\begin{tabular}{crrl}
+\toprule
+Tick & AND & NAND & Writes in site order\\
+\midrule
+1 & $-2,2$ & 0 & $A,P,B$\\
+2 & $-3,3$ & $-1,1$ & $A,U,V,B$\\
+3 & & $-2,0,2$ & $P,X,P$\\
+4 & $-1,1$ & $-3,3$ & $C,X,X,C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $P=\N(A,B)$, $U=\N(A,P)$, $V=\N(P,B)$,
+$X=\N(U,V)$ and $C=AB$. At tick three $AU=VB=C$.
+At tick four $PX=X$ and $\N(1,P)=C$. Thus both sum
+receivers load the central wheel. Two separate paths supply
+carry. A seven-wheel experiment also varies both companion
+bits independently on the children of a parent NAND.
+
+The direct integrator sums accelerations on 72 or 56 spheres
+with rigid constraints. An independent site-pair solver
+propagates damped motion with frozen midpoint gravity at
+steps 1, .5 and .25. Both give all correct signs. The
+maximum written error at critical damping is below .000022 rad.
+Alternating damping ratios .96 and 1.04 also pass.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Test & Writes & No gravity & Equal tips & Two-unit phases\\
+\midrule
+Half-adder & 56 & 25 & 25 & 29\\
+Independent fork & 80 & 36 & 36 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three columns are wrong writes in the controls.
+The outputs represent logical bits by their physical angles.
+The observed signs are used only for checking.
+
+\para{Energy and time}
+For each constant command add $Kc\Delta\theta$ to the net
+actuator work. Integrate $2K\zeta(\theta')^2$ in mechanical
+time for heat. The difference equals the change in spring,
+kinetic and mutual gravitational energy. The numerical
+residual is below $1.4\cdot10^{-16}$ J for the half-adder.
+Preparation and four ticks require about 35.47 microjoules of
+mechanical work with 28.53 dissipated and 6.94 retained.
+At 10 microwatts per probe the nine optical inputs alone
+consume 1.32 J in 4.08 hours. The payload is 18 kg on a
+two-metre span. Electrical losses and reset require separate
+accounting. The powered local write provides the gain.
+The output pair does not distinguish 01 from 10. Recovering
+that information from the surroundings remains open.
+
+\newpage
+\section{A calibration with three independent reversals}
+
+A wheel with a symmetric exterior offers a more selective
+test than changing commanded angles alone. Reverse the source
+angle and independently exchange the heavy and light squares
+on source and receiver. Hold the receiver at zero. Define
+$u,v$ as the two mass contrast signs and $d$ as the source
+angle sign. Average the measured torque times $uvd$ over
+all eight choices. This extracts the term odd in all three
+variables. The product term in the two contrasts is small
+at long range. It needs at least four powers of each radius
+in the binomial expansion, hence at least nine inverse powers
+of pitch including the potential prefactor.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Pitch in cm & Nominal torque in pN m & Triple reversal in pN m\\
+\midrule
+25 & $-97.23273$ & $-72.06873$\\
+26 & $-63.80882$ & $-48.78692$\\
+30 & $-14.23419$ & $-12.03992$\\
+40 & $-.84837$ & $-.80188$\\
+50 & $-.10522$ & $-.10280$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 25 cm equal source masses give a null at both ideal
+endpoints but $-42.41$ pN m at .2 rad in transit.
+Use settled plateaus and sham exchanges. A one percent
+error goal gives .721 pN m for all correlated systematics.
+An odd capacitance slope of .0184 fF/rad at 280 V exhausts
+that allowance. In the unshielded monopole model, alternating
+charges proportional to the $.20$ kg mass deviation on each
+tip can imitate the entire triple reversal with 17.24 pC
+and opposite proportionality signs on the two wheels.
+
+Use independent grounded enclosures, charge challenges,
+surveyed masses, fixed source controls and direct measurements
+of tilt and spoke deflection. A 20 mm radius shell with a
+1 mm aluminum wall weighs about 13 g. A 437 g tungsten core
+has radius about 17.6 mm. A calibration exchange changes a
+spoke load by 3.92 N, demanding roughly 392 kN/m stiffness
+to hold its static shift to 10 micrometres. The one microfarad
+voltage hold must leak less than about 1.06 pA if given the
+whole 5.17 mV budget for 4892 seconds. The design requires
+a rated enclosure and high-voltage safety qualification.
+The numerical experiment does not establish any of these
+tolerances in hardware.
+
+\newpage
+\section{Shape the source before the free arms respond}
+
+A large shift in a single arm can invalidate a linear optical
+average. Divide a fixed emission among twelve rotated copies
+instead. Inside a hollow source the angular field largely
+cancels at each mirror. Outside it the dominant radial
+dependence survives.
+
+Use the conserved decay with $D=850$ m and $Z=10$ m.
+Release at $-D+s$ with $|s|\le .0001$ m. Set the angular
+phase scale $kA=.252127192142$ at 1064 nm, giving
+$E=1.29181\cdot10^{36}$ J per direction and unit.
+The total across copies is fixed. At count 2.1 the two beams
+cost $5.43\cdot10^{36}$ J. Each travels 1.7 km to its target.
+A full-width release gives about $3.87\cdot10^{48}$ W per
+unit. The gross compactness on the inner radius is below
+$3.2\cdot10^{-7}$ even at count 2.1. This cannot exclude
+collapse or nonlinear errors near concentrated beams.
+
+Use radii $.29\le\rho\le.31$ m. Match equal antipodal
+elements at the same radius and time. Require the probability
+measure on radius and azimuth integrated over time to differ
+from a twelvefold symmetric one by at most $\eta=10^{-7}$
+in total absolute signed mass. This convention charges twice
+a fraction moved to a disjoint location.
+
+\para{Four read windows}
+Use $L=.01$ m, $T=14+\lambda c/(2\pi\cdot50000)$ in metres
+with $\lambda$ within .06 of 1, 2, 3 or 4. These paths avoid
+partial fronts. Put $t=T+Z-L-s<3900$, $a=840$ m,
+$g=AL/X_0<.121$ m. Per $g$ an opposed pair gives kick
+\[
+ (t/L^2)\sum_{n\ge1}(L/\rho)^{2n}\cos(2n\alpha)
+\]
+at relative azimuth $\alpha$. Rotations by $\pi/6$ leave
+only multiples of twelve in angular frequency. Use the
+common time coefficient $T+Z-L$ for the integrated profile.
+Bound the remaining shift by the absolute series for a pair.
+The kick per $g$ is at most
+\[
+ 10^4\left[\frac{3900}{29^{12}-1}
+ +\frac{3900\eta+.0001}{840}\right]<.005834\ {\rm m}^{-1}.
+\]
+The timing term allows the individual opposed pairs to
+have different release times within the prescribed interval.
+
+\newpage
+\section{A simultaneous disturbance and phase budget}
+
+For the smooth free range use the axial expression per $g$
+\[
+ \frac{t(t+2a)}{4a^3}
+ +\sum_{b=860,2540}\frac{(x_b-1)^2(x_b+1)}{8b(x_b+2)},
+ \qquad x_b=(t-860)/b .
+\]
+Include only $x_b\ge1$. This increases to less than .009946
+per metre at $t=3900$. Put $h=.32$ m. The emission error
+is at most $(32\cdot13+1)h^2/a^3$ from $|p|/L\le32$
+and $|f'|<13/a^3$. For an active recoil leg put $W=t-860$.
+Differentiating the moving lower limit as well as the
+integrand in $C$ gives
+\[
+ |\partial_{d^2} C|\le
+ \frac{|k_{\rm leg}|(1+\beta^2)}{4b^3}
+ (1/2+2W/b+3W^2/(4b^2))\le11|k_{\rm leg}|/b^3 .
+\]
+Here $W/b<4$ and both retarded distances are at least $b$.
+The ray and clock inverse distances change by at most
+$h^2/(2b^3)+L/b^2$ from their axial midpoint. Multiply
+the mirror derivative by $32h^2$ and sum both corrections
+over absolute recoil weights totaling eight. The full smooth
+error is below $10^{-6}$ per metre. The absolute disturbance
+through 2.1 units is below
+$2.1(.121)(.009946+.000001+.005834)<.0041$ in each arm.
+
+\para{Folded rays outside the source}
+Choose impact radii $1,1.574914915,4$ m with return time 14.
+The pencil delay span lies in $(16.61379785,16.61379787)$.
+The middle and outer phases relative to the first are within
+$10^{-8}$ rad of $2\pi/3,4\pi/3$ per unit. For $r=.31$
+the exterior expansions of log distance and its radial
+derivative have angular error bounded in metre units by
+$S=r^{12}/(1-r^{12})+\eta r/(1-r)$.
+Their delay cost is at most $24S+.0001/(1-r)$.
+The changes in $p,R$ are at most $r$ and the change in
+$w^2-R^2$ is below 523. Add the smooth bound
+\[
+ r/1680+4r/1680^2+4r/840^2+
+ (42000r+841\cdot523)/(4\cdot840^3)+
+ 3\cdot841\cdot42000r/(4\cdot840^4).
+\]
+Total delay error below .0007 gives phase error below .0004
+rad through 2.1 units. Within .1 of a nominal count the
+ideal Fourier combiner loses less than .030 power fraction
+to wrong ports. At lag 4.06, moving one part per million to
+an aligned pair gives .01347 detuning units, above budget.
+This calculation assumes free mirrors and ideal coherent
+rays. Finite elastic response, optical backreaction, source
+generation and gravitational reuse remain open.
+
+\newpage
 \section*{Reproducing the calculations}
+\begingroup\small
 All scripts are available in the \href{\repo}{public repository}. The basic circuit examples use the Python standard library. The spectral relay requires NumPy. The full checks also use SciPy. From the repository root, build the verification image and run the CPU suite offline.
 \begin{verbatim}
 docker build -t gravity-replay .
 docker run --rm --network none gravity-replay
 \end{verbatim}
-For the force controls and the free radar calculation, run
+For the force controls, half-adder and individual free arms, run
 \begin{verbatim}
 python3 experiments/controls.py
 python3 experiments/radar.py
+python3 experiments/balance_bounds.py
+python3 experiments/balanced.py
+python3 experiments/bundle.py
 \end{verbatim}
 The suite checks the saved readings, runs the proof audit and recomputes the quadratic response. For the interval calculation on x86-64 with SSE4.1, run
 \begin{verbatim}
@@ -6054,6 +6434,7 @@ assert max(abs(left-1), abs(right-1)) < .1
 For measured fields, \code{gravity\_computer.diagnostics.screen\_waveforms} takes two collections of four real vectors, a common template and the launch amplitude. Use a common frame and include the square roots of the quadrature weights. It reports the directional test and worst full relative discrepancy without fitting signs, offsets or delays.
 
 \newpage
+\endgroup
 \section*{Reproducing the robustness and switch results}
 Use a complete checkout containing \code{formal/Parametric.lean} and \code{results/port\_modes.json}. From the repository root, run
 \begin{verbatim}

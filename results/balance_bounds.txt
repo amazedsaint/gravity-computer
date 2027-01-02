@@ -1,0 +1,7 @@
+Near absolute, receiver derivative, sender derivative, minus signed endpoint
+262.943927054 1461.741834419 931.325703406 97.232730548
+One side beyond nearest, same first three, then zero-receiver bound
+2.628441293 10.552060584 0.543505680 0.134320857
+Each truncation error at most 0.0001569659
+Residual at phase midpoint (rad), signed sample / B lower, write error upper (rad)
+0.0000923372 0.7842592453 0.0003032255

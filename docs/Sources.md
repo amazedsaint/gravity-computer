@@ -10,6 +10,8 @@ The [December 31, 2026 entry](https://github.com/openai/math/blob/a2bbc6fd79ca59
 
 The [force attribution analysis](Controls.md) uses a spherical unscreened Coulomb law as a deliberately adverse control. In the primary experiment the team grounded the source, discharged the test mass, shielded the drive and tested magnetic effects. Their observations motivate separate nuisance measurements for a mass exchange. The [free radar analysis](Radar.md) starts from the conserved stress and linearized metric in the [emission calculation](Emission.md). Its angular bound follows from a finite Blaschke product, orthogonality on the circle and Cauchy–Schwarz. The proof is included in full.
 
+The [balanced half-adder](Balanced.md) uses the spherical force law and computes all tip pairs. The angular coefficient bound follows by expanding the Newtonian potential in its convergent binomial series. The [rotated radiation source](Bundle.md) uses the conserved decay stress, retarded metric and free geodesics of the [emitter](Emission.md). These derivations specify their own mass, timing and readout assumptions. Neither design has been experimentally validated.
+
 ## Which operation is being tested?
 
 | Setting | Information carrier and operation | What the result allows |

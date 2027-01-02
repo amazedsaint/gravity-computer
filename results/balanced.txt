@@ -1,0 +1,41 @@
+Mechanical unit (s), tick (min), preparation and four ticks (h) 47.958315 54.352757 4.076457
+Pitch, nominal and triple-odd torque (pN m) 0.25 -97.23273055 -72.06872880
+Pitch, nominal and triple-odd torque (pN m) 0.26 -63.80882420 -48.78692042
+Pitch, nominal and triple-odd torque (pN m) 0.3 -14.23418871 -12.03992075
+Pitch, nominal and triple-odd torque (pN m) 0.4 -0.84837053 -0.80187995
+Pitch, nominal and triple-odd torque (pN m) 0.5 -0.10522178 -0.10279514
+Equal source tips at angle, pN m 0.20000000 -42.41359685
+Equal source tips at angle, pN m 0.39269908 -0.00000000
+Loaded half adder 56 writes
+Model, minimum signed sample / B, maximum write error rad, wrong writes
+DOP853 0.99884131 2.19145904e-05 0
+Maximum energy residual J 1.366e-16
+Inputs, last four angles (C S S C), actuator work, heat, energy increase (uJ)
+00 -0.39267736 -0.39268240 -0.39268240 -0.39267736 35.467102 28.527579 6.939524
+01 -0.39267736 0.39268764 0.39268764 -0.39267736 35.467211 28.527535 6.939677
+10 -0.39267736 0.39268764 0.39268764 -0.39267736 35.467211 28.527535 6.939677
+11 0.39268259 -0.39268764 -0.39268764 0.39268259 35.467237 28.527408 6.939829
+Midpoint 1.0 0.99884131 2.19145904e-05 0
+Max difference from DOP853 in sample and write (rad) 8.098e-18 8.882e-16
+Midpoint 0.5 0.99884131 2.19145904e-05 0
+Max difference from DOP853 in sample and write (rad) 4.284e-18 8.327e-16
+Midpoint 0.25 0.99884131 2.19145904e-05 0
+Max difference from DOP853 in sample and write (rad) 3.346e-18 8.882e-16
+Alternating damping 0.99884063 2.19145969e-05 0
+No gravity -1.00000000 0.785398163 25
+Equal tips -1.00002221 0.785398163 25
+Brief wait -16294.53802582 0.661751462 29
+Fork with independent companions 80 writes
+Model, minimum signed sample / B, maximum write error rad, wrong writes
+DOP853 0.99776937 2.19049843e-05 0
+Maximum energy residual J 6.993e-17
+Midpoint 1.0 0.99776937 2.19049843e-05 0
+Max difference from DOP853 in sample and write (rad) 7.918e-18 1.166e-15
+Midpoint 0.5 0.99776937 2.19049843e-05 0
+Max difference from DOP853 in sample and write (rad) 3.888e-18 1.166e-15
+Midpoint 0.25 0.99776937 2.19049843e-05 0
+Max difference from DOP853 in sample and write (rad) 2.878e-18 1.166e-15
+Alternating damping 0.99776936 2.19049843e-05 0
+No gravity -1.00000000 0.785398163 36
+Equal tips -1.00002221 0.785398163 36
+Brief wait -16393.76748605 0.661902868 20

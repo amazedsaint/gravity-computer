@@ -96,6 +96,10 @@ This proves the matching lower bound. Continuous narrow opposed arcs can approxi
 
 The rational checks use 0.120 ≤ g ≤ 0.121 and 978 ≤ w−a ≤ 979. Seven arms give an upper bound of 0.004546 at one unit. Six cannot suffice. For any total energy between zero and 2.1 units, eight suffice with an upper bound of 0.000859. Seven fail at the upper end even with the best positive weights. These are exact counts for this criterion. [Lean](../formal/Attribution.lean) checks cleared finite identities and arithmetic comparisons. The angular and physical proofs are analytic.
 
+## Protecting one arm at a time
+
+The [rotated source calculation](Bundle.md) distributes a fixed total energy on a wider annulus and enforces angular symmetry before light reaches the receiver. It bounds the first-order response of each free arm over four designated windows while retaining a phase signal at larger impact parameters. The source profile and timing are external requirements.
+
 ## Why a passing average is insufficient
 
 The seven individual readings include +78,415 and −63,437 detuning units. Moving 10⁻⁸ of the total weight from arm 3 to arm 0 raises the mean from 0.00451 to 0.00593. Even one unit would correspond to about 0.278 mm of first-order motion on a 10 mm baseline in the most exposed arm. A nonlinear cavity driven this far cannot be assumed to average linearly. Localization of the source can also violate weak-field or material limits near the beams. A point pair serves as a limiting test of the linear kernel.

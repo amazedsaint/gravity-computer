@@ -8,6 +8,18 @@ python3 -m examples.add 5 3
 
 Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks the circuit under its specified interaction rule. Whether gravity supplies that interaction is a separate question.
 
+## Balanced sources
+
+Install NumPy and SciPy. The [eight-tip balance](Balanced.md) has a [rational torque certificate](../results/balance_bounds.txt) and [two mechanical integrations](../results/balanced.txt). The [radiation experiment](Bundle.md) includes [free-arm and port controls](../results/bundle.txt). The [interactive half-adder](../examples/balanced.html) runs offline.
+
+~~~sh
+python3 experiments/balance_bounds.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/balanced.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/bundle.py
+python3 -m unittest discover -s tests -p test_balanced.py
+lean formal/Balanced.lean
+~~~
+
 ## Force attribution and free optical arms
 
 With NumPy and SciPy installed, compare [charge and gravity](../results/controls.txt) using direct accelerations and the midpoint solver. Reproduce the [free-arm calculation](../results/radar.txt) with independent mirror and path quadratures. The [offline experiment](../examples/controls.html) evaluates the hidden mass exchange and angular cancellation. The [mechanical](Controls.md) and [radiative](Radar.md) derivations specify the hypotheses.
@@ -176,7 +188,7 @@ python3 experiments/relay/two_modes.py
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 502 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 508 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

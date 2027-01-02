@@ -78,6 +78,10 @@ Record the calibrated signed torque yᵢ at equal intervals and report H = Σ w�
 
 A nuisance λs d enters H with coefficient one. A synthetic leak of −76.49932 pN m with that pattern produces the entire nominal signal with no gravity. For example, a receiver at q★ in the unscreened model would need an oppositely signed source charge contrast of 0.8 q★ tracking the heavy pair. The [synthetic controls](../results/controls.txt) include this non-identifiability. Attribution requires independent constraints on such effects.
 
+## Keeping the load fixed during logic
+
+The [eight-tip design](Balanced.md) uses two concentric squares of shells at the same radius. Each arm holds its payload throughout operation. Stored signs are related by an exterior permutation. Reversing both source and receiver mass contrasts in a separate calibration isolates their product. Hardware can still transmit angle information through elastic, electrical or magnetic paths.
+
 ## Bench decision
 
 1. Use fixed grounded shells and a separate grounded shield. A 25 mm outer radius and 1 mm aluminum wall give about 20 g per shell. An ideal 0.88 kg tungsten sphere has radius about 22.2 mm. Reserve mass for centering and clamps, measure gross mass and centroid, and include mounts in the predicted torque. Use a restrained support and rated vacuum enclosure. These are preliminary dimensions. The [two-cell cost range](Torsion.md#first-laboratory-test) excludes custom interchange tooling.

@@ -6,6 +6,14 @@ A NAND gate returns 0 when both inputs are 1 and returns 1 otherwise. A computer
 
 [Start with one example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore all experiments](Research.md) · [Reproduce the results](docs/Reproduction.md)
 
+## Can moving masses add two bits?
+
+**Nine simulated balances produced two copies each of the sum and carry.** Each rotor carries eight identical outer shells with alternating heavy and light cores. Both stored values put the shells in the same places. Gravity transmits the data in this model. Local optical and electrical components supply the gain. The four input words required 56 writes. All passed in two mechanical solvers. Removing gravity or equalizing the masses caused 25 wrong writes in each case.
+
+[Explore the half-adder](examples/balanced.html) · [Derive the gate and audit the bench design](docs/Balanced.md) · [Read the mechanical energy ledger](results/balanced.txt)
+
+A [twelvefold radiation source](docs/Bundle.md) protects each modeled free arm individually while keeping three folded optical signals distinct. It requires extraordinary energy and tightly controlled symmetry. Neither experiment establishes an autonomous gravitational computer.
+
 ## How would we know that gravity carried the bit?
 
 An electrical imitation gets **all 80 writes right** in a seven-rotor simulation with gravity turned off. Opposite charges on adjacent sites can reproduce the same attraction. A laboratory test can move dense inserts inside fixed conducting shells to change gravity while keeping the exterior alike. At 20 cm pitch the predicted change isolated by the test is 7.65 µrad. The experiment has yet to be built.
