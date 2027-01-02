@@ -4,7 +4,7 @@ Can a small input direct enough of a strong auxiliary wave into two reusable NAN
 
 ![Expansion extrema around the isolated pump and half-width child projections in a separate receiver experiment](critical.svg)
 
-[Goal and decision rules](Critical.md) · [Source data](../results/critical.json) · [Audit](../results/critical_summary.txt) · [SDK](CriticalSDK.md) · [Paper](../paper/GravityComputer.pdf)
+[Goal and decision rules](Critical.md) · [Source data](../results/critical.json) · [Audit](../results/critical_summary.txt) · [SDK](CriticalSDK.md) · [Technical supplement](../paper/Supplement.pdf)
 
 ## Experiment 1. Does any child receive a stronger useful signal?
 

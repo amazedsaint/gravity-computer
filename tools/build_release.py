@@ -50,7 +50,7 @@ def build(out):
             '--wheel-dir',str(assets),'.')
         wheel, = assets.glob('*.whl')
         run('tools/check_wheel.py',str(wheel),'--numerical')
-        for rel in ('SDK.md','paper/GravityComputer.pdf','examples/window.html',
+        for rel in ('SDK.md','paper/GravityComputer.pdf','paper/Supplement.pdf','examples/window.html',
                     'examples/handoff.html','examples/carry.html','examples/shape.html','examples/budget.html','examples/diffraction.html',
                     'examples/crossings.html','examples/line.html','examples/mounts.html','examples/leveling.html',
                     'examples/suspension.html','examples/receiver.html','examples/head.html'):

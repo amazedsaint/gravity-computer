@@ -173,12 +173,6 @@
   "sha": "796fa4c0b82cf115e465a07ee89cafc9d8325253ade8685be7d9bee842629f52",
   "width": 141
  },
- "1e370565915e3dbcfb58": {
-  "alt": "E_(d)=2+∑_(j=1)^(d)(2/k)^(j)⟶2+(2)/(k−2)(k>2).",
-  "height": 78,
-  "sha": "74f23de24031d78e87e8ec4655f6fe71b8e3f66be38839604366016a37710d6a",
-  "width": 406
- },
  "1f5d03350ae42887e6c3": {
   "alt": "(∑p_(i)−∑p_(i)^(2))/s^(2)",
   "height": 23,
@@ -263,12 +257,6 @@
   "sha": "a1d778d2abf1820898d218edb86f69dbb32049284f1d555f30b488738fa0dddc",
   "width": 68
  },
- "2922c265b44bd0ad44ef": {
-  "alt": "ℓ=∫√((φ^(′))^(2)+e^(−2φ)(W^(′))^(2))dt.",
-  "height": 62,
-  "sha": "8e97f03de9ecfd1266d35ce64469f5e2840159ff63aa0357a91bd58ad4c7d537",
-  "width": 284
- },
  "2a388af12df9ac318d71": {
   "alt": "E_(6)(t)=∑_(|α|≤6)∫(∂_(x)^(α)Y)^(T)A^(0)(Y)∂_(x)^(α)Yd^(3)x.",
   "height": 73,
@@ -310,12 +298,6 @@
   "height": 166,
   "sha": "199ae0597f397ba69ec1b9bc81aacd64cc9b262552f3c5cabb150ebc3d32c106",
   "width": 415
- },
- "2df3cee4823a9e1bcb08": {
-  "alt": "o_(L)=o_(R)=(B)/(‖B‖),G=√(1−(2)/(kE))h.",
-  "height": 70,
-  "sha": "7d5dc04175f63331e525b57ae809f0adcaa5e57c0e02ba101bb0073660320fc6",
-  "width": 361
  },
  "2f904e97e75fae29a3f5": {
   "alt": "(2c_(m)a_(jq))/(m+q+2)(λ^(q+3)−λ^(1−m)ℓ^(m+q+2)).",
@@ -605,12 +587,6 @@
   "sha": "1e157437cfee77df14cb42920f458035eab62eb13e1dccc07960b8854062af30",
   "width": 482
  },
- "5e3d86924576e78d0fbb": {
-  "alt": "y=(ab−a−b−1)/(2).",
-  "height": 59,
-  "sha": "052dab2e69bac2b99a7c883dc4c6c60df3df0223011b40809778bfa4bde30287",
-  "width": 197
- },
  "5e90d7c6fe639ea872a2": {
   "alt": "a=ΔX,b=(Δ−a)Y,τ=t_(0)+(t_(1)−t_(0))Z.",
   "height": 38,
@@ -803,12 +779,6 @@
   "sha": "0cfbeb3fb5af668708b19e9ddf2c40dbdcd8d5927017c75b03e705339b7d7654",
   "width": 358
  },
- "7abd8cde52e88c0aeaa7": {
-  "alt": "TE_(strip)≥0.0108972E_(history)^(2).",
-  "height": 44,
-  "sha": "8a80fd94538ec77e83a205e267ae3ab9478d6e0222309a927b7f28cf7c968478",
-  "width": 262
- },
  "7b77c234559252b2b34e": {
   "alt": "G(n,H)_(kij)=(n_(i)H_(jk)+n_(j)H_(ik)−n_(k)H_(ij))/2,Γ^(i)=G(∇,h^(i))(i=L,R).",
   "height": 41,
@@ -850,12 +820,6 @@
   "height": 42,
   "sha": "646c730cafa9b28586c1f6ec0523b28c9cd4dc0aceb402f96cd3160bebe40502",
   "width": 260
- },
- "816266109382e8089799": {
-  "alt": "nα_(0)τ_(0)b_(0)a_(0)^(2)≤r∫_(U)|H|^(2)dV_(4).",
-  "height": 63,
-  "sha": "fba40c39116c969180498c3a2dfd642a04ccfc67657279e09b5fab5367aab44d",
-  "width": 253
  },
  "850c5c48ff1f6d447895": {
   "alt": "η≥(1−1/√(2))/(2)≈0.1464466094.",
@@ -1001,12 +965,6 @@
   "sha": "a161249dd0ca61e0e34698fd3ec7f963aa850f50152839625f454347f728b8b0",
   "width": 215
  },
- "978118301e8c08e63260": {
-  "alt": "|p|≤(I)/(N)(D_(3))/(k^(4)).",
-  "height": 59,
-  "sha": "e58687915eaff18ad97b8567fed3c18a9d74ace3bcb1fc4179998a8285744f0c",
-  "width": 140
- },
  "97bec347e2d04d25c930": {
   "alt": "(x,y,z,T−t)=(δX,y_(∗)+δY,√(δ)Z,δw),w≥0.",
   "height": 43,
@@ -1025,35 +983,17 @@
   "sha": "9d54b24d060b6216a0f7b1bd5b97f31aac08e7dc9631bc701b5e85b968982816",
   "width": 316
  },
- "9b19f2ad7c346106318f": {
-  "alt": "B_(0)=a_(1)^(2)b_(1)^(2),  /  B_(1)=a_(0)^(2)b_(0)^(2)+a_(0)^(2)b_(1)^(2)+a_(1)^(2)b_(0)^(2).",
-  "height": 73,
-  "sha": "fcef874ee7b9250850b32508d75e604dda91f2d81c60fef71cdbb1c8c18af676",
-  "width": 238
- },
  "9b71698919cd052d0fb9": {
   "alt": "p=P−P^(¯)",
   "height": 23,
   "sha": "84155293596de35c38c7a075d94346b96d02cb0fb01d1709fe75f6ab2d971902",
   "width": 79
  },
- "9be0d6372c1573f7df70": {
-  "alt": "s^(˙)=√(2/k)(B)/(‖B‖),  /  h^(˙)=−h(s⋅s^(˙))/(‖h‖^(2)).",
-  "height": 121,
-  "sha": "4ccf75b24b0f318fed86c9d691bc8a6108a6e5c8c1ca893f1d6b4f50f2251758",
-  "width": 167
- },
  "9ed55874f0117abb5091": {
   "alt": "|M−ε/2|≤εδ.",
   "height": 38,
   "sha": "fd097c9846d83c22129da270a16e0fea7ee0fa50582d400b6962c21c7c2df4b6",
   "width": 161
- },
- "9f03991af5da756a57c7": {
-  "alt": "(ℓ_(slot))/(B)≤(160)/(33k)≤(5)/(33)(k≥32).",
-  "height": 59,
-  "sha": "e67abe2c890f4214bbd1838993f045f7bfc743e4fd8924a50867a29ad65166e5",
-  "width": 302
  },
  "a04cb6f8b447c9a7a67f": {
   "alt": "Q_(D)=−E_(uv)/√(3),Q_(R)=−(E_(uz)+E_(vz))/√(6).",
@@ -1096,12 +1036,6 @@
   "height": 64,
   "sha": "909f8335fc9c4156cd608444d37f5b1f8ef1b40e102fd783e3709ad73c098f31",
   "width": 677
- },
- "a6ba19dde683921b0a58": {
-  "alt": "ab−a−b.",
-  "height": 34,
-  "sha": "8472eab4907c4bc64558572664f12dddf0de3d4e6923f3287989b30355b71a81",
-  "width": 119
  },
  "a8d9180c1ecfda498121": {
   "alt": "D=symcurl_(g)V,N=∫_(Ω)|D|^(2)dV_(g),J=∫_(Ω)|V|^(2)dV_(g),  /  p=(1)/(N)∫_(Ω)D:KdV_(g).",
@@ -1289,12 +1223,6 @@
   "sha": "a6cf1cc4568804bca9e84da2a6f497ba78da7194ad65d8683698c7bf8a21b593",
   "width": 398
  },
- "c69b3d397a4afa2cb85c": {
-  "alt": "lim_(ε→0^(+))(p_(10))/(ε)≥(λ^(4))/(25)(1−(e⋅z)^(2)).",
-  "height": 63,
-  "sha": "1d673a1bd8a00d4e90878f3f369be8a0926b51da3ab524377ca61ad9797d9ac3",
-  "width": 269
- },
  "c6b6413017b8fd00fbd2": {
   "alt": "H_(j)=2π∫_(I)h_(λ)(r)h_(1)^((j−1))(r+d)dr,2≤j≤6,  /  U=4(H_(4)/ρ^(3)−3H_(3)/ρ^(4)+3H_(2)/ρ^(5)),  /  Z=−H_(6)/ρ+2H_(5)/ρ^(2)−2H_(4)/ρ^(3)−3U/4,  /  (u_(t),z_(t))=(U,Z)/(λN),v_(t)=−u_(t)−z_(t).",
   "height": 156,
@@ -1433,12 +1361,6 @@
   "sha": "44b102605469c0801c0ce80972f101ebbd91dfc9e683ca08bce14f7f7e8dd77e",
   "width": 620
  },
- "dbe040dbc8f1230112b4": {
-  "alt": "E=‖G‖^(2)+(2)/(k),h=G√(1+(2)/(k‖G‖^(2))).",
-  "height": 78,
-  "sha": "82c34cf5c3768d9c25b0e67b49c357db6f5dfc7a8ee7c49dd3ddd14566a57a55",
-  "width": 377
- },
  "dc96ab081ce3d4612b76": {
   "alt": "∫|dF/dλ|^(2)dλ≥B^(2)/Δλ",
   "height": 62,
@@ -1565,12 +1487,6 @@
   "sha": "8f5d76e5ab337372521b1801df358fca39a02e34ed3db9e507d0f8e64655ee46",
   "width": 142
  },
- "eab62412b685451618b3": {
-  "alt": "P=ε(aT_(L)+bT_(R)),  /  γ=ψ^(4)I,K=ψ^(−2)P,  /  Δψ=−|P|^(2)ψ^(−7)/8,ψ→1.",
-  "height": 102,
-  "sha": "8adf6d19bd48da8c78af3206221c0ae1f534f75b76e7a3de417ccac493e7b7ca",
-  "width": 290
- },
  "eae45f6bb8b68d2a5545": {
   "alt": "S_(t)f=(q_(−)^(11)−q_(+)^(11))/(31680r),  /  C_(t)f=((r−t)q_(−)^(10)+(r+t)q_(+)^(10))/(1440r).",
   "height": 118,
@@ -1678,12 +1594,6 @@
   "height": 101,
   "sha": "fc2cdae8ca632931e3cbc9352615387b510b793d10b1d6cac7a14ab1e65dd777",
   "width": 364
- },
- "f9a73b99b6a671e9b976": {
-  "alt": "M=(p_(00)−p_(01)−p_(10)+p_(11))/(4).",
-  "height": 56,
-  "sha": "98bebb159e7b7dbc920b9c3fb1bc05b2e7cba40755f7003fc3e3581188782451",
-  "width": 261
  },
  "f9babcc936f83e11fa42": {
   "alt": "I=∫h^(2)",

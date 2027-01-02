@@ -388,9 +388,13 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 - In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
 - In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
 
+## Rebuild the publications
+
+The [article](../paper/GravityComputer.pdf) contains the main argument. The [technical supplement](../paper/Supplement.pdf) gives the numbered derivations, parameter studies and full bibliography. Edit the matching TeX files and run `python3 tools/publication.py --build` with TeX Live. Each PDF records a fingerprint of its own source and included figures. The supplement’s numerical plots use the archived data and the [pump](../tools/critical_plot.py), [causal](../tools/adaptive_plot.py), [delay](../tools/delay_plot.py) and [optical](../tools/switch_plot.py) scripts.
+
 ## The illustrated bench experiment
 
-The README and paper use the same [three image files](../paper/figures). The apparatus is a conceptual illustration. Use the dimensions in the [suspension and test-mass model](Head.md) for calculations. The optical and circuit diagrams are typeset with TikZ. To rebuild those two diagrams with TeX Live and Poppler, run from the checkout root
+The README, paper and technical supplement use the same [three image files](../paper/figures). The apparatus is a conceptual illustration. Use the dimensions in the [suspension and test-mass model](Head.md) for calculations. The optical and circuit diagrams are typeset with TikZ. To rebuild those two diagrams with TeX Live and Poppler, run from the checkout root
 
 ~~~sh
 out=$(mktemp -d)
