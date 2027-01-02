@@ -1,0 +1,24 @@
+Absolute quartet ceiling and self shift floor per unit 9.623652861312 25.762497015232
+Squared norm bound and rate gain 128.39925636 0.9259910901551405
+Squared norm bound and rate gain 128.39925636 1.675952072180449
+Scaled cubic majorants 8.59 8.59 0.2945308641975309 25.76657 15.1705 20.5929
+center 0.68 width 0.0 slot 3 radius, amplitude miss, slope upper 4.474683366e-08 0.0009974462001 0.4977429561
+center 0.68 width 0.0 slot 5 radius, amplitude miss, slope upper 3.310093632e-08 0.000285574725 0.423778362
+center 0.65025 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05013130465 0.0643401947 0.7735446276
+center 0.65025 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03405338424 0.04157248071 0.6071693596
+center 0.65875 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05096243403 0.06117154386 0.7591312449
+center 0.65875 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03456752281 0.03986409847 0.6010594704
+center 0.66725 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05180299077 0.05819197122 0.744768855
+center 0.66725 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.0350851209 0.03828563979 0.5954169007
+center 0.67575 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05265276912 0.055402092 0.7304843743
+center 0.67575 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03560597222 0.03683323668 0.59022732
+center 0.68425 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05351167333 0.05422081064 0.7163080064
+center 0.68425 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03612995188 0.0367568088 0.5854747816
+center 0.69275 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05437869095 0.05836445962 0.7022682713
+center 0.69275 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03665626439 0.03902178127 0.5811394679
+center 0.70125 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05525342647 0.0623334591 0.6884000299
+center 0.70125 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.0371845762 0.04117696057 0.5772021059
+center 0.70975 width 0.00425 slot 3 radius, amplitude miss, slope upper 0.05613568592 0.06612716794 0.6747426216
+center 0.70975 width 0.00425 slot 5 radius, amplitude miss, slope upper 0.03771470579 0.04322582646 0.573643487
+trimmed port 1 slope 0.7735446275966484 half-width 0.02729796353838976
+trimmed port 2 slope 0.6071693596301577 half-width 0.020929332952439855

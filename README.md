@@ -6,6 +6,14 @@ A line of simulated torsion balances can do this with local electrical power. Gr
 
 [Start with a worked example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Research index](Research.md) · [Evidence and open problems](docs/Program.md) · [Reproduce the results](docs/Reproduction.md)
 
+## What keeps both outputs usable?
+
+[Try the offline experiment](examples/stability.html) · [Thermal readout](docs/Thermal.md) · [Frequency shifts](docs/Detuning.md)
+
+In a **powered mechanical model**, all 80 loaded writes pass with thermal motion at 300 K. Removing intersite gravity spoils 36. The [continuous read bound](results/thermal_bounds.txt) assumes equilibrium baths. A bench test must measure vibration, electronics noise and drift separately.
+
+In a **six-mode wave model**, a chosen intensity-dependent frequency shift prevents both outputs from reaching the target band together, however long the interaction lasts. Two fixed offsets restore both magnitudes across a 5% input band. A [timing test](results/detuned.txt) pushes one output out again. The shifts and pulses are prescribed. Their realization in gravity and the recovery of phase remain open.
+
 ## When the gate moves its own support
 
 Turning a wheel pushes back on its mounting. In a [seven-wheel simulation](docs/Yaw.md), rotation of the shared frame caused 10 wrong writes out of 80. Reading each wheel against a suspended spherical reference gave 80 correct writes. Turning gravity off still spoiled 36. The model assumes a rigid frame and closely matched suspensions. The proposed bench test measures both motions.

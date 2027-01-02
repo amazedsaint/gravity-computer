@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the signal band · Gravity Computer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#113638;font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:clamp(14px,4vw,36px)}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,small{font:600 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+header{border-bottom:1px solid #97a7a0;padding-bottom:12px}
+h1{font:normal clamp(38px,6vw,62px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:24px 0 8px}
+h2{font-size:23px;margin:4px 0}p{max-width:70ch;margin:6px 0 18px}
+section{background:white;border:1px solid #cad2cb;border-radius:12px;padding:clamp(14px,3vw,26px);margin:24px 0}
+label{display:block;font-size:15px;margin:8px 0;font-weight:600}
+input[type=range]{display:block;width:100%;margin:14px 0;accent-color:#13665e}
+input[type=checkbox]{accent-color:#13665e;width:18px;height:18px;vertical-align:middle}
+output{font:600 16px monospace;color:#0c6056}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+button{border:1px solid #94aaa2;background:#fff;color:#164744;border-radius:6px;font:inherit;cursor:pointer;padding:8px 13px;min-height:42px}
+.note{font-size:14px;color:#486362;margin:10px 0 0}
+svg{width:100%;display:block;height:auto}
+#summary,#noise{padding:13px;background:#103f40;color:#fff;border-radius:7px;font-variant-numeric:tabular-nums}
+#summary.out{background:#843c1d}
+#power{height:14px;background:#e5eeeb;margin:10px 0;position:relative}
+#power i{display:block;height:100%;background:#167a72}
+#power b{position:absolute;top:-3px;bottom:-3px;border-right:2px solid #9f421b}
+@media(max-width:580px){.split{display:block}header{font-size:10px}.row{gap:5px}h2{font-size:21px}}
+</style>
+<main>
+<header><span>Gravity computer</span><span>Two independent simulations</span></header>
+<h1>Inside the signal band</h1>
+<p>Both outputs must be usable at the same instant. Try a fixed frequency correction in a reduced wave model, then test the noise budget of a mechanical receiver.</p>
+<section>
+<small>01 &nbsp; / &nbsp; Wave amplitudes</small>
+<h2>Can waiting longer rescue both outputs?</h2>
+<p>At a self shift of 1, conservation of energy excludes simultaneous recovery for any duration without correction. Turn on the fixed offsets and watch the two trajectories enter the shaded band.</p>
+<div class="split">
+<label>Seed amplitude &nbsp; <output id="x"></output><input type="range" id="seed" min="646" max="714" value="680"></label>
+<label>Self shift κ &nbsp; <output id="k"></output><input type="range" id="shift" min="0" max="150" value="100"></label>
+</div>
+<div class="row"><label><input type="checkbox" id="trim"> Apply offsets calibrated at 0.68</label><button id="reset">Reset wave</button></div>
+<svg viewBox="0 0 620 284" role="img" aria-label="Two wave magnitudes over scaled time with the target band shaded">
+<g stroke="#dde5e0"><path d="M53 20H600M53 135H600M53 250H600"/></g>
+<rect x="53" y="85.78" width="547" height="15.64" fill="#f6dfa7"/>
+<g font-family="monospace" font-size="17" fill="#395555"><text x="11" y="26">1.0</text><text x="11" y="141">0.5</text><text x="31" y="255">0</text><text x="50" y="274">0</text><text x="238" y="274">Scaled time</text><text x="531" y="274">0.20785</text></g>
+<path stroke="#00756e" stroke-width="3.5" fill="none" id="p1"/>
+<path stroke="#af4720" stroke-width="3.5" stroke-dasharray="8 4" fill="none" id="p2"/>
+</svg>
+<div class="row"><strong style="color:#00756e">Solid · 1 &nbsp; <span id="m1"></span></strong><strong style="color:#af4720">Dashed · 2 &nbsp; <span id="m2"></span></strong><span>Band 0.646–0.714</span></div>
+<p id="summary" aria-live="polite"></p>
+<p class="note" id="claim"></p>
+<p class="note">Six complex modes with three resonant interactions, initial pumps 1, 8.00549 and 0.7, and empty outputs. The frequency shifts are a test assumption. This model does not demonstrate phase recovery, logic or gravitational hardware.</p>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Powered torsion balances</small>
+<h2>Can thermal motion cross the read allowance?</h2>
+<p>Five reads and seven moving wheels share a frame. Adjust the temperature and the fraction of the 9.723 µrad bias left for thermal motion over one 3.624-hour word.</p>
+<div class="split">
+<label>Temperature &nbsp; <output id="t"></output><input id="temp" type="range" min="77" max="600" value="300"></label>
+<label>Thermal allowance &nbsp; <output id="a"></output><input id="guard" type="range" min="10" max="75" value="75"></label></div>
+<div class="row"><span id="sigma"></span><span id="limit"></span></div>
+<div id="power"><i></i><b></b></div>
+<p class="note">Teal shows three standard deviations. The line marks the allowance on a 0–800 nrad scale.</p>
+<p id="noise" aria-live="polite"></p>
+<div class="row"><button id="narrow">Use 2% allowance</button><button id="room">300 K and 7.5%</button></div>
+<p class="note">This conservative estimate counts continuous crossings with a Gaussian tail bound. It limits the chance of exceeding an allowance. It cannot predict actual write errors or include uncontrolled vibration and electrical forces.</p>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id), H=8.005493439335382,T=.2078489890999059
+const C=[[42660913/19125000,-1253434/796875],[28267552630913/10798012485000,347556341566/449917186875],[-60940137374/14560723125,-3005750048/1617858125]].map(p=>p.map(x=>x*1800/4913))
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],conj=([a,b])=>[a,-b]
+const edges=[[0,2,1,3],[0,4,1,5],[2,5,4,3]]
+function wave(){
+ const x=el('seed').value/1000,k=el('shift').value/100,trim=el('trim').checked
+ el('x').textContent=x.toFixed(3);el('k').textContent=k.toFixed(2)
+ const offset=[0,0,0,1-.68**2+H*H,0,1-.68**2+.49]
+ function rhs(z){
+   const v=z.map(([a,b],i)=>{const w=k*(a*a+b*b+(trim?offset[i]:0));return [w*b,-w*a]})
+   function push(i,[a,b]){v[i][0]+=b;v[i][1]-=a}
+   edges.forEach(([a,b,c,d],j)=>{
+    const f=mul(C[j],mul(z[a],z[b])),g=mul(conj(C[j]),mul(z[c],z[d]))
+    push(c,mul(f,conj(z[d])));push(d,mul(f,conj(z[c])))
+    push(a,mul(g,conj(z[b])));push(b,mul(g,conj(z[a])))
+   })
+   return v
+ }
+ const add=(x,y,t)=>x.map((p,i)=>p.map((v,j)=>v+t*y[i][j]))
+ const n=1024,h=T/n,paths=['M53 250','M53 250']
+ let z=[1,x,H,0,.7,0].map(r=>[r,0])
+ for(let i=1;i<=n;i++){
+   const a=rhs(z),b=rhs(add(z,a,h/2)),c=rhs(add(z,b,h/2)),d=rhs(add(z,c,h))
+   z=z.map((p,i)=>p.map((v,j)=>v+h*(a[i][j]+2*b[i][j]+2*c[i][j]+d[i][j])/6))
+   if(!(i%4))paths.forEach((_,j)=>paths[j]+=' L'+(53+i*547/n)+' '+(250-230*Math.hypot(...z[3+2*j])))
+ }
+ const m=[3,5].map(i=>Math.hypot(...z[i]))
+ m.forEach((v,j)=>{el('m'+(j+1)).textContent=v.toFixed(5);el('p'+(j+1)).setAttribute('d',paths[j])})
+ const good=m.every(v=>v>=.646&&v<=.714)
+ el('summary').textContent=good?'Both magnitudes finish in the band.':'At least one magnitude finishes outside the band.'
+ el('summary').className=good?'':'out'
+ el('claim').textContent=!trim&&k>=.38?'Excluded at every duration by the energy bound.':(trim&&k===1||k===0)?'Certified for the whole seed interval at the marked final time.':'Numerical trajectory for this seed and duration only.'
+ return m
+}
+function noise(){
+ const t=+el('temp').value,a=+el('guard').value/1000,w=Math.sqrt(1.380649e-23*t/1e-5)*1e9
+ const sd=w*Math.sqrt(1+11.5/.9999**2),z=a*9723/sd
+ const upper=(x,d)=>(1/x+d*1.01/3)*Math.exp(-x*x/2)
+ const bound=Math.min(1,7*upper(Math.min(30,1000/w),272)+5*upper(z,1))
+ el('t').textContent=t+' K';el('a').textContent=(100*a).toFixed(1)+'%'
+ el('sigma').textContent='RMS ≤ '+(Math.ceil(sd*100)/100).toFixed(2)+' nrad'
+ el('limit').textContent='Allowance '+(a*9723).toFixed(1)+' nrad'
+ el('power').children[0].style.width=3*sd/8+'%';el('power').children[1].style.left=a*9723/8+'%'
+ el('noise').textContent=z.toFixed(2)+' standard deviations. Estimated upper bound per word ≈ '+(bound===1?'1 (inconclusive)':bound.toExponential(2))+'.'
+ return bound
+}
+for(const id of ['seed','shift','trim'])el(id).oninput=wave
+for(const id of ['temp','guard'])el(id).oninput=noise
+el('reset').onclick=()=>{el('seed').value=680;el('shift').value=100;el('trim').checked=false;wave()}
+el('narrow').onclick=()=>{el('guard').value=20;noise()}
+el('room').onclick=()=>{el('guard').value=75;el('temp').value=300;noise()}
+wave();noise()
+</script>
+</html>

@@ -4,6 +4,8 @@ Moving a source twists its support. The next receiver sees both gravity and an a
 
 [Try the experiment](../examples/reference.html) · [Trajectories and controls](../results/yaw.txt) · [Rational bounds](../results/yaw_bounds.txt) · [Run the checks](Reproduction.md)
 
+See the [thermal calculation](Thermal.md) for a continuous-time noise model and its experimental tests.
+
 ## What moves
 
 ~~~text

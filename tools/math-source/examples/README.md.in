@@ -4,6 +4,7 @@ Open a downloaded HTML file in a browser. The simulations run locally.
 
 | Start here | What to vary | What to watch |
 |---|---|---|
+| [Inside the signal band](stability.html) | Change temperature, seed and frequency offsets | Watch both wave trajectories and the thermal crossing bound for one word. |
 | [Support and pumps](reference.html) | Move the reference, remove gravity or change the pump settings | Compare five loaded writes and the two wave amplitudes and phases. |
 | [Four-bit carry](carry.html) | Cut the link after digit one or switch gravity off | The final sum can pass while the two copies disagree. |
 | [Half-adder](balanced.html) | Remove mass contrast or shorten settling | Compare the two copies of sum and carry. |
