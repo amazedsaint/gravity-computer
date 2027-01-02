@@ -1,32 +1,44 @@
 # Gravity Computer
 
-**Can one gravitational gate drive two more gates that emit the same kind of signal?**
+Imagine a horizontal bar suspended at its midpoint by a thin wire, with a weight at each end. Bring a heavy object near one end and the wire twists. Now let that tiny twist control a motor which turns the weights far enough to move another balance by gravity. Can the second balance pass the signal on?
 
-A line of simulated torsion balances can do this with local electrical power. Gravity carries the information between sites. A physical device has yet to pass the experiment. Whether gravitational radiation alone can perform logic, restore a signal and send it to two independent receivers remains open.
+**That handoff works in a simulation of powered torsion balances.** The calculation uses gravity between stations, light to measure the twist and electricity to turn the masses. The proposed apparatus has yet to be built and tested. Whether gravitational waves alone can do all three jobs remains open.
 
-[Start with a worked example](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Research index](Research.md) · [Evidence and open problems](docs/Program.md) · [Reproduce the results](docs/Reproduction.md)
+[Follow one calculation](docs/Guide.md) · [Read the paper](paper/GravityComputer.pdf) · [Explore the research](Research.md) · [Inspect the evidence](docs/Program.md) · [Run the experiments](docs/Reproduction.md)
 
-## What keeps both outputs usable?
+## How a pull becomes a bit
 
-[Try the offline experiment](examples/stability.html) · [Thermal readout](docs/Thermal.md) · [Frequency shifts](docs/Detuning.md)
+Put a wheel between two neighbors. Each neighbor carries heavy and light masses. Turning it to one of two positions changes which masses pull hardest on the receiving wheel. Call the two positions 0 and 1. Near the middle of its travel, the receiver feels about +97.23 piconewton metres of torque from a 0 and the opposite torque from a 1. Give it a fixed positive bias of the same size.
 
-In a **powered mechanical model**, all 80 loaded writes pass with thermal motion at 300 K. Removing intersite gravity spoils 36. The [continuous read bound](results/thermal_bounds.txt) assumes equilibrium baths. A bench test must measure vibration, electronics noise and drift separately.
+| Left and right inputs | Two pulls plus the bias, in units of one pull | Bit written |
+|---|---:|---:|
+| 0, 0 | +1 + 1 + 1 = +3 | 1 |
+| 0, 1 or 1, 0 | +1 − 1 + 1 = +1 | 1 |
+| 1, 1 | −1 − 1 + 1 = −1 | 0 |
 
-In a **six-mode wave model**, a chosen intensity-dependent frequency shift prevents both outputs from reaching the target band together, however long the interaction lasts. Two fixed offsets restore both magnitudes across a 5% input band. A [timing test](results/detuned.txt) pushes one output out again. The shifts and pulses are prescribed. Their realization in gravity and the recovery of phase remain open.
+That is NAND. With this one rule and the ability to route and reuse outputs, we can build any finite Boolean circuit. The difficult step is turning a few microradians of motion into a reliable source for two more wheels. A local optical sensor and powered drive turn the receiving wheel to a standard position, +π/8 or −π/8. Its masses now supply the pull that its neighbors feel.
 
-## When the gate moves its own support
+~~~text
+                  parent writes P
+                   ↙           ↘
+       left reads P and U    right reads P and V
+                ↓                    ↓
+         a further load       a further load
+~~~
 
-Turning a wheel pushes back on its mounting. In a [seven-wheel simulation](docs/Yaw.md), rotation of the shared frame caused 10 wrong writes out of 80. Reading each wheel against a suspended spherical reference gave 80 correct writes. Turning gravity off still spoiled 36. The model assumes a rigid frame and closely matched suspensions. The proposed bench test measures both motions.
+Give the children different inputs U and V. If P = 1, U = 1 and V = 0, the left child must write 0 while the right writes 1. Each must move its own load. The [seven-wheel experiment](docs/Yaw.md) tests all 16 choices of the two parent inputs and the two child inputs. Five writes per choice give 80 opportunities to catch a faulty handoff.
 
-A [wave calculation](docs/Exchange.md) finds a related problem of shared resources. Two desired interactions using a common pump force an exchange between the outputs. With unequal pumps, both amplitudes return inside a 5% band in a reduced model. Phase errors persist. Deriving this behavior for localized gravitational packets remains open.
+## What could fool us?
 
-[Compare the support readings and wave outputs](examples/reference.html) · [Mechanical data](results/yaw.txt) · [Wave data](results/exchange.txt)
+A motor turns the frame a little when it turns a wheel. In the simulation that reaction corrupts ten writes. Reading each wheel against a suspended sphere cancels the common acceleration when the suspensions match. All 80 writes then pass, including in a [thermal simulation at 300 K](docs/Thermal.md). Removing gravity spoils 36. Try the [moving frame](examples/reference.html) and the [noise controls](examples/stability.html) offline.
 
-## Watch a carry travel
+Even that comparison leaves a trap. A separate [electrical imitation](docs/Controls.md) gets every write right with gravity switched off. The first physical test would use a single wheel and reference to measure drift and vibration. Then add one source. Exchange hidden masses in identical shells, reverse the source, vary the distance and repeat with sham exchanges. The [predicted torque component](docs/Balanced.md#what-to-measure-first) falls from 72.07 to 12.04 piconewton metres in magnitude between 25 and 30 cm.
 
-[Download the interactive four-bit adder](examples/carry.html) and open the HTML file in a browser. It runs offline. Set A to 15, B to 0 and carry in to 1. The answer should be 16. Advance from tick 16 to 17. The wheel that finishes the first digit becomes an input to the next digit without anyone reading its value.
+## Where a correct sum can hide a broken circuit
 
-Now choose **Gravity off**. The display still says 16. The two copies of each sum bit disagree, and the original inputs cannot be recovered. With gravity removed, the local bias and clock force the same displayed answer for every input. This is why the experiment checks every write and the history as well as the final sum.
+Open the [four-bit adder](examples/carry.html) offline. Add 15 and 0 with an incoming carry of 1. At tick 16 a wheel holds the carry. At tick 17 that same wheel pulls on the first receiver of the next digit. Finish the addition and the display reads 16.
+
+Turn gravity off. **The display still reads 16.** The local bias and clock give that answer for every input. Look at the two copies of each sum bit and they disagree. Checking the final record catches every one of these false positives.
 
 | Test on two four-bit numbers and one carry bit | Correct sums | Correct final records |
 |---|---:|---:|
@@ -36,33 +48,23 @@ Now choose **Gravity off**. The display still says 16. The two copies of each su
 | Disable gravity, settled | 31 / 512 | 0 / 512 |
 | Equalize all tip masses, settled | 31 / 512 | 0 / 512 |
 
-The coupled simulation passed **108,544 writes**. The 35 wheels carry 70 kg of masses and span 8.5 m between end hubs. At the modeled clock rate a single addition takes 58.88 hours including preparation and clearing. Net mechanical work is about 381 µJ. Continuous 10 µW optical probes alone would consume 74.2 J. The full electrical cost is unknown.
+The [35-wheel calculation](docs/Carry.md) integrates motion and voltage through 108,544 writes. The end hubs are 8.5 m apart and the moving masses total 70 kg. One addition takes 58.88 hours including preparation and clearing. Mechanical work is about 381 µJ. A 10 µW optical probe at every station would use 74.2 J in that time, before electrical losses. This dedicated adder assumes fixed supports. The seven-wheel reaction and noise tests have yet to be extended to the entire line.
 
-[How the wheels add](docs/Carry.md) · [All 512 records](results/carry.csv) · [Controls and convergence](results/carry.txt) · [Discrete proofs](formal/Carry.lean)
+The extra labels serve a purpose. Three input pairs give the same NAND answer. A reversible interaction must leave enough information elsewhere to tell those pairs apart. The [512 final records](results/carry.csv) recover both operands and the incoming carry before clearing. Preserving a physical history through reset remains an engineering problem.
 
-## What each architecture establishes
+## Could spacetime supply the power too?
 
-| Architecture | Evidence | What would settle the next question? |
-|---|---|---|
-| Powered moving masses | [Seven balances](docs/Torsion.md) simulate a parent, two independently loaded children and two further loads. [Eight-tip wheels](docs/Balanced.md) provide a separate loaded half-adder and the four-bit design. | Isolate the gravitational torque with blinded mass exchanges. Repeat with both children connected. |
-| Vacuum waves | [Localized interactions](docs/FinitePackets.md) generate two weak outgoing bands. [Changing the propagation axis](docs/Reversal.md) can supply one recurring input frequency. | Derive two restored outgoing packets with finite pump energy, causal access and complete energy accounting. |
-| Gravity with optical readout | A [finite source and folded rays](docs/Emission.md) produce optical NAND readings in linearized gravity. An [elastic support](docs/Bar.md) can reverse the pressure response after 10 µs. | Measure the support response and derive a physical source for the next gravitational input. |
-| Optical and electronic analogs | A [pumped optical model](docs/Impulse.md) drives two stages. A [feedback circuit](docs/Tabletop.md) implements the restoring curve 2f/(1+f²). | Measure gain, noise, loading and reset under independently varied inputs. This tests the transfer law only. |
+In empty space Einstein’s vacuum equation reads Rμν = 0 in the absence of a cosmological constant. A wave changes the geometry through which other waves travel. That nonlinearity gives us a place to look for logic. A reusable wave gate would have to take energy from a finite supply and send two correctly shaped waves to the next gates.
 
-The [programmable reference circuit](Research.md#try-the-programmable-circuit), [pulse adder](docs/WaveArithmetic.md), [185-site Boolean routing schedule](docs/Torsion.md#programming-routing-and-an-obstruction) and [35-wheel dynamics](docs/Carry.md) answer different questions. Only the last of these four integrates the moving masses through an entire four-bit addition.
+Start with a 600 Hz output. One [four-wave interaction](docs/Resonance.md) needs two 800 Hz inputs and two 500 Hz inputs to produce that output again. A [time-dependent gravitational field](docs/Conversion.md) produces those frequencies on four prepared beams. A conserved combination of direction and frequency prevents the generated output from taking any of those paths directly. [Turning the axes](docs/Reversal.md) can match one input. A separate [conservation law](docs/Action.md) still limits each of two equally served, independent outputs to 1/√2 of the incident signal difference for linear converters preserving positive wave action.
 
-## Why changing frequency is insufficient
+A different geometry keeps all six carriers at one frequency. The two desired interactions share a pump, so [a third interaction](docs/Exchange.md) can transfer energy between the outputs. In a reduced model, an intensity-dependent frequency shift can prevent both amplitudes from reaching the target band together at any time. [Two fixed offsets](docs/Detuning.md) recover both magnitudes across a 5% input band for one specified shift law. Phase errors survive. The offsets and pulse shapes still need a physical derivation. [Try the wave experiment](examples/stability.html).
 
-Start with a 600 Hz carrier. In one four-wave geometry the next gate needs two 800 Hz inputs and two 500 Hz inputs. A [plane-wave converter](docs/Conversion.md) gives those ratios for four prepared probes and focuses their local amplitude by 12.47%. Conserved null momentum rules out direct reuse in the aligned geometry.
+## What can we test today?
 
-Tilting the axes can change which input a ray reaches. A separate [wave-action bound](docs/Action.md) survives a sequence of such changes when every stage preserves positive frequency and wave action and the pumps are identical for both input symbols. Two equally served, orthogonal output modes can each receive at most 1/√2 of the input difference in action-normalized amplitude. The bound leaves nonlinear gravitational amplification open.
+The balance experiment tests whether gravity carries a signal. A [two-multiplier circuit](docs/Tabletop.md) tests how a powered receiver can restore it. The estimated parts cost is USD 55–145 excluding instruments. The [optical model](docs/ExactSwitch.md) shows how energy from a pump can restore a signed field. A [finite gravitational source](docs/Emission.md) can also produce optical readings in a linearized model, but [elastic echoes](docs/Bar.md) can reverse the receiver response. None of these optical or electrical tests alone sends a gravitational answer to the next gate.
 
-[Change the angle](examples/axis_lab.html) · [Test a finite burst](examples/conversion_lab.html) · [Inspect the gain thresholds](results/action.txt) · [Explore the spectral circuit](examples/relay_lab.html)
-
-## The first bench tests
-
-- **With gravity** — Start with two shielded balances. Measure how the torque changes when dense inserts move inside identical shells. Vary the spacing and run sham exchanges. An [electrical imitation](docs/Controls.md) reproduces all 80 writes of a seven-site test, so a passing truth table cannot identify the force. [Try the controls](examples/controls.html).
-- **With electronics** — A [two-multiplier circuit](docs/Tabletop.md) tests restoration for an estimated USD 55–145 in parts excluding instruments. The [SPICE model](examples/tabletop.cir) tests loading. No bench results are claimed.
+The [research guide](Research.md) connects these experiments to gravitational collapse, resonant scattering, reversible computation and programmable circuits. The [evidence ledger](docs/Program.md) separates mathematical results, simulations and measurements still needed.
 
 ## Run the SDK
 

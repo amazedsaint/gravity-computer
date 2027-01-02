@@ -1,0 +1,174 @@
+"""Audit a checkout's public research record. No network or TeX needed to verify."""
+import argparse
+import ast
+import csv
+from hashlib import sha256
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from urllib.parse import unquote
+
+from check_proofs import ROOT, THEOREM
+
+PAPER = ROOT / 'paper/GravityComputer.tex'
+PDF = PAPER.with_suffix('.pdf')
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+def fingerprint():
+    tex = PAPER.read_text()
+    inputs = [PAPER] + [PAPER.parent / name for name in
+        re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',tex)]
+    digest = sha256()
+    for path in inputs:
+        digest.update(path.relative_to(ROOT).as_posix().encode()+b'\0')
+        digest.update(sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def verify_pdf(path):
+    marker = b'/GravitySources ('+fingerprint().encode()+b')'
+    data = path.read_bytes()
+    require(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF') and marker in data,
+            'Paper source or figures differ from the PDF. Run python3 tools/publication.py --build.')
+
+
+def build():
+    # Keep the published file intact if compilation or verification fails.
+    job = r'\pdfinfo{/GravitySources ('+fingerprint()+r')}\input{'+PAPER.name+'}'
+    with tempfile.TemporaryDirectory() as work:
+        for _ in range(2):
+            subprocess.run(['pdflatex','-halt-on-error','-interaction=nonstopmode',
+                            '-jobname='+PAPER.stem,'-output-directory='+work,job],
+                           cwd=PAPER.parent,check=True)
+        report = (Path(work)/PAPER.with_suffix('.log').name).read_text(errors='replace')
+        require('undefined references' not in report and 'Overfull ' not in report,
+                'Check the TeX log for layout or reference errors.')
+        result = Path(work)/PDF.name
+        verify_pdf(result)
+        PDF.write_bytes(result.read_bytes())
+
+
+def anchors(path):
+    text = path.read_text()
+    found = set(re.findall(r'<a\s+(?:name|id)="([^"]+)"',text))
+    for title in re.findall(r'^#{1,6}\s+(.+)$',text,re.M):
+        title = re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',title)
+        slug = re.sub(r'[^\w -]','',title.lower().strip()).replace(' ','-')
+        key = slug
+        index = 0
+        while key in found:
+            index += 1
+            key = f'{slug}-{index}'
+        found.add(key)
+    return found
+
+
+def links():
+    files = sorted(ROOT.glob('*.md'))+sorted((ROOT/'docs').glob('*.md'))
+    files += [ROOT/'examples/README.md',ROOT/'paper/LICENSE.md']
+    cache = {}
+    bad = []
+    total = 0
+    for path in files:
+        text = path.read_text()
+        text = re.sub(r'<img [^>]*?src="([^"]+)"[^>]*>',r'[image](\1)',text)
+        for link in re.findall(r'\]\(([^()\s]+)\)',text):
+            if ':' in link or link.startswith('//'):
+                continue
+            total += 1
+            target,_,tag = unquote(link).partition('#')
+            dest = (path.parent/target).resolve() if target else path
+            if not dest.is_relative_to(ROOT) or not dest.exists():
+                bad.append((path.name,link))
+            elif tag and dest.suffix=='.md':
+                if dest not in cache:
+                    cache[dest] = anchors(dest)
+                if tag not in cache[dest]:
+                    bad.append((path.name,link))
+    require(not bad, f'Unresolved local links or headings: {bad}')
+    print(f'Checked {total} local destinations across {len(files)} Markdown files.')
+
+
+def inventory():
+    guide = (ROOT/'Research.md').read_text()
+    paper = PAPER.read_text()
+    replay = (ROOT/'results/verification.txt').read_text()
+    formal = ROOT/'formal'
+    proofs = {p.name:len(THEOREM.findall(p.read_text())) for p in formal.glob('*.lean')}
+    n,m = sum(proofs.values()),len(proofs)
+    opt = len(THEOREM.findall((formal/'analysis/Optical.lean').read_text()))
+    rows = re.findall(r'^\| \[([^]]+\.lean)\]\(formal/[^)]+\) \| (\d+) \|',guide,re.M)
+    expected = {**proofs,'Optical.lean':opt}
+    require(len(rows)==len(expected) and {k:int(v) for k,v in rows}==expected,
+            'Check each Lean file and count in the Research.md proof table.')
+    # Count tests without importing project dependencies on the checkout runner.
+    tests = sum(1 for f in (ROOT/'tests').glob('test*.py')
+                for node in ast.walk(ast.parse(f.read_text()))
+                if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))
+                and node.name.startswith('test'))
+    for name,source,terms in [
+        ('Research.md',guide,[f'{n} statements across {m} files',f'checks {opt} more',
+                              f'**{n+opt}**',f'{tests} unit tests']),
+        ('paper',paper,[f'{n} theorem reports across {m} Lean files',
+                        f'{n} standard-library reports across {m} files',
+                        f'checks {opt} theorem reports',f'runs {tests} tests']),
+        ('reproduction guide',(ROOT/'docs/Reproduction.md').read_text(),
+         [f'{n} standard-library statements',f'all {opt} dependencies']),
+        ('CPU replay',replay,[f'Verified {n} theorem reports across {m} Lean files.',
+                              f'Ran {tests} tests','All requested tests passed.'])]:
+        for term in terms:
+            require(term in source,f'{name} needs review. Expected {term!r}.')
+    print(f'Checked {n}+{opt} proof reports and {tests} tests against the published counts.')
+
+
+def evidence():
+    with (ROOT/'results/carry.csv').open(newline='') as fp:
+        records = list(csv.DictReader(fp))
+    words = {(int(r['a']),int(r['b']),int(r['cin'])) for r in records}
+    require(len(records)==len(words)==len({r['final_labels'] for r in records})==512
+            and all(int(r['sum'])==int(r['a'])+int(r['b'])+int(r['cin']) for r in records),
+            'The four-bit carry claims need review.')
+    guide = (ROOT/'Research.md').read_text()
+    # Read the result columns by label so the prose and table can move together.
+    yaw = (ROOT/'results/yaw.txt').read_text().splitlines()
+    table = [('Wheel relative to frame','absolute frame'),
+             ('Wheel minus matched reference','absolute differential'),
+             ('Differential read, gravity removed','no gravity'),
+             ('Reference at 60% of the wheel rate','slow bob')]
+    for label,control in table:
+        row = next((line[len(control):].split() for line in yaw if line.startswith(control+' ')),[])
+        published = re.search(r'^\| '+re.escape(label)+r' \| (\d+) \|',guide,re.M)
+        require(len(row)>=3 and published and row[0]=='80' and published[1]==row[2],
+                f'Review the control table for {label}.')
+    # The standalone records and the CPU replay must describe the same controls.
+    replay = (ROOT/'results/verification.txt').read_text()
+    checks = {'thermal': [r'^0\.0625 0 ',r'^no-gravity 36 ',r'^100x-amplitude 12 '],
+              'yaw':[r'^absolute differential 80 \S+ 0 ',r'^absolute frame 80 \S+ 10 '],
+              'detuned':[r'^1\.0 1 0\.68 0\.67900\d+ 0\.67971\d+ ',r'^0\.05 0\.71441\d+ 0\.64701\d+'],
+              'detuning_bounds':[r'^trimmed port 1 .*half-width 0\.0272979',
+                                 r'^trimmed port 2 .*half-width 0\.0209293']}
+    for name,patterns in checks.items():
+        result = (ROOT/f'results/{name}.txt').read_text()
+        for pattern in patterns:
+            require(all(re.search(pattern,s,re.M) for s in (result,replay)),
+                    f'Review {name}, the CPU replay and the corresponding worked example: {pattern}')
+    print('Checked the carry records and selected mechanical and wave controls.')
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build',action='store_true',help='compile TeX twice with input fingerprint')
+    args = parser.parse_args()
+    if args.build:
+        build()
+    links()
+    inventory()
+    evidence()
+    verify_pdf(PDF)
+    print('The paper fingerprint matches the TeX source and its figures.')

@@ -18,49 +18,66 @@ Expect `101 + 011 = 1000`, with 53 NAND gates and 42 paid pulses. This checks th
 | Free optical range, stress waves and optical pressure | `python3 experiments/bar.py` | [Mirror readings](../results/bar.txt) |
 | The standard-library Lean proofs and dependencies | `python3 tools/check_proofs.py` | [CPU log](../results/verification.txt) |
 
-## Thermal motion and frequency shifts
+Choose a path through the experiments. The force calculations use measurements in metres, seconds and radians. The vacuum calculations start with mode amplitudes and assume the stated normalization. A passing result in one path does not substitute for a missing physical element in another.
 
-With Python, NumPy and SciPy available, run these commands from the repository root. Leave assertions enabled.
+* [Moving masses](#moving-masses) — Start with a force, test a loaded fork and follow a carry through the adder.
+* [Radiation](#radiation) — Separate the mixed signal, test the pump, then inspect the outgoing fields.
+* [Powered receivers](#powered-receivers) — Compare optical travel, mirror motion and the restored output.
+* [Full replay](#cpu-experiments-in-docker) — Build the verification image or inspect the [recorded run](../results/verification.txt).
+
+## Moving masses
+
+The basic calculation is the torque on one balance. If its sign is wrong, a correct adder display cannot validate the mechanism. Check the force sums, the controlled motion and finally the retained arithmetic record.
+
+### Gravity between powered cells
+
+The [torsion construction](Torsion.md) gives the assumptions, error bound and bench test. Install NumPy and SciPy for the numerical experiments. The [clock and circuit record](../results/torsion.txt) separates the coupled exchange from Boolean replay of the adders. The [independent force solver](../results/torsion_check.txt) checks 80 writes and two failing controls. Open the [seven-rotor experiment](../examples/torsion.html) in a browser to vary the input word and settling time. The [damping record](../results/damping.txt) includes simultaneous errors, two integration steps and excessive damping as a control.
 
 ~~~sh
-python3 experiments/yaw_bounds.py
-python3 experiments/thermal_bounds.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/thermal.py
-python3 experiments/resonance/exchange_bounds.py
-python3 experiments/resonance/detuning_bounds.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/detuned.py
-python3 -m unittest discover -s tests -p test_robustness.py
-lean formal/Detuning.lean
+python3 experiments/torsion.py
+python3 experiments/torsion_check.py
+python3 experiments/damping.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/damping_check.py
+python3 -m unittest discover -s tests -p test_torsion.py
+lean formal/Torsion.lean
 ~~~
 
-For [thermal motion](Thermal.md) compare the [rational bound](../results/thermal_bounds.txt) and [three resolutions](../results/thermal.txt). The seed is 741. All resolutions reuse the same paths. For [frequency shifts](Detuning.md) compare the [energy limits and interval coverage](../results/detuning_bounds.txt) and [trajectory controls](../results/detuned.txt). Expect changes in trailing floating-point digits across numerical libraries. The integer enclosures use only the Python standard library. Open the [offline experiment](../examples/stability.html) to compare the output band with and without offsets.
+### From a single wheel to two loaded children
 
-## Frame reaction and shared wave pumps
+The [eight-tip wheel](Balanced.md) must hold its position while other wheels move. Check the force bounds before interpreting the simulated truth table. Then try an electrical imitation with the same signs. The latter can produce the desired bits without gravity.
 
-Install NumPy and SciPy. The [mechanical experiment](Yaw.md) compares two time integrators and a [rational estimate](../results/yaw_bounds.txt). The [wave calculation](Exchange.md) recomputes three Einstein contractions and checks the [amplitude enclosure](../results/exchange_bounds.txt) in the reduced equations. The [offline experiment](../examples/reference.html) needs no dependencies.
+~~~sh
+python3 experiments/balance_bounds.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/balanced.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/controls.py
+python3 -m unittest discover -s tests -p test_balanced.py
+python3 -m unittest discover -s tests -p test_attribution.py
+lean formal/Balanced.lean
+lean formal/Attribution.lean
+~~~
+
+Compare the [force certificate](../results/balance_bounds.txt), [mechanical writes](../results/balanced.txt) and [electrical controls](../results/controls.txt). The [bench protocol](Controls.md) predicts which changes should remain visible under hidden mass reversal.
+
+### Frame reaction and thermal motion
+
+A real mount can transmit torque to the next receiver. The [moving-frame simulation](Yaw.md) compares a direct reading with a differential reference. The [thermal calculation](Thermal.md) adds random angular motion. Use the same Brownian paths across all three resolutions. The supplied simulation fixes the seed at 741.
 
 ~~~sh
 python3 experiments/yaw_bounds.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/yaw.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/exchange.py
-python3 experiments/resonance/exchange_bounds.py
-python3 -m unittest discover -s tests -p test_reference.py
-lean formal/Reference.lean
+python3 experiments/thermal_bounds.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/thermal.py
 ~~~
 
-Compare the recorded [force and work data](../results/yaw.txt) and [mode data](../results/exchange.txt). The safety margins and error counts are the comparison targets. Adaptive time steps and floating-point rounding can change trailing digits. The integer disk calculation and rational transfer bounds use the Python standard library.
+Check the [two mechanical solvers](../results/yaw.txt), [angular margins](../results/yaw_bounds.txt), [thermal refinements](../results/thermal.txt) and [rational threshold](../results/thermal_bounds.txt). The calculated probability concerns thermal excursions under a specified noise model. The simulation cannot measure a rare probability from 16 paths.
 
-## Moving-mass adder and elastic receiver
+### The four-bit carry
 
-The [carry calculation](Carry.md) uses NumPy, SciPy and a C++17 compiler. The CPU suite checks all settled four-bit cases, all two-bit trajectories, selected four-bit refinements, controls and the [full trajectory records](../results/carry.csv). Regenerating all 512 trajectories uses three worker processes and takes several minutes. The [bar calculation](Bar.md) checks light time, elastic echoes and force response. The [action calculation](Action.md) verifies the algebraic bounds and examples in action-normalized units. [Explore the line offline](../examples/carry.html).
+The [carry calculation](Carry.md) uses NumPy, SciPy and a C++17 compiler. The CPU suite checks all settled four-bit cases, all two-bit trajectories, selected four-bit refinements, controls and the [full trajectory records](../results/carry.csv). Regenerating all 512 trajectories uses three worker processes and takes several minutes. [Explore the line offline](../examples/carry.html).
 
 ~~~sh
 python3 experiments/carry.py
 python3 experiments/carry.py --full > carry-replay.csv
-python3 -m unittest discover -s tests -p test_action.py
-python3 experiments/bar.py
-python3 experiments/action.py
-lean formal/Action.lean
 python3 -m unittest discover -s tests -p test_carry.py
 lean formal/Carry.lean
 ~~~
@@ -91,89 +108,57 @@ assert records("carry-replay.csv") == records("results/carry.csv")
 
 This comparison checks all discrete labels and the displayed arithmetic with tolerances for sampled angles. Small floating-point differences in energies and residuals can depend on the compiler and math library.
 
-## Balanced sources
+## Radiation
 
-Install NumPy and SciPy. The [eight-tip balance](Balanced.md) has a [rational torque certificate](../results/balance_bounds.txt) and [two mechanical integrations](../results/balanced.txt). The [radiation experiment](Bundle.md) includes [free-arm and port controls](../results/bundle.txt). The [interactive half-adder](../examples/balanced.html) runs offline.
+Start by testing whether the measured fields depend jointly on the inputs. Erasing a launch or a channel is a control that can expose an unintended signal path. A carrier or polarization match becomes useful only if enough of that field reaches a child in time.
 
-~~~sh
-python3 experiments/balance_bounds.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/balanced.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/bundle.py
-python3 -m unittest discover -s tests -p test_balanced.py
-lean formal/Balanced.lean
+### Reading fields and computing with waves
+
+The [port experiment](PortModes.md) retains three contrast vectors through their Gram matrix, along with spatial moments of the measured fields. Run `python3 tools/wave_audit.py` to refit two filters on four pump-off rows and evaluate all remaining settings. The [reflection tests](VacuumLimits.md) and [jitter argument](JitterLimit.md) give two independent limits on robust restoration.
+
+Run `python3 -m examples.parametric` for the coherent gate and adder. The [three-stage derivation](ExactSwitch.md) and [finite tolerance enclosure](Parametric.md) distinguish nominal cancellation from finite perturbation control. The default suite runs the certificate with Python assertions enabled and checks an independent SciPy integration. The [finite pulses](Pulses.md), [arithmetic tests](WaveArithmetic.md) and [edge integration](Edges.md) use whole waveforms. A longer four-bit calculation with disturbances is available through `python3 experiments/parametric/arithmetic.py --full`.
+
+### Resonant spectral relay
+
+For the [complete protocol](RelayTest.md) run the following commands in order. They check the local Einstein coefficient, compare a second curvature calculation, test the bridge schedule, enclose the derivative of the vector gate and run the spectral forks. The SDK's optional relay dependency is NumPy. The [continuum bound](Relay.md) concerns an ideal transfer. The CPU and [optional GPU comparison](RelayTest.md#reproduce) use a finite window with different parameters.
+
+~~~bash
+export OPENBLAS_NUM_THREADS=1
+python3 experiments/resonance/quartic.py
+python3 experiments/resonance/check_riemann.py
+python3 -m examples.bridge
+python3 experiments/relay/vector_bound.py
+python3 experiments/relay/fork.py --refine
+python3 experiments/relay/two_modes.py
 ~~~
 
-## Force attribution and free optical arms
+### Vacuum focusing and two-port tests
 
-With NumPy and SciPy installed, compare [charge and gravity](../results/controls.txt) using direct accelerations and the midpoint solver. Reproduce the [free-arm calculation](../results/radar.txt) with independent mirror and path quadratures. The [offline experiment](../examples/controls.html) evaluates the hidden mass exchange and angular cancellation. The [mechanical](Controls.md) and [radiative](Radar.md) derivations specify the hypotheses.
+For the [displaced pulses](Delayed.md#reproduce), run `python3 tools/delay_audit.py --full` to recompute the Fourier calibration through 48 cells per unit and audit the 128 measured evolutions. The default suite recomputes the smaller grids. The [equation checks](EquationsAudit.md) contract the Ricci tensor independently of the evolution kernel and test the spatial constraints. Use the [raw replay commands](Delayed.md#reproduce) to regenerate the sampled fields and repeat the half-turn check. The [timing SDK](TimingSDK.md) gives the assumptions behind the arrival estimates.
 
-~~~sh
-python3 experiments/controls.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/radar.py
-python3 -m unittest discover -s tests -p test_attribution.py
-lean formal/Attribution.lean
+For the [adaptive study](Adaptive.md#reproduce) run `python3 tools/adaptive_audit.py`. The default checks include the [horizon tests](Horizon.md), [null ray controls](Rays.md), mesh and ADM speed checks, and the [conditional travel SDK](CausalSDK.md). The archive holds diagnostics. Regenerate field crops with the separate evolution driver.
+
+The [uniform-grid protocol](Pilot.md) includes raw data collection commands. Run `python3 tools/critical_audit.py` for the numerical record and `python3 experiments/localized/check_focus.py` for the flat and Schwarzschild expansion tests. The [critical SDK](CriticalSDK.md) illustrates matched grid comparisons and the [operating interval proof](OperatingWindow.md).
+
+### Strong fields and complex envelopes
+
+Run `python3 experiments/localized/strong_pump.py` to regenerate the [initial data table](../results/strong_pump.txt). Run `python3 experiments/localized/directional.py` for the angular refinement. The routine verification command `python3 experiments/localized/check_strong.py` checks this table and solves four small cases. Run `python3 -m examples.screen` to compare [two ports](Diagnostics.md) and `python3 -m examples.coherent` for the [complex tolerance experiment](Coherent.md). These commands and the [reversible tree](PumpedSDK.md) are included in the CPU suite.
+
+### Auxiliary wave tests
+
+The default suite checks the [75 pump evolutions](Pump.md) from saved statistics and runs the [separate mode model](../examples/pumped.py). To repeat the underlying harmonic solves follow [the pump instructions](Pump.md#reproduce).
+
+### Two-polarization tests
+
+The default build audits 112 additional nonlinear runs. The numerical solves themselves run separately. The [receiver procedure](Receiver.md#reproduction) contains CPU and CUDA commands to regenerate both tables. For the quantitative checks follow [the two meshes](QuadraticCheck.md) and the [exact one-source expansion](SingleSource.md).
+
+The [interval enclosure](SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. On that platform it can also run offline inside the image.
+
+~~~bash
+docker run --rm --network none -e OMP_NUM_THREADS=2 gravity-replay python3 experiments/localized/self_certificate.py
 ~~~
 
-## Gravity between powered cells
-
-The [torsion construction](Torsion.md) gives the assumptions, error bound and bench test. Install NumPy and SciPy for the numerical experiments. The [clock and circuit record](../results/torsion.txt) separates the coupled exchange from Boolean replay of the adders. The [independent force solver](../results/torsion_check.txt) checks 80 writes and two failing controls. Open the [seven-rotor experiment](../examples/torsion.html) in a browser to vary the input word and settling time. The [damping record](../results/damping.txt) includes simultaneous errors, two integration steps and excessive damping as a control. The separate [recoil record](../results/recoil_check.txt) compares two evaluations of a radiative disturbance.
-
-~~~sh
-python3 experiments/torsion.py
-python3 experiments/torsion_check.py
-python3 experiments/damping.py
-OPENBLAS_NUM_THREADS=1 python3 experiments/damping_check.py
-python3 experiments/resonance/recoil_check.py
-python3 -m unittest discover -s tests -p test_torsion.py
-lean formal/Torsion.lean
-~~~
-
-## A finite probe and two layers of pulsed gates
-
-The [impulse calculation](Impulse.md) separates the assumed scalar screen from the mechanical dynamics. The [Gaussian record](../results/aperture_check.txt) compares Fourier propagation with quadrature. The [pulse record](../results/impulse.txt) includes rational bounds, force pulses, independent companion words and counterexamples. The adaptive solver test checks a driven cavity pair. Open [the interactive clock](../examples/impulse.html) locally to vary arrival time and frequency error.
-
-~~~sh
-python3 experiments/resonance/aperture_check.py
-python3 experiments/resonance/impulse.py
-python3 -m unittest discover -s tests -p test_impulse.py
-lean formal/Impulse.lean
-~~~
-
-## Compare gravitational parity and powered resonators
-
-[Schwarzschild scattering](Parity.md) has a frequency response. The [moving mirrors](Resonator.md) turn a signed input power into a change of detuning. The [parity record](../results/parity_scatter.txt) distinguishes rational bounds from finite-domain radial integration. The [resonator record](../results/resonator_gate.txt) distinguishes the steady error enclosure from a time evolution and hardware estimates.
-
-~~~sh
-python3 experiments/resonance/parity_scatter.py
-python3 experiments/resonance/resonator_gate.py
-python3 -m unittest discover -s tests -p test_resonator.py
-lean formal/Resonator.lean
-~~~
-
-Open [the offline controls](../examples/resonator.html) to change the scaled frequency and the two gate inputs independently.
-
-## Verify the finite emitter and balanced optical outputs
-
-The [source calculation](Emission.md) uses two independent clock integrals. The [clock record](../results/clock_check.txt) uses GE/c⁴ and reports incident phase. The [folded-path record](../results/emission.txt) uses four times that unit and reports delay. Its first two lines are rational bounds. The angular samples and mirror impulse quadrature are numerical controls. Open [the readout](../examples/emission.html) locally to test timing or bypass the phase shift.
-
-~~~sh
-python3 experiments/resonance/clock_check.py
-python3 experiments/resonance/emission.py
-python3 -m unittest discover -s tests -p test_emission.py
-lean formal/Emission.lean
-~~~
-
-## Selective restoration
-
-The [settling test](Settling.md) checks two signs, unequal time constants, a delayed return and two failure controls. Compare [the numerical record](../results/settling.txt) with the analytic inequalities.
-
-~~~sh
-python3 experiments/settling.py
-python3 -m unittest discover -s tests -p test_settling.py
-lean formal/Settling.lean
-~~~
-
-## Reproduce the gravity converter
+### Reproduce the gravity converter
 
 Start with the [experiment guide](Conversion.md). You can check the existence of both pulse settings with standard Python alone. Install the transport dependencies to evolve the rays, compare waveforms and check the tensor equations independently.
 
@@ -186,7 +171,20 @@ python3 experiments/transport/spin.py
 
 The default CPU procedure includes these three checks. For the full [strength sweep](Conversion.md#repeat-the-strength-sweep) on a CPU, also run `python3 experiments/transport/cpu_grid.py`. It recomputes 330,760 trials and checks the [archived grid summaries](../results/transport_gpu.txt) at both resolutions. The optional CUDA version computes both pulses together in each trial.
 
-## Retarded radiation and two receiving interactions
+### Check tilted carriers and diffraction
+
+After installing the transport dependencies run the [carrier and aperture experiments](Reversal.md) and the [voltage simulation](Tabletop.md). The first command uses rational arithmetic. The others require NumPy and SciPy.
+
+~~~sh
+python3 experiments/transport/reversal_certificate.py
+python3 experiments/transport/reversal.py
+python3 experiments/transport/mode.py
+python3 experiments/tabletop.py
+python3 -m unittest discover -s tests -p test_reversal.py
+lean formal/Reversal.lean
+~~~
+
+### Retarded radiation and two receiving interactions
 
 The [finite-delay sampler](../results/retarded.txt) includes both the principal value and regular terms at one width of separation. For [near-forward scattering](Forward.md), check the [integer enclosures](../results/forward.txt), [linearized Ricci calculation](../results/spin_pp.txt) and [diffraction controls](../results/paths.txt). The [phase readout](PhaseReadout.md) uses prescribed null dust. Lean checks polynomial identities, with separate analytic arguments for propagation and the discrimination bound.
 
@@ -218,17 +216,82 @@ lean formal/Cubic.lean
 lean formal/Forward.lean
 ~~~
 
-## Check tilted carriers and diffraction
+### Thermal motion and frequency shifts
 
-After installing the transport dependencies run the [carrier and aperture experiments](Reversal.md) and the [voltage simulation](Tabletop.md). The first command uses rational arithmetic. The others require NumPy and SciPy.
+For [thermal motion](#frame-reaction-and-thermal-motion) the disturbance changes the measured twist. Here a phase rate changes the energy exchanged between waves. First check whether a linear converter preserves wave action. Then reproduce the nonlinear example with unequal, depleting pumps.
 
 ~~~sh
-python3 experiments/transport/reversal_certificate.py
-python3 experiments/transport/reversal.py
-python3 experiments/transport/mode.py
-python3 experiments/tabletop.py
-python3 -m unittest discover -s tests -p test_reversal.py
-lean formal/Reversal.lean
+python3 experiments/action.py
+python3 -m unittest discover -s tests -p test_action.py
+lean formal/Action.lean
+OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/exchange.py
+python3 experiments/resonance/exchange_bounds.py
+python3 experiments/resonance/detuning_bounds.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/detuned.py
+python3 -m unittest discover -s tests -p test_reference.py
+python3 -m unittest discover -s tests -p test_robustness.py
+lean formal/Reference.lean
+lean formal/Detuning.lean
+~~~
+
+The [linear action bound](Action.md) and [nonlinear exchange](Exchange.md) use different hypotheses. Compare the [exact vertices](../results/exchange.txt) and [unshifted enclosure](../results/exchange_bounds.txt) with the [energy limits and corrected interval](../results/detuning_bounds.txt) and the [duration and shift controls](../results/detuned.txt). The [frequency analysis](Detuning.md) gives the derivation. Open the [offline experiment](../examples/stability.html) to vary the seed and offsets.
+
+## Powered receivers
+
+The source, light and mirrors all respond to the gravitational disturbance. Compare the free and elastic responses before assigning a force to a powered gate.
+
+~~~sh
+python3 experiments/resonance/recoil_check.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/radar.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/bundle.py
+python3 experiments/bar.py
+~~~
+
+Compare [absorber recoil](../results/recoil_check.txt), [radar length](../results/radar.txt), [source symmetry](../results/bundle.txt) and [elastic echoes](../results/bar.txt). Where forces or fields are assumed, test the corresponding readout separately.
+
+### Verify the finite emitter and balanced optical outputs
+
+The [source calculation](Emission.md) uses two independent clock integrals. The [clock record](../results/clock_check.txt) uses GE/c⁴ and reports incident phase. The [folded-path record](../results/emission.txt) uses four times that unit and reports delay. Its first two lines are rational bounds. The angular samples and mirror impulse quadrature are numerical controls. Open [the readout](../examples/emission.html) locally to test timing or bypass the phase shift.
+
+~~~sh
+python3 experiments/resonance/clock_check.py
+python3 experiments/resonance/emission.py
+python3 -m unittest discover -s tests -p test_emission.py
+lean formal/Emission.lean
+~~~
+
+### A finite probe and two layers of pulsed gates
+
+The [impulse calculation](Impulse.md) separates the assumed scalar screen from the mechanical dynamics. The [Gaussian record](../results/aperture_check.txt) compares Fourier propagation with quadrature. The [pulse record](../results/impulse.txt) includes rational bounds, force pulses, independent companion words and counterexamples. The adaptive solver test checks a driven cavity pair. Open [the interactive clock](../examples/impulse.html) locally to vary arrival time and frequency error.
+
+~~~sh
+python3 experiments/resonance/aperture_check.py
+python3 experiments/resonance/impulse.py
+python3 -m unittest discover -s tests -p test_impulse.py
+lean formal/Impulse.lean
+~~~
+
+### Compare gravitational parity and powered resonators
+
+[Schwarzschild scattering](Parity.md) has a frequency response. The [moving mirrors](Resonator.md) turn a signed input power into a change of detuning. The [parity record](../results/parity_scatter.txt) distinguishes rational bounds from finite-domain radial integration. The [resonator record](../results/resonator_gate.txt) distinguishes the steady error enclosure from a time evolution and hardware estimates.
+
+~~~sh
+python3 experiments/resonance/parity_scatter.py
+python3 experiments/resonance/resonator_gate.py
+python3 -m unittest discover -s tests -p test_resonator.py
+lean formal/Resonator.lean
+~~~
+
+Open [the offline controls](../examples/resonator.html) to change the scaled frequency and the two gate inputs independently.
+
+### Selective restoration
+
+The [settling test](Settling.md) checks two signs, unequal time constants, a delayed return and two failure controls. Compare [the numerical record](../results/settling.txt) with the analytic inequalities.
+
+~~~sh
+python3 experiments/settling.py
+python3 -m unittest discover -s tests -p test_settling.py
+lean formal/Settling.lean
 ~~~
 
 ## CPU experiments in Docker
@@ -249,58 +312,12 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 - In the plane-wave test, the tuned receiver still answers 16 of 16 cases correctly after the proposed signal is erased. That score gives no evidence that the receiver needed this signal.
 - In the localized experiment at eightfold compression and launch amplitude 0.1, the larger quadratic response has magnitude about 1.09e−8. The desired response is 0.05. The [calculation](Interaction.md) leaves the higher-order remainder open.
 
-## Reading fields and computing with waves
-
-The [port experiment](PortModes.md) retains three contrast vectors through their Gram matrix, along with spatial moments of the measured fields. Run `python3 tools/wave_audit.py` to refit two filters on four pump-off rows and evaluate all remaining settings. The [reflection tests](VacuumLimits.md) and [jitter argument](JitterLimit.md) give two independent limits on robust restoration.
-
-Run `python3 -m examples.parametric` for the coherent gate and adder. The [three-stage derivation](ExactSwitch.md) and [finite tolerance enclosure](Parametric.md) distinguish nominal cancellation from finite perturbation control. The default suite runs the certificate with Python assertions enabled and checks an independent SciPy integration. The [finite pulses](Pulses.md), [arithmetic tests](WaveArithmetic.md) and [edge integration](Edges.md) use whole waveforms. A longer four-bit calculation with disturbances is available through `python3 experiments/parametric/arithmetic.py --full`.
-
-## Resonant spectral relay
-
-For the [complete protocol](RelayTest.md) run the following commands in order. They check the local Einstein coefficient, compare a second curvature calculation, test the bridge schedule, enclose the derivative of the vector gate and run the spectral forks. The SDK's optional relay dependency is NumPy. The [continuum bound](Relay.md) concerns an ideal transfer. The CPU and [optional GPU comparison](RelayTest.md#reproduce) use a finite window with different parameters.
-
-~~~bash
-export OPENBLAS_NUM_THREADS=1
-python3 experiments/resonance/quartic.py
-python3 experiments/resonance/check_riemann.py
-python3 -m examples.bridge
-python3 experiments/relay/vector_bound.py
-python3 experiments/relay/fork.py --refine
-python3 experiments/relay/two_modes.py
-~~~
-
 ## Independent verification
 
 * Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 530 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.
-
-## Vacuum focusing and two-port tests
-
-For the [displaced pulses](Delayed.md#reproduce), run `python3 tools/delay_audit.py --full` to recompute the Fourier calibration through 48 cells per unit and audit the 128 measured evolutions. The default suite recomputes the smaller grids. The [equation checks](EquationsAudit.md) contract the Ricci tensor independently of the evolution kernel and test the spatial constraints. Use the [raw replay commands](Delayed.md#reproduce) to regenerate the sampled fields and repeat the half-turn check. The [timing SDK](TimingSDK.md) gives the assumptions behind the arrival estimates.
-
-For the [adaptive study](Adaptive.md#reproduce) run `python3 tools/adaptive_audit.py`. The default checks include the [horizon tests](Horizon.md), [null ray controls](Rays.md), mesh and ADM speed checks, and the [conditional travel SDK](CausalSDK.md). The archive holds diagnostics. Regenerate field crops with the separate evolution driver.
-
-The [uniform-grid protocol](Pilot.md) includes raw data collection commands. Run `python3 tools/critical_audit.py` for the numerical record and `python3 experiments/localized/check_focus.py` for the flat and Schwarzschild expansion tests. The [critical SDK](CriticalSDK.md) illustrates matched grid comparisons and the [operating interval proof](OperatingWindow.md).
-
-## Strong fields and complex envelopes
-
-Run `python3 experiments/localized/strong_pump.py` to regenerate the [initial data table](../results/strong_pump.txt). Run `python3 experiments/localized/directional.py` for the angular refinement. The routine verification command `python3 experiments/localized/check_strong.py` checks this table and solves four small cases. Run `python3 -m examples.screen` to compare [two ports](Diagnostics.md) and `python3 -m examples.coherent` for the [complex tolerance experiment](Coherent.md). These commands and the [reversible tree](PumpedSDK.md) are included in the CPU suite.
-
-## Auxiliary wave tests
-
-The default suite checks the [75 pump evolutions](Pump.md) from saved statistics and runs the [separate mode model](../examples/pumped.py). To repeat the underlying harmonic solves follow [the pump instructions](Pump.md#reproduce).
-
-## Two-polarization tests
-
-The default build audits 112 additional nonlinear runs. The numerical solves themselves run separately. The [receiver procedure](Receiver.md#reproduction) contains CPU and CUDA commands to regenerate both tables. For the quantitative checks follow [the two meshes](QuadraticCheck.md) and the [exact one-source expansion](SingleSource.md).
-
-The [interval enclosure](SelfCertificate.md#reproduce-the-bound) needs x86-64 with SSE4.1. On that platform it can also run offline inside the image.
-
-~~~bash
-docker run --rm --network none -e OMP_NUM_THREADS=2 gravity-replay python3 experiments/localized/self_certificate.py
-~~~
 
 ## Quick checks
 
@@ -331,3 +348,7 @@ python3 tools/check_math.py
 ~~~
 
 The last two checks work offline from a checkout. Commit the sources with their generated pages, image manifest and images. To verify GitHub's HTML at a published commit, run `python3 tools/github_math.py` with GitHub CLI access.
+
+## Verify the published record
+
+Run `python3 tools/publication.py` from the repository root. This checks local documentation links, proof and test inventories, selected numerical records and the source fingerprint in the paper. With a full TeX Live installation, `python3 tools/publication.py --build` compiles the paper twice and embeds the fingerprint of the TeX and figure inputs. The checks cannot decide whether a physical interpretation is justified. Compare the assumptions and controls with the [evidence ledger](Program.md).
