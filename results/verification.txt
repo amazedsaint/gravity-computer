@@ -202,6 +202,18 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Handoff.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Handoff.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Handoff.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.fourfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.lever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Head.affineNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Helicity.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Helicity.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Helicity.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -631,7 +643,7 @@ Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd
 'Window.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 631 theorem reports across 57 Lean files.
+Verified 643 theorem reports across 58 Lean files.
 Source revision a2bbc6fd79ca59f967fa6599169d1e688ca75185 line ranges 66
 Rectangular pulses of width 1/4, centered at u = 0, 1
 Target A_x = sqrt(1/2), A_y = sqrt(5/4) from u = -1/4 to 2
@@ -2754,6 +2766,71 @@ disk radial 32 1.6678729536384
 disk planar 288 0.49999999998 0.088998418563 0.088998418563 0.69545004734
 disk SI 0.0061399904645 883338.61213 2.9465004491
 disk causal 83275.68277777778 0.006180845904
+head neutral 0 -171.29144585 -171.29144583 0.85645722927 1.3438147973
+head neutral 1 -115.80429505 -115.80429502 1.1338919527 1.7679019143
+head neutral 2 -115.50610733 -115.50610731 1.1353800079 1.7930806958
+head neutral 3 -115.48681908 -115.48681905 1.1354664655 1.7988592676
+head neutral 4 -115.47930358 -115.47930355 1.1354562089 1.7978751868
+head neutral 5 -115.43869747 -115.43869744 1.1352596323 1.7885446274
+head neutral 6 -114.35552566 -114.35552563 1.1298457905 1.7421912875
+head budget pNm 1.135466465 1.798859268 0.02482490979 0.09188702093 0.2373916546 3.288429318
+head gradient 1 3.30872e-23
+head gradient 0 1.38553e-23
+head bracket delta pNm 1.714353e-07
+head model 148.5088 0.2566101159 142.1120575 24.6879425 1436.740557 -170.1623419 54.6755228 -115.4868191
+head cubature 2 4.8271289e-07 2.9490256e-07
+head cubature 4 4.9288582e-07 1.0172927e-08
+head cubature 8 4.928859e-07 7.975989e-14
+head centroid pNm 3.0507556e-07
+head frequencies 0.5782674328 1.582680861
+head trial 1 76 0.004 1.0 20.0 4 512 1 1 1 28 28 44 -3.8919139 0.78537791 1675.4482 2.7567286
+head trial 0 76 0.004 1.0 20.0 4 512 1 1 1 0 0 0 17.809254 2.6887462e-05 1675.4438 2.7566749
+head trial 0 76 word 0000 19.9990847 17.8824377 18.2996974 18.6187714 18.5429537 0.3926722343 0.3926775043 0.3926775036 -0.3926725646 -0.3926725035
+head trial 0 76 word 0001 19.9990847 18.1756430 18.6346651 18.8003475 17.9647121 0.3926721942 0.3926775007 -0.3926722460 -0.3926725305 0.3926777395
+head trial 0 76 word 0010 19.9990847 18.5935289 18.4434934 18.1564783 18.5725418 0.3926722460 -0.3926723152 0.3926774512 0.3926778341 -0.3926724992
+head trial 0 76 word 0011 19.9990847 18.4598652 18.3477581 18.1600046 18.1861604 0.3926722273 -0.3926722401 -0.3926722850 0.3926778366 0.3926777366
+head trial 0 76 word 0100 18.1186376 18.5131739 18.1839536 18.6890492 18.4238729 0.3926774636 0.3926774837 0.3926775161 -0.3926725720 -0.3926724603
+head trial 0 76 word 0101 17.8755865 17.9243106 18.5678113 18.4439356 18.3944117 0.3926774458 0.3926775245 -0.3926722348 -0.3926725592 0.3926777288
+head trial 0 76 word 0110 18.2706063 18.5746135 18.0451847 18.4403383 18.4977556 0.3926774780 -0.3926722705 0.3926774951 0.3926778090 -0.3926724935
+head trial 0 76 word 0111 18.2753208 18.5862861 18.4924824 18.2193227 18.1136961 0.3926774965 -0.3926722799 -0.3926722223 0.3926777936 0.3926777174
+head trial 0 76 word 1000 18.0511022 18.0771480 17.8092538 18.6077413 18.3737578 0.3926774693 0.3926775190 0.3926775151 -0.3926725945 -0.3926725098
+head trial 0 76 word 1001 18.0678242 17.9998781 18.6838188 18.6244897 18.2960886 0.3926774705 0.3926775148 -0.3926722397 -0.3926725780 0.3926777215
+head trial 0 76 word 1010 18.0930633 18.6073583 18.2079908 18.1347477 18.7104327 0.3926774675 -0.3926722772 0.3926774897 0.3926777678 -0.3926724708
+head trial 0 76 word 1011 18.1374738 18.7719165 18.7947975 18.1754512 18.1351238 0.3926774729 -0.3926723020 -0.3926722405 0.3926777783 0.3926777058
+head trial 0 76 word 1100 18.6067057 19.9990847 19.9990847 18.6590233 18.5452450 -0.3926722365 0.3926722542 0.3926722638 -0.3926725581 -0.3926724830
+head trial 0 76 word 1101 18.6443004 19.9990847 18.1444250 18.2722161 18.3928296 -0.3926722163 0.3926722744 0.3926774961 -0.3926725621 -0.3926724758
+head trial 0 76 word 1110 18.5262880 17.9736778 19.9990847 18.5075732 18.6599213 -0.3926722660 0.3926774953 0.3926722653 -0.3926726032 -0.3926725330
+head trial 0 76 word 1111 18.4602712 17.9868441 18.0099276 18.6277511 18.4677095 -0.3926722595 0.3926774706 0.3926774956 -0.3926725814 -0.3926725296
+head trial 0 76 0.004 1.0 20.0 4 512 0 1 1 36 36 36 -18.364695 0.78539836 1675.3564 2.7563782
+head trial -1 76 0.004 1.0 20.0 4 512 1 1 1 36 36 52 -3.5156343 0.78538315 1675.4395 2.7566211
+head trial 0 69 0.004 1.0 20.0 4 512 1 1 1 0 0 0 17.806521 2.6887462e-05 192.68732 0.32160644
+head trial 0 76 0.004 1.0 20.0 2 256 1 0 1 0 0 0 18.097249 2.685282e-05 1649.5067 2.7063218
+head trial 0 76 0.004 1.0 20.0 4 512 1 0 1 0 0 0 18.09725 2.685282e-05 1675.4371 2.7566114
+head refinement 512 1.73681805e-06 1.44328993e-15
+head trial 0 76 0.004 1.0 20.0 8 1024 1 0 2 0 0 0 18.09725 2.685282e-05 1686.5218 2.7696109
+head refinement 1024 9.61643423e-08 1.55431223e-15
+array disk 0.1 53068.01423 0.002496877169 0.002197626666 0.001670864178 1.076215681e-05 304.8248312 1041.045688
+array disk 0.15 79602.02134 0.005609204382 0.004174056185 0.002038138677 0.0001358688789 85.79065902 136.8685445
+array disk 0.16 84908.82276 0.006379556368 0.004546455765 0.001933616628 0.0002045570019 69.91861632 105.5214908
+array disk 0.5 265340.0711 0.06058041531 -0.00765851938 0.003688781005 0.05050090439 4.44990175 5.26526226
+array disk 1.0 530680.1423 0.2208279825 0.002203033063 -0.003139309833 0.2127474855 2.16804246 2.99719241
+array disk 1.67 886235.8376 0.4959470629 -0.001034787776 0.0005991320911 0.4946564023 1.42183167 2.12170915
+array disk 2.0 1061360.285 0.6172614151 0.001535441123 0.001800205682 0.6154612095 1.27467556 1.809911
+array fit 0.15 8 3.469446952e-18 82.71963745 0.04439039059 5.54449659e-15 0.7441440711
+array fit 0.15 16 1.747095823e-18 82.71963745 0.04439039059 1.067769341e-14 0.7441440711
+array change 0.15 16 5.2071e-18
+array fit 0.15 24 2.602085214e-18 82.71963745 0.04439039059 5.997444462e-15 0.7441440711
+array change 0.15 24 9.541e-18
+array fit 0.5 8 3.875244577e-17 4.463745327 0.009059562914 8.88279492e-16 0.1264190637
+array fit 0.5 16 2.006404222e-17 4.463745327 0.009059562914 2.664538119e-15 0.1264190637
+array change 0.5 16 5.2069e-17
+array fit 0.5 24 3.469446952e-17 4.463745327 0.009059562914 4.441011898e-15 0.1264190637
+array change 0.5 24 5.5511e-17
+array fit 1.0 8 4.096713716e-08 2.15428053 0.009408816021 6.663895991e-16 0.009976240502
+array fit 1.0 16 5.551115123e-17 2.154280139 0.009408848444 3.996826047e-15 0.009976240503
+array change 1.0 16 4.6043e-08
+array fit 1.0 24 1.966359288e-16 2.154280139 0.009408848444 3.108824107e-15 0.009976240503
+array change 1.0 24 1.6653e-16
 SDK sum 1000 53 42 0.0
 SDK balance nominal 13.039 0.674112
 SDK balance limited 7.821 0.404345
@@ -2779,6 +2856,8 @@ SDK suspension 0.550844078 1.44112935 86.1253154
 SDK pilots 1.67 1.99
 SDK spot 1414.19981 -0.019446
 SDK collector 0.00613999046 883338.612
+SDK head -115.486819 0
+SDK array 85.790659 136.868544
 Rational checks Vmax(ell=2) < 2/13, return < 1/666 for q >= .95
 ell Momega quadrature reflected power measured phase-law residual flux defect
 2 0.2 0.1980198 0.99913241 5.3990187e-12 7.7715612e-15
@@ -3666,6 +3745,16 @@ test_empty_and_extra_channels (test_handoff.HandoffTests.test_empty_and_extra_ch
 test_frames (test_handoff.HandoffTests.test_frames) ... ok
 test_gain (test_handoff.HandoffTests.test_gain) ... ok
 test_phase_error (test_handoff.HandoffTests.test_phase_error) ... ok
+test_array_limits (test_head.HeadTests.test_array_limits) ... ok
+test_cli (test_head.HeadTests.test_cli) ... ok
+test_glass (test_head.HeadTests.test_glass) ... ok
+test_gram (test_head.HeadTests.test_gram) ... ok
+test_hardware_limits (test_head.HeadTests.test_hardware_limits) ... ok
+test_neutral (test_head.HeadTests.test_neutral) ... ok
+test_norm (test_head.HeadTests.test_norm) ... ok
+test_potential (test_head.HeadTests.test_potential) ... ok
+test_reflection (test_head.HeadTests.test_reflection) ... ok
+test_scale (test_head.HeadTests.test_scale) ... ok
 test_energy (test_impulse.Impulse.test_energy) ... ok
 test_impulse_state (test_impulse.Impulse.test_impulse_state) ... ok
 test_independent_solver (test_impulse.Impulse.test_independent_solver) ... ok
@@ -3835,7 +3924,7 @@ test_pedestal (test_window.WindowTests.test_pedestal) ... ok
 test_quadrature (test_window.WindowTests.test_quadrature) ... ok
 
 ----------------------------------------------------------------------
-Ran 290 tests in 8.163s
+Ran 300 tests in 7.944s
 
 OK
  a b c d | left right | supplied   history   terminals   residual

@@ -16,7 +16,7 @@ gravity-computer --version
 gravity-computer add 5 3
 ~~~
 
-The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension, pilots, spot and collector commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
+The add, budget, tree, shutter, crossings, read, line, forward, dither, bright, leveling, passband, suspension, pilots, spot, collector, head and array commands need only the standard library. To run the receiver models, install the same wheel with NumPy and SciPy.
 
 ~~~sh
 python -m pip install "$(ls ./gravity_computer-*-py3-none-any.whl)[transport]"
@@ -454,3 +454,44 @@ print(q.fraction_upper, q.required_radius_km, q.light_time_s)
 The default disk collects at most 0.614% in this model. For half the norm squared the necessary radius exceeds 883,338.61 km. The light time uses that required radius. The fraction ceiling uses the elementary area bound. The radius combines it with the sharper disk threshold at requested fractions of at least one half. These two reported bounds need not be inverses. Neither predicts detector efficiency.
 
 Use radii from 0 through 10¹² km, angular radii from 10⁻⁶ through 10 mrad, maximum frequencies from 10⁻⁶ through 10¹² Hz and fractions from 10⁻¹² through 1. At unity the reported radius is only a lower bound. An exactly band-limited nonzero field cannot fit on a finite disk.
+
+## Weigh the support
+
+A fixed bracket can pull on the wheel as strongly as a neighbor. Use the [seven-station geometry](docs/Head.md) to change the mass split while keeping the total fixed.
+
+~~~sh
+gravity-computer head
+gravity-computer head --imbalance 0
+gravity-computer head --mass-g 500 --site 0 --yaw-urad 400 --diameter-um 147 --json
+~~~
+
+~~~python
+from gravity_computer import head
+
+p = head()
+print(p.local_pnm, p.other_pnm, p.total_pnm)
+assert head(imbalance=0).total_pnm == 0
+~~~
+
+The central tip ring at neutral feels −115.487 pN m with all 500 g on the positive side of each station. The calculation sums brackets only. It also reports the glass and ballast trim in mg, fiber length and available clamp height in mm, and nominal stress in MPa. Negative clamp height means overlap. Positive clearance alone cannot qualify the suspension.
+
+Choose 0 to 600 g per station. Imbalance b ranges from −1 to 1 and allocates the fraction (1+b)/2 to the positive side. Choose station 0 through 6, yaw within ±400,000 µrad and fiber diameter from 120 to 200 µm. The simulation and the small-pose bound in the derivation use narrower conditions.
+
+## Separate four pilots
+
+On a small disk, waves from different directions can give very similar readings. Estimate the error cost of [fitting all four](docs/Array.md) from the complex field.
+
+~~~sh
+gravity-computer array --size .15 --json
+gravity-computer array --size 1 --frequency-hz 900
+~~~
+
+~~~python
+from gravity_computer import pilot_array
+
+a = pilot_array(size=.15, frequency_hz=900)
+print(a.radius_km, abs(a.center_ring) / a.self_energy)
+print(a.noise_gain_upper, a.affine_gain_upper)
+~~~
+
+Size is 2π times frequency times radius times 0.0000999 divided by light speed in matching units. The default is 0.16 at 900 Hz. Use sizes from 0.1 to 2 and frequencies from 10⁻⁶ to 10¹² Hz. The example gives a radius near 79,602 km and leakage near 0.744. Self energy and the two signed overlaps are Gram entries for unit whole-plane norm. The least eigenvalue bounds the worst captured fraction from below. The amplitude and affine error gain ceilings are 85.79065902 and 136.86854445. They refer to additive field error after normalization. The affine fit requires equal coherent pilots and a known first-order phase law. A missing affine ceiling means the sufficient test was inconclusive. Neither gain measures power amplification.

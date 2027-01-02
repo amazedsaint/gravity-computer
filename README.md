@@ -80,6 +80,8 @@ What sets the tilt? A wheel hanging from a [flexible fiber](docs/Suspension.md) 
 
 Now [follow the reflected beam](examples/receiver.html). Light approaching from the side can mistake a micrometre of translation for a whole bit. At 45° incidence a vibration spoils the voltage margin on 72 of 80 reads even though every wheel reaches its assigned angle. In the [coupled simulation](docs/Moving.md), aiming 0.04° from normal preserves all 80 writes under the tested offset and vibration. Removing gravity between stations spoils 36. The test uses balanced rotors, ideal guides and one sampled noise sequence.
 
+What holds the mirror? A [500 g support](docs/Head.md) placed on the same side at all seven stations can bias the central reading by −115.487 pN m, more than a neighbor's pull. [Divide it between two seats](examples/head.html) and the torque on the neutral tip ring cancels. With a suspended glass mirror and two equal weights the powered model passes 80 writes. With all the weight on one side it misses 28. The first bench test is to reverse the weight and measure the twist before connecting the motor.
+
 ## Could spacetime supply the power too?
 
 In empty space Einstein’s vacuum equation reads Rμν = 0 in the absence of a cosmological constant. A wave changes the geometry through which other waves travel. That nonlinearity gives us a place to look for logic. A reusable wave gate would have to take energy from a finite supply and send two correctly shaped waves to the next gates.
@@ -109,6 +111,8 @@ A frequency meter can also mistake redistribution for gain. [Narrow its band](ex
 For a detector that opens only briefly, even a small delay can move energy out of view. [Four early pulses](docs/Arrival.md) let each direction follow its own delay to first order. [Try the clock](examples/suspension.html) with arrival offsets of 1, 2, 3 and 4 ns. The predicted shift between two pilots is 1.99 ns. Those readings must reach the detector before it opens.
 
 How big a dish would collect half of one timing pulse? A narrow range of directions spreads the wave over a vast area. At up to 900.9 Hz and 0.1 milliradian half-angle, a [flat collecting disk](docs/Collector.md) needs a radius above 883,338.61 km in a scalar model. A clock might work with much less wave power. We still need its sensitivity and propagation time.
+
+Can that small fraction tell us which pulse arrived? If four known patterns overlap on a 79,602 km radius disk at 900 Hz, a receiver tuned to one can pick up 74% of another's amplitude. [Fitting them together](docs/Array.md) separates the patterns. It also magnifies errors. We need a phase reference, a noise measurement and a way to finish the fit before the trigger is due.
 
 ## What can we test today?
 
@@ -142,6 +146,8 @@ gravity-computer suspension --json
 gravity-computer pilots --delays-ns 1 2 3 4
 gravity-computer spot --incidence-deg 0
 gravity-computer collector --json
+gravity-computer head --imbalance 0
+gravity-computer array --size .15 --json
 ~~~
 
 Start with the sum. The circuit computes 8 with 53 gates and 42 paid pulses. The [SDK guide](SDK.md) explains how to recover its inputs and how to read each failure control.
@@ -149,11 +155,11 @@ Start with the sum. The circuit computes 8 with 53 gates and 42 paid pulses. The
 | Question | Commands to try |
 |---|---|
 | Can the light spot report a wrong bit? | balance, sample, shutter, read, spot |
-| What moves a loaded wheel? | dither, leveling, suspension, line |
-| Does the emitted wave fit the next receiver? | wave, packet, passband, pilots, collector |
+| What moves a loaded wheel? | dither, leveling, suspension, head, line |
+| Does the emitted wave fit the next receiver? | wave, packet, passband, pilots, collector, array |
 | Is there enough energy for the next stage? | budget, tree, crossings, forward, bright |
 
-The sum and both receiver geometry commands work with a standard Python installation. The guide identifies the experiments that need numerical libraries.
+The sum and the receiver geometry commands work with a standard Python installation. The guide identifies the experiments that need numerical libraries.
 
 ~~~python
 from gravity_computer import add

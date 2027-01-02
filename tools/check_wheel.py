@@ -55,6 +55,8 @@ def check(wheel, numerical):
         assert '6.7204e-29' in run(cli,'passband','--seconds','3600')
         assert '1414.2 nm' in run(cli,'spot')
         assert '883339 km' in run(cli,'collector')
+        assert '-115.487 pN m' in run(cli,'head')
+        assert '79602' in run(cli,'array','--size','.15')
         assert '86.1253' in run(cli,'suspension')
         assert '1.99 ns' in run(cli,'pilots','--delays-ns','1','2','3','4')
         if numerical:

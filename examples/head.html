@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What reaches the receiver?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f4f1e9;color:#143b44;font:16px/1.5 system-ui,sans-serif;max-width:1140px;padding:clamp(16px,4vw,52px)}
+header p{max-width:760px}
+h1,h2{margin:10px 0;font:normal clamp(32px,4.1vw,52px)/1.08 Georgia,serif;letter-spacing:-.027em}
+h2{font-size:30px}p{margin:9px 0 16px}
+small{letter-spacing:.12em;font-size:13px;color:#006e70;font-weight:700;text-transform:uppercase}
+article{min-width:0;background:#fffef9;padding:clamp(16px,2vw,25px);border-top:4px solid #007375}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+article+article{border-color:#b94b26}label,aside{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+input{width:100%;margin:8px 0 16px;accent-color:#007375}
+article+article input{accent-color:#b94b26}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a2afac;background:transparent;color:#143b44;border-radius:22px;padding:6px 12px;margin:2px}
+button:hover{background:#e4efea}
+output{font:600 15px ui-monospace,monospace}
+svg{width:100%;display:block;margin:10px 0;font:15px system-ui;fill:#143b44}
+aside{border-top:1px solid #d8dfd8;padding:12px 0}
+aside output{font-size:19px;color:#006c6c}
+#verdict,#meaning{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #d8dfd8}td:last-child,th:last-child{text-align:right}
+footer{max-width:840px}
+@media(max-width:820px){section{grid-template-columns:1fr}aside output{font-size:16px}}
+</style>
+<header><small>Gravity computer &nbsp; / &nbsp; Two receiver experiments</small>
+<h1>What reaches the receiver?</h1>
+<p>A support pulls on a wheel. Four waves interfere on a disk. In each experiment, try to distinguish the signal you want from a second signal that arrives with it.</p></header>
+<section><article>
+<small>01 &nbsp; / &nbsp; Moving masses</small>
+<h2>Balance a support</h2>
+<p>Eight tips hang on a wheel. Two fixed seats above it share a weight. Put the same arrangement at all seven stations, 25 cm apart.</p>
+<svg viewBox="0 0 400 202" role="img" aria-label="Neutral tip wheel from above with two bracket weights and their masses">
+<circle cx="104" cy="101" r="82" stroke="#82aba9" stroke-width="2" fill="none"/>
+<g id="tips"></g><circle cx="104" cy="101" r="4"/>
+<path d="M173 72H235M173 130H235" stroke="#b94b26"/>
+<g fill="#b94b26" opacity=".8"><circle id="pos" cx="173" cy="72"/><circle id="neg" cx="173" cy="130"/></g>
+<text x="247" y="77" id="topmass"></text><text x="247" y="135" id="lowmass"></text>
+<text x="247" y="185">Top view</text></svg>
+<label for="bias">Imbalance b <output id="b"></output></label>
+<input type="range" id="bias" min="-1" max="1" value="1" step=".005">
+<button id="even">Balance</button><button id="flip">Reverse</button><button id="one">One side</button>
+<p></p>
+<label for="mass">Mass per station <output id="m"></output></label>
+<input type="range" id="mass" min="0" max="600" value="500">
+<label for="station">Receiver station <output id="i"></output></label>
+<input type="range" id="station" min="0" max="6" value="3">
+<aside>Local torque <output id="here"></output></aside>
+<aside>Six other stations <output id="away"></output></aside>
+<aside>Combined torque <output id="net"></output></aside>
+<p id="verdict"></p><p>Only the bracket pull on a neutral tip ring is shown. The fixed runs below include glass, motion, noise and the drive. Each uses 500 g per station and 80 writes.</p>
+<table><tr><th>b</th><th>Link gravity</th><th>Missed levels</th><th>Low voltage</th></tr>
+<tr><td>+1</td><td>On</td><td>28</td><td>44</td></tr>
+<tr><td>0</td><td>On</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>Off</td><td>36</td><td>36</td></tr>
+<tr><td>−1</td><td>On</td><td>36</td><td>52</td></tr></table>
+</article><article>
+<small>02 &nbsp; / &nbsp; Wave timing</small>
+<h2>Separate four pilots</h2>
+<p>Four known wave patterns illuminate one circular array. A receiver tuned to the central pulse also responds to each of the other three.</p>
+<svg viewBox="0 0 400 202" role="img" aria-label="Four angular patches and response to a central pulse in a matched ring channel">
+<g fill="#b94b26"><circle cx="90" cy="94" r="7"/><circle cx="160" cy="94" r="7"/><circle cx="55" cy="33.38" r="7"/><circle cx="55" cy="154.62" r="7"/></g>
+<circle cx="90" cy="94" r="70" stroke="#b94b26" fill="none" stroke-dasharray="3 5"/>
+<text x="26" y="192">Arrival directions</text>
+<text x="203" y="55">Central amplitude</text><rect x="203" y="65" width="175" height="14" fill="#007375"/>
+<text x="203" y="121">Leak into one ring</text><rect x="203" y="131" id="bar" height="14" fill="#b94b26"/></svg>
+<label for="size">Scaled radius s <output id="s"></output></label><input type="range" id="size" min="0" max="6" value="1">
+<button id="small">Short light time</button><button id="wide">Wide array</button>
+<p></p>
+<label for="hz">Frequency <output id="f"></output></label><input type="range" id="hz" min="100" max="2000" step="10" value="900">
+<aside>Radius <output id="km"></output></aside>
+<aside>Rim light time <output id="time"></output></aside>
+<aside>One pilot collected <output id="self"></output></aside>
+<aside>Amplitude leakage <output id="leak"></output></aside>
+<aside>Amplitude error gain ≤ <output id="amp"></output></aside>
+<aside>Delay error gain ≤ <output id="delay"></output></aside>
+<p id="meaning"></p>
+<p>The bars show the absolute readings before calibration. Jointly fitting four complex fields removes that leakage for exact patterns. The bounds show how much the fit can magnify field error. The delay fit accounts for variation within each patch.</p>
+<p>These seven calculated sizes assume constant spectra on disks of transverse direction radius 0.0000999. At fixed s, changing frequency changes the physical scale alone.</p>
+</article></section>
+<footer>The wheel model uses electrical power to restore a bit. The wave model assumes a scalar field, known phase and isolated pilots. Neither simulation demonstrates a working gravitational gate.</footer>
+<script>
+const $=id=>document.getElementById(id), show=(id,t)=>$(id).textContent=t
+const tips=Array.from({length:8},(_,j)=>[.1*Math.sin(j*Math.PI/4),.1*Math.cos(j*Math.PI/4),j%2?.05:.45])
+$('tips').innerHTML=tips.map(([x,y,m])=>'<circle cx="'+(104+820*x)+'" cy="'+(101-820*y)+'" r="'+(m>.1?13:6)+'" fill="#007375"/>').join('')
+function wheel(){
+ const b=+$('bias').value,m=+$('mass').value,i=+$('station').value
+ show('b',b.toFixed(3));show('m',m+' g');show('i',i)
+ for(const [id,txt,f] of [['pos','topmass',1+b],['neg','lowmass',1-b]]){
+   $(id).setAttribute('r',16.4*Math.sqrt(m*f/1200));show(txt,(m*f/2).toFixed(2)+' g')
+ }
+ let local=0,other=0
+ for(let j=0;j<7;j++){
+   const X=(j-i)*.25+.084,Y=.035,
+   t=tips.reduce((a,[x,y,q])=>a+66.743*q*(X*y-Y*x)/((X-x)**2+(Y-y)**2+.045**2)**1.5,0)*m*b/1000
+   if(i===j)local=t;else other+=t
+ }
+ const net=local+other
+ for(const [id,v] of [['here',local],['away',other],['net',net]])show(id,v.toFixed(3)+' pN m')
+ show('verdict',net===0?'No net bracket torque at neutral.':'The bias is '+(Math.abs(net)/97.23).toFixed(3)+' times the 97.23 pN m signal from one neighbor.')
+}
+const rows=[[0.1, 53068.014227971784, 0.002496877169189738, 0.0021976266658753772, 0.0016708641779685036, 1.076215681e-05, 304.82483123, 1041.04568752], [0.15, 79602.02134195768, 0.005609204382421698, 0.004174056184575669, 0.002038138676887361, 0.00013586887894, 85.79065902, 136.86854445], [0.16, 84908.82276475485, 0.0063795563681422335, 0.004546455765265631, 0.0019336166279184583, 0.00020455700192, 69.91861632, 105.52149081], [0.5, 265340.07113985886, 0.06058041531322931, -0.007658519379855306, 0.0036887810047453603, 0.05050090439138, 4.44990175, 5.26526226], [1, 530680.1422797177, 0.2208279824718769, 0.0022030330628253613, -0.003139309833034191, 0.21274748550865, 2.16804246, 2.99719241], [1.67, 886235.8376071287, 0.495947062908213, -0.0010347877755795935, 0.0005991320910795579, 0.49465640229001, 1.42183167, 2.12170915], [2, 1061360.2845594354, 0.6172614151333279, 0.0015354411230736585, 0.0018002056819891807, 0.61546120945133, 1.27467556, 1.809911]]
+function disk(){
+ const [s,r,d,b,h,min,amp,delay]=rows[+$('size').value], f=+$('hz').value,km=r*900/f,t=km/299792.458
+ show('s',s);show('f',f+' Hz');show('km',Math.round(km).toLocaleString('en-US')+' km')
+ show('time',t.toFixed(4)+' s');show('self',(100*d).toFixed(3)+'%');show('leak',(100*Math.abs(b/d)).toFixed(3)+'%')
+ $('bar').setAttribute('width',175*Math.abs(b/d));show('amp',amp.toFixed(8));show('delay',delay.toFixed(8))
+ show('meaning',t>5/18?'Light from the rim needs more than one 0.278 s exposure to reach the center.':'Light could cross the radius in one 0.278 s exposure. Processing the spectrum could still take too long.')
+}
+for(const [id,input,x] of [['even','bias',0],['flip','bias',null],['one','bias',1],['small','size',1],['wide','size',6]])$(id).onclick=()=>{$(input).value=x??-$(input).value;wheel();disk()}
+document.oninput=()=>{wheel();disk()};wheel();disk()
+</script></html>

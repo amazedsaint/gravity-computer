@@ -272,6 +272,9 @@ OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/pilots.py
 lean formal/Receiver.lean
 OPENBLAS_NUM_THREADS=1 python3 experiments/moving.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/collector.py
+lean formal/Head.lean
+OPENBLAS_NUM_THREADS=1 python3 experiments/head_check.py
+OPENBLAS_NUM_THREADS=1 python3 experiments/resonance/array_check.py
 OPENBLAS_NUM_THREADS=1 python3 experiments/pump_shape.py
 python3 experiments/cross_read.py
 python3 tools/shape_example.py
@@ -304,6 +307,10 @@ The [timing run](Arrival.md) prints [weight and exposure tests](../results/pilot
 The [moving mirror experiment](Moving.md) compiles the sphere forces with a C++17 compiler. Each [trial](../results/moving.txt) lists incidence in degrees, offset in µm, shake amplitude in nm, ordinary and read subdivisions per mechanical unit, intersite gravity and noise flags, quadrature panels, wrong signs, missed levels, latches below 10, minimum signed voltage, largest angle error in rad and sampled transverse component peaks in nm and µrad. Raised trials keep the columns and shift the nominal hit 4 mm to the side and 30 mm up. Word rows are ABUV, five signed voltages and five absolute angles. Isolated rows report maximum step in seconds, peaks, work, loss, stored energy and balance residual in pJ.
 
 The [collector calculation](Collector.md) prints [exact fractions](../results/collector.txt) rounded outward in units of 10⁻¹⁵, radial roots, three planar squared singular values and their full sum, then the example fraction, radius in km and light time in seconds. The causal row uses the distance light travels in 5/18 s.
+
+The [glass and bracket test](Head.md) prints [neutral intervals, torque bounds and trials](../results/head.txt). The model row gives glass and trim in mg, fiber length and clamp space in mm, stress in MPa and three bracket torques in pN m. Cubature rows compare each order with the preceding order starting from centroids. The centroid row compares order eight with centroids. Trial rows prefix imbalance and cycles per burst to the moving mirror columns. Refinement reports changes of signed voltage and angle.
+
+For the [four pilots](Array.md), [disk rows](../results/array.txt) give scaled size, radius in km, three Gram entries, minimum energy lower bound and two error gain ceilings. Fit rows give size, radial nodes, Gram error, calibrated gain, maximum error without and with the delay correction and the naive leakage. Change rows compare successive calibrated Gram matrices.
 
 ## Powered receivers
 
@@ -383,7 +390,7 @@ A successful run ends with `All requested tests passed.` Compare against the [re
 
 ## Independent verification
 
-* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 631 standard-library statements.
+* Run `python3 tools/check_optical.py --fetch` for the [real analysis proof](Proof.md). Lean 4.34.1, Lake, Git and network access are needed for first installation. Subsequent checks use `python3 tools/check_optical.py`. The [report](../results/optical_proof.txt) lists all 29 dependencies by theorem. The ordinary CPU run separately checks the 643 standard-library statements.
 * Run `python3 tools/check_pair_verdict.py` for the [joint receiver and reflection tests](PairVerdict.md). Supplying `--raw` with the saved pairs directory rechecks 30 measurements from individual field components.
 * The default suite also runs the [sharper optical enclosure](IndependentBounds.md), [phase test](PhaseControl.md) and [gate-78 certificate](AdderCheck.md). Use `python3 experiments/parametric/independent_adder.py --full` to repeat all four-bit comparisons with the independent solver.
 * The unit tests include the [occupation code](Occupation.md) and the [Newtonian target](NewtonianReadout.md). Run `python3 tools/check_sources.py --fetch` to verify the files cited in the [manuscript comparison](Sources.md) against the pinned hashes. This checks the identity of sources, leaving their external proofs as separate dependencies.

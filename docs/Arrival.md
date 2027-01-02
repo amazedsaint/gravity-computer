@@ -97,3 +97,5 @@ The calculation covers the selected cubic channel and the timing functional at f
 ## How much of each pilot reaches the array?
 
 Restricting directions makes the timing pulses wide. A [finite planar receiver](Collector.md) gives a quantitative test of the directional assumption. The answer depends on what fraction of each pulse the trigger needs and how quickly readings must reach the target.
+
+With known coherent pilots, one [four-channel measurement](Array.md) can recover the affine delay from the complex field at each frequency. It changes the illumination to disks uniform in transverse wave vector and assumes isolated pilots. The remaining question is how much timing precision survives a causal measurement when the target is present.

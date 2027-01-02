@@ -24,9 +24,13 @@ from .pilots import PilotClock, pilot_clock
 
 from .receiver import Spot, spot, Collector, collector
 
-__version__ = "0.21.0"
+from .head import Head, head
+from .array import PilotArray, pilot_array
+
+__version__ = "0.22.0"
 
 __all__ = [
+    "Head", "head", "PilotArray", "pilot_array",
     "Spot", "spot", "Collector", "collector",
     "Suspension", "suspension", "PilotClock", "pilot_clock",
     "Leveling", "leveling", "Passband", "passband",

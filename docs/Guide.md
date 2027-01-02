@@ -89,6 +89,8 @@ Then [shake the clamp](../examples/suspension.html). With a 150 µm fiber, switc
 
 [Move the mirror](../examples/receiver.html) one micrometre with the beam at 45°. The unwanted shift exceeds a neighboring wheel’s signal. Choose **Head on** and keep the same twist. The spot still reports the twist. [Follow word 0110](Moving.md) to see how that change affects both children, then check the voltage column. A wheel can land at the right angle after a poor read.
 
+[Balance a support](../examples/head.html). At station 3 the local weight pulls with −170.162 pN m. The other six contribute +54.676 pN m. Press **Reverse**, then **Balance**. The cancellation at neutral is a symmetry of the tips. Move to station 0 and put all the mass on one side. Why is the error larger? The nearest station on the left is missing. The [loaded mirror calculation](Head.md) follows the errors when the wheel swings and turns.
+
 ## Replace the wheels with waves
 
 A gravitational wave alternately stretches and squeezes transverse distances. A second wave travels through that changing geometry. We can ask whether their interaction creates an outgoing wave that both children can reuse. To answer, we need to specify what each child accepts, including frequency, direction, polarization, amplitude, phase and arrival time.
@@ -120,5 +122,7 @@ Try [Narrow the receiver](../examples/leveling.html) for one second and one hour
 Now suppose you only count the front half of a pulse. Delay it slightly and you count less energy. [Move the opening time](../examples/suspension.html) using four early pulses. Choose **Between pilots**. The negative weight subtracts a delay. The [arrival calculation](Arrival.md) shows why these four readings suffice for the leading phase and what remains when the probe has to pay for them.
 
 [Resize the collecting disk](../examples/receiver.html). Cover the distance light travels during a 0.278 s exposure. Even the best beam in the specified cone can place less than one percent of its total squared amplitude there. The [disk calculation](Collector.md) works backwards from the fraction you want. It says how much of one timing pulse is available before asking how to separate it from the others.
+
+Try [Separate four pilots](../examples/head.html) at 900 Hz. Start with **Short light time**. Watch the second bar even though only the central channel sends a pulse. Choose **Wide array** and compare the leakage, the error gain and the light time. A wider disk helps distinguish wave directions. It also puts the rim farther from the clock. The [four-field fit](Array.md) needs known shapes and relative phases.
 
 The same five answers from the top of this page remain the test. An autonomous radiation experiment would have to produce them from the actual parent field, let both children spend finite pump energy, show where the history goes and leave the resulting waves accessible to further gates. The [research guide](../Research.md) explains what the field equations already supply. The [experiment plan](Program.md) sets out the measurements that could rule out each proposed mechanism.

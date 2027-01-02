@@ -22,6 +22,7 @@ The [carry](Carry.md), [wave](Action.md) and [optical](Bar.md) tests use differe
 ~~~text
 Hybrid path
 Qualify clamps under load → measure spindle tilt and swing → calibrate optical pickup
+Reverse fixed loads → bound support gravity → measure guide reactions
 Two balances → measure gravity and bound stray torque → local powered write
        → load two children → reproduce the field at both outputs
        → test retention, finite timing errors and routing under full load
@@ -33,7 +34,7 @@ Vacuum geometry ──> carrier match ────┼──> packet and pump ove
                                       │            │
 Pumps and history ──> action ledger ──┘            v
                                          all eight terminal fields
-Aperture → clock transport and jitter ───────────> timed readings
+Aperture → fit pilots → causal timing ───────────> timed readings
                                                    │
 Causal access and collapse checks ────────────────> two live children
                                                    │
@@ -58,6 +59,7 @@ An actuator, a support or a patch of charge can transmit the data through a chan
 | Static installation | [Weight and alignment](Leveling.md) leave 3.9725 pN m at 2 µm, 3 µrad and 1 mg. At 60 µrad, balancing the tips changes 36 misses to zero. For a common rail tilt, a fixed spring adjustment leaves 1.2765 pN m | Reverse trim and tilt independently. Measure drift after settling, guide friction, cross-axis acceleration and wire creep |
 | Hanging wheel | [Two transverse modes](Suspension.md) lie near 0.551 and 1.441 Hz. The linear model bounds the dipole torque during a settled smooth write below 0.030 pN m. A 1 nm support drive can move the hub by 86.13 nm | Qualify fiber and clamps under load. Measure the optical response to swing, then include unbalanced loads and a measured actuator response |
 | Moving spot | [Coupled seven-wheel simulation](Moving.md) with balanced rotors, thermal motion and photon counts passes 80 writes near normal incidence. An elevated ray passes at 0.004°. With intersite gravity off, 36 fail. At 45° a shake alone costs 72 voltage margins | Independently move a mirror without yaw. Test beam clearance, added mirror mass, drift and mechanical reaction. Repeat with measured guides, unbalanced rotors and both loads |
+| Mass beside the wheel | [Loaded sight](Head.md) gives a conditional bound below 3.30 pN m for direct additional torque. Balanced weights pass 80 sampled writes. One-sided weights cost 28 or 36 | Reverse the local imbalance at ±0.2 and look for −34.032 pN m half-difference. Measure moving support forces, trim, gravity of arms, bond strength and clearance |
 | Thermal motion | [Continuous-time bound and 30-state trajectories](Thermal.md) with a free equilibrium initialization and specified deterministic errors | Measure differential noise, controller transfer and response to yaw before adding a gravitating source |
 | Attribution | [Charge counterexample and hidden mass exchange](Controls.md) | Bound swap-correlated torque with blind runs, sham exchanges and independent displacement, charge and tilt measurements |
 | Balanced wheel | [Torque certificate, hold induction and coupled half-adder](Balanced.md) | Measure the triple reversal at zero receiver angle, then test release and powered loading with the shells surveyed |
@@ -126,6 +128,7 @@ A fixed-pump sequence preserving positive wave action cannot feed two disjoint m
 | Frequency readout | [Full-record flux](Passband.md) has a uniform bound for spectral masks of bounded variation. A coherent projection at a fixed origin can retain the forward phase | Transport a physical reference and finite detector in the same metric, then check the term with the clock included |
 | Timed exposure | [Four pilot patches](Arrival.md) remove the affine delay at first order. The translated pump example gives less than 3.661 × 10⁻²⁹ of incident probe energy in differential response | Derive finite array baselines, latency, synchronization and jitter. Test unequal pump moments and angularly varying trigger slopes |
 | Physical aperture | [Scalar plane collector](Collector.md) needs radius above 883,338.61 km to collect half the squared norm of one pilot in the specified cone. Rational bounds enclose the disk threshold | Transport a finite reference, measure mixed pilot fields, include latency and test whether a much smaller sampled fraction suffices |
+| Directional timing | [Four known pilots](Array.md) at s=0.15 admit a calibrated fit with error gain ≤136.86854445 in the scalar field norm. Arbitrary unknown patches cannot be rejected exactly by a bounded linear reading | Derive a causal estimator with a physical array, target overlap and detector noise. Test unknown phase and the regular scattering term |
 
 ### Bandwidth and competing interactions
 

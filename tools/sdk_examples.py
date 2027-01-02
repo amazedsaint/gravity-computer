@@ -46,3 +46,8 @@ from gravity_computer import spot, collector
 print('SDK spot %.9g %.9g'%(spot().error_nm,spot(incidence_deg=0).error_nm))
 disk=collector()
 print('SDK collector %.9g %.9g'%(disk.fraction_upper,disk.required_radius_km))
+
+from gravity_computer import head, pilot_array
+print('SDK head %.9g %.9g'%(head().total_pnm,head(imbalance=0).total_pnm))
+modes=pilot_array(.15)
+print('SDK array %.9g %.9g'%(modes.noise_gain_upper,modes.affine_gain_upper))
