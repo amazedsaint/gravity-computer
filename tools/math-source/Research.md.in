@@ -8,6 +8,14 @@ The vacuum Einstein equations give a local interaction that can preserve a wave'
 
 [Start with the worked example](docs/Guide.md) · [Try the offline lab](examples/relay_lab.html) · [Read the paper](paper/GravityComputer.pdf) · [Run the checks](docs/Reproduction.md)
 
+## Where does the restoration curve occur naturally?
+
+A nonrotating black hole gives the exact curve **2f/(1+f²)** in a relative phase of gravitational waves. Here f is scaled frequency. For equal in-phase incident parity pairs, getting at least 95% of the maximum quadrature returns less than 0.15% of the incident energy, even for a broad packet.
+
+A powered optical cavity gives the same curve with mechanical detuning as its argument. Two stages send continuous signals to two child gates in a reduced optomechanical model. The example fails a room-temperature noise check. Connecting it to a gravitational signal remains open.
+
+[Compare physical options](docs/Resonator.md) · [Prove the return bound](docs/Parity.md) · [Try both experiments](examples/resonator.html) · [Inspect the radial data](results/parity_scatter.txt)
+
 ## What changes when the source and receiver can move?
 
 A conserved emitter sends two opposite pulses. A freely falling clock cancels the logarithmic part of the incoming ray delay. Fold the paths with three falling mirrors and the mirror motion produces a measurable phase in linear geometric optics. One supplied optical probe then gives two NAND power readings with a fixed phase trim. The relative phase records whether zero or one control was active.

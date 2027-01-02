@@ -35,6 +35,8 @@ python3 experiments/resonance/spin_pp.py
 python3 experiments/resonance/paths.py
 python3 experiments/resonance/emission.py
 python3 experiments/resonance/clock_check.py
+python3 experiments/resonance/resonator_gate.py
+python3 experiments/resonance/parity_scatter.py
 python3 experiments/relay/vector_bound.py
 python3 experiments/relay/fork.py --refine
 python3 experiments/relay/two_modes.py

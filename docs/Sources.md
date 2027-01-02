@@ -64,6 +64,12 @@ Paper V models cubic mixing with two signals and a conjugated third input. Its i
 
 The Newtonian results concern point masses. They supply targets for reversible control and measurement tests. Whether vacuum gravitational waves can implement the same operations remains open.
 
+## Natural phase responses and power transfer
+
+[Dolan, Eqs. 6–9](https://arxiv.org/abs/0710.4252) gives the Schwarzschild parity relation. [Berti, Cardoso and Starinets, Eqs. 14–15 and Appendix A](https://arxiv.org/abs/0905.2975) supply the potentials and factorization. [Visser, single-extremum bounds](https://arxiv.org/abs/quant-ph/9901030) supplies the scattering inequality. The [finite-packet analysis](Parity.md) combines these with angular uniformity and convexity. The normalized response is a phase observable.
+
+[Aspelmeyer, Kippenberg and Marquardt, Eqs. 5–9 and Sec. III A](https://arxiv.org/abs/1303.0733) give the optical reflection and oscillator equations and radiation force. The [two-stage circuit](Resonator.md) uses additional assumptions of equal opposing forces, coherent references, directed beams, negligible path delay and matched mechanics. No gravitational coupling follows from these optical equations.
+
 ## Other families in the same entry
 
 [Navier–Stokes IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/build/main.tex#L53-L82) studies stable first singularities. [V](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/build/main.tex#L285-L300) describes open basins of returning profiles in rescaled variables with time, site and pose free to vary. The [simultaneous tracking statement](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/build/main.tex#L388-L406) has extra hypotheses. This distinction motivates testing a fixed clock and phase alongside a moving frame. No fluid equation is used to establish a gravitational or material gate. The claims about the arithmetic tensor curve are outside this study.

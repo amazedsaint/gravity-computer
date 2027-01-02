@@ -1,0 +1,9 @@
+abs nominal sum 1 error < 13094 millionths
+abs nominal sum 3 error < 10450 millionths
+time 6.0 tolerance 1e-08 worst errors for parent and two children 0.00332564 0.20628 0.20628
+time 16.0 tolerance 1e-08 worst errors for parent and two children 2.36149e-06 2.57336e-05 2.57336e-05
+time 32.0 tolerance 1e-08 worst errors for parent and two children 5.82487e-11 1.77974e-09 1.77974e-09
+time 32.0 tolerance 1e-10 worst errors for parent and two children 1.99429e-12 5.07985e-11 5.07985e-11
+300 K, length 3.549122e-11 m, force 3.549122e-11 N, pump 0.006143007 W, internal force ratio 1377.369, thermal RMS 1.813349
+4 K, length 3.549122e-11 m, force 3.549122e-11 N, pump 0.006143007 W, internal force ratio 1377.369, thermal RMS 0.2093875
+0.001 K, length 3.549122e-11 m, force 3.549122e-11 N, pump 0.006143007 W, internal force ratio 1377.369, thermal RMS 0.003310707
