@@ -19,7 +19,7 @@ This is necessary even if launch errors must also be tolerated. A common backgro
 
 For τ = 0.064 this requires κ = 0.436. A target whose norm is bounded below by a fixed multiple of ε gives the corresponding rescaled inequality. Comparing to a shrinking target in a norm that hides its amplitude would change the problem.
 
-The [fixed-background calculation](../paper/GravityComputer.pdf) in Section 28 gives the opposite estimate at a regular q. If F is differentiable in the pair (u,v) at (0,0), its constant and linear terms cancel, leaving M = o(ε). If the mixed derivative is continuous and bounded in norm by C over the input square, then
+The [fixed-background calculation](../paper/Supplement.pdf) in Section 28 gives the opposite estimate at a regular q. If F is differentiable in the pair (u,v) at (0,0), its constant and linear terms cancel, leaving M = o(ε). If the mixed derivative is continuous and bounded in norm by C over the input square, then
 
     M = ¼ ∫ from −ε to ε ∫ from −ε to ε ∂ᵤ∂ᵥ F(u,v,q) du dv,
     ‖M‖ ≤ C ε².
@@ -80,7 +80,7 @@ Each fixed q gives a smooth input map. Since |F| ≤ q², the joint derivative a
 
 ## What must be checked for vacuum evolution?
 
-Use constraint-compatible initial data, a common regular slicing through the chosen deadline and the same physical observable across signs. On a regular finite domain one would control the elliptic initial-data map and the hyperbolic variations in function spaces with enough spare derivatives for the detector. Sections 13 and 28 of the [paper](../paper/GravityComputer.pdf) explain this route for smooth weak data. [Tice, Theorem 2.4.2](https://www.math.cmu.edu/~iantice/notes/quasilinear_hyperbolic_systems.pdf) supplies local symmetric hyperbolic theory. [Lindblom et al.](https://arxiv.org/abs/gr-qc/0512093) describe the harmonic reduction and constraint propagation. Local existence alone does not prove the uniform response estimate for a strong-field family.
+Use constraint-compatible initial data, a common regular slicing through the chosen deadline and the same physical observable across signs. On a regular finite domain one would control the elliptic initial-data map and the hyperbolic variations in function spaces with enough spare derivatives for the detector. Sections 13 and 28 of the [supplement](../paper/Supplement.pdf) explain this route for smooth weak data. [Tice, Theorem 2.4.2](https://www.math.cmu.edu/~iantice/notes/quasilinear_hyperbolic_systems.pdf) supplies local symmetric hyperbolic theory. [Lindblom et al.](https://arxiv.org/abs/gr-qc/0512093) describe the harmonic reduction and constraint propagation. Local existence alone does not prove the uniform response estimate for a strong-field family.
 
 For the rejection alternative, a fixed closed surface with both future expansions strictly negative by a uniform margin remains trapped under sufficiently small changes in the metric and its first derivatives near it. One must establish continuous dependence up to that surface, its persistence in the comparison chart, and that the operating specification excludes it. A [sampled marginal surface](Horizon.md), a missed search and a failed numerical evolution each leave such a claim open.
 

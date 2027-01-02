@@ -2,7 +2,7 @@
 
 **Result.** We exclude the simultaneous launch at pump strength 2,500 from the regular gate search. By coordinate time 0.0625 an independent calculation found a distorted marginal surface candidate, a slightly smaller surface with both future expansions negative, and a slightly larger one with positive outgoing expansion at every sampled angle. The same warning survived removal of both input waves. The nearest sampled ray was still outside the largest fitted radius. The data support a focus driven by the pump itself. They leave the collapse threshold and the fastest causal path unresolved.
 
-[Paper](../paper/GravityComputer.pdf) · [Full measurements](../results/adaptive.json) · [Audit output](../results/adaptive_summary.txt) · [Horizon method](Horizon.md) · [Rays](Rays.md) · [SDK](CausalSDK.md) · [Proofs](../formal/Causal.lean)
+[Technical supplement](../paper/Supplement.pdf) · [Full measurements](../results/adaptive.json) · [Audit output](../results/adaptive_summary.txt) · [Horizon method](Horizon.md) · [Rays](Rays.md) · [SDK](CausalSDK.md) · [Proofs](../formal/Causal.lean)
 
 ## Experiment goal
 

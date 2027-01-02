@@ -219,13 +219,23 @@ class PublicationTests(unittest.TestCase):
         self.changed_text('Research.md','(formal/Detuning.lean) | 7 |',
                           '(formal/Detuning.lean) | 6 |',pub.inventory)
 
+    def test_article_control(self):
+        self.changed_text('paper/GravityComputer.tex','gravity off & 36 & 36','gravity off & 0 & 0',pub.evidence)
+
+    def test_article_wave_limit(self):
+        self.changed_text('paper/GravityComputer.tex','2.357','23.57',pub.evidence)
+
+    def test_supplement_control(self):
+        self.changed_text('paper/Supplement.tex','28 & 28 & 44','28 & 28 & 0',pub.evidence)
+
     def test_changed_paper(self):
         real = Path.read_bytes
-        for name in ('GravityComputer.tex','adaptive.pdf','figures/readout.png'):
+        for source,name in [(pub.PAPER,'GravityComputer.tex'),(pub.PAPER,'figures/readout.png'),
+                            (pub.SUPPLEMENT,'Supplement.tex'),(pub.SUPPLEMENT,'adaptive.pdf')]:
             path = pub.PAPER.parent/name
             with self.subTest(name=name),patch.object(Path,'read_bytes',
                     lambda p: real(p)+(b' ' if p==path else b'')),self.assertRaises(SystemExit):
-                pub.verify_pdf(pub.PDF)
+                pub.verify_pdf(source.with_suffix(".pdf"), source)
 
 
 if __name__=='__main__':

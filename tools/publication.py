@@ -14,6 +14,7 @@ from check_proofs import ROOT, THEOREM
 
 PAPER = ROOT / 'paper/GravityComputer.tex'
 PDF = PAPER.with_suffix('.pdf')
+SUPPLEMENT = PAPER.with_name('Supplement.tex')
 
 
 def require(ok, message):
@@ -21,9 +22,9 @@ def require(ok, message):
         raise SystemExit(message)
 
 
-def fingerprint():
-    tex = PAPER.read_text()
-    inputs = [PAPER] + [PAPER.parent / name for name in
+def fingerprint(source=PAPER):
+    tex = source.read_text()
+    inputs = [source] + [source.parent / name for name in
         re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',tex)]
     digest = sha256()
     for path in inputs:
@@ -32,27 +33,34 @@ def fingerprint():
     return digest.hexdigest()
 
 
-def verify_pdf(path):
-    marker = b'/GravitySources ('+fingerprint().encode()+b')'
+def verify_pdf(path, source=PAPER):
+    marker = b'/GravitySources ('+fingerprint(source).encode()+b')'
     data = path.read_bytes()
     require(data.startswith(b'%PDF-') and data.rstrip().endswith(b'%%EOF') and marker in data,
             'Paper source or figures differ from the PDF. Run python3 tools/publication.py --build.')
 
 
-def build():
+def compile_pdf(source):
     # Keep the published file intact if compilation or verification fails.
-    job = r'\pdfinfo{/GravitySources ('+fingerprint()+r')}\input{'+PAPER.name+'}'
+    job = r'\pdfinfo{/GravitySources ('+fingerprint(source)+r')}\input{'+source.name+'}'
     with tempfile.TemporaryDirectory() as work:
         for _ in range(2):
             subprocess.run(['pdflatex','-halt-on-error','-interaction=nonstopmode',
-                            '-jobname='+PAPER.stem,'-output-directory='+work,job],
-                           cwd=PAPER.parent,check=True)
-        report = (Path(work)/PAPER.with_suffix('.log').name).read_text(errors='replace')
+                            '-jobname='+source.stem,'-output-directory='+work,job],
+                           cwd=source.parent,check=True)
+        report = (Path(work)/source.with_suffix('.log').name).read_text(errors='replace')
         require('undefined references' not in report and 'Overfull ' not in report,
                 'Check the TeX log for layout or reference errors.')
-        result = Path(work)/PDF.name
-        verify_pdf(result)
-        PDF.write_bytes(result.read_bytes())
+        result = Path(work)/source.with_suffix('.pdf').name
+        verify_pdf(result, source)
+        return result.read_bytes()
+
+
+def build():
+    # Both compilations must succeed before replacing either document.
+    papers = {src:compile_pdf(src) for src in (PAPER,SUPPLEMENT)}
+    for src,contents in papers.items():
+        src.with_suffix('.pdf').write_bytes(contents)
 
 
 def anchors(path):
@@ -98,7 +106,8 @@ def links():
 
 def inventory():
     guide = (ROOT/'Research.md').read_text()
-    paper = PAPER.read_text()
+    # The detailed numerical tables are in the technical supplement.
+    paper = SUPPLEMENT.read_text()
     replay = (ROOT/'results/verification.txt').read_text()
     formal = ROOT/'formal'
     proofs = {p.name:len(THEOREM.findall(p.read_text())) for p in formal.glob('*.lean')}
@@ -116,7 +125,7 @@ def inventory():
     for name,source,terms in [
         ('Research.md',guide,[f'{n} statements across {m} files',f'checks {opt} more',
                               f'**{n+opt}**',f'{tests} unit tests']),
-        ('paper',paper,[f'{n} theorem reports across {m} Lean files',
+        ('supplement',paper,[f'{n} theorem reports across {m} Lean files',
                         f'{n} standard-library reports across {m} files',
                         f'checks {opt} theorem reports',f'runs {tests} tests']),
         ('reproduction guide',(ROOT/'docs/Reproduction.md').read_text(),
@@ -322,22 +331,23 @@ def evidence():
         require(latch and flip and float(latch[1])>12.62 and float(flip[1])<0,
                 'Check the finite detector margin and sign reversal.')
         reversed_target = f'{float(flip[1]):.3f}'
-        for page in ['docs/Guide.md','docs/Readout.md','paper/GravityComputer.tex']:
+        for page in ['docs/Guide.md','docs/Readout.md','paper/Supplement.tex']:
             published = (ROOT/page).read_text().replace('−','-')
             require(reversed_target in published and '+'+reversed_target[1:] not in published,
                     f'{page} disagrees with the sign reversal control.')
     for source in ((ROOT/'results/handoff.txt').read_text(),replay):
         seeds = re.search(r'^seed 0\.68 child D \[\s*([\d.]+)\s*[+-]\S+j\s+([\d.]+)\s*[+-]\S+j',source,re.M)
         require(seeds and all(v in guide and v in (ROOT/'docs/Handoff.md').read_text()
-                              and v[1:] in PAPER.read_text() for v in seeds.groups()),
+                              and v[1:] in SUPPLEMENT.read_text() for v in seeds.groups()),
                 'Review the two complex inputs across the guide, derivation and paper.')
-        for page in ['docs/Handoff.md','paper/GravityComputer.tex']:
+        for page in ['docs/Handoff.md','paper/Supplement.tex']:
             matches = re.findall(r'^twists depth extras min nonzero squared defect \(3, 1\) 1 \[\] (\d+/\d+)',source,re.M)
             require(len(matches)==1 and matches[0] in (ROOT/page).read_text(),
                     f'{page} needs the exact three-cell gap.')
     # Rounded values in the paper, guide and bench protocol must track
     # the computed observables and the independent end-to-end replay.
-    paper = PAPER.read_text()
+    # The detailed numerical tables are in the technical supplement.
+    paper = SUPPLEMENT.read_text()
     packet = (ROOT/'docs/PacketLink.md').read_text()
     swap = (ROOT/'docs/BeamSwap.md').read_text()
     for source in ((ROOT/'results/packet_link.txt').read_text(),replay):
@@ -505,9 +515,10 @@ def evidence():
         require('1.248 × 10⁻²⁸' in page or r'1.248\cdot10^{-28}' in page,
                 'Review the bound relative to the translated pump difference.')
     intro = (ROOT/'README.md').read_text()
+    article = PAPER.read_text()
     for plate in ('balance','readout','handoff'):
         name = f'figures/{plate}.png'
-        require(f'](paper/{name})' in intro and '{'+name+'}' in paper,
+        require(f'](paper/{name})' in intro and all('{'+name+'}' in tex for tex in (article,paper)),
                 f'Check the shared bench illustration {name}.')
     for source in ((ROOT/'results/head.txt').read_text(),replay):
         # Only the local fixed pair is installed. The two settings are b=+0.2 and -0.2.
@@ -515,7 +526,7 @@ def evidence():
         torque = .2*float(model[1].split()[5])
         angle = torque*1e-12/1e-5
         spot_nm = 2*.05*angle*1e9
-        for page in (intro,paper):
+        for page in (intro,article,paper):
             require(all(x in page.replace('−','-') for x in
                         (f'{torque:.3f}',f'{angle*1e6:.3f}',f'{spot_nm:.1f}',f'{2*abs(spot_nm):.0f} nm')),
                     'Check the torque, angle, signed half-difference and full optical separation.')
@@ -527,9 +538,19 @@ def evidence():
     require(137*4*.075*1.37e-7 < 2*3.14159*900*1e-9 and '1.37 × 10⁻⁷' in (ROOT/'docs/Array.md').read_text()
             and r'1.37\,10^{-7}' in paper,
             'Check the one nanosecond phase tolerance.')
-    for page in (paper,guide,sight):
+    for page in (article,paper,guide,sight):
         require(all(x in page for x in ('115.487','3.30','148.5088')),
                 'Check the one-sided pull, direct torque bound and mirror mass.')
+    # The article reports the loaded trials. The supplement retains the
+    # full tables for all runs, including wrong signs and latch voltages.
+    for label,misses,low in [('Equal, gravity on',0,0),('Equal, intersite gravity off',36,36),
+                             ('All upper, gravity on',28,44),('All lower, gravity on',36,52)]:
+        require(f'{label} & {misses} & {low} &' in article,
+                'Check the sign convention and failure counts in the main paper.')
+    for label,a,b in [('Nominal',0,0),('No intersite gravity',76,80),('Adverse shutter delay',180,144)]:
+        require(f'{label} & {a} & {b}' in article,'Review the main paper carry controls.')
+    for claim in (r'2.357\cdot10^{-63}', '0.369234493875','97.23273','58.88','108,544'):
+        require(claim in article and claim in paper,'Check the shared quantitative claim '+claim)
     for b,on,count,low in [('+1','On',28,44),('0','On',0,0),('0','Off',36,36),('−1','On',36,52)]:
         symbol = b if b=='0' else '$'+b.replace('−','-')+'$'
         require(f'| {b} | {on} | {count} | {count} | {low} |' in sight and
@@ -654,6 +675,7 @@ def evidence():
                 'Review the slope and total variation estimates.')
     for value in ('0.678880','0.679592','0.233596','0.999820','7.821','13.039'):
         require(value in sdk and value in paper, f'Review the SDK example for {value}.')
+    # The SDK guide owns the command list. The README contains the quick start.
     for term in ('gravity-computer add 5 3','gravity-computer balance --clip-first',
                  'gravity-computer wave --length-m 1e13','gravity-computer packet 111 --fixed',
                  'gravity-computer budget --json','gravity-computer sample --single',
@@ -665,8 +687,10 @@ def evidence():
                  'gravity-computer suspension --json','gravity-computer pilots --delays-ns 1 2 3 4',
                  'gravity-computer spot --incidence-deg 0','gravity-computer collector --json',
                  'gravity-computer head --imbalance 0','gravity-computer array --size .15 --json'):
-        require(all(term in document for document in (sdk,paper,(ROOT/'README.md').read_text())),
+        require(all(term in document for document in (sdk,paper)),
                 f'Review the installed command {term}.')
+    for term in ('gravity-computer head --imbalance 0','gravity-computer add 5 3'):
+        require(term in intro, 'Review the README quick start.')
     print('Checked the carry records and selected mechanical and wave controls.')
 
 
@@ -680,4 +704,5 @@ if __name__=='__main__':
     inventory()
     evidence()
     verify_pdf(PDF)
-    print('The paper fingerprint matches the TeX source and its figures.')
+    verify_pdf(SUPPLEMENT.with_suffix('.pdf'), SUPPLEMENT)
+    print('The paper and supplement match their TeX sources and figures.')

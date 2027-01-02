@@ -4,7 +4,7 @@ Try giving the collision an extra wave that is identical for all four input pair
 
 **The tested pump failed.** It supplied a strong field at both ports. The part that could serve as an equal-magnitude NAND signal remained tiny. Some history was visible farther out, but the same histories still produced different fields at the receivers.
 
-The [paper](../paper/GravityComputer.pdf) gives the proofs in Sections 27 through 32. The [recorded data](../results/pump.json) and [audit table](../results/pump_summary.txt) support the numbers below. A separate [runnable comparison](../examples/pumped.py) demonstrates a coupling that does work when specified explicitly.
+The [supplement](../paper/Supplement.pdf) gives the proofs in Sections 27 through 32. The [recorded data](../results/pump.json) and [audit table](../results/pump_summary.txt) support the numbers below. A separate [runnable comparison](../examples/pumped.py) demonstrates a coupling that does work when specified explicitly.
 
 ## What counts as amplification?
 

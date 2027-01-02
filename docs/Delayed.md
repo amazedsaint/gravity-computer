@@ -2,7 +2,7 @@
 
 **Decision.** No tested phase pair passes the two-port restoration test. At 16 cells per unit the pump increased the signed projection toward the intended child by 31–46%, depending on phase and port. Yet the norm of the part requiring both bits fell by about 1%. The receiver error was over 41 times the target norm. These are finite-grid observations. The experiment found no reliable physical gain law.
 
-[Paper, Sections 48–53](../paper/GravityComputer.pdf) · [Measurements](../results/delayed.json) · [Audit table](../results/delayed_summary.txt) · [Linear calibration](../results/dispersion.json) · [Timing SDK](TimingSDK.md) · [Related research](Connections.md)
+[Supplement, Sections 48–53](../paper/Supplement.pdf) · [Measurements](../results/delayed.json) · [Audit table](../results/delayed_summary.txt) · [Linear calibration](../results/dispersion.json) · [Timing SDK](TimingSDK.md) · [Related research](Connections.md)
 
 ![Exact and discrete central signals at 16 cells per unit, then signed child projections on three matched grids](delay.svg)
 
