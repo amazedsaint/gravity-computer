@@ -8168,6 +8168,10 @@ The \code{--json} option records the package version, experiment,
 parameters and result. The source archive includes \code{SDK.md},
 the controls in \code{results/sdk.txt} and the wheel installation
 test. Use the full trace in Python for an independent circuit audit.
+Keep the release file \code{SOURCE.txt} with the numerical output.
+Its commit identifier ties the wheel to the exact paper and input
+files. To check a download, place all the named assets together and
+run \code{sha256sum -c SHA256SUMS.txt}.
 \newpage
 \section*{Reproducing the calculations}
 \begingroup\small

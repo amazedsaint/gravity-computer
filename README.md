@@ -76,7 +76,7 @@ The [research guide](Research.md) connects these experiments to gravitational co
 
 ## Try a calculation
 
-Install the [research SDK](SDK.md) with Python 3.10 or newer. The [release downloads](https://github.com/amazedsaint/gravity-computer/releases/latest) include a Python wheel and the complete source archive. From the source directory, run
+Install the [research SDK](SDK.md) with Python 3.10 or newer. The [release downloads](https://github.com/amazedsaint/gravity-computer/releases/latest) include a Python wheel and the complete source archive. The [download checks](SDK.md#match-a-result-to-the-research-record) connect a run to the exact source commit. From the source directory, run
 
 ~~~sh
 python3 -m pip install '.[transport]'
